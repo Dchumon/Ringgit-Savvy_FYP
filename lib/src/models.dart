@@ -5,7 +5,24 @@ extension HouseholdTierX on HouseholdTier {
   int get rank => index;
 }
 
-enum ProductType { home, car, groceries, transport, healthcare, service }
+enum ProductType {
+  tech('Tech Accessories'),
+  fashion('Fashion & Apparel'),
+  beauty('Beauty & Skincare'),
+  food('Food & Snacks'),
+  subscription('Subscription Services'),
+  delivery('Food Delivery'),
+  entertainment('Entertainment & Experiences'),
+  service('Services'),
+  home('Homes'),
+  car('Cars'),
+  groceries('Groceries'),
+  transport('Transport'),
+  healthcare('Healthcare');
+
+  const ProductType(this.label);
+  final String label;
+}
 
 enum PaymentPlan { full, instalment, rent, once }
 
@@ -65,6 +82,7 @@ class OwnedAsset {
     required this.remainingBalance,
     required this.monthlyPayment,
     required this.paymentPlan,
+    this.rentPaidThroughMonth = 0,
     required this.icon,
   });
 
@@ -76,6 +94,7 @@ class OwnedAsset {
   final double remainingBalance;
   final double monthlyPayment;
   final PaymentPlan paymentPlan;
+  final int rentPaidThroughMonth;
   final String icon;
 
   OwnedAsset copyWith({double? remainingBalance}) => OwnedAsset(
@@ -87,6 +106,7 @@ class OwnedAsset {
         remainingBalance: remainingBalance ?? this.remainingBalance,
         monthlyPayment: monthlyPayment,
         paymentPlan: paymentPlan,
+        rentPaidThroughMonth: rentPaidThroughMonth,
         icon: icon,
       );
 
@@ -99,10 +119,11 @@ class OwnedAsset {
         'remainingBalance': remainingBalance,
         'monthlyPayment': monthlyPayment,
         'paymentPlan': paymentPlan.name,
+        'rentPaidThroughMonth': rentPaidThroughMonth,
         'icon': icon,
       };
 
-  factory OwnedAsset.fromJson(Map<String, dynamic> json) => OwnedAsset(
+  factory OwnedAsset.fromJson(Map<String, dynamic> json, {int legacyRentPaidThroughMonth = 0}) => OwnedAsset(
         id: json['id'] as String,
         name: json['name'] as String,
         type: ProductType.values.byName(json['type'] as String),
@@ -111,6 +132,7 @@ class OwnedAsset {
         remainingBalance: (json['remainingBalance'] as num).toDouble(),
         monthlyPayment: (json['monthlyPayment'] as num).toDouble(),
         paymentPlan: PaymentPlan.values.byName(json['paymentPlan'] as String),
+        rentPaidThroughMonth: json['rentPaidThroughMonth'] as int? ?? legacyRentPaidThroughMonth,
         icon: json['icon'] as String,
       );
 }
@@ -229,7 +251,7 @@ class PlayerState {
     required this.themeDark,
     required this.highScoreStreak,
     required this.lowScoreStreak,
-    required this.budgets,
+    required this.purchaseSpending,
     required this.assets,
     required this.quests,
     this.lastEvent,
@@ -247,10 +269,18 @@ class PlayerState {
   final bool themeDark;
   final int highScoreStreak;
   final int lowScoreStreak;
-  final Map<String, double> budgets;
+  final Map<String, double> purchaseSpending;
   final List<OwnedAsset> assets;
   final List<Quest> quests;
   final LifeEvent? lastEvent;
+
+  double get purchaseTotal =>
+      purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
+
+  Map<String, double> recordSpending(ProductType type, double amount) => {
+        ...purchaseSpending,
+        type.label: (purchaseSpending[type.label] ?? 0) + amount,
+      };
 
   bool get isMinor => age < 18;
   int get nextLevelXp => level * 500;
@@ -278,7 +308,7 @@ class PlayerState {
     bool? themeDark,
     int? highScoreStreak,
     int? lowScoreStreak,
-    Map<String, double>? budgets,
+    Map<String, double>? purchaseSpending,
     List<OwnedAsset>? assets,
     List<Quest>? quests,
     LifeEvent? lastEvent,
@@ -296,7 +326,7 @@ class PlayerState {
         themeDark: themeDark ?? this.themeDark,
         highScoreStreak: highScoreStreak ?? this.highScoreStreak,
         lowScoreStreak: lowScoreStreak ?? this.lowScoreStreak,
-        budgets: budgets ?? this.budgets,
+        purchaseSpending: purchaseSpending ?? this.purchaseSpending,
         assets: assets ?? this.assets,
         quests: quests ?? this.quests,
         lastEvent: lastEvent ?? this.lastEvent,
@@ -315,7 +345,7 @@ class PlayerState {
         'themeDark': themeDark,
         'highScoreStreak': highScoreStreak,
         'lowScoreStreak': lowScoreStreak,
-        'budgets': budgets,
+        'purchaseSpending': purchaseSpending,
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
       };
@@ -333,10 +363,13 @@ class PlayerState {
         themeDark: json['themeDark'] as bool? ?? false,
         highScoreStreak: json['highScoreStreak'] as int? ?? 0,
         lowScoreStreak: json['lowScoreStreak'] as int? ?? 0,
-        budgets: (json['budgets'] as Map<String, dynamic>)
+        purchaseSpending: (json['purchaseSpending'] as Map<String, dynamic>? ?? const {})
             .map((key, value) => MapEntry(key, (value as num).toDouble())),
         assets: (json['assets'] as List<dynamic>? ?? [])
-            .map((item) => OwnedAsset.fromJson(item as Map<String, dynamic>))
+            .map((item) => OwnedAsset.fromJson(
+                  item as Map<String, dynamic>,
+                  legacyRentPaidThroughMonth: json['month'] as int,
+                ))
             .toList(),
         quests: (json['quests'] as List<dynamic>? ?? [])
             .map((item) => Quest.fromJson(item as Map<String, dynamic>))

@@ -26,23 +26,6 @@ class GameEngine {
     'give',
   };
 
-  static const adultCategories = <String>[
-    'Groceries',
-    'Utilities',
-    'Transport',
-    'Housing',
-    'Healthcare',
-    'Other',
-  ];
-  static const minorCategories = <String>[
-    'School meals',
-    'Transport',
-    'Mobile & data',
-    'Study supplies',
-    'Leisure',
-    'Savings',
-  ];
-
   PlayerState createPlayer(String name, int age, HouseholdTier tier) {
     final income = age < 18 ? _between(150, 600) : incomeFor(tier);
     final initialBalance = age < 18 ? income * 2 : income * _between(1.2, 4.2);
@@ -59,7 +42,7 @@ class GameEngine {
       themeDark: false,
       highScoreStreak: 0,
       lowScoreStreak: 0,
-      budgets: {for (final item in age < 18 ? minorCategories : adultCategories) item: 0},
+      purchaseSpending: const {},
       assets: const [],
       quests: generateQuests(tier, age),
     );
@@ -78,7 +61,7 @@ class GameEngine {
   List<Quest> generateQuests(HouseholdTier tier, int age) {
     if (age < 18) {
       final pool = <Quest>[
-        const Quest(id: 'minor_budget', title: 'Plan your allowance', description: 'Enter an amount in every youth budget field.', target: 1, rewardXp: 70),
+        const Quest(id: 'minor_budget', title: 'Plan your allowance', description: 'Shop in three categories and finish within your allowance.', target: 1, rewardXp: 70),
         const Quest(id: 'minor_save', title: 'Allowance keeper', description: 'End the month with at least 20% of your allowance unspent.', target: 1, rewardXp: 90),
         const Quest(id: 'minor_compare', title: 'Compare before buying', description: 'Open and compare 2 catalog items.', target: 2, rewardXp: 50),
         const Quest(id: 'minor_grocery', title: 'Choose essentials', description: 'Buy one grocery item from the shop.', target: 1, rewardXp: 60),
@@ -87,19 +70,19 @@ class GameEngine {
       return _pick(pool, 3);
     }
     final common = <Quest>[
-      const Quest(id: 'budget_all', title: 'Every ringgit has a job', description: 'Set all six monthly budget fields.', target: 1, rewardXp: 80),
+      const Quest(id: 'budget_all', title: 'Every ringgit has a job', description: 'Shop in three categories and finish within your income.', target: 1, rewardXp: 80),
       const Quest(id: 'compare', title: 'Smart shopper', description: 'Open and compare 3 goods or services.', target: 3, rewardXp: 60),
       const Quest(id: 'groceries', title: 'Stock the dapur', description: 'Buy one grocery item from the shop.', target: 1, rewardXp: 60),
     ];
     final tierPool = switch (tier) {
       HouseholdTier.b40 => <Quest>[
           const Quest(id: 'save5', title: 'Safety buffer', description: 'Finish the month saving at least 5%.', target: 1, rewardXp: 100),
-          const Quest(id: 'utility_budget', title: 'Jimat tenaga', description: 'Finish with actual utilities at or below your utility budget.', target: 1, rewardXp: 80),
+          const Quest(id: 'utility_budget', title: 'Service essentials', description: 'Buy a service and finish within your income.', target: 1, rewardXp: 80),
           const Quest(id: 'transit_plan', title: 'Move affordably', description: 'Buy one transport item or service.', target: 1, rewardXp: 75),
         ],
       HouseholdTier.m40 => <Quest>[
           const Quest(id: 'save15', title: 'Future fund', description: 'Finish the month saving at least 15%.', target: 1, rewardXp: 120),
-          const Quest(id: 'emergency', title: 'Emergency builder', description: 'Fill every budget while leaving at least 15% of income unallocated.', target: 1, rewardXp: 90),
+          const Quest(id: 'emergency', title: 'Emergency builder', description: 'Shop in three categories and save at least 15% of your income.', target: 1, rewardXp: 90),
           const Quest(id: 'health_ready', title: 'Health ready', description: 'Buy one healthcare good or service.', target: 1, rewardXp: 75),
         ],
       HouseholdTier.t20 => <Quest>[
@@ -133,40 +116,35 @@ class GameEngine {
 
   ({PlayerState player, MonthResult result}) endMonth(PlayerState player) {
     final event = rollEvent(player);
-    final actual = <String, double>{};
-    for (final entry in player.budgets.entries) {
-      final baseline = entry.value == 0
-          ? player.monthlyIncome / player.budgets.length * .62
-          : entry.value;
-      actual[entry.key] = baseline * _between(.88, 1.16);
-    }
-    final debtPayments = player.assets.fold<double>(0, (sum, asset) =>
-        sum + (asset.remainingBalance > 0 ? asset.monthlyPayment : 0));
-    final totalExpense = actual.values.fold<double>(0, (a, b) => a + b) +
-        event.cost + debtPayments;
-    final change = player.monthlyIncome - totalExpense;
+    final actual = player.purchaseSpending;
+    double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent
+        ? (asset.rentPaidThroughMonth < player.month ? asset.monthlyPayment : 0)
+        : min(asset.remainingBalance, asset.monthlyPayment);
+    final debtPayments = player.assets.fold<double>(
+      0, (sum, asset) => sum + paymentDue(asset),
+    );
+    // Checkout already debited purchases. Include them only in the monthly net.
+    final closeoutChange = player.monthlyIncome - event.cost - debtPayments;
+    final change = closeoutChange - player.purchaseTotal;
     final savingsRate = change / player.monthlyIncome;
+    final categoriesUsed = actual.values.where((amount) => amount > 0).length;
     final evaluatedQuests = player.quests.map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
         'minor_save' => savingsRate >= .20,
         'save5' => savingsRate >= .05,
         'save15' => savingsRate >= .15,
         'save25' => savingsRate >= .25,
-        'utility_budget' => (player.budgets['Utilities'] ?? 0) > 0 &&
-            (actual['Utilities'] ?? double.infinity) <= player.budgets['Utilities']!,
+        'utility_budget' => (actual[ProductType.service.label] ?? 0) > 0 && change >= 0,
+        'minor_budget' || 'budget_all' => categoriesUsed >= 3 && change >= 0,
+        'emergency' => categoriesUsed >= 3 && savingsRate >= .15,
         _ => false,
       };
       return completedAtMonthEnd ? quest.copyWith(progress: quest.target) : quest;
     }).toList();
-    final nonZeroBudgets = player.budgets.values.where((value) => value > 0).length;
-    final adherence = actual.entries.where((entry) {
-      final budget = player.budgets[entry.key] ?? 0;
-      return budget > 0 && entry.value <= budget * 1.1;
-    }).length;
     final completed = evaluatedQuests.where((quest) => quest.complete).length;
     var score = 25;
-    score += (nonZeroBudgets / player.budgets.length * 15).round();
-    score += (adherence / player.budgets.length * 25).round();
+    score += min(categoriesUsed * 5, 15);
+    if (change >= 0) score += 25;
     score += (savingsRate.clamp(-.25, .30) * 70).round();
     score += completed * 10;
     score = score.clamp(0, 100);
@@ -193,13 +171,14 @@ class GameEngine {
     final paidAssets = player.assets.map((asset) {
       if (asset.remainingBalance <= 0) return asset;
       return asset.copyWith(
-        remainingBalance: max(0, asset.remainingBalance - asset.monthlyPayment),
+        remainingBalance: asset.remainingBalance - paymentDue(asset),
       );
     }).toList();
     final updated = player.copyWith(
       tier: tier,
       monthlyIncome: player.isMinor ? incomeForMinor() : incomeFor(tier),
-      bankBalance: player.bankBalance + change,
+      bankBalance: player.bankBalance + closeoutChange,
+      purchaseSpending: const {},
       month: player.month + 1,
       xp: newXp,
       level: newLevel,

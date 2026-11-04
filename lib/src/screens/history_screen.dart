@@ -52,7 +52,7 @@ class _MonthCard extends StatelessWidget {
         children: [
           const Divider(),
           _AmountRow('Income', month.income),
-          _AmountRow('Balance change', month.balanceChange),
+          _AmountRow('Net for the month', month.balanceChange),
           if (!month.fullBreakdown)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),

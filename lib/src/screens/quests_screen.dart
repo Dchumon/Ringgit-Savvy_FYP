@@ -15,7 +15,7 @@ class QuestsScreen extends StatelessWidget {
       children: [
         SectionTitle('${player.isMinor ? 'Youth' : player.tier.name} quests',
             subtitle:
-                'Progress updates automatically from your budgets, purchases and month-end result.'),
+                'Progress updates automatically from your purchases and month-end result.'),
         ...player.quests.map((quest) => Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Card(

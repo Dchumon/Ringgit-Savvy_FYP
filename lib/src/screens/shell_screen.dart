@@ -79,7 +79,7 @@ class ShellScreen extends StatelessWidget {
         onDestinationSelected: controller.setTab,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.space_dashboard_outlined), selectedIcon: Icon(Icons.space_dashboard_rounded), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.edit_note_rounded), label: 'Budget'),
+          NavigationDestination(icon: Icon(Icons.receipt_long_rounded), label: 'Spending'),
           NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront_rounded), label: 'Shop'),
           NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag_rounded), label: 'Quests'),
           NavigationDestination(icon: Icon(Icons.key_outlined), selectedIcon: Icon(Icons.key_rounded), label: 'Assets'),
@@ -101,7 +101,7 @@ class ShellScreen extends StatelessWidget {
           _ResultRow('Health score', '${result.score}/100'),
           _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
           _ResultRow('XP gained', '+${result.xpGained} XP'),
-          _ResultRow('Bank change', ringgit(result.balanceChange)),
+          _ResultRow('Net for the month', ringgit(result.balanceChange)),
           const Divider(height: 26),
           Text('${result.event.title}: ${result.event.description} (${ringgit(result.event.cost)})'),
           if (result.tierMessage != null) ...[
@@ -121,7 +121,7 @@ class ShellScreen extends StatelessWidget {
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.warning_amber_rounded, size: 48),
         title: const Text('Game over: bankrupt'),
-        content: const Text('Your bank balance fell below RM 0. On your next run, fund essentials first, keep total budgets below income, build a small emergency buffer, and avoid instalments whose monthly payments leave no breathing room.'),
+        content: const Text('Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.'),
         actions: [
           FilledButton(
               onPressed: () {

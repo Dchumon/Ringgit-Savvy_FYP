@@ -1,22 +1,30 @@
 # RinggitSavvy
 
-A Flutter + Supabase Malaysian household finance simulation game. Players budget a randomized household income, respond to life events, buy goods and services, manage financed assets, complete tier-specific quests and grow from *Rumah Papan* to *Banglo Mewah*.
+A Flutter + Supabase Malaysian household finance simulation game. Players manage a randomized household income, respond to life events, buy goods and services, manage financed assets, complete tier-specific quests and grow from *Rumah Papan* to *Banglo Mewah*.
 
 ## Included features
 
 - B40, M40 and T20 incomes based on DOSM 2022 household thresholds
 - Under-18 allowance mode with youth expenses and quests
-- Numeric monthly budget fields initialized to `0`
-- Random expense variation and life events every month
+- Automatic monthly spending totals by category
+- Random life events and scheduled asset payments at month end
 - Household Health Score, XP, levels, class promotion and demotion
-- Large catalog across homes, cars, groceries, transit, healthcare and services
+- Compact shop pages with up to nine items in three columns and category filters
 - Interactive home/car assets: settle financing, sell, or end tenancy
 - Dynamic home icon in the top app bar
-- Automatic quest tracking from budgets, catalog views, purchases, asset actions and month-end results
+- Automatic quest tracking from catalog views, purchases, asset actions and month-end results
 - Positive/negative month sound effects, dark mode and game-over guidance
 - Supabase JSON save state plus normalized monthly history and RLS
 - Guest play, email/password registration and login, and Google sign-in
 - Monthly spending history with category breakdowns, events and asset payments
+
+## Update — 5 November 2026
+
+The shop displays up to nine products per page in a three-column grid with image placeholders. Browse Tech Accessories, Fashion & Apparel, Beauty & Skincare, Food & Snacks, Subscription Services, Food Delivery, Entertainment & Experiences, and Services alongside the existing household categories.
+
+The Spending tab replaces manual budget fields. Checkout charges the amount due and records it under the item's category. Month end applies income, the life event cost, and any rent and instalments due, then saves the full spending breakdown and resets the current totals. The first month's rent is collected at checkout. An instalment is capped at the remaining principal.
+
+Older saves start with empty purchase totals because their budget fields stored planned amounts. Existing monthly spending history remains available.
 
 ## Update: 31 October 2026 — spending history
 
@@ -62,7 +70,7 @@ assets/audio/                Happy and sad month-result sounds
 
 ## Rules summary
 
-- Health Score considers budget coverage, adherence, savings and completed quests.
+- Health Score considers spending coverage, staying within income, savings and completed quests.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.
 - Three consecutive scores below 35 can demote the household class.

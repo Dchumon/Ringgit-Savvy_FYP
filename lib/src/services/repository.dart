@@ -6,6 +6,7 @@ class GameRepository {
   GameRepository({required this.supabaseEnabled});
   final bool supabaseEnabled;
   bool cloudConnected = false;
+  Future<void> _pendingSave = Future.value();
 
   SupabaseClient? get _client =>
       supabaseEnabled ? Supabase.instance.client : null;
@@ -56,11 +57,17 @@ class GameRepository {
     if (!cloudConnected) return;
     final user = _client!.auth.currentUser;
     if (user == null) return;
-    await _client!.from('game_saves').upsert({
+    final data = {
       'user_id': user.id,
       'state': state.toJson(),
       'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    final save = _pendingSave.then((_) async {
+      if (currentUser?.id != user.id) return;
+      await _client!.from('game_saves').upsert(data);
     });
+    _pendingSave = save.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    await save;
   }
 
   Future<List<SpendingMonth>> loadHistory() async {

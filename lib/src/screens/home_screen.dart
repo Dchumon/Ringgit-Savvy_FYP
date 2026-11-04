@@ -14,8 +14,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final player = controller.player!;
     final completed = player.quests.where((quest) => quest.complete).length;
-    final budgeted =
-        player.budgets.values.fold<double>(0, (sum, value) => sum + value);
+    final spent = player.purchaseTotal;
     final scoreColor = player.healthScore >= 70
         ? const Color(0xFF178657)
         : player.healthScore >= 45
@@ -105,8 +104,8 @@ class HomeScreen extends StatelessWidget {
                   value: player.tier.name,
                   icon: Icons.social_distance_rounded),
               MetricTile(
-                  label: 'Budgeted',
-                  value: ringgit(budgeted),
+                  label: 'Spent this month',
+                  value: ringgit(spent),
                   icon: Icons.account_balance_wallet_rounded),
               MetricTile(
                   label: 'Quests',

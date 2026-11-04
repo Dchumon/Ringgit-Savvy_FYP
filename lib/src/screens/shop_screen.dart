@@ -14,8 +14,34 @@ class ShopScreen extends StatefulWidget {
 
 class _ShopScreenState extends State<ShopScreen> {
   ProductType? filter;
+  int page = 0;
+  static const pageSize = 9;
 
   static const catalog = <ShopItem>[
+    ShopItem(id: 'phone_case', name: 'Phone Case', type: ProductType.tech, price: 29, description: 'A protective case with a patterned finish.', icon: ''),
+    ShopItem(id: 'custom_phone_charm', name: 'Custom Phone Charm', type: ProductType.tech, price: 15, description: 'A personalized charm for your phone.', icon: ''),
+    ShopItem(id: 'screen_cleaning_kit', name: 'Screen Cleaning Kit', type: ProductType.tech, price: 18, description: 'A cloth and cleaner for your devices.', icon: ''),
+    ShopItem(id: 'portable_charger', name: 'Portable Charger', type: ProductType.tech, price: 79, description: 'Backup power for a day out.', icon: ''),
+    ShopItem(id: 'streetwear_tee', name: 'Streetwear Tee', type: ProductType.fashion, price: 55, description: 'A relaxed graphic tee.', icon: ''),
+    ShopItem(id: 'everyday_sneakers', name: 'Everyday Sneakers', type: ProductType.fashion, price: 145, description: 'Casual sneakers for daily wear.', icon: ''),
+    ShopItem(id: 'pre_loved_denim_jacket', name: 'Pre-loved Denim Jacket', type: ProductType.fashion, price: 65, description: 'A secondhand wardrobe staple.', icon: ''),
+    ShopItem(id: 'personalized_bracelet', name: 'Personalized Bracelet', type: ProductType.fashion, price: 39, description: 'A bracelet with a custom initial.', icon: ''),
+    ShopItem(id: 'clean_beauty_balm', name: 'Clean Beauty Balm', type: ProductType.beauty, price: 32, description: 'A fragrance-free multipurpose balm.', icon: ''),
+    ShopItem(id: 'teen_skincare_kit', name: 'Teen Skincare Kit', type: ProductType.beauty, price: 58, description: 'Gentle cleanser and moisturizer.', icon: ''),
+    ShopItem(id: 'tinted_lip_gloss', name: 'Tinted Lip Gloss', type: ProductType.beauty, price: 25, description: 'A light everyday tint.', icon: ''),
+    ShopItem(id: 'specialty_coffee', name: 'Specialty Coffee', type: ProductType.food, price: 15, description: 'A café-made single-origin coffee.', icon: ''),
+    ShopItem(id: 'bubble_tea', name: 'Bubble Tea', type: ProductType.food, price: 12, description: 'Milk tea with chewy pearls.', icon: ''),
+    ShopItem(id: 'viral_dessert_cup', name: 'Viral Dessert Cup', type: ProductType.food, price: 19, description: 'A layered chocolate and pistachio treat.', icon: ''),
+    ShopItem(id: 'casual_dining_set', name: 'Casual Dining Set', type: ProductType.food, price: 28, description: 'A main dish and a drink.', icon: ''),
+    ShopItem(id: 'music_streaming_pass', name: 'Music Streaming Pass', type: ProductType.subscription, price: 16, description: 'One month of music streaming.', icon: ''),
+    ShopItem(id: 'video_streaming_pass', name: 'Video Streaming Pass', type: ProductType.subscription, price: 29, description: 'One month of video streaming.', icon: ''),
+    ShopItem(id: 'digital_book_pass', name: 'Digital Book Pass', type: ProductType.subscription, price: 20, description: 'One month of access to a digital book library.', icon: ''),
+    ShopItem(id: 'delivered_meal', name: 'Delivered Meal', type: ProductType.delivery, price: 24, description: 'A ready-to-eat meal including delivery.', icon: ''),
+    ShopItem(id: 'grocery_delivery', name: 'Grocery Delivery', type: ProductType.delivery, price: 45, description: 'A small grocery order including delivery.', icon: ''),
+    ShopItem(id: 'concert_ticket', name: 'Concert Ticket', type: ProductType.entertainment, price: 120, description: 'Admission to a live show.', icon: ''),
+    ShopItem(id: 'gaming_pass', name: 'Gaming Pass', type: ProductType.entertainment, price: 30, description: 'Access to a collection of games for one month.', icon: ''),
+    ShopItem(id: 'fitness_class', name: 'Fitness Class', type: ProductType.entertainment, price: 35, description: 'A single instructor-led class.', icon: ''),
+    ShopItem(id: 'weekend_getaway', name: 'Weekend Getaway', type: ProductType.entertainment, price: 250, description: 'A short local trip package.', icon: ''),
     ShopItem(id: 'kampung_home', name: 'Rumah Kampung', type: ProductType.home, price: 95000, monthlyPayment: 720, description: 'A modest freehold home with room to grow.', icon: 'kampung', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
     ShopItem(id: 'flat_home', name: 'Flat Bandar', type: ProductType.home, price: 180000, monthlyPayment: 1350, description: 'Compact city living near transit.', icon: 'flat', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
     ShopItem(id: 'terrace_home', name: 'Rumah Teres', type: ProductType.home, price: 420000, monthlyPayment: 2900, description: 'A practical family terrace house.', icon: 'terrace', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
@@ -39,18 +65,20 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   Widget build(BuildContext context) {
     final items = catalog.where((item) => filter == null || item.type == filter).toList();
+    final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
+    final pageCount = (items.length + pageSize - 1) ~/ pageSize;
     return CustomScrollView(
       slivers: [
-        const SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: 'Browse homes, cars and everyday household needs.')),
+        const SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: 'Browse everyday goods, services and household assets.')),
         SliverToBoxAdapter(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             child: Row(children: [
-              ChoiceChip(label: const Text('All'), selected: filter == null, onSelected: (_) => setState(() => filter = null)),
+              ChoiceChip(label: const Text('All'), selected: filter == null, onSelected: (_) => setState(() { filter = null; page = 0; })),
               ...ProductType.values.map((type) => Padding(
                     padding: const EdgeInsets.only(left: 8),
-                    child: ChoiceChip(label: Text(_typeName(type)), selected: filter == type, onSelected: (_) => setState(() => filter = type)),
+                    child: ChoiceChip(label: Text(type.label), selected: filter == type, onSelected: (_) => setState(() { filter = type; page = 0; })),
                   )),
             ]),
           ),
@@ -58,29 +86,27 @@ class _ShopScreenState extends State<ShopScreen> {
         SliverPadding(
           padding: const EdgeInsets.all(16),
           sliver: SliverGrid.builder(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: MediaQuery.sizeOf(context).width > 760 ? 3 : 2,
-              childAspectRatio: MediaQuery.sizeOf(context).width > 430 ? .86 : .68,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisExtent: 142,
+              crossAxisSpacing: 6,
+              mainAxisSpacing: 6,
             ),
-            itemCount: items.length,
+            itemCount: visibleItems.length,
             itemBuilder: (context, index) {
-              final item = items[index];
+              final item = visibleItems[index];
               return Card(
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => _openItem(item),
                   child: Padding(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(8),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Container(width: 46, height: 46, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(14)), child: Icon(_itemIcon(item), color: Theme.of(context).colorScheme.primary)),
-                      const Spacer(),
-                      Text(_typeName(item.type).toUpperCase(), style: Theme.of(context).textTheme.labelSmall?.copyWith(letterSpacing: 1, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w900)),
-                      const SizedBox(height: 4),
-                      Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                      Expanded(child: _imagePlaceholder(item)),
                       const SizedBox(height: 5),
-                      Text(item.price == 0 ? '${ringgit(item.monthlyPayment)}/mo' : ringgit(item.price), style: const TextStyle(fontWeight: FontWeight.w800)),
+                      Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 5),
+                      Text(item.price == 0 ? '${ringgit(item.monthlyPayment)}/mo' : ringgit(item.price), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
                     ]),
                   ),
                 ),
@@ -88,12 +114,29 @@ class _ShopScreenState extends State<ShopScreen> {
             },
           ),
         ),
+        if (pageCount > 1)
+          SliverToBoxAdapter(
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              IconButton(
+                tooltip: 'Previous shop page',
+                onPressed: page > 0 ? () => setState(() => page--) : null,
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Text('Page ${page + 1} of $pageCount'),
+              IconButton(
+                tooltip: 'Next shop page',
+                onPressed: page + 1 < pageCount ? () => setState(() => page++) : null,
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ]),
+          ),
       ],
     );
   }
 
   Future<void> _openItem(ShopItem item) async {
     widget.controller.recordCatalogView(item);
+    var submitted = false;
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -114,6 +157,8 @@ class _ShopScreenState extends State<ShopScreen> {
                     width: double.infinity,
                     child: FilledButton.tonal(
                       onPressed: () {
+                        if (submitted) return;
+                        submitted = true;
                         final error = widget.controller.buy(item, plan);
                         Navigator.pop(context);
                         showMessage(this.context, error ?? '${item.name} added successfully.');
@@ -138,16 +183,23 @@ class _ShopScreenState extends State<ShopScreen> {
         PaymentPlan.once => 'Buy · ${ringgit(item.price)}',
       };
 
-  String _typeName(ProductType type) => switch (type) {
-        ProductType.home => 'Homes',
-        ProductType.car => 'Cars',
-        ProductType.groceries => 'Groceries',
-        ProductType.transport => 'Transport',
-        ProductType.healthcare => 'Healthcare',
-        ProductType.service => 'Services',
-      };
+  Widget _imagePlaceholder(ShopItem item) => Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(_itemIcon(item), color: Theme.of(context).colorScheme.primary),
+      );
 
   IconData _itemIcon(ShopItem item) => switch (item.type) {
+        ProductType.tech => Icons.devices,
+        ProductType.fashion => Icons.checkroom,
+        ProductType.beauty => Icons.spa,
+        ProductType.food => Icons.restaurant,
+        ProductType.subscription => Icons.subscriptions,
+        ProductType.delivery => Icons.delivery_dining,
+        ProductType.entertainment => Icons.confirmation_number,
         ProductType.home || ProductType.car => assetIcon(item.icon),
         ProductType.groceries => Icons.shopping_basket_rounded,
         ProductType.transport => Icons.commute_rounded,

@@ -197,28 +197,6 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  void updateBudget(String category, double value) {
-    final budgets = Map<String, double>.of(player!.budgets);
-    budgets[category] = max(0, value);
-    var updated = player!.copyWith(budgets: budgets);
-    final allSet = budgets.values.every((amount) => amount > 0);
-    final total = budgets.values.fold<double>(0, (sum, amount) => sum + amount);
-    if (allSet) {
-      updated = _completeQuests(updated, {
-        'budget_all',
-        'minor_budget'
-      });
-      if (total <= updated.monthlyIncome * .85) {
-        updated = _completeQuests(updated, {
-          'emergency'
-        });
-      }
-    }
-    player = updated;
-    notifyListeners();
-    _save();
-  }
-
   void recordCatalogView(ShopItem item) {
     if (!_viewedCatalogItems.add(item.id)) return;
     player = _incrementQuests(player!, {
@@ -231,6 +209,7 @@ class GameController extends ChangeNotifier {
 
   String? buy(ShopItem item, PaymentPlan plan) {
     final p = player!;
+    if (!item.allowedPlans.contains(plan)) return 'Payment plan unavailable.';
     final upfront = switch (plan) {
       PaymentPlan.full || PaymentPlan.once => item.price,
       PaymentPlan.instalment => item.price * .10,
@@ -251,12 +230,17 @@ class GameController extends ChangeNotifier {
         purchasePrice: item.price,
         resaleValue: item.price * .75,
         remainingBalance: balance,
-        monthlyPayment: plan == PaymentPlan.rent ? item.monthlyPayment : item.monthlyPayment,
+        monthlyPayment: item.monthlyPayment,
+        rentPaidThroughMonth: plan == PaymentPlan.rent ? p.month : 0,
         paymentPlan: plan,
         icon: item.icon,
       ));
     }
-    var updated = p.copyWith(bankBalance: p.bankBalance - upfront, assets: assets);
+    var updated = p.copyWith(
+      bankBalance: p.bankBalance - upfront,
+      assets: assets,
+      purchaseSpending: p.recordSpending(item.type, upfront),
+    );
     final questIds = switch (item.type) {
       ProductType.groceries => {
           'groceries',
@@ -288,6 +272,7 @@ class GameController extends ChangeNotifier {
     final updated = player!.assets.map((item) => item.id == assetId ? item.copyWith(remainingBalance: 0) : item).toList();
     var next = player!.copyWith(
       bankBalance: player!.bankBalance - asset.remainingBalance,
+      purchaseSpending: player!.recordSpending(asset.type, asset.remainingBalance),
       assets: updated,
     );
     next = _completeQuests(next, {
@@ -319,13 +304,13 @@ class GameController extends ChangeNotifier {
     _viewedCatalogItems.clear();
     player = outcome.player;
     notifyListeners();
-    await _audio.play(AssetSource(outcome.result.positive ? 'audio/happy.wav' : 'audio/sad.wav'));
-    if (!guestMode) {
-      await Future.wait([
-        repository.save(player!),
+    await Future.wait([
+      if (!guestMode) ...[
+        repository.save(outcome.player),
         repository.recordMonth(historyEntry, before.tier, outcome.result.xpGained),
-      ]);
-    }
+      ],
+      _audio.play(AssetSource(outcome.result.positive ? 'audio/happy.wav' : 'audio/sad.wav')),
+    ]);
     return outcome.result;
   }
 
