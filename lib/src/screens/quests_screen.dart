@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+
+import '../app.dart';
+import '../widgets/common.dart';
+
+class QuestsScreen extends StatelessWidget {
+  const QuestsScreen({super.key, required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final player = controller.player!;
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 30),
+      children: [
+        SectionTitle('${player.isMinor ? 'Youth' : player.tier.name} quests',
+            subtitle:
+                'Progress updates automatically from your budgets, purchases and month-end result.'),
+        ...player.quests.map((quest) => Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: quest.complete
+                              ? const Color(0xFF178657)
+                              : Theme.of(context).colorScheme.primaryContainer),
+                      child: Icon(
+                          quest.complete
+                              ? Icons.check_rounded
+                              : Icons.flag_rounded,
+                          color: quest.complete ? Colors.white : null),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                          Row(children: [
+                            Expanded(
+                                child: Text(quest.title,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w900))),
+                            Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 3),
+                                decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .secondaryContainer,
+                                    borderRadius: BorderRadius.circular(99)),
+                                child: const Text('AUTO',
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w900)))
+                          ]),
+                          const SizedBox(height: 4),
+                          Text(quest.description),
+                          const SizedBox(height: 10),
+                          LinearProgressIndicator(
+                              value: quest.progress / quest.target,
+                              minHeight: 8,
+                              borderRadius: BorderRadius.circular(99)),
+                          const SizedBox(height: 5),
+                          Row(children: [
+                            Expanded(
+                                child: Text(
+                                    quest.complete
+                                        ? 'Completed automatically'
+                                        : '${quest.progress} / ${quest.target} · waiting for matching action',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium)),
+                            Text('+${quest.rewardXp} XP',
+                                style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                    fontWeight: FontWeight.w900))
+                          ]),
+                        ])),
+                  ]),
+                ),
+              ),
+            )),
+      ],
+    );
+  }
+}

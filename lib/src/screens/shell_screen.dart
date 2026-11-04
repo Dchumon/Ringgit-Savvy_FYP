@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+
+import '../app.dart';
+import '../models.dart';
+import '../widgets/common.dart';
+import 'assets_screen.dart';
+import 'budget_screen.dart';
+import 'help_screen.dart';
+import 'home_screen.dart';
+import 'history_screen.dart';
+import 'quests_screen.dart';
+import 'shop_screen.dart';
+
+class ShellScreen extends StatelessWidget {
+  const ShellScreen({super.key, required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final player = controller.player!;
+    final pages = [
+      HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
+      BudgetScreen(controller: controller),
+      ShopScreen(controller: controller),
+      QuestsScreen(controller: controller),
+      AssetsScreen(controller: controller),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 18,
+        title: Row(children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(13)),
+            child: Icon(player.currentHome == null ? Icons.cottage_rounded : assetIcon(player.currentHome!.icon)),
+          ),
+          const SizedBox(width: 10),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('RinggitSavvy', style: TextStyle(fontWeight: FontWeight.w900)),
+            Text('Month ${player.month} · ${player.tier.label}', style: Theme.of(context).textTheme.labelSmall),
+          ]),
+        ]),
+        actions: [
+          IconButton(
+            tooltip: 'Spending history',
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => HistoryScreen(controller: controller),
+            )),
+            icon: const Icon(Icons.history_rounded),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Account',
+            icon: const Icon(Icons.account_circle_outlined),
+            onSelected: (value) {
+              if (value == 'leave') controller.leaveSession();
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                enabled: false,
+                child: Text(controller.guestMode
+                    ? 'Playing as guest'
+                    : controller.repository.currentUser?.email ?? 'Account'),
+              ),
+              PopupMenuItem<String>(
+                value: 'leave',
+                child: Text(controller.guestMode ? 'Exit guest game' : 'Log out'),
+              ),
+            ],
+          ),
+          IconButton(tooltip: 'How to play', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HelpScreen(controller: controller))), icon: const Icon(Icons.help_outline_rounded)),
+          IconButton(tooltip: player.themeDark ? 'Light mode' : 'Dark mode', onPressed: () => controller.setTheme(!player.themeDark), icon: Icon(player.themeDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: IndexedStack(index: controller.selectedTab, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: controller.selectedTab,
+        onDestinationSelected: controller.setTab,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.space_dashboard_outlined), selectedIcon: Icon(Icons.space_dashboard_rounded), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.edit_note_rounded), label: 'Budget'),
+          NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront_rounded), label: 'Shop'),
+          NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag_rounded), label: 'Quests'),
+          NavigationDestination(icon: Icon(Icons.key_outlined), selectedIcon: Icon(Icons.key_rounded), label: 'Assets'),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _endMonth(BuildContext context) async {
+    final result = await controller.endMonth();
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        icon: Icon(result.positive ? Icons.celebration_rounded : Icons.monitor_heart_outlined, size: 44),
+        title: Text(result.positive ? 'Month complete!' : 'A difficult month'),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _ResultRow('Health score', '${result.score}/100'),
+          _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
+          _ResultRow('XP gained', '+${result.xpGained} XP'),
+          _ResultRow('Bank change', ringgit(result.balanceChange)),
+          const Divider(height: 26),
+          Text('${result.event.title}: ${result.event.description} (${ringgit(result.event.cost)})'),
+          if (result.tierMessage != null) ...[
+            const SizedBox(height: 10),
+            Text(result.tierMessage!, style: const TextStyle(fontWeight: FontWeight.w800))
+          ],
+        ]),
+        actions: [
+          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Continue'))
+        ],
+      ),
+    );
+    if (!context.mounted || controller.player!.bankBalance >= 0) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.warning_amber_rounded, size: 48),
+        title: const Text('Game over: bankrupt'),
+        content: const Text('Your bank balance fell below RM 0. On your next run, fund essentials first, keep total budgets below income, build a small emergency buffer, and avoid instalments whose monthly payments leave no breathing room.'),
+        actions: [
+          FilledButton(
+              onPressed: () {
+                Navigator.pop(context);
+                controller.restart();
+              },
+              child: const Text('Start again'))
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultRow extends StatelessWidget {
+  const _ResultRow(this.label, this.value);
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: [
+          Expanded(child: Text(label)),
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w900))
+        ]),
+      );
+}

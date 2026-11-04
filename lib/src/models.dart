@@ -1,0 +1,345 @@
+enum HouseholdTier { b40, m40, t20 }
+
+extension HouseholdTierX on HouseholdTier {
+  String get label => name.toUpperCase();
+  int get rank => index;
+}
+
+enum ProductType { home, car, groceries, transport, healthcare, service }
+
+enum PaymentPlan { full, instalment, rent, once }
+
+class Quest {
+  const Quest({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.target,
+    required this.rewardXp,
+    this.progress = 0,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final int target;
+  final int rewardXp;
+  final int progress;
+
+  bool get complete => progress >= target;
+  Quest copyWith({int? progress}) => Quest(
+        id: id,
+        title: title,
+        description: description,
+        target: target,
+        rewardXp: rewardXp,
+        progress: progress ?? this.progress,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'description': description,
+        'target': target,
+        'rewardXp': rewardXp,
+        'progress': progress,
+      };
+
+  factory Quest.fromJson(Map<String, dynamic> json) => Quest(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        description: json['description'] as String,
+        target: json['target'] as int,
+        rewardXp: json['rewardXp'] as int,
+        progress: json['progress'] as int? ?? 0,
+      );
+}
+
+class OwnedAsset {
+  const OwnedAsset({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.purchasePrice,
+    required this.resaleValue,
+    required this.remainingBalance,
+    required this.monthlyPayment,
+    required this.paymentPlan,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final ProductType type;
+  final double purchasePrice;
+  final double resaleValue;
+  final double remainingBalance;
+  final double monthlyPayment;
+  final PaymentPlan paymentPlan;
+  final String icon;
+
+  OwnedAsset copyWith({double? remainingBalance}) => OwnedAsset(
+        id: id,
+        name: name,
+        type: type,
+        purchasePrice: purchasePrice,
+        resaleValue: resaleValue,
+        remainingBalance: remainingBalance ?? this.remainingBalance,
+        monthlyPayment: monthlyPayment,
+        paymentPlan: paymentPlan,
+        icon: icon,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'type': type.name,
+        'purchasePrice': purchasePrice,
+        'resaleValue': resaleValue,
+        'remainingBalance': remainingBalance,
+        'monthlyPayment': monthlyPayment,
+        'paymentPlan': paymentPlan.name,
+        'icon': icon,
+      };
+
+  factory OwnedAsset.fromJson(Map<String, dynamic> json) => OwnedAsset(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        type: ProductType.values.byName(json['type'] as String),
+        purchasePrice: (json['purchasePrice'] as num).toDouble(),
+        resaleValue: (json['resaleValue'] as num).toDouble(),
+        remainingBalance: (json['remainingBalance'] as num).toDouble(),
+        monthlyPayment: (json['monthlyPayment'] as num).toDouble(),
+        paymentPlan: PaymentPlan.values.byName(json['paymentPlan'] as String),
+        icon: json['icon'] as String,
+      );
+}
+
+class ShopItem {
+  const ShopItem({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.price,
+    required this.description,
+    required this.icon,
+    this.monthlyPayment = 0,
+    this.allowedPlans = const [PaymentPlan.once],
+  });
+
+  final String id;
+  final String name;
+  final ProductType type;
+  final double price;
+  final double monthlyPayment;
+  final String description;
+  final String icon;
+  final List<PaymentPlan> allowedPlans;
+}
+
+class LifeEvent {
+  const LifeEvent(this.title, this.description, this.cost, this.icon);
+  final String title;
+  final String description;
+  final double cost;
+  final String icon;
+}
+
+class MonthResult {
+  const MonthResult({
+    required this.score,
+    required this.xpGained,
+    required this.questsCompleted,
+    required this.event,
+    required this.actualExpenses,
+    required this.balanceChange,
+    required this.assetPayments,
+    required this.tierMessage,
+  });
+
+  final int score;
+  final int xpGained;
+  final int questsCompleted;
+  final LifeEvent event;
+  final Map<String, double> actualExpenses;
+  final double balanceChange;
+  final double assetPayments;
+  final String? tierMessage;
+  bool get positive => score >= 55 && balanceChange >= 0;
+}
+
+class SpendingMonth {
+  const SpendingMonth({
+    required this.month,
+    required this.income,
+    required this.score,
+    required this.balanceChange,
+    required this.eventTitle,
+    required this.expenses,
+  });
+
+  final int month;
+  final double income;
+  final int score;
+  final double balanceChange;
+  final String eventTitle;
+  final Map<String, double> expenses;
+
+  double get totalSpent => expenses.values.fold(0, (sum, value) => sum + value);
+  bool get fullBreakdown => expenses.containsKey('Life event') &&
+      expenses.containsKey('Asset payments');
+
+  factory SpendingMonth.fromResult(PlayerState before, MonthResult result) =>
+      SpendingMonth(
+        month: before.month,
+        income: before.monthlyIncome,
+        score: result.score,
+        balanceChange: result.balanceChange,
+        eventTitle: result.event.title,
+        expenses: {
+          ...result.actualExpenses,
+          'Life event': result.event.cost,
+          'Asset payments': result.assetPayments,
+        },
+      );
+
+  factory SpendingMonth.fromJson(Map<String, dynamic> json) => SpendingMonth(
+        month: (json['month_number'] as num).toInt(),
+        income: (json['income'] as num).toDouble(),
+        score: (json['health_score'] as num).toInt(),
+        balanceChange: (json['balance_change'] as num).toDouble(),
+        eventTitle: json['event_title'] as String,
+        expenses: (json['actual_expenses'] as Map<String, dynamic>).map(
+          (key, value) => MapEntry(key, (value as num).toDouble()),
+        ),
+      );
+}
+
+class PlayerState {
+  const PlayerState({
+    required this.name,
+    required this.age,
+    required this.tier,
+    required this.monthlyIncome,
+    required this.bankBalance,
+    required this.month,
+    required this.xp,
+    required this.level,
+    required this.healthScore,
+    required this.themeDark,
+    required this.highScoreStreak,
+    required this.lowScoreStreak,
+    required this.budgets,
+    required this.assets,
+    required this.quests,
+    this.lastEvent,
+  });
+
+  final String name;
+  final int age;
+  final HouseholdTier tier;
+  final double monthlyIncome;
+  final double bankBalance;
+  final int month;
+  final int xp;
+  final int level;
+  final int healthScore;
+  final bool themeDark;
+  final int highScoreStreak;
+  final int lowScoreStreak;
+  final Map<String, double> budgets;
+  final List<OwnedAsset> assets;
+  final List<Quest> quests;
+  final LifeEvent? lastEvent;
+
+  bool get isMinor => age < 18;
+  int get nextLevelXp => level * 500;
+  String get avatarName {
+    if (level >= 8) return 'Banglo Mewah';
+    if (level >= 6) return 'Semi-D Harmoni';
+    if (level >= 4) return 'Rumah Teres';
+    if (level >= 2) return 'Flat Bandar';
+    return 'Rumah Papan';
+  }
+
+  OwnedAsset? get currentHome {
+    final homes = assets.where((asset) => asset.type == ProductType.home);
+    return homes.isEmpty ? null : homes.last;
+  }
+
+  PlayerState copyWith({
+    HouseholdTier? tier,
+    double? monthlyIncome,
+    double? bankBalance,
+    int? month,
+    int? xp,
+    int? level,
+    int? healthScore,
+    bool? themeDark,
+    int? highScoreStreak,
+    int? lowScoreStreak,
+    Map<String, double>? budgets,
+    List<OwnedAsset>? assets,
+    List<Quest>? quests,
+    LifeEvent? lastEvent,
+  }) =>
+      PlayerState(
+        name: name,
+        age: age,
+        tier: tier ?? this.tier,
+        monthlyIncome: monthlyIncome ?? this.monthlyIncome,
+        bankBalance: bankBalance ?? this.bankBalance,
+        month: month ?? this.month,
+        xp: xp ?? this.xp,
+        level: level ?? this.level,
+        healthScore: healthScore ?? this.healthScore,
+        themeDark: themeDark ?? this.themeDark,
+        highScoreStreak: highScoreStreak ?? this.highScoreStreak,
+        lowScoreStreak: lowScoreStreak ?? this.lowScoreStreak,
+        budgets: budgets ?? this.budgets,
+        assets: assets ?? this.assets,
+        quests: quests ?? this.quests,
+        lastEvent: lastEvent ?? this.lastEvent,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'age': age,
+        'tier': tier.name,
+        'monthlyIncome': monthlyIncome,
+        'bankBalance': bankBalance,
+        'month': month,
+        'xp': xp,
+        'level': level,
+        'healthScore': healthScore,
+        'themeDark': themeDark,
+        'highScoreStreak': highScoreStreak,
+        'lowScoreStreak': lowScoreStreak,
+        'budgets': budgets,
+        'assets': assets.map((asset) => asset.toJson()).toList(),
+        'quests': quests.map((quest) => quest.toJson()).toList(),
+      };
+
+  factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
+        name: json['name'] as String,
+        age: json['age'] as int,
+        tier: HouseholdTier.values.byName(json['tier'] as String),
+        monthlyIncome: (json['monthlyIncome'] as num).toDouble(),
+        bankBalance: (json['bankBalance'] as num).toDouble(),
+        month: json['month'] as int,
+        xp: json['xp'] as int,
+        level: json['level'] as int,
+        healthScore: json['healthScore'] as int,
+        themeDark: json['themeDark'] as bool? ?? false,
+        highScoreStreak: json['highScoreStreak'] as int? ?? 0,
+        lowScoreStreak: json['lowScoreStreak'] as int? ?? 0,
+        budgets: (json['budgets'] as Map<String, dynamic>)
+            .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        assets: (json['assets'] as List<dynamic>? ?? [])
+            .map((item) => OwnedAsset.fromJson(item as Map<String, dynamic>))
+            .toList(),
+        quests: (json['quests'] as List<dynamic>? ?? [])
+            .map((item) => Quest.fromJson(item as Map<String, dynamic>))
+            .toList(),
+      );
+}

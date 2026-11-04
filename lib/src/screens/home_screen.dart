@@ -1,0 +1,182 @@
+import 'package:flutter/material.dart';
+
+import '../app.dart';
+import '../widgets/common.dart';
+import 'history_screen.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen(
+      {super.key, required this.controller, required this.onEndMonth});
+  final GameController controller;
+  final Future<void> Function() onEndMonth;
+
+  @override
+  Widget build(BuildContext context) {
+    final player = controller.player!;
+    final completed = player.quests.where((quest) => quest.complete).length;
+    final budgeted =
+        player.budgets.values.fold<double>(0, (sum, value) => sum + value);
+    final scoreColor = player.healthScore >= 70
+        ? const Color(0xFF178657)
+        : player.healthScore >= 45
+            ? const Color(0xFFE09B2D)
+            : const Color(0xFFCB4B45);
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 28),
+      children: [
+        SectionTitle('Selamat datang, ${player.name}',
+            subtitle: player.isMinor
+                ? 'Allowance month ${player.month}'
+                : 'Your household command centre'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            color: Theme.of(context).colorScheme.primary,
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Row(children: [
+                Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                      Text('BANK BALANCE',
+                          style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimary
+                                  .withValues(alpha: .75),
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.2)),
+                      const SizedBox(height: 6),
+                      Text(ringgit(player.bankBalance),
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 12),
+                      Text(
+                          '${player.isMinor ? 'Allowance' : 'Income'} ${ringgit(player.monthlyIncome)} / month',
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onPrimary)),
+                    ])),
+                Container(
+                  width: 76,
+                  height: 76,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onPrimary
+                          .withValues(alpha: .12)),
+                  child: Center(
+                      child: Text('${player.healthScore}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  fontWeight: FontWeight.w900))),
+                ),
+              ]),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: GridView.count(
+            crossAxisCount: MediaQuery.sizeOf(context).width > 650 ? 4 : 2,
+            childAspectRatio: 1.35,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            children: [
+              MetricTile(
+                  label: 'Health score',
+                  value: '${player.healthScore}/100',
+                  icon: Icons.favorite_rounded,
+                  accent: scoreColor),
+              MetricTile(
+                  label: 'Household class',
+                  value: player.tier.name,
+                  icon: Icons.social_distance_rounded),
+              MetricTile(
+                  label: 'Budgeted',
+                  value: ringgit(budgeted),
+                  icon: Icons.account_balance_wallet_rounded),
+              MetricTile(
+                  label: 'Quests',
+                  value: '$completed/${player.quests.length}',
+                  icon: Icons.flag_rounded),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      Expanded(
+                          child: Text(
+                              'Level ${player.level} · ${player.avatarName}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w900))),
+                      Text('${player.xp % 500}/500 XP',
+                          style: const TextStyle(fontWeight: FontWeight.w800)),
+                    ]),
+                    const SizedBox(height: 12),
+                    LinearProgressIndicator(
+                        value: (player.xp % 500) / 500,
+                        minHeight: 11,
+                        borderRadius: BorderRadius.circular(99)),
+                    const SizedBox(height: 10),
+                    Text(
+                        'Three consecutive scores ≥80 can promote your class; three below 35 can demote it.'),
+                  ]),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+          child: OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => HistoryScreen(controller: controller),
+            )),
+            icon: const Icon(Icons.history_rounded),
+            label: const Text('View spending history'),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: FilledButton.icon(
+            onPressed: onEndMonth,
+            icon: const Icon(Icons.skip_next_rounded),
+            label: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 15),
+                child: Text('End month & calculate results')),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
+          child: Text(
+              controller.cloudConnected
+                  ? 'Cloud save connected'
+                  : 'Local demo mode · add Supabase keys for cloud saves',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        ),
+      ],
+    );
+  }
+}

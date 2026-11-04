@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+
+import '../app.dart';
+import '../widgets/common.dart';
+
+class HelpScreen extends StatelessWidget {
+  const HelpScreen({super.key, required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('How RinggitSavvy works')),
+        body: ListView(
+          padding: const EdgeInsets.only(bottom: 30),
+          children: const [
+            SectionTitle('Build financial resilience', subtitle: 'A month-by-month Malaysian household simulation.'),
+            _Rule(icon: Icons.account_balance_wallet_rounded, title: '1. Plan your month', body: 'Your salary or allowance is randomized. Enter a limit for each category; every field starts at RM 0.'),
+            _Rule(icon: Icons.storefront_rounded, title: '2. Make choices', body: 'Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.'),
+            _Rule(icon: Icons.flag_rounded, title: '3. Complete quests', body: 'Quests update automatically when you set budgets, compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.'),
+            _Rule(icon: Icons.casino_rounded, title: '4. End the month', body: 'Spending varies slightly and one random life event is applied. Positive months play a happy sound; difficult months play a sad sound.'),
+            _Rule(icon: Icons.monitor_heart_rounded, title: '5. Read your score', body: 'The 0–100 Household Health Score rewards filled budgets, budget adherence, saving and completed quests. Your result determines XP.'),
+            _Rule(icon: Icons.upgrade_rounded, title: '6. Grow carefully', body: 'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.'),
+            _Rule(icon: Icons.warning_amber_rounded, title: 'Avoid bankruptcy', body: 'If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.'),
+            Padding(padding: EdgeInsets.all(20), child: Text('Income classes use DOSM 2022 household gross-income thresholds: B40 below RM5,250; M40 RM5,250–RM11,819; T20 RM11,820 and above. The simulation is educational and not financial advice.')),
+          ],
+        ),
+      );
+}
+
+class _Rule extends StatelessWidget {
+  const _Rule({required this.icon, required this.title, required this.body});
+  final IconData icon;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(icon, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 14),
+              Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+                const SizedBox(height: 5),
+                Text(body)
+              ])),
+            ]),
+          ),
+        ),
+      );
+}

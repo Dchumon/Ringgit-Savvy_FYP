@@ -1,0 +1,92 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../models.dart';
+
+class GameRepository {
+  GameRepository({required this.supabaseEnabled});
+  final bool supabaseEnabled;
+  bool cloudConnected = false;
+
+  SupabaseClient? get _client =>
+      supabaseEnabled ? Supabase.instance.client : null;
+
+  User? get currentUser => _client?.auth.currentUser;
+
+  Stream<AuthState>? get authChanges => _client?.auth.onAuthStateChange;
+
+  Future<PlayerState?> initialize() async {
+    if (!supabaseEnabled) return null;
+    try {
+      final client = _client!;
+      final user = client.auth.currentUser;
+      if (user == null || user.isAnonymous) return null;
+      cloudConnected = true;
+      final row = await client
+          .from('game_saves')
+          .select('state')
+          .eq('user_id', user.id)
+          .maybeSingle();
+      if (row == null) return null;
+      return PlayerState.fromJson(row['state'] as Map<String, dynamic>);
+    } catch (_) {
+      cloudConnected = false;
+      return null;
+    }
+  }
+
+  Future<bool> register(String email, String password) async {
+    final response = await _client!.auth.signUp(email: email, password: password);
+    return response.session != null;
+  }
+
+  Future<void> signIn(String email, String password) async {
+    await _client!.auth.signInWithPassword(email: email, password: password);
+  }
+
+  Future<void> signInWithGoogle() async {
+    await _client!.auth.signInWithOAuth(OAuthProvider.google);
+  }
+
+  Future<void> signOut() async {
+    if (supabaseEnabled && currentUser != null) await _client!.auth.signOut();
+    cloudConnected = false;
+  }
+
+  Future<void> save(PlayerState state) async {
+    if (!cloudConnected) return;
+    final user = _client!.auth.currentUser;
+    if (user == null) return;
+    await _client!.from('game_saves').upsert({
+      'user_id': user.id,
+      'state': state.toJson(),
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    });
+  }
+
+  Future<List<SpendingMonth>> loadHistory() async {
+    if (!cloudConnected || currentUser == null) return [];
+    final rows = await _client!
+        .from('month_history')
+        .select('month_number,income,balance_change,health_score,event_title,actual_expenses')
+        .eq('user_id', currentUser!.id)
+        .order('month_number', ascending: false);
+    return rows.map((row) => SpendingMonth.fromJson(row)).toList();
+  }
+
+  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained) async {
+    if (!cloudConnected) return;
+    final user = _client!.auth.currentUser;
+    if (user == null) return;
+    await _client!.from('month_history').insert({
+      'user_id': user.id,
+      'month_number': month.month,
+      'tier': tier.name,
+      'income': month.income,
+      'balance_change': month.balanceChange,
+      'health_score': month.score,
+      'xp_gained': xpGained,
+      'event_title': month.eventTitle,
+      'actual_expenses': month.expenses,
+    });
+  }
+}
