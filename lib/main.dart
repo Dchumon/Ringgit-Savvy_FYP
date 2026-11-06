@@ -6,7 +6,7 @@ import 'src/services/repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const url = String.fromEnvironment('https://zxpxwdazgmooxyoazhno.supabase.co');
+  const url = String.fromEnvironment('https://zxpxwdazgmooxyoazhno.supabase.co/rest/v1/');
   const anonKey = String.fromEnvironment('sb_publishable_ydo7i1usZEQXAjffCYxqpg_0uhC84Hp');
   final configured = url.isNotEmpty && anonKey.isNotEmpty;
   if (configured) {
