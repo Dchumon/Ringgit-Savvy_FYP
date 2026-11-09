@@ -42,14 +42,20 @@ Email registration may require the player to confirm a link sent to their inbox 
 2. Open the SQL Editor and execute `supabase/schema.sql`.
 3. Enable the **Email** provider under Authentication → Providers. Configure email confirmation to suit your project.
 4. To enable Google sign-in, enable **Google** under Authentication → Providers and enter the OAuth client ID and secret from Google Cloud. In the Google OAuth client, add `https://YOUR_PROJECT.supabase.co/auth/v1/callback` as an authorized redirect URI. In Supabase Authentication → URL Configuration, set your web app's site URL and allowed redirect URLs.
-5. Start Flutter with public project values supplied at build time:
+5. Start Flutter. The app uses the public project settings in `lib/main.dart` by default.
 
 ```powershell
 flutter pub get
-flutter run --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
+flutter run -d chrome --web-port=3000
 ```
 
-Use only a public publishable/anon key in the Flutter app. Do not embed the service-role key. If the two values are omitted, RinggitSavvy offers guest mode without persistence. Google sign-in on native mobile builds also requires a platform deep-link callback; the current project includes a web target only.
+To use a different Supabase project, supply its URL and publishable key at build time.
+
+```powershell
+flutter run -d chrome --web-port=3000 --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+Use only a public publishable or anon key in the Flutter app. To start in guest-only mode, pass `--dart-define=SUPABASE_URL=`. The current project targets web. Native mobile builds also need a deep-link callback for Google sign-in.
 
 ## Project structure
 
