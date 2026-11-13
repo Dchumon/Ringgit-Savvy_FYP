@@ -84,7 +84,7 @@ assets/audio/                Happy and sad month-result sounds
 
 ## Rules summary
 
-- Health Score considers spending coverage, staying within income, savings and completed quests.
+- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult game targets are RM130 groceries, RM85 healthcare and RM150 utilities. Under-18 targets are 20% of allowance for groceries (capped at RM130) and 10% for healthcare (capped at RM85), with no utility target. Skipping all essentials scores 0. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.
 - Three consecutive scores below 35 can demote the household class.

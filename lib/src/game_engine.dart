@@ -58,11 +58,23 @@ class GameEngine {
     };
   }
 
+  Map<ProductType, double> essentialTargetsFor(PlayerState player) =>
+      player.isMinor
+          ? {
+              ProductType.groceries: min(130, player.monthlyIncome * .20),
+              ProductType.healthcare: min(85, player.monthlyIncome * .10),
+            }
+          : const {
+              ProductType.groceries: 130,
+              ProductType.healthcare: 85,
+              ProductType.utilities: 150,
+            };
+
   List<Quest> generateQuests(HouseholdTier tier, int age) {
     if (age < 18) {
       final pool = <Quest>[
         const Quest(id: 'minor_budget', title: 'Plan your allowance', description: 'Shop in three categories and finish within your allowance.', target: 1, rewardXp: 70),
-        const Quest(id: 'minor_save', title: 'Allowance keeper', description: 'End the month with at least 20% of your allowance unspent.', target: 1, rewardXp: 90),
+        const Quest(id: 'minor_save', title: 'Allowance keeper', description: 'Cover essentials and end the month with at least 20% of your allowance unspent.', target: 1, rewardXp: 90),
         const Quest(id: 'minor_compare', title: 'Compare before buying', description: 'Open and compare 2 catalog items.', target: 2, rewardXp: 50),
         const Quest(id: 'minor_grocery', title: 'Choose essentials', description: 'Buy one grocery item from the shop.', target: 1, rewardXp: 60),
         const Quest(id: 'minor_transport', title: 'Plan the journey', description: 'Buy one transport item or service.', target: 1, rewardXp: 60),
@@ -76,17 +88,17 @@ class GameEngine {
     ];
     final tierPool = switch (tier) {
       HouseholdTier.b40 => <Quest>[
-          const Quest(id: 'save5', title: 'Safety buffer', description: 'Finish the month saving at least 5%.', target: 1, rewardXp: 100),
-          const Quest(id: 'utility_budget', title: 'Service essentials', description: 'Buy a service and finish within your income.', target: 1, rewardXp: 80),
+          const Quest(id: 'save5', title: 'Safety buffer', description: 'Cover essentials and finish the month saving at least 5%.', target: 1, rewardXp: 100),
+          const Quest(id: 'utility_budget', title: 'Utility essentials', description: 'Cover your monthly utility target and finish within your income.', target: 1, rewardXp: 80),
           const Quest(id: 'transit_plan', title: 'Move affordably', description: 'Buy one transport item or service.', target: 1, rewardXp: 75),
         ],
       HouseholdTier.m40 => <Quest>[
-          const Quest(id: 'save15', title: 'Future fund', description: 'Finish the month saving at least 15%.', target: 1, rewardXp: 120),
-          const Quest(id: 'emergency', title: 'Emergency builder', description: 'Shop in three categories and save at least 15% of your income.', target: 1, rewardXp: 90),
+          const Quest(id: 'save15', title: 'Future fund', description: 'Cover essentials and finish the month saving at least 15%.', target: 1, rewardXp: 120),
+          const Quest(id: 'emergency', title: 'Emergency builder', description: 'Cover essentials, shop in three categories and save at least 15% of your income.', target: 1, rewardXp: 90),
           const Quest(id: 'health_ready', title: 'Health ready', description: 'Buy one healthcare good or service.', target: 1, rewardXp: 75),
         ],
       HouseholdTier.t20 => <Quest>[
-          const Quest(id: 'save25', title: 'Wealth discipline', description: 'Finish the month saving at least 25%.', target: 1, rewardXp: 140),
+          const Quest(id: 'save25', title: 'Wealth discipline', description: 'Cover essentials and finish the month saving at least 25%.', target: 1, rewardXp: 140),
           const Quest(id: 'debt_free', title: 'Clear the title', description: 'Pay the remaining balance of a home or car in full.', target: 1, rewardXp: 110),
           const Quest(id: 'give', title: 'Community fund', description: 'Buy the Community Contribution service.', target: 1, rewardXp: 80),
         ],
@@ -128,35 +140,48 @@ class GameEngine {
     final change = closeoutChange - player.purchaseTotal;
     final savingsRate = change / player.monthlyIncome;
     final categoriesUsed = actual.values.where((amount) => amount > 0).length;
+    final essentialTargets = essentialTargetsFor(player);
+    final unmetEssentials = essentialTargets.entries
+        .where((entry) => (actual[entry.key.label] ?? 0) < entry.value)
+        .map((entry) => entry.key.label)
+        .toList();
+    final essentialsMet = unmetEssentials.isEmpty;
+    final essentialCoverage = essentialTargets.entries.fold<double>(
+      0,
+      (sum, entry) => sum +
+          ((actual[entry.key.label] ?? 0) / entry.value).clamp(0.0, 1.0),
+    ) / essentialTargets.length;
     final evaluatedQuests = player.quests.map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
-        'minor_save' => savingsRate >= .20,
-        'save5' => savingsRate >= .05,
-        'save15' => savingsRate >= .15,
-        'save25' => savingsRate >= .25,
-        'utility_budget' => (actual[ProductType.service.label] ?? 0) > 0 && change >= 0,
-        'minor_budget' || 'budget_all' => categoriesUsed >= 3 && change >= 0,
-        'emergency' => categoriesUsed >= 3 && savingsRate >= .15,
+        'minor_save' => essentialsMet && savingsRate >= .20,
+        'save5' => essentialsMet && savingsRate >= .05,
+        'save15' => essentialsMet && savingsRate >= .15,
+        'save25' => essentialsMet && savingsRate >= .25,
+        'utility_budget' => (actual[ProductType.utilities.label] ?? 0) >=
+            (essentialTargets[ProductType.utilities] ?? 150) && change >= 0,
+        'minor_budget' || 'budget_all' => essentialsMet && categoriesUsed >= 3 && change >= 0,
+        'emergency' => essentialsMet && categoriesUsed >= 3 && savingsRate >= .15,
         _ => false,
       };
       return completedAtMonthEnd ? quest.copyWith(progress: quest.target) : quest;
     }).toList();
     final completed = evaluatedQuests.where((quest) => quest.complete).length;
-    var score = 25;
-    score += min(categoriesUsed * 5, 15);
-    if (change >= 0) score += 25;
-    score += (savingsRate.clamp(-.25, .30) * 70).round();
-    score += completed * 10;
-    score = score.clamp(0, 100);
+    // Each essential contributes equally. Extra spending above its target
+    // earns no extra coverage, and financial bonuses depend on meeting needs.
+    var score = essentialCoverage * 60;
+    if (change >= 0) score += 10;
+    score += savingsRate.clamp(-.30, .30) * 50;
+    score += min(completed * 5, 15);
+    final healthScore = (score * essentialCoverage).round().clamp(0, 100);
 
     final questXp = evaluatedQuests
         .where((quest) => quest.complete)
         .fold<int>(0, (sum, quest) => sum + quest.rewardXp);
-    final xpGained = score * 2 + questXp;
+    final xpGained = healthScore * 2 + questXp;
     final newXp = player.xp + xpGained;
     final newLevel = 1 + newXp ~/ 500;
-    var high = score >= 80 ? player.highScoreStreak + 1 : 0;
-    var low = score < 35 ? player.lowScoreStreak + 1 : 0;
+    var high = healthScore >= 80 ? player.highScoreStreak + 1 : 0;
+    var low = healthScore < 35 ? player.lowScoreStreak + 1 : 0;
     var tier = player.tier;
     String? tierMessage;
     if (high >= 3 && tier != HouseholdTier.t20) {
@@ -182,7 +207,7 @@ class GameEngine {
       month: player.month + 1,
       xp: newXp,
       level: newLevel,
-      healthScore: score,
+      healthScore: healthScore,
       highScoreStreak: high,
       lowScoreStreak: low,
       assets: paidAssets,
@@ -192,7 +217,7 @@ class GameEngine {
     return (
       player: updated,
       result: MonthResult(
-        score: score,
+        score: healthScore,
         xpGained: xpGained,
         questsCompleted: completed,
         event: event,
@@ -200,6 +225,7 @@ class GameEngine {
         balanceChange: change,
         assetPayments: debtPayments,
         tierMessage: tierMessage,
+        unmetEssentials: unmetEssentials,
       ),
     );
   }

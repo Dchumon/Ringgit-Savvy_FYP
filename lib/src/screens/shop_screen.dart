@@ -51,12 +51,15 @@ class _ShopScreenState extends State<ShopScreen> {
     ShopItem(id: 'sedan', name: 'Sedan Keluarga', type: ProductType.car, price: 92000, monthlyPayment: 1080, description: 'Comfort and boot space for the family.', icon: 'sedan', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
     ShopItem(id: 'ev', name: 'EV Bandar', type: ProductType.car, price: 155000, monthlyPayment: 1720, description: 'Electric driving with lower routine fuel cost.', icon: 'ev', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
     ShopItem(id: 'basket', name: 'Bakul Dapur', type: ProductType.groceries, price: 130, description: 'Rice, vegetables, protein and staples.', icon: 'basket'),
+    ShopItem(id: 'grocery_topup', name: 'Grocery Essentials Top-up', type: ProductType.groceries, price: 30, description: 'A small pack of everyday food staples.', icon: 'basket'),
     ShopItem(id: 'bulk', name: 'Pantry Bulk Pack', type: ProductType.groceries, price: 290, description: 'Larger-value household pantry bundle.', icon: 'bulk'),
     ShopItem(id: 'pass', name: 'Transit Monthly Pass', type: ProductType.transport, price: 100, description: 'Predictable public-transport spending.', icon: 'pass'),
     ShopItem(id: 'service', name: 'Vehicle Service', type: ProductType.transport, price: 260, description: 'Preventive maintenance before a breakdown.', icon: 'service'),
     ShopItem(id: 'clinic', name: 'Clinic Visit', type: ProductType.healthcare, price: 85, description: 'Primary-care consultation and basic medicine.', icon: 'clinic'),
     ShopItem(id: 'dental', name: 'Dental Check-up', type: ProductType.healthcare, price: 160, description: 'Routine examination and cleaning.', icon: 'dental'),
-    ShopItem(id: 'internet', name: 'Home Internet', type: ProductType.service, price: 129, description: 'One month of household connectivity.', icon: 'internet'),
+    ShopItem(id: 'first_aid', name: 'First-aid Supplies', type: ProductType.healthcare, price: 15, description: 'Basic household health and first-aid essentials.', icon: 'first_aid'),
+    ShopItem(id: 'electricity_water', name: 'Electricity & Water Bills', type: ProductType.utilities, price: 150, description: 'One month of basic household electricity and water.', icon: 'utilities'),
+    ShopItem(id: 'internet', name: 'Home Internet', type: ProductType.utilities, price: 129, description: 'One month of household connectivity.', icon: 'internet'),
     ShopItem(id: 'childcare', name: 'Childcare Day Pack', type: ProductType.service, price: 180, description: 'Flexible supervised childcare support.', icon: 'childcare'),
     ShopItem(id: 'repair', name: 'Home Repair Visit', type: ProductType.service, price: 220, description: 'Basic plumbing or electrical call-out.', icon: 'repair'),
     ShopItem(id: 'donation', name: 'Community Contribution', type: ProductType.service, price: 250, description: 'Support a verified local community programme.', icon: 'donation'),
@@ -193,17 +196,7 @@ class _ShopScreenState extends State<ShopScreen> {
       );
 
   IconData _itemIcon(ShopItem item) => switch (item.type) {
-        ProductType.tech => Icons.devices,
-        ProductType.fashion => Icons.checkroom,
-        ProductType.beauty => Icons.spa,
-        ProductType.food => Icons.restaurant,
-        ProductType.subscription => Icons.subscriptions,
-        ProductType.delivery => Icons.delivery_dining,
-        ProductType.entertainment => Icons.confirmation_number,
         ProductType.home || ProductType.car => assetIcon(item.icon),
-        ProductType.groceries => Icons.shopping_basket_rounded,
-        ProductType.transport => Icons.commute_rounded,
-        ProductType.healthcare => Icons.health_and_safety_rounded,
-        ProductType.service => Icons.home_repair_service_rounded,
+        _ => item.type.categoryIcon,
       };
 }

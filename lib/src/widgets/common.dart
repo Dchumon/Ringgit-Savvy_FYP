@@ -1,5 +1,43 @@
 import 'package:flutter/material.dart';
 
+import '../models.dart';
+
+extension ProductTypeAppearance on ProductType {
+  IconData get categoryIcon => switch (this) {
+        ProductType.tech => Icons.devices_rounded,
+        ProductType.fashion => Icons.checkroom_rounded,
+        ProductType.beauty => Icons.spa_rounded,
+        ProductType.food => Icons.restaurant_rounded,
+        ProductType.subscription => Icons.subscriptions_rounded,
+        ProductType.delivery => Icons.delivery_dining_rounded,
+        ProductType.entertainment => Icons.confirmation_number_rounded,
+        ProductType.service => Icons.home_repair_service_rounded,
+        ProductType.home => Icons.home_rounded,
+        ProductType.car => Icons.directions_car_rounded,
+        ProductType.groceries => Icons.shopping_basket_rounded,
+        ProductType.transport => Icons.commute_rounded,
+        ProductType.healthcare => Icons.health_and_safety_rounded,
+        ProductType.utilities => Icons.bolt_rounded,
+      };
+
+  Color get categoryColor => switch (this) {
+        ProductType.tech => const Color(0xFF3F51B5),
+        ProductType.fashion => const Color(0xFFAD387C),
+        ProductType.beauty => const Color(0xFF8E44AD),
+        ProductType.food => const Color(0xFFD16B13),
+        ProductType.subscription => const Color(0xFF6D55B5),
+        ProductType.delivery => const Color(0xFFBE4D32),
+        ProductType.entertainment => const Color(0xFFAD493E),
+        ProductType.service => const Color(0xFF537078),
+        ProductType.home => const Color(0xFF8B633B),
+        ProductType.car => const Color(0xFF42677D),
+        ProductType.groceries => const Color(0xFF2B7C47),
+        ProductType.transport => const Color(0xFF007D82),
+        ProductType.healthcare => const Color(0xFFB13E63),
+        ProductType.utilities => const Color(0xFF996A00),
+      };
+}
+
 String ringgit(num value) {
   final negative = value < 0;
   final fixed = value.abs().toStringAsFixed(2);

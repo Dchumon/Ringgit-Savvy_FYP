@@ -1,0 +1,182 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rumah_ku_game/src/game_engine.dart';
+import 'package:rumah_ku_game/src/models.dart';
+
+class QuietGameEngine extends GameEngine {
+  @override
+  LifeEvent rollEvent(PlayerState player) =>
+      const LifeEvent('Quiet month', 'No surprise expenses.', 0, 'sparkles');
+}
+
+void main() {
+  final engine = QuietGameEngine();
+
+  PlayerState household(
+          {HouseholdTier tier = HouseholdTier.b40, int age = 30}) =>
+      engine.createPlayer('Test household', age, tier).copyWith(
+        monthlyIncome: age < 18 ? 150 : 4000,
+        quests: const [],
+      );
+
+  Map<String, double> coveredEssentials(PlayerState player) => engine
+      .essentialTargetsFor(player)
+      .map((type, target) => MapEntry(type.label, target));
+
+  for (final tier in HouseholdTier.values) {
+    test('${tier.label} cannot earn a positive result by spending nothing', () {
+      final player = engine.createPlayer('Test household', 30, tier).copyWith(
+            highScoreStreak: 2,
+          );
+      final outcome = engine.endMonth(player);
+
+      expect(outcome.result.score, 0);
+      expect(outcome.result.positive, isFalse);
+      expect(outcome.result.questsCompleted, 0);
+      expect(outcome.result.xpGained, 0);
+      expect(outcome.player.highScoreStreak, 0);
+      expect(outcome.player.tier.index, lessThanOrEqualTo(tier.index));
+      expect(outcome.result.unmetEssentials,
+          containsAll(['Groceries', 'Healthcare', 'Utilities']));
+    });
+  }
+
+  test('optional shopping and completed quests cannot replace essentials', () {
+    final player = household().copyWith(
+      purchaseSpending: const {
+        'Tech Accessories': 100,
+        'Fashion & Apparel': 100,
+        'Entertainment & Experiences': 100
+      },
+      quests: const [
+        Quest(
+            id: 'compare',
+            title: 'Compare',
+            description: '',
+            target: 1,
+            rewardXp: 60,
+            progress: 1)
+      ],
+    );
+    expect(engine.endMonth(player).result.score, 0);
+  });
+
+  test('covering essentials within income produces a positive score', () {
+    final player = household();
+    final outcome = engine
+        .endMonth(player.copyWith(purchaseSpending: coveredEssentials(player)));
+
+    expect(outcome.result.score, 85);
+    expect(outcome.result.positive, isTrue);
+    expect(outcome.result.unmetEssentials, isEmpty);
+    expect(outcome.player.purchaseSpending, isEmpty);
+    expect(outcome.result.actualExpenses['Utilities'], 150);
+  });
+
+  for (final missing in [
+    ProductType.groceries,
+    ProductType.healthcare,
+    ProductType.utilities
+  ]) {
+    test('skipping ${missing.label} prevents a positive month', () {
+      final player = household();
+      final spending = coveredEssentials(player)..remove(missing.label);
+      final outcome =
+          engine.endMonth(player.copyWith(purchaseSpending: spending));
+
+      expect(outcome.result.score, lessThan(55));
+      expect(outcome.result.positive, isFalse);
+      expect(outcome.result.unmetEssentials, contains(missing.label));
+    });
+  }
+
+  test('larger optional purchases cannot inflate essential coverage', () {
+    final player = household();
+    final basics = coveredEssentials(player);
+    final essentialsScore =
+        engine.endMonth(player.copyWith(purchaseSpending: basics)).result.score;
+    final extraScore = engine
+        .endMonth(player.copyWith(
+          purchaseSpending: {...basics, 'Tech Accessories': 500},
+        ))
+        .result
+        .score;
+
+    expect(extraScore, essentialsScore);
+  });
+
+  test('extra spending in one essential cannot replace another', () {
+    final result = engine
+        .endMonth(household().copyWith(
+          purchaseSpending: const {'Groceries': 1000},
+        ))
+        .result;
+
+    expect(result.score, lessThan(35));
+    expect(result.unmetEssentials, ['Healthcare', 'Utilities']);
+  });
+
+  test('overspending still makes a month difficult after essentials are met',
+      () {
+    final player = household();
+    final result = engine
+        .endMonth(player.copyWith(
+          purchaseSpending: {...coveredEssentials(player), 'Cars': 5000},
+        ))
+        .result;
+
+    expect(result.balanceChange, lessThan(0));
+    expect(result.positive, isFalse);
+    expect(result.score, lessThan(80));
+  });
+
+  test('services do not complete the utility bill quest', () {
+    final player = household().copyWith(
+      purchaseSpending: const {'Services': 250},
+      quests: const [
+        Quest(
+            id: 'utility_budget',
+            title: 'Utility essentials',
+            description: '',
+            target: 1,
+            rewardXp: 80)
+      ],
+    );
+    expect(engine.endMonth(player).result.questsCompleted, 0);
+    expect(
+        engine
+            .endMonth(
+                player.copyWith(purchaseSpending: const {'Utilities': 150}))
+            .result
+            .questsCompleted,
+        1);
+  });
+
+  test('under-18 essentials fit the lowest allowance without utility bills',
+      () {
+    final player = household(age: 16);
+    final targets = engine.essentialTargetsFor(player);
+    expect(targets, {ProductType.groceries: 30, ProductType.healthcare: 15});
+    expect(engine.endMonth(player).result.score, 0);
+    expect(
+        engine
+            .endMonth(
+                player.copyWith(purchaseSpending: coveredEssentials(player)))
+            .result
+            .positive,
+        isTrue);
+  });
+
+  test('existing saves and new utility spending round-trip correctly', () {
+    final player = household();
+    final legacy = PlayerState.fromJson(player.toJson());
+    expect(engine.endMonth(legacy).result.score, 0);
+
+    final saved = PlayerState.fromJson(player
+        .copyWith(
+          purchaseSpending: coveredEssentials(player),
+        )
+        .toJson());
+    expect(saved.purchaseTotal, 365);
+    expect(engine.endMonth(saved).result.score, 85);
+  });
+}

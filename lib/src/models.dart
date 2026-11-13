@@ -18,7 +18,8 @@ enum ProductType {
   car('Cars'),
   groceries('Groceries'),
   transport('Transport'),
-  healthcare('Healthcare');
+  healthcare('Healthcare'),
+  utilities('Utilities');
 
   const ProductType(this.label);
   final String label;
@@ -177,6 +178,7 @@ class MonthResult {
     required this.balanceChange,
     required this.assetPayments,
     required this.tierMessage,
+    this.unmetEssentials = const [],
   });
 
   final int score;
@@ -187,6 +189,7 @@ class MonthResult {
   final double balanceChange;
   final double assetPayments;
   final String? tierMessage;
+  final List<String> unmetEssentials;
   bool get positive => score >= 55 && balanceChange >= 0;
 }
 
