@@ -240,5 +240,6 @@ class _ShopScreenState extends State<ShopScreen> {
         ProductType.transport => Icons.commute_rounded,
         ProductType.healthcare => Icons.health_and_safety_rounded,
         ProductType.service => Icons.home_repair_service_rounded,
+        ProductType.utilities => Icons.bolt_rounded,
       };
 }
