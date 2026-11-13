@@ -154,7 +154,9 @@ class _ShopScreenState extends State<ShopScreen> {
             const SizedBox(height: 6),
             Text(item.description),
             const SizedBox(height: 18),
-            ...item.allowedPlans.map((plan) => Padding(
+            if (widget.controller.player!.isMinor && item.allowedPlans.contains(PaymentPlan.instalment))
+              const Padding(padding: EdgeInsets.only(bottom: 12), child: Text('Instalment financing is available from age 18.')),
+            ...item.allowedPlans.where((plan) => !widget.controller.player!.isMinor || plan != PaymentPlan.instalment).map((plan) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: SizedBox(
                     width: double.infinity,

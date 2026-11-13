@@ -136,6 +136,8 @@ class GameController extends ChangeNotifier {
   bool passwordRecovery = false;
   String? passwordRecoveryError;
   int selectedTab = 0;
+  bool loanSaving = false;
+  String? loanSaveError;
 
   bool get cloudConnected => repository.cloudConnected;
 
@@ -231,6 +233,30 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<String?> takeLoan(String offerId, double amount, int years) async {
+    if (loanSaving) return 'Your loan is being saved.';
+    final outcome = engine.takeLoan(player!, offerId, amount, years);
+    if (outcome.error != null) return outcome.error;
+    player = outcome.player;
+    await saveLoanProgress();
+    return null;
+  }
+
+  Future<void> saveLoanProgress() async {
+    if (loanSaving) return;
+    loanSaving = true;
+    loanSaveError = null;
+    notifyListeners();
+    try {
+      await _save();
+    } catch (_) {
+      loanSaveError = 'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
+    } finally {
+      loanSaving = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> createPlayer(String name, int age, HouseholdTier tier) async {
     player = engine.createPlayer(name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier);
     notifyListeners();
@@ -260,6 +286,9 @@ class GameController extends ChangeNotifier {
 
   String? buy(ShopItem item, PaymentPlan plan) {
     final p = player!;
+    if (p.isMinor && plan == PaymentPlan.instalment) {
+      return 'Instalment financing is available from age 18.';
+    }
     if (!item.allowedPlans.contains(plan)) return 'Payment plan unavailable.';
     final upfront = switch (plan) {
       PaymentPlan.full || PaymentPlan.once => item.price,

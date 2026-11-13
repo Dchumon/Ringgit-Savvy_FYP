@@ -84,6 +84,24 @@ assets/audio/                Happy and sad month-result sounds
 
 ## Rules summary
 
+### Personal loans
+
+Open **Spending → View loans** to compare simulated personal loans, choose an amount and term, and review monthly instalments and total repayment before borrowing. The game allows one active personal loan at a time from age 18. It uses household income as the eligibility proxy. Under-18 players are also blocked from shop instalment financing.
+
+Loan proceeds increase bank balance without changing earned monthly income or spending. The first instalment is due at the end of the next game month. Later repayments reduce monthly net cash flow and savings, and appear separately as **Loan repayments** in spending history. Loans are included in the existing Supabase JSON save, and older saves default to an empty loan list. Scheduled repayments are tracked in sen, with the last instalment adjusted to clear the exact total. A failed loan save keeps the local loan and offers **Retry cloud save** without borrowing again.
+
+The simulation uses flat-rate interest/profit, excludes fees, insurance and rebates, and uses the following reference values. Real bank eligibility generally starts at 21 and includes additional checks. CIMB's lowest advertised rate depends on segment and approval. The Hong Leong 6.50% rate is the supplied game assumption.
+
+| Reference offer | Minimum monthly game income | Amount | Term | Annual flat game rate |
+| --- | --- | --- | --- | --- |
+| Maybank Personal Loan / Financing-i | RM3,500 | RM5,000–RM100,000 | 2–6 years | 8% up to RM20,000, 7% up to RM50,000, then 6.50% |
+| CIMB Cash Plus | RM2,000 | RM2,000–RM200,000 | 2–7 years | 4.38% |
+| Hong Leong Personal Loan / Financing-i | RM2,000 | RM5,000–RM250,000 | 2–5 years | 6.50% |
+
+Reference pages checked on 14 November 2026. [Maybank](https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/loans/personal/personal_loan.page), [CIMB](https://www.cimb.com.my/en/personal/day-to-day-banking/financing/personal-financing/cash-plus-personal-loan.html), [Hong Leong](https://www.hlb.com.my/en/personal-banking/loans/personal-loan/personal-loan.html).
+
+### Household progression
+
 - Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult game targets are RM130 groceries, RM85 healthcare and RM150 utilities. Under-18 targets are 20% of allowance for groceries (capped at RM130) and 10% for healthcare (capped at RM85), with no utility target. Skipping all essentials scores 0. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.

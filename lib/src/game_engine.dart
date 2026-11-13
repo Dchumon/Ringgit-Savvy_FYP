@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'models.dart';
+import 'loans.dart';
 
 class GameEngine {
   GameEngine({Random? random}) : _random = random ?? Random();
@@ -70,6 +71,33 @@ class GameEngine {
               ProductType.utilities: 150,
             };
 
+  ({PlayerState player, String? error}) takeLoan(
+      PlayerState player, String offerId, double amount, int years) {
+    if (player.isMinor) return (player: player, error: 'Loans are available from age 18.');
+    if (player.loans.any((loan) => loan.active)) {
+      return (player: player, error: 'Repay your current personal loan before taking another.');
+    }
+    final offer = personalLoanOffers.where((offer) => offer.id == offerId).firstOrNull;
+    if (offer == null) return (player: player, error: 'Choose an available loan.');
+    if (player.monthlyIncome < offer.minimumIncome) {
+      return (player: player, error: 'Your monthly income does not meet this loan’s requirement.');
+    }
+    if (!amount.isFinite || amount < offer.minimumAmount || amount > offer.maximumAmount) {
+      return (player: player, error: 'Enter an amount within this loan’s limits.');
+    }
+    if (years < 2 || years > offer.maximumYears) {
+      return (player: player, error: 'Choose a valid repayment term.');
+    }
+    final loan = offer.quote(amount, years, player.month);
+    return (
+      player: player.copyWith(
+        bankBalance: player.bankBalance + loan.principal,
+        loans: [...player.loans, loan],
+      ),
+      error: null,
+    );
+  }
+
   List<Quest> generateQuests(HouseholdTier tier, int age) {
     if (age < 18) {
       final pool = <Quest>[
@@ -136,7 +164,8 @@ class GameEngine {
       0, (sum, asset) => sum + paymentDue(asset),
     );
     // Checkout already debited purchases. Include them only in the monthly net.
-    final closeoutChange = player.monthlyIncome - event.cost - debtPayments;
+    final loanPayments = player.loanPaymentDue;
+    final closeoutChange = player.monthlyIncome - event.cost - debtPayments - loanPayments;
     final change = closeoutChange - player.purchaseTotal;
     final savingsRate = change / player.monthlyIncome;
     final categoriesUsed = actual.values.where((amount) => amount > 0).length;
@@ -211,6 +240,7 @@ class GameEngine {
       highScoreStreak: high,
       lowScoreStreak: low,
       assets: paidAssets,
+      loans: player.loans.map((loan) => loan.afterMonth(player.month)).toList(),
       quests: generateQuests(tier, player.age),
       lastEvent: event,
     );
@@ -226,6 +256,7 @@ class GameEngine {
         assetPayments: debtPayments,
         tierMessage: tierMessage,
         unmetEssentials: unmetEssentials,
+        loanPayments: loanPayments,
       ),
     );
   }

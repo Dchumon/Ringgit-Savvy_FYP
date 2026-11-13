@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import 'loans_screen.dart';
 
 class BudgetScreen extends StatelessWidget {
   const BudgetScreen({super.key, required this.controller});
@@ -37,6 +38,36 @@ class BudgetScreen extends StatelessWidget {
                     Text(ringgit(player.monthlyIncome - player.purchaseTotal)),
               ),
             ],
+          ),
+        ),
+        Card(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Row(children: [
+                Icon(Icons.account_balance_rounded),
+                SizedBox(width: 10),
+                Text('Loans', style: TextStyle(fontWeight: FontWeight.w800))
+              ]),
+              const SizedBox(height: 12),
+              Text('${ringgit(player.loanPaymentDue)} due at month end',
+                  style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                  'Income after purchases and loan repayments · ${ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue)}'),
+              const SizedBox(height: 8),
+              if (player.isMinor)
+                const Text('Loans are unavailable to players under 18.')
+              else
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => LoansScreen(controller: controller))),
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  label: const Text('View loans'),
+                ),
+            ]),
           ),
         ),
         Padding(

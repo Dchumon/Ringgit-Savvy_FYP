@@ -102,6 +102,8 @@ class ShellScreen extends StatelessWidget {
           _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
           _ResultRow('XP gained', '+${result.xpGained} XP'),
           _ResultRow('Net for the month', ringgit(result.balanceChange)),
+          if (result.loanPayments > 0)
+            _ResultRow('Loan repayments', ringgit(result.loanPayments)),
           if (result.unmetEssentials.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text('Monthly essential targets still to cover: ${result.unmetEssentials.join(', ')}.'),

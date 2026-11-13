@@ -1,3 +1,5 @@
+import 'loans.dart';
+
 enum HouseholdTier { b40, m40, t20 }
 
 extension HouseholdTierX on HouseholdTier {
@@ -179,6 +181,7 @@ class MonthResult {
     required this.assetPayments,
     required this.tierMessage,
     this.unmetEssentials = const [],
+    this.loanPayments = 0,
   });
 
   final int score;
@@ -190,6 +193,7 @@ class MonthResult {
   final double assetPayments;
   final String? tierMessage;
   final List<String> unmetEssentials;
+  final double loanPayments;
   bool get positive => score >= 55 && balanceChange >= 0;
 }
 
@@ -225,6 +229,7 @@ class SpendingMonth {
           ...result.actualExpenses,
           'Life event': result.event.cost,
           'Asset payments': result.assetPayments,
+          'Loan repayments': result.loanPayments,
         },
       );
 
@@ -258,6 +263,7 @@ class PlayerState {
     required this.assets,
     required this.quests,
     this.lastEvent,
+    this.loans = const [],
   });
 
   final String name;
@@ -276,6 +282,9 @@ class PlayerState {
   final List<OwnedAsset> assets;
   final List<Quest> quests;
   final LifeEvent? lastEvent;
+  final List<PersonalLoan> loans;
+
+  double get loanPaymentDue => loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
 
   double get purchaseTotal =>
       purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
@@ -315,6 +324,7 @@ class PlayerState {
     List<OwnedAsset>? assets,
     List<Quest>? quests,
     LifeEvent? lastEvent,
+    List<PersonalLoan>? loans,
   }) =>
       PlayerState(
         name: name,
@@ -333,6 +343,7 @@ class PlayerState {
         assets: assets ?? this.assets,
         quests: quests ?? this.quests,
         lastEvent: lastEvent ?? this.lastEvent,
+        loans: loans ?? this.loans,
       );
 
   Map<String, dynamic> toJson() => {
@@ -351,6 +362,7 @@ class PlayerState {
         'purchaseSpending': purchaseSpending,
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
+        'loans': loans.map((loan) => loan.toJson()).toList(),
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
@@ -376,6 +388,9 @@ class PlayerState {
             .toList(),
         quests: (json['quests'] as List<dynamic>? ?? [])
             .map((item) => Quest.fromJson(item as Map<String, dynamic>))
+            .toList(),
+        loans: (json['loans'] as List<dynamic>? ?? [])
+            .map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>))
             .toList(),
       );
 }
