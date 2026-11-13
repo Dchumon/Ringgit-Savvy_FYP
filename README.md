@@ -18,6 +18,15 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - Guest play, email/password registration and login, and Google sign-in
 - Monthly spending history with category breakdowns, events and asset payments
 
+## Update — 14 November 2026
+
+- **Essential spending and health scores.** Monthly grocery, healthcare and utility coverage now drives the Household Health Score. Skipping all essentials scores 0, and extra spending in one category cannot cover another category's target. Saving, staying within income and completing quests add bonuses. Monthly savings quests require all essential targets to be met.
+- **Monthly essential targets.** Adult targets are RM130 for groceries, RM85 for healthcare and RM150 for utilities. Under-18 targets scale with allowance and exclude utility bills. Month-end results identify essential targets that remain unmet.
+- **Coloured spending cards.** Every category has a coloured box and an icon. Essential categories appear first, with progress bars and the amount still needed. The layout adapts to narrow and wide screens and supports light and dark mode.
+- **More essential purchases.** The shop now includes grocery top-ups, first-aid supplies and electricity/water bills. Home Internet is grouped under Utilities, and Utilities has a lightning-bolt icon in the shop.
+- **Personal loans and repayments.** Open **Spending → View loans** to compare Maybank, CIMB and Hong Leong simulations and review costs before borrowing. One personal loan can be active at a time. Under-18 players cannot take personal loans or use shop instalment financing. Repayments begin next game month, reduce monthly net cash flow and appear separately in spending history. Loan balances are included in saved progress. The Personal loans section below explains the simulation assumptions and reference terms.
+- **Password recovery.** Select **Forgot password?** after entering a registered email to request a Supabase reset link. The link opens a screen to enter and confirm a new password. The Password recovery section below covers redirect URLs and email delivery setup.
+
 ## Update — 5 November 2026
 
 The shop displays up to nine products per page in a three-column grid with image placeholders. Browse Tech Accessories, Fashion & Apparel, Beauty & Skincare, Food & Snacks, Subscription Services, Food Delivery, Entertainment & Experiences, and Services alongside the existing household categories.
