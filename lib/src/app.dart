@@ -10,6 +10,7 @@ import 'game_engine.dart';
 import 'models.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/reset_password_screen.dart';
 import 'screens/shell_screen.dart';
 import 'services/repository.dart';
 
@@ -72,13 +73,15 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                 ),
               ),
             ),
-            home: controller.loading
-                ? const _LoadingScreen()
-                : !controller.sessionSelected
-                    ? AuthScreen(controller: controller)
-                    : controller.player == null
-                    ? OnboardingScreen(controller: controller)
-                    : ShellScreen(controller: controller),
+            home: controller.passwordRecovery
+                ? ResetPasswordScreen(controller: controller)
+                : controller.loading
+                    ? const _LoadingScreen()
+                    : !controller.sessionSelected
+                        ? AuthScreen(controller: controller)
+                        : controller.player == null
+                            ? OnboardingScreen(controller: controller)
+                            : ShellScreen(controller: controller),
           );
         },
       );
@@ -95,11 +98,27 @@ class _LoadingScreen extends StatelessWidget {
 
 class GameController extends ChangeNotifier {
   GameController(this.repository) {
+    passwordRecovery = repository.passwordRecoveryRequested;
     _authSubscription = repository.authChanges?.listen((state) {
+      if (state.event == AuthChangeEvent.passwordRecovery) {
+        passwordRecovery = true;
+        passwordRecoveryError = null;
+        notifyListeners();
+      }
+      if (state.event == AuthChangeEvent.signedOut && passwordRecovery) {
+        passwordRecoveryError = 'Your reset session has expired. Request a new reset email.';
+        notifyListeners();
+      }
       if (state.event == AuthChangeEvent.signedIn &&
           state.session?.user.isAnonymous == false &&
+          !passwordRecovery &&
           !sessionSelected) {
         useAccount();
+      }
+    }, onError: (Object error, StackTrace stackTrace) {
+      if (passwordRecovery) {
+        passwordRecoveryError = 'This reset link is invalid or has expired. Request a new reset email.';
+        notifyListeners();
       }
     });
   }
@@ -114,11 +133,18 @@ class GameController extends ChangeNotifier {
   bool loading = true;
   bool sessionSelected = false;
   bool guestMode = false;
+  bool passwordRecovery = false;
+  String? passwordRecoveryError;
   int selectedTab = 0;
 
   bool get cloudConnected => repository.cloudConnected;
 
   Future<void> initialize() async {
+    if (passwordRecovery) {
+      loading = false;
+      notifyListeners();
+      return;
+    }
     if (repository.currentUser != null && repository.currentUser!.isAnonymous == false) {
       sessionSelected = true;
       player = await repository.initialize();
@@ -144,6 +170,7 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> useAccount() async {
+    if (passwordRecovery) return;
     if (repository.currentUser == null || repository.currentUser!.isAnonymous) return;
     loading = true;
     notifyListeners();
@@ -168,8 +195,30 @@ class GameController extends ChangeNotifier {
 
   Future<void> signInWithGoogle() => repository.signInWithGoogle();
 
+  Future<void> requestPasswordReset(String email) =>
+      repository.requestPasswordReset(email);
+
+  Future<void> updatePassword(String password) async {
+    if (!passwordRecovery || repository.currentUser == null ||
+        passwordRecoveryError != null) {
+      throw const AuthException('Open a valid password reset link from your email.');
+    }
+    await repository.updatePassword(password);
+  }
+
+  Future<void> finishPasswordRecovery() async {
+    await repository.clearPasswordRecoveryRedirect();
+    passwordRecovery = false;
+    passwordRecoveryError = null;
+    sessionSelected = false;
+    loading = false;
+    notifyListeners();
+    await useAccount();
+  }
+
   Future<void> leaveSession() async {
-    if (!guestMode) await repository.signOut();
+    if (passwordRecovery || !guestMode) await repository.signOut();
+    if (passwordRecovery) await repository.clearPasswordRecoveryRedirect();
     _viewedCatalogItems.clear();
     player = null;
     spendingHistory = [];
@@ -177,6 +226,8 @@ class GameController extends ChangeNotifier {
     selectedTab = 0;
     guestMode = false;
     sessionSelected = false;
+    passwordRecovery = false;
+    passwordRecoveryError = null;
     notifyListeners();
   }
 

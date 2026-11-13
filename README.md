@@ -36,6 +36,14 @@ The opening screen now offers **Play as guest**, **Register**, **Log in**, and *
 
 Email registration may require the player to confirm a link sent to their inbox before logging in, depending on the Supabase email confirmation setting. Google sign-in opens the provider flow in a browser and returns to the app after authentication. The account buttons appear only when Supabase is configured; guest play remains available without Supabase.
 
+### Password recovery
+
+Enter your registered email on the login screen and select **Forgot password?**. Supabase sends a reset link to that address. Open the link in the same browser used to request it, enter and confirm a new password, then select **Continue to RinggitSavvy** to load your account's progress.
+
+In Supabase **Authentication → URL Configuration**, add your app's reset redirect URL to **Redirect URLs**. For local development on port 3000, add `http://localhost:3000/?reset_password=true`. For deployment, add the corresponding HTTPS URL, including any path where the app is hosted, followed by `?reset_password=true`. Set **Site URL** to your app's main URL and keep the reset password email template's default `{{ .ConfirmationURL }}` link.
+
+Configure custom SMTP in Supabase to deliver reset emails to users outside your project's team. Supabase's built-in email sender is restricted to team addresses and has low sending limits. See the [Supabase SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp). Expired or already-used links can be replaced by requesting another email from the login screen.
+
 ## Supabase setup
 
 1. Create a Supabase project.

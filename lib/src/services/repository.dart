@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models.dart';
@@ -14,6 +16,9 @@ class GameRepository {
   User? get currentUser => _client?.auth.currentUser;
 
   Stream<AuthState>? get authChanges => _client?.auth.onAuthStateChange;
+
+  bool get passwordRecoveryRequested =>
+      kIsWeb && Uri.base.queryParameters['reset_password'] == 'true';
 
   Future<PlayerState?> initialize() async {
     if (!supabaseEnabled) return null;
@@ -46,6 +51,26 @@ class GameRepository {
 
   Future<void> signInWithGoogle() async {
     await _client!.auth.signInWithOAuth(OAuthProvider.google);
+  }
+
+  Future<void> requestPasswordReset(String email) async {
+    final redirectTo = kIsWeb
+        ? Uri.base.replace(query: 'reset_password=true', fragment: '').toString()
+        : null;
+    await _client!.auth.resetPasswordForEmail(email, redirectTo: redirectTo);
+  }
+
+  Future<void> updatePassword(String password) async {
+    await _client!.auth.updateUser(UserAttributes(password: password));
+  }
+
+  Future<void> clearPasswordRecoveryRedirect() async {
+    if (kIsWeb) {
+      await SystemNavigator.routeInformationUpdated(
+        uri: Uri.base.replace(query: '', fragment: ''),
+        replace: true,
+      );
+    }
   }
 
   Future<void> signOut() async {

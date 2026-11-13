@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app.dart';
 
@@ -12,6 +13,7 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _emailKey = GlobalKey<FormFieldState<String>>();
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _registering = false;
@@ -66,6 +68,33 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  Future<void> _forgotPassword() async {
+    if (!_emailKey.currentState!.validate()) return;
+    setState(() => _busy = true);
+    try {
+      await widget.controller.requestPasswordReset(_email.text.trim());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.'),
+        ));
+      }
+    } on AuthException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error.message)),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Could not send the reset email. Check your connection and try again.'),
+        ));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
         body: SafeArea(
@@ -107,7 +136,9 @@ class _AuthScreenState extends State<AuthScreen> {
                             key: _formKey,
                             child: Column(children: [
                               TextFormField(
+                                key: _emailKey,
                                 controller: _email,
+                                enabled: !_busy,
                                 keyboardType: TextInputType.emailAddress,
                                 autofillHints: const [AutofillHints.email],
                                 decoration: const InputDecoration(labelText: 'Email'),
@@ -118,6 +149,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               const SizedBox(height: 12),
                               TextFormField(
                                 controller: _password,
+                                enabled: !_busy,
                                 obscureText: true,
                                 autofillHints: [
                                   _registering ? AutofillHints.newPassword : AutofillHints.password,
@@ -128,6 +160,14 @@ class _AuthScreenState extends State<AuthScreen> {
                               ),
                             ]),
                           ),
+                          if (!_registering)
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: TextButton(
+                                onPressed: _busy ? null : _forgotPassword,
+                                child: const Text('Forgot password?'),
+                              ),
+                            ),
                           const SizedBox(height: 16),
                           FilledButton(
                             onPressed: _busy ? null : _submit,
