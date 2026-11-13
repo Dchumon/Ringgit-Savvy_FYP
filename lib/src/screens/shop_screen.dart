@@ -197,8 +197,10 @@ class _ShopScreenState extends State<ShopScreen> {
         child: Icon(_itemIcon(item), color: Theme.of(context).colorScheme.primary),
       );
 
-  IconData _itemIcon(ShopItem item) => switch (item.type) {
-        ProductType.home || ProductType.car => assetIcon(item.icon),
-        _ => item.type.categoryIcon,
-      };
+  IconData _itemIcon(ShopItem item) {
+    if (item.type == ProductType.home || item.type == ProductType.car) {
+      return assetIcon(item.icon);
+    }
+    return item.type.categoryIcon;
+  }
 }
