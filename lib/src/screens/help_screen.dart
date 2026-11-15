@@ -12,7 +12,8 @@ class HelpScreen extends StatelessWidget {
         appBar: AppBar(title: const Text('How RinggitSavvy works')),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 30),
-          children: const [
+          children: [
+            ...const [
             SectionTitle('Build financial resilience', subtitle: 'A month-by-month Malaysian household simulation.'),
             _Rule(icon: Icons.account_balance_wallet_rounded, title: '1. Plan your month', body: 'Your salary or allowance is randomized. Open Spending to see shop purchases grouped by category.'),
             _Rule(icon: Icons.storefront_rounded, title: '2. Make choices', body: 'Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.'),
@@ -22,7 +23,8 @@ class HelpScreen extends StatelessWidget {
             _Rule(icon: Icons.monitor_heart_rounded, title: '5. Read your score', body: 'Cover groceries, healthcare and utilities each month. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have smaller grocery and healthcare targets and no utility target. Your result determines XP.'),
             _Rule(icon: Icons.upgrade_rounded, title: '6. Grow carefully', body: 'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.'),
             _Rule(icon: Icons.warning_amber_rounded, title: 'Avoid bankruptcy', body: 'If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.'),
-            Padding(padding: EdgeInsets.all(20), child: Text('Income classes use DOSM 2022 household gross-income thresholds: B40 below RM5,250; M40 RM5,250–RM11,819; T20 RM11,820 and above. The simulation is educational and not financial advice.')),
+            ],
+            Padding(padding: const EdgeInsets.all(20), child: Text('${controller.engine.incomeSourceDescription} B40 samples percentiles 1–40, M40 41–80 and T20 81–100 when DOSM data is available. The simulation is educational and not financial advice.')),
           ],
         ),
       );

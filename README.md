@@ -4,7 +4,7 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 
 ## Included features
 
-- B40, M40 and T20 incomes based on DOSM 2022 household thresholds
+- B40, M40 and T20 incomes sampled from DOSM percentile data in Supabase, with DOSM 2022 ranges as a fallback
 - Under-18 allowance mode with youth expenses and quests
 - Automatic monthly spending totals by category
 - Random life events and scheduled asset payments at month end

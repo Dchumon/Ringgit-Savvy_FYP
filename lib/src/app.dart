@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'game_engine.dart';
+import 'income_data.dart';
 import 'models.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
@@ -127,6 +128,8 @@ class GameController extends ChangeNotifier {
   final AudioPlayer _audio = AudioPlayer();
   final Set<String> _viewedCatalogItems = {};
   StreamSubscription<AuthState>? _authSubscription;
+  Future<void>? _incomeLoad;
+  bool _disposed = false;
   PlayerState? player;
   List<SpendingMonth> spendingHistory = [];
   String? historyError;
@@ -141,7 +144,27 @@ class GameController extends ChangeNotifier {
 
   bool get cloudConnected => repository.cloudConnected;
 
+  Future<void> _loadIncomeData() => _incomeLoad ??= _fetchIncomeData();
+
+  Future<void> _fetchIncomeData() async {
+    try {
+      final rows = await repository.loadIncomePercentiles()
+          .timeout(const Duration(seconds: 10));
+      final data = HouseholdIncomeData.tryFromRows(rows);
+      if (data != null) engine.incomeData = data;
+    } catch (_) {
+      // Income generation uses the existing class ranges when loading fails.
+    }
+  }
+
   Future<void> initialize() async {
+    if (passwordRecovery) {
+      loading = false;
+      notifyListeners();
+      return;
+    }
+    await _loadIncomeData();
+    if (_disposed) return;
     if (passwordRecovery) {
       loading = false;
       notifyListeners();
@@ -176,6 +199,8 @@ class GameController extends ChangeNotifier {
     if (repository.currentUser == null || repository.currentUser!.isAnonymous) return;
     loading = true;
     notifyListeners();
+    await _loadIncomeData();
+    if (_disposed) return;
     player = await repository.initialize();
     await _loadHistory();
     guestMode = false;
@@ -258,6 +283,8 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier) async {
+    await _loadIncomeData();
+    if (_disposed) return;
     player = engine.createPlayer(name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier);
     notifyListeners();
     if (!guestMode) await repository.save(player!);
@@ -432,6 +459,7 @@ class GameController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _authSubscription?.cancel();
     _audio.dispose();
     super.dispose();

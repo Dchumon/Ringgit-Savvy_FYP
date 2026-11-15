@@ -20,6 +20,27 @@ class GameRepository {
   bool get passwordRecoveryRequested =>
       kIsWeb && Uri.base.queryParameters['reset_password'] == 'true';
 
+  Future<List<Map<String, dynamic>>> loadTierIncomeAverages() async {
+    final client = _client;
+    if (client == null) return [];
+    return await client
+        .from('household_income_by_tier')
+        .select()
+        .order('tier');
+  }
+
+  Future<List<Map<String, dynamic>>> loadIncomePercentiles() async {
+    final client = _client;
+    if (client == null) return [];
+    final tierAverages = await loadTierIncomeAverages();
+    if (tierAverages.isEmpty) return [];
+    return await client
+        .from('dosm_household_income')
+        .select('date, percentile, income')
+        .eq('date', tierAverages.first['date'])
+        .order('percentile');
+  }
+
   Future<PlayerState?> initialize() async {
     if (!supabaseEnabled) return null;
     try {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../models.dart';
+import '../widgets/common.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.controller});
@@ -82,7 +83,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           showSelectedIcon: false,
                         ),
                         const SizedBox(height: 8),
-                        const Text('Income is randomized using DOSM 2022 class thresholds. T20 uses a RM30,000 game cap.'),
+                        Text(age < 18
+                            ? 'Your monthly allowance is randomized between RM150 and RM600.'
+                            : widget.controller.engine.incomeSourceDescription),
+                        if (age >= 18 && widget.controller.engine.incomeData != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text('Average for ${tier.label} · ${ringgit(widget.controller.engine.incomeData!.averageFor(tier))} per month'),
+                          ),
                         const SizedBox(height: 26),
                         SizedBox(
                           width: double.infinity,

@@ -2,10 +2,16 @@ import 'dart:math';
 
 import 'models.dart';
 import 'loans.dart';
+import 'income_data.dart';
 
 class GameEngine {
-  GameEngine({Random? random}) : _random = random ?? Random();
+  GameEngine({Random? random, this.incomeData}) : _random = random ?? Random();
   final Random _random;
+  HouseholdIncomeData? incomeData;
+
+  String get incomeSourceDescription => incomeData == null
+      ? 'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.'
+      : 'Income is sampled from DOSM ${incomeData!.surveyYear} gross monthly household income percentile means.';
 
   static const autoQuestIds = <String>{
     'minor_budget',
@@ -50,6 +56,11 @@ class GameEngine {
   }
 
   double incomeFor(HouseholdTier tier) {
+    final data = incomeData;
+    if (data != null) {
+      final incomes = data.incomesFor(tier);
+      return incomes[_random.nextInt(incomes.length)];
+    }
     // DOSM 2022 household gross-income thresholds: B40 < 5,250,
     // M40 5,250–11,819, T20 >= 11,820. Upper T20 bound is a game cap.
     return switch (tier) {
