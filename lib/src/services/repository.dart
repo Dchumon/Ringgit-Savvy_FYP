@@ -10,35 +10,28 @@ class GameRepository {
   bool cloudConnected = false;
   Future<void> _pendingSave = Future.value();
 
-  SupabaseClient? get _client =>
-      supabaseEnabled ? Supabase.instance.client : null;
+  SupabaseClient? get _client => supabaseEnabled ? Supabase.instance.client : null;
 
   User? get currentUser => _client?.auth.currentUser;
 
   Stream<AuthState>? get authChanges => _client?.auth.onAuthStateChange;
 
-  bool get passwordRecoveryRequested =>
-      kIsWeb && Uri.base.queryParameters['reset_password'] == 'true';
-
+  bool get passwordRecoveryRequested => kIsWeb && Uri.base.queryParameters['reset_password'] == 'true';
   Future<List<Map<String, dynamic>>> loadTierIncomeAverages() async {
     final client = _client;
     if (client == null) return [];
-    return await client
-        .from('household_income_by_tier')
-        .select()
-        .order('tier');
+
+    return await client.from('household_income_by_tier').select().order('tier');
   }
 
   Future<List<Map<String, dynamic>>> loadIncomePercentiles() async {
     final client = _client;
     if (client == null) return [];
+
     final tierAverages = await loadTierIncomeAverages();
     if (tierAverages.isEmpty) return [];
-    return await client
-        .from('dosm_household_income')
-        .select('date, percentile, income')
-        .eq('date', tierAverages.first['date'])
-        .order('percentile');
+
+    return await client.from('dosm_household_income').select('date, percentile, income').eq('date', tierAverages.first['date']).order('percentile');
   }
 
   Future<PlayerState?> initialize() async {
@@ -48,11 +41,7 @@ class GameRepository {
       final user = client.auth.currentUser;
       if (user == null || user.isAnonymous) return null;
       cloudConnected = true;
-      final row = await client
-          .from('game_saves')
-          .select('state')
-          .eq('user_id', user.id)
-          .maybeSingle();
+      final row = await client.from('game_saves').select('state').eq('user_id', user.id).maybeSingle();
       if (row == null) return null;
       return PlayerState.fromJson(row['state'] as Map<String, dynamic>);
     } catch (_) {
@@ -75,9 +64,7 @@ class GameRepository {
   }
 
   Future<void> requestPasswordReset(String email) async {
-    final redirectTo = kIsWeb
-        ? Uri.base.replace(query: 'reset_password=true', fragment: '').toString()
-        : null;
+    final redirectTo = kIsWeb ? Uri.base.replace(query: 'reset_password=true', fragment: '').toString() : null;
     await _client!.auth.resetPasswordForEmail(email, redirectTo: redirectTo);
   }
 
@@ -118,11 +105,7 @@ class GameRepository {
 
   Future<List<SpendingMonth>> loadHistory() async {
     if (!cloudConnected || currentUser == null) return [];
-    final rows = await _client!
-        .from('month_history')
-        .select('month_number,income,balance_change,health_score,event_title,actual_expenses')
-        .eq('user_id', currentUser!.id)
-        .order('month_number', ascending: false);
+    final rows = await _client!.from('month_history').select('month_number,income,balance_change,health_score,event_title,actual_expenses').eq('user_id', currentUser!.id).order('month_number', ascending: false);
     return rows.map((row) => SpendingMonth.fromJson(row)).toList();
   }
 
