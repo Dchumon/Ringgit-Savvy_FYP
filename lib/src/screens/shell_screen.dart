@@ -89,6 +89,10 @@ class ShellScreen extends StatelessWidget {
   }
 
   Future<void> _endMonth(BuildContext context) async {
+    if (controller.utilityBillOutstanding > 0) {
+      showMessage(context, 'Pay your utility receipt on Home before ending the month.');
+      return;
+    }
     final result = await controller.endMonth();
     if (!context.mounted) return;
     await showDialog<void>(

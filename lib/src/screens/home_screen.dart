@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../widgets/common.dart';
 import 'history_screen.dart';
+import '../widgets/utility_receipt.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen(
@@ -145,6 +146,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
+        if (!player.isMinor) UtilityReceipt(controller: controller),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
           child: OutlinedButton.icon(

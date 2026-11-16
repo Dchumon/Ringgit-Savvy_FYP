@@ -403,7 +403,29 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
+  double get utilityBillTotal => player!.isMinor ? 0 : 150;
+
+  double get utilityBillPaid => min(utilityBillTotal,
+      max(0.0, player!.purchaseSpending[ProductType.utilities.label] ?? 0));
+
+  double get utilityBillOutstanding => utilityBillTotal - utilityBillPaid;
+
+  void payUtilityReceipt() {
+    final due = utilityBillOutstanding;
+    if (due <= 0) return;
+    final p = player!;
+    player = p.copyWith(
+      bankBalance: p.bankBalance - due,
+      purchaseSpending: p.recordSpending(ProductType.utilities, due),
+    );
+    notifyListeners();
+    _save();
+  }
+
   Future<MonthResult> endMonth() async {
+    if (utilityBillOutstanding > 0) {
+      throw StateError('Pay your utility receipt before ending the month.');
+    }
     final before = player!;
     final outcome = engine.endMonth(before);
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
