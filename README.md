@@ -11,12 +11,42 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - Household Health Score, XP, levels, class promotion and demotion
 - Compact shop pages with up to nine items in three columns and category filters
 - Interactive home/car assets: settle financing, sell, or end tenancy
-- Dynamic home icon in the top app bar
+- Custom Ringgit Savvy logo in the game header, browser tab and web app install icons
+- Selectable yellow, green, blue, red and black themes, compact dashboard tiles and light/dark mode
 - Automatic quest tracking from catalog views, purchases, asset actions and month-end results
 - Positive/negative month sound effects, dark mode and game-over guidance
 - Supabase JSON save state plus normalized monthly history and RLS
 - Guest play, email/password registration and login, and Google sign-in
 - Monthly spending history with category breakdowns, events and asset payments
+
+## Update — 18 November 2026
+
+- **Personal color themes.** Select the palette icon in the game top bar to choose **Yellow**, **Green**, **Blue**, **Red** or **Black**. The current selection has a checkmark. **Dark mode** is available in the same menu and works independently of the color choice. Changes apply immediately across the app and are included in signed-in players' saved progress; guest preferences last for the session. Older saves default to yellow.
+- **Custom game branding.** The game header now displays the Ringgit Savvy logo above the current month and household class. The supplied transparent logo is cropped to remove empty space and bundled as `assets/images/ringgit_savvy_logo.png`. It replaces the previous home icon and text title in the header.
+- **Browser and install icons.** The default Flutter favicon and web app icons have been replaced with the game logo, including maskable icons. The browser title and web app name now read **Ringgit Savvy**, and the web description identifies the household finance game.
+- **Yellow visual theme.** Warm cream backgrounds, a golden bank balance card, pale yellow header and navigation, and yellow action buttons match the logo. Blue accents highlight dashboard icons, while health score status colors remain distinct. Form fields, progress bars and card borders use the same warm palette throughout the app.
+- **Dark mode and dashboard layout.** Dark mode uses warm charcoal surfaces with gold highlights. Dashboard metric tiles have a consistent compact height and tinted icon backgrounds. The taller game header gives the logo and month label more room.
+- **Validation.** Flutter analysis reported no issues, and all 64 existing tests passed after the branding and theme updates.
+
+Restart the running app to load the theme and newly bundled logo. If the browser still shows the old Flutter tab icon, perform a hard refresh to clear the cached icon.
+
+## Update — 16 November 2026
+
+- **DOSM household income integration.** The game reads the latest complete survey imported into Supabase through `household_income_by_tier` and `dosm_household_income`. Income data is loaded before adult household creation and reused during the app session.
+- **Tier-based randomization.** B40 households sample percentile means 1–40, M40 households sample 41–80, and T20 households sample 81–100. Each percentile within the selected tier has an equal chance of being chosen. The sampled amount is gross monthly household income.
+- **Income source and averages.** The household setup screen displays the DOSM survey year and the selected tier's average monthly income. The How to play screen also identifies the active income source.
+- **Saved households and fallback income.** New adult households use the loaded DOSM data immediately. Existing saves retain their current month's income and use the loaded data for subsequent months. Empty, incomplete or invalid data, failed requests and requests exceeding ten seconds use the existing DOSM 2022 game ranges. Under-18 players receive the RM150–RM600 allowance.
+- **Validation.** All 100 percentile records were verified against the connected Supabase project. The integration passed 61 checks, including a check using the retrieved records, along with static analysis and a web build.
+
+The verified 2024 survey produced these tier averages, calculated from percentile means and rounded to sen.
+
+| Household tier | Average gross monthly household income |
+| --- | --- |
+| B40 | RM3,814.48 |
+| M40 | RM8,743.88 |
+| T20 | RM20,667.65 |
+
+Restart the app after updating the imported DOSM data so it loads the latest available survey for the new session.
 
 ## Update — 14 November 2026
 
@@ -89,6 +119,10 @@ lib/
   src/widgets/common.dart    Shared visual components
 supabase/schema.sql          Tables, constraints and row-level security
 assets/audio/                Happy and sad month-result sounds
+assets/images/               Transparent Ringgit Savvy logo
+web/favicon.png              Browser tab icon
+web/icons/                   Standard and maskable web app install icons
+web/manifest.json            Web app name, colors and icon configuration
 ```
 
 ## Rules summary

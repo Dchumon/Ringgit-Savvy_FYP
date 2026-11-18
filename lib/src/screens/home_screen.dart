@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
-            color: Theme.of(context).colorScheme.primary,
+            color: Theme.of(context).colorScheme.primaryContainer,
             child: Padding(
               padding: const EdgeInsets.all(22),
               child: Row(children: [
@@ -43,7 +43,7 @@ class HomeScreen extends StatelessWidget {
                           style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme
-                                  .onPrimary
+                                  .onPrimaryContainer
                                   .withValues(alpha: .75),
                               fontWeight: FontWeight.w900,
                               letterSpacing: 1.2)),
@@ -54,13 +54,13 @@ class HomeScreen extends StatelessWidget {
                               .headlineMedium
                               ?.copyWith(
                                   color:
-                                      Theme.of(context).colorScheme.onPrimary,
+                                      Theme.of(context).colorScheme.onPrimaryContainer,
                                   fontWeight: FontWeight.w900)),
                       const SizedBox(height: 12),
                       Text(
                           '${player.isMinor ? 'Allowance' : 'Income'} ${ringgit(player.monthlyIncome)} / month',
                           style: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimary)),
+                              color: Theme.of(context).colorScheme.onPrimaryContainer)),
                     ])),
                 Container(
                   width: 76,
@@ -69,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: Theme.of(context)
                           .colorScheme
-                          .onPrimary
+                          .onPrimaryContainer
                           .withValues(alpha: .12)),
                   child: Center(
                       child: Text('${player.healthScore}',
@@ -78,7 +78,7 @@ class HomeScreen extends StatelessWidget {
                               .headlineMedium
                               ?.copyWith(
                                   color:
-                                      Theme.of(context).colorScheme.onPrimary,
+                                      Theme.of(context).colorScheme.onPrimaryContainer,
                                   fontWeight: FontWeight.w900))),
                 ),
               ]),
@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: GridView.count(
             crossAxisCount: MediaQuery.sizeOf(context).width > 650 ? 4 : 2,
-            childAspectRatio: 1.35,
+            mainAxisExtent: 156,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 10,

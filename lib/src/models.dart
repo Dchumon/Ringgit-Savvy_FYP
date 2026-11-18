@@ -245,6 +245,21 @@ class SpendingMonth {
       );
 }
 
+enum AppColorTheme {
+  yellow,
+  green,
+  blue,
+  red,
+  black;
+
+  String get label => name[0].toUpperCase() + name.substring(1);
+
+  static AppColorTheme fromJson(Object? value) => values.firstWhere(
+        (theme) => theme.name == value,
+        orElse: () => yellow,
+      );
+}
+
 class PlayerState {
   const PlayerState({
     required this.name,
@@ -257,6 +272,7 @@ class PlayerState {
     required this.level,
     required this.healthScore,
     required this.themeDark,
+    this.colorTheme = AppColorTheme.yellow,
     required this.highScoreStreak,
     required this.lowScoreStreak,
     required this.purchaseSpending,
@@ -276,6 +292,7 @@ class PlayerState {
   final int level;
   final int healthScore;
   final bool themeDark;
+  final AppColorTheme colorTheme;
   final int highScoreStreak;
   final int lowScoreStreak;
   final Map<String, double> purchaseSpending;
@@ -318,6 +335,7 @@ class PlayerState {
     int? level,
     int? healthScore,
     bool? themeDark,
+    AppColorTheme? colorTheme,
     int? highScoreStreak,
     int? lowScoreStreak,
     Map<String, double>? purchaseSpending,
@@ -337,6 +355,7 @@ class PlayerState {
         level: level ?? this.level,
         healthScore: healthScore ?? this.healthScore,
         themeDark: themeDark ?? this.themeDark,
+        colorTheme: colorTheme ?? this.colorTheme,
         highScoreStreak: highScoreStreak ?? this.highScoreStreak,
         lowScoreStreak: lowScoreStreak ?? this.lowScoreStreak,
         purchaseSpending: purchaseSpending ?? this.purchaseSpending,
@@ -357,6 +376,7 @@ class PlayerState {
         'level': level,
         'healthScore': healthScore,
         'themeDark': themeDark,
+        'colorTheme': colorTheme.name,
         'highScoreStreak': highScoreStreak,
         'lowScoreStreak': lowScoreStreak,
         'purchaseSpending': purchaseSpending,
@@ -376,6 +396,7 @@ class PlayerState {
         level: json['level'] as int,
         healthScore: json['healthScore'] as int,
         themeDark: json['themeDark'] as bool? ?? false,
+        colorTheme: AppColorTheme.fromJson(json['colorTheme']),
         highScoreStreak: json['highScoreStreak'] as int? ?? 0,
         lowScoreStreak: json['lowScoreStreak'] as int? ?? 0,
         purchaseSpending: (json['purchaseSpending'] as Map<String, dynamic>? ?? const {})

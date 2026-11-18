@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'game_engine.dart';
 import 'income_data.dart';
 import 'models.dart';
+import 'color_theme.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/reset_password_screen.dart';
@@ -43,11 +44,26 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
         animation: controller,
         builder: (context, _) {
           final dark = controller.player?.themeDark ?? false;
-          const seed = Color(0xFF006C4C);
-          final scheme = ColorScheme.fromSeed(
+          final colorTheme = controller.player?.colorTheme ?? AppColorTheme.yellow;
+          final yellow = colorTheme == AppColorTheme.yellow;
+          const seed = Color(0xFFFFE15A);
+          final scheme = yellow ? ColorScheme.fromSeed(
             seedColor: seed,
             brightness: dark ? Brightness.dark : Brightness.light,
-          );
+          ).copyWith(
+            primary: dark ? const Color(0xFFFFE15A) : const Color(0xFF765900),
+            onPrimary: dark ? const Color(0xFF302400) : Colors.white,
+            primaryContainer: dark ? const Color(0xFF574300) : seed,
+            onPrimaryContainer: dark ? const Color(0xFFFFEAA0) : const Color(0xFF302400),
+            secondary: dark ? const Color(0xFFA9C7FF) : const Color(0xFF064BA8),
+            onSecondary: dark ? const Color(0xFF002C68) : Colors.white,
+            secondaryContainer: dark ? const Color(0xFF153969) : const Color(0xFFE8F0FF),
+            onSecondaryContainer: dark ? const Color(0xFFD7E6FF) : const Color(0xFF103466),
+            surface: dark ? const Color(0xFF211E16) : const Color(0xFFFFFDF5),
+            onSurface: dark ? const Color(0xFFF4EDDB) : const Color(0xFF29271E),
+            onSurfaceVariant: dark ? const Color(0xFFD2C8AF) : const Color(0xFF645D49),
+            outlineVariant: dark ? const Color(0xFF554C32) : const Color(0xFFE8DDAF),
+          ) : colorTheme.scheme(dark);
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'RinggitSavvy',
@@ -57,10 +73,31 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
               textTheme: GoogleFonts.nunitoSansTextTheme(
                 ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme,
               ),
-              scaffoldBackgroundColor: dark ? const Color(0xFF101612) : const Color(0xFFF4F1E8),
+              scaffoldBackgroundColor: yellow ? (dark ? const Color(0xFF17150F) : const Color(0xFFFFF9E7)) : scheme.surfaceContainerLow,
+              appBarTheme: AppBarTheme(
+                backgroundColor: yellow ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE)) : scheme.surfaceContainerHighest,
+                foregroundColor: scheme.onSurface,
+                surfaceTintColor: Colors.transparent,
+                elevation: 0,
+              ),
+              navigationBarTheme: NavigationBarThemeData(
+                backgroundColor: yellow ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE)) : scheme.surfaceContainerHighest,
+                indicatorColor: yellow ? (dark ? const Color(0xFF6A5100) : seed) : scheme.primaryContainer,
+                surfaceTintColor: Colors.transparent,
+              ),
+              filledButtonTheme: FilledButtonThemeData(
+                style: FilledButton.styleFrom(
+                  backgroundColor: yellow ? seed : scheme.primary,
+                  foregroundColor: yellow ? const Color(0xFF302400) : scheme.onPrimary,
+                ),
+              ),
+              progressIndicatorTheme: ProgressIndicatorThemeData(
+                color: yellow ? (dark ? seed : const Color(0xFFCA9700)) : scheme.primary,
+                linearTrackColor: yellow ? (dark ? const Color(0xFF413822) : const Color(0xFFFFEDAA)) : scheme.surfaceContainerHighest,
+              ),
               cardTheme: CardThemeData(
                 elevation: 0,
-                color: dark ? const Color(0xFF19231D) : const Color(0xFFFFFCF3),
+                color: scheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(22),
                   side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
@@ -68,6 +105,7 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
               ),
               inputDecorationTheme: InputDecorationTheme(
                 filled: true,
+                fillColor: yellow ? (dark ? const Color(0xFF302A1C) : const Color(0xFFFFF4CE)) : scheme.surfaceContainerHighest,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
@@ -297,6 +335,12 @@ class GameController extends ChangeNotifier {
 
   void setTheme(bool dark) {
     player = player!.copyWith(themeDark: dark);
+    notifyListeners();
+    _save();
+  }
+
+  void setColorTheme(AppColorTheme colorTheme) {
+    player = player!.copyWith(colorTheme: colorTheme);
     notifyListeners();
     _save();
   }

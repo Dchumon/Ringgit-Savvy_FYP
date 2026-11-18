@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../models.dart';
+import '../color_theme.dart';
 import '../widgets/common.dart';
 import 'assets_screen.dart';
 import 'budget_screen.dart';
@@ -27,21 +28,59 @@ class ShellScreen extends StatelessWidget {
     ];
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 72,
         titleSpacing: 18,
         title: Row(children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(13)),
-            child: Icon(player.currentHome == null ? Icons.cottage_rounded : assetIcon(player.currentHome!.icon)),
-          ),
-          const SizedBox(width: 10),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('RinggitSavvy', style: TextStyle(fontWeight: FontWeight.w900)),
-            Text('Month ${player.month} · ${player.tier.label}', style: Theme.of(context).textTheme.labelSmall),
-          ]),
+          Flexible(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Image.asset(
+              'assets/images/ringgit_savvy_logo.png',
+              width: 100,
+              height: 42,
+              fit: BoxFit.contain,
+              alignment: Alignment.centerLeft,
+              semanticLabel: 'Ringgit Savvy',
+            ),
+            Text('Month ${player.month} · ${player.tier.label}', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
+          ])),
         ]),
         actions: [
+          PopupMenuButton<String>(
+            tooltip: 'Color theme',
+            icon: const Icon(Icons.palette_outlined),
+            onSelected: (value) {
+              if (value == 'brightness') {
+                controller.setTheme(!player.themeDark);
+              } else {
+                controller.setColorTheme(AppColorTheme.fromJson(value));
+              }
+            },
+            itemBuilder: (context) => [
+              for (final theme in AppColorTheme.values)
+                CheckedPopupMenuItem<String>(
+                  value: theme.name,
+                  checked: player.colorTheme == theme,
+                  child: Row(children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: theme.swatch,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Theme.of(context).colorScheme.outline),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(theme.label),
+                  ]),
+                ),
+              const PopupMenuDivider(),
+              CheckedPopupMenuItem<String>(
+                value: 'brightness',
+                checked: player.themeDark,
+                child: const Text('Dark mode'),
+              ),
+            ],
+          ),
           IconButton(
             tooltip: 'Spending history',
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
@@ -69,7 +108,6 @@ class ShellScreen extends StatelessWidget {
             ],
           ),
           IconButton(tooltip: 'How to play', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HelpScreen(controller: controller))), icon: const Icon(Icons.help_outline_rounded)),
-          IconButton(tooltip: player.themeDark ? 'Light mode' : 'Dark mode', onPressed: () => controller.setTheme(!player.themeDark), icon: Icon(player.themeDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)),
           const SizedBox(width: 8),
         ],
       ),

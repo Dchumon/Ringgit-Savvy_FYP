@@ -22,5 +22,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/ringgit_savvy_logo.png
     - assets/audio/happy.wav
     - assets/audio/sad.wav
