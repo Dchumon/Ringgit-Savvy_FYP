@@ -17,6 +17,13 @@ class GameRepository {
   Stream<AuthState>? get authChanges => _client?.auth.onAuthStateChange;
 
   bool get passwordRecoveryRequested => kIsWeb && Uri.base.queryParameters['reset_password'] == 'true';
+  Future<List<Map<String, dynamic>>> loadCpiRows() async {
+    final client = _client;
+    if (client == null) return [];
+    return await client.from('cpi_monthly').select('date,division,index')
+        .gte('date', '2026-09-01').order('date', ascending: false).limit(1000);
+  }
+
   Future<List<Map<String, dynamic>>> loadTierIncomeAverages() async {
     final client = _client;
     if (client == null) return [];

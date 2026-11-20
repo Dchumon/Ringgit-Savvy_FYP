@@ -73,13 +73,13 @@ class GameEngine {
   Map<ProductType, double> essentialTargetsFor(PlayerState player) =>
       player.isMinor
           ? {
-              ProductType.groceries: min(130, player.monthlyIncome * .20),
-              ProductType.healthcare: min(85, player.monthlyIncome * .10),
+              ProductType.groceries: min(player.cpiPrice(130, '01'), player.monthlyIncome * .20),
+              ProductType.healthcare: min(player.cpiPrice(85, '06'), player.monthlyIncome * .10),
             }
-          : const {
-              ProductType.groceries: 130,
-              ProductType.healthcare: 85,
-              ProductType.utilities: 150,
+          : {
+              ProductType.groceries: player.cpiPrice(130, '01'),
+              ProductType.healthcare: player.cpiPrice(85, '06'),
+              ProductType.utilities: player.utilityTotal,
             };
 
   ({PlayerState player, String? error}) takeLoan(

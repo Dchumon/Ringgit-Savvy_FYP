@@ -18,6 +18,18 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - Supabase JSON save state plus normalized monthly history and RLS
 - Guest play, email/password registration and login, and Google sign-in
 - Monthly spending history with category breakdowns, events and asset payments
+- DOSM CPI category pricing with a saved monthly snapshot and offline data fallback
+- Mandatory monthly utility receipts with credit for utility purchases already paid
+
+## Update — 21 November 2026
+
+- **CPI pricing.** Shop items use their assigned DOSM division to adjust September 2026 base prices. Shop cards, purchase dialogs and checkout use the same calculation, rounded to sen. The starting prices are game assumptions, not DOSM retail price quotations.
+- **Monthly price snapshots.** Each player saves the selected CPI month, category multipliers and utility receipt lines. Prices remain fixed during a game month and survive reloads. The next game month selects the latest complete snapshot loaded for the session; prices hold steady when no newer data is available. Existing financing and rental agreements keep their saved payments.
+- **Mandatory utility receipts.** Home displays electricity, water and cooking gas charges, payments credited and the outstanding amount. Adults must settle the receipt before ending the month. Utility purchases count towards payment, and settling a paid receipt does not charge again. Insufficient funds are shown before payment, which can make the balance negative. Under-18 players are exempt.
+- **Essential targets.** Grocery, healthcare and utility targets follow the same CPI snapshot as their purchases. Under-18 targets retain allowance-based caps.
+- **Existing Supabase data.** The app reads `public.cpi_monthly`. The existing table has been shown to contain CPI observations; another `cpi_month` table is unnecessary. Use the verification query below to check the latest imported month and category coverage.
+- **Sync status.** Automatic fetching from DOSM through an Edge Function or schedule is not implemented. The app reads existing Supabase rows and falls back to its bundled dataset. Restart the app after importing newer data.
+- **Validation.** All 75 tests passed and static analysis reported no issues after the CPI integration, including checkout, receipt payment, snapshot restoration and month rollover checks.
 
 ## Update — 18 November 2026
 
@@ -85,6 +97,91 @@ Configure custom SMTP in Supabase to deliver reset emails to users outside your 
 
 ## Supabase setup
 
+### DOSM CPI pricing (September 2026 base)
+
+The catalogue's starting prices are game assumptions for September 2026.
+Each mapped item uses `base price × selected division index / September 2026 division index`,
+rounded to sen. National CPI does not set different prices for B40/M40/T20.
+
+The supplied DOSM CSV has been converted into `assets/data/cpi_2d.json` with
+6,390 positive observations; 1,464 missing historical indices were excluded.
+Source: [DOSM monthly CPI by division](https://open.dosm.gov.my/data-catalogue/cpi_headline),
+with codes checked against the [MCOICOP lookup](https://open.dosm.gov.my/data-catalogue/mcoicop).
+Both sources use CC BY 4.0. The supplied data ends in September 2026, so initial
+prices are unchanged until a later complete month is imported.
+
+**Existing cloud table:** the app queries `public.cpi_monthly`, which already
+contains imported observations in the current project. Keep that table and its
+data. Saved SQL Editor queries are scripts, not tables; renaming or deleting a
+saved query does not rename or delete the database table. An `already exists`
+error from `create table` means the table is already present, not that its rows
+are duplicated. Do not create a separate `cpi_month` table to bypass that error.
+
+The existing table displays `date` as text and `index` as `float8`, including NULL
+historical indices. The loader accepts ISO-formatted dates (`YYYY-MM-DD`) and
+ignores missing or non-positive indices. Do not replace missing indices with zero.
+Ensure anonymous and authenticated app users have SELECT permission and an RLS
+SELECT policy; seeing rows in the dashboard alone does not verify app access.
+
+Run this read-only query in SQL Editor and click **Run**:
+
+```sql
+select date,
+       count(distinct division) as available_categories
+from public.cpi_monthly
+where "index" > 0
+group by date
+order by date desc
+limit 5;
+```
+
+It lists the five latest imported months. A count of 14 represents all 13 division
+codes plus `overall` in the standard DOSM dataset. The app needs its 11 mapped
+divisions, not necessarily all 14 series. This query checks stored data; it does
+not fetch DOSM data or establish automatic syncing.
+
+To prepare a newer downloaded CSV, run:
+
+```powershell
+./outputs/prepare_cpi.ps1 -Source 'C:\path\to\cpi_2d.csv'
+```
+
+The preparation script regenerates `supabase/cpi_import.sql` as an optional manual
+import method. It creates a missing table and upserts valid observations. For an
+existing table, `create table if not exists` does not retrofit its types, primary
+key or constraints; verify compatibility before running the generated import.
+Its upsert requires a unique key on `(date, division)`. The import is unnecessary
+when the desired observations are already present. Automatic DOSM fetching and
+scheduled syncing remain pending; there is currently no deployed sync function.
+
+After importing newer observations, the next app session loads the
+latest complete cloud month (all 11 mapped divisions must be present). Missing
+observations never become zero. Incomplete newer months are not used. The repository
+fetches the most recent 1,000 rows from September 2026 onward; the bundled base month
+always remains available. Preserve that base when replacing the bundle.
+
+Each new player saves the selected CPI month and category multipliers. During a
+game month, shop prices, checkout, receipt lines and essential targets all use that
+saved snapshot. Later data cannot change a partly paid receipt. Next game month
+selects the latest complete loaded snapshot; once data ends, prices hold steady.
+Legacy saves keep base prices for their current month before switching on rollover.
+Reloading a newer saved snapshot offline does not downgrade it. No CPI forecast is
+invented and no annual inflation rate is compounded every game month.
+
+Item mappings are in the shop catalogue (`cpiDivision`). They are independent of
+shop display categories. Supported codes are 01, 03–11 and 13; furniture (05) and
+education (10) currently have no catalogue items. Existing financing, rental
+agreements and asset resale values keep their saved amounts. House purchases and
+donations are excluded. Restaurant meals use 11; grocery delivery uses 01 and
+weekend packages use 11 as broad bundle proxies, without invented component weights.
+
+Utility receipt totals sum rounded electricity/water/gas lines under division 04.
+The same total drives the mandatory payment and adult utility essential target.
+Groceries and healthcare use 01 and 06. Under-18 players remain utility-exempt and
+their essential targets retain allowance-based caps. The UI identifies the CPI
+month and base period. Tests include rising/falling CPI, incomplete months, frozen
+and restored receipts, checkout amounts and unchanged existing contracts.
+
 1. Create a Supabase project.
 2. Open the SQL Editor and execute `supabase/schema.sql`.
 3. Enable the **Email** provider under Authentication → Providers. Configure email confirmation to suit your project.
@@ -111,6 +208,7 @@ lib/
   main.dart                  Supabase bootstrapping
   src/app.dart               Theme and game controller
   src/game_engine.dart       Scoring, income, quests and month simulation
+  src/cpi_pricing.dart       CPI validation, category ratios and monthly snapshots
   src/models.dart            Serializable game models
   src/screens/               User-facing pages
   src/screens/auth_screen.dart Guest, email and Google entry screen
@@ -118,6 +216,8 @@ lib/
   src/services/repository.dart  Supabase persistence
   src/widgets/common.dart    Shared visual components
 supabase/schema.sql          Tables, constraints and row-level security
+outputs/prepare_cpi.ps1       Prepare bundled CPI data and optional manual SQL import
+assets/data/cpi_2d.json       Bundled DOSM CPI fallback
 assets/audio/                Happy and sad month-result sounds
 assets/images/               Transparent Ringgit Savvy logo
 web/favicon.png              Browser tab icon
@@ -145,7 +245,7 @@ Reference pages checked on 14 November 2026. [Maybank](https://www.maybank2u.com
 
 ### Household progression
 
-- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult game targets are RM130 groceries, RM85 healthcare and RM150 utilities. Under-18 targets are 20% of allowance for groceries (capped at RM130) and 10% for healthcare (capped at RM85), with no utility target. Skipping all essentials scores 0. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
+- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult base targets are RM130 groceries, RM85 healthcare and RM150 utilities, adjusted using the saved monthly CPI snapshot. Under-18 targets are the lower of 20% of allowance and the CPI-adjusted grocery cap, and the lower of 10% of allowance and the CPI-adjusted healthcare cap, with no utility target. Adults must settle their utility receipt before month end. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.
 - Three consecutive scores below 35 can demote the household class.

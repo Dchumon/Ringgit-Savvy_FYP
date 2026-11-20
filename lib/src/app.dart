@@ -7,6 +7,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'game_engine.dart';
+import 'cpi_pricing.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'income_data.dart';
 import 'models.dart';
 import 'color_theme.dart';
@@ -167,6 +169,37 @@ class GameController extends ChangeNotifier {
   final Set<String> _viewedCatalogItems = {};
   StreamSubscription<AuthState>? _authSubscription;
   Future<void>? _incomeLoad;
+  Future<void>? _cpiLoad;
+  CpiData? cpiData;
+
+  Future<void> _loadCpiData() => _cpiLoad ??= _fetchCpiData();
+
+  Future<void> _fetchCpiData() async {
+    final bundled = CpiData.fromJson(await rootBundle.loadString('assets/data/cpi_2d.json'));
+    cpiData = bundled;
+    try {
+      final rows = await repository.loadCpiRows().timeout(const Duration(seconds: 10));
+      final merged = bundled.withRows(rows);
+      merged.latestCompleteMonth; // Validate before replacing the fallback.
+      cpiData = merged;
+    } catch (_) {
+      // The bundled DOSM snapshot also supports guest and offline play.
+    }
+  }
+
+  void _ensurePricingSnapshot() {
+    final p = player;
+    if (p == null || p.cpiMonth != null || cpiData == null) return;
+    // Existing saves keep base prices for their already-started month.
+    player = p.copyWith(cpiMonth: cpiBaseMonth,
+        cpiFactors: {for (final code in cpiDivisions) code: 1.0},
+        utilityReceiptLines: Map.of(p.utilityLines));
+  }
+
+  ShopItem pricedItem(ShopItem item) => priceItem(item, player!);
+
+  String get pricingDescription =>
+      'DOSM CPI: ${player?.cpiMonth?.substring(0, 7) ?? cpiBaseMonth.substring(0, 7)} · Base prices: Sep 2026';
   bool _disposed = false;
   PlayerState? player;
   List<SpendingMonth> spendingHistory = [];
@@ -201,7 +234,7 @@ class GameController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    await _loadIncomeData();
+    await Future.wait([_loadIncomeData(), _loadCpiData()]);
     if (_disposed) return;
     if (passwordRecovery) {
       loading = false;
@@ -219,6 +252,8 @@ class GameController extends ChangeNotifier {
       );
       await repository.save(player!);
     }
+    _ensurePricingSnapshot();
+    if (player != null && !guestMode) await repository.save(player!);
     loading = false;
     notifyListeners();
   }
@@ -240,6 +275,10 @@ class GameController extends ChangeNotifier {
     await _loadIncomeData();
     if (_disposed) return;
     player = await repository.initialize();
+    await _loadCpiData();
+    if (_disposed) return;
+    _ensurePricingSnapshot();
+    if (player != null) await repository.save(player!);
     await _loadHistory();
     guestMode = false;
     sessionSelected = true;
@@ -321,9 +360,10 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier) async {
-    await _loadIncomeData();
+    await Future.wait([_loadIncomeData(), _loadCpiData()]);
     if (_disposed) return;
     player = engine.createPlayer(name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier);
+    player = cpiData!.snapshot(player!);
     notifyListeners();
     if (!guestMode) await repository.save(player!);
   }
@@ -356,6 +396,7 @@ class GameController extends ChangeNotifier {
   }
 
   String? buy(ShopItem item, PaymentPlan plan) {
+    item = pricedItem(item);
     final p = player!;
     if (p.isMinor && plan == PaymentPlan.instalment) {
       return 'Instalment financing is available from age 18.';
@@ -447,12 +488,12 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  double get utilityBillTotal => player!.isMinor ? 0 : 150;
+  double get utilityBillTotal => player!.utilityTotal;
 
   double get utilityBillPaid => min(utilityBillTotal,
       max(0.0, player!.purchaseSpending[ProductType.utilities.label] ?? 0));
 
-  double get utilityBillOutstanding => utilityBillTotal - utilityBillPaid;
+  double get utilityBillOutstanding => ((utilityBillTotal - utilityBillPaid) * 100).round() / 100;
 
   void payUtilityReceipt() {
     final due = utilityBillOutstanding;
@@ -475,11 +516,11 @@ class GameController extends ChangeNotifier {
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
     spendingHistory = [historyEntry, ...spendingHistory];
     _viewedCatalogItems.clear();
-    player = outcome.player;
+    player = cpiData?.snapshot(outcome.player) ?? outcome.player;
     notifyListeners();
     await Future.wait([
       if (!guestMode) ...[
-        repository.save(outcome.player),
+        repository.save(player!),
         repository.recordMonth(historyEntry, before.tier, outcome.result.xpGained),
       ],
       _audio.play(AssetSource(outcome.result.positive ? 'audio/happy.wav' : 'audio/sad.wav')),

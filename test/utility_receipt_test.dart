@@ -1,21 +1,47 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 import 'package:rumah_ku_game/src/app.dart';
+import 'package:rumah_ku_game/src/cpi_pricing.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/widgets/utility_receipt.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late GameController controller;
   setUp(() {
-    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    for (final channel in ['xyz.luan/audioplayers.global', 'xyz.luan/audioplayers.global/events']) {
-      messenger.setMockMethodCallHandler(MethodChannel(channel), (_) async => null);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (_) async => Directory.systemTemp.path,
+    );
+    for (final channel in [
+      'xyz.luan/audioplayers.global',
+      'xyz.luan/audioplayers.global/events'
+    ]) {
+      messenger.setMockMethodCallHandler(
+          MethodChannel(channel), (_) async => null);
     }
-    messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers'), (call) async {
+    messenger.setMockMethodCallHandler(
+        const MethodChannel('xyz.luan/audioplayers'), (call) async {
       if (call.method == 'create') {
         final id = (call.arguments as Map)['playerId'];
-        messenger.setMockMethodCallHandler(MethodChannel('xyz.luan/audioplayers/events/$id'), (_) async => null);
+        messenger.setMockMethodCallHandler(
+            MethodChannel('xyz.luan/audioplayers/events/$id'),
+            (_) async => null);
+      }
+      if (call.method == 'setSourceUrl') {
+        final id = (call.arguments as Map)['playerId'];
+        await messenger.handlePlatformMessage(
+          'xyz.luan/audioplayers/events/$id',
+          const StandardMethodCodec().encodeSuccessEnvelope(
+              {'event': 'audio.onPrepared', 'value': true}),
+          (_) {},
+        );
       }
       return null;
     });
@@ -58,11 +84,73 @@ void main() {
   });
 
   test('minors are exempt', () {
-    controller.player = controller.engine
-        .createPlayer('Teen', 17, HouseholdTier.b40);
+    controller.player =
+        controller.engine.createPlayer('Teen', 17, HouseholdTier.b40);
     final before = controller.player!.bankBalance;
     controller.payUtilityReceipt();
     expect(controller.utilityBillOutstanding, 0);
     expect(controller.player!.bankBalance, before);
+  });
+
+  test('checkout charges the same CPI quotation and credits receipt', () {
+    controller.player = controller.player!
+        .copyWith(cpiMonth: '2026-10-01', cpiFactors: const {'04': 1.05});
+    const item = ShopItem(
+        id: 'electricity_bill',
+        name: 'Electricity Bill',
+        type: ProductType.utilities,
+        price: 100,
+        description: '',
+        icon: '',
+        cpiDivision: '04');
+    expect(controller.pricedItem(item).price, 105);
+    expect(controller.buy(item, PaymentPlan.once), isNull);
+    expect(controller.player!.bankBalance, 395);
+    expect(controller.utilityBillOutstanding, 52.5);
+    controller.payUtilityReceipt();
+    expect(controller.player!.bankBalance, 342.5);
+    expect(controller.player!.purchaseSpending['Utilities'], 157.5);
+    expect(controller.utilityBillOutstanding, 0);
+  });
+
+  test('monthly close freezes next snapshot without rewriting old spending',
+      () async {
+    controller.cpiData = CpiData.fromRows([
+      for (final code in cpiDivisions)
+        {'date': cpiBaseMonth, 'division': code, 'index': 100},
+      for (final code in cpiDivisions)
+        {'date': '2026-10-01', 'division': code, 'index': 110},
+    ]);
+    controller.payUtilityReceipt();
+    await controller.endMonth();
+    expect(controller.spendingHistory.first.expenses['Utilities'], 150);
+    expect(controller.player!.month, 2);
+    expect(controller.player!.cpiMonth, '2026-10-01');
+    expect(controller.utilityBillOutstanding, 165);
+  });
+
+  testWidgets('receipt renders CPI lines and changes to paid after payment',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    controller.player = controller.player!
+        .copyWith(cpiMonth: '2026-10-01', cpiFactors: const {'04': 1.05});
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) =>
+          ListView(children: [UtilityReceipt(controller: controller)]),
+    ))));
+    expect(find.textContaining('DOSM CPI: 2026-10'), findsOneWidget);
+    expect(find.text('PAYMENT REQUIRED', findRichText: true), findsNothing);
+    expect(find.textContaining('PAYMENT REQUIRED'), findsOneWidget);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pump();
+    expect(find.text('Paid'), findsOneWidget);
+    expect(controller.utilityBillOutstanding, 0);
+    expect(tester.takeException(), isNull);
   });
 }

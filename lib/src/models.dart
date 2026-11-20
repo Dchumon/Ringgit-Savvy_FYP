@@ -149,6 +149,7 @@ class ShopItem {
     required this.description,
     required this.icon,
     this.monthlyPayment = 0,
+    this.cpiDivision,
     this.allowedPlans = const [PaymentPlan.once],
   });
 
@@ -157,6 +158,7 @@ class ShopItem {
   final ProductType type;
   final double price;
   final double monthlyPayment;
+  final String? cpiDivision;
   final String description;
   final String icon;
   final List<PaymentPlan> allowedPlans;
@@ -280,6 +282,9 @@ class PlayerState {
     required this.quests,
     this.lastEvent,
     this.loans = const [],
+    this.cpiMonth,
+    this.cpiFactors = const {},
+    this.utilityReceiptLines = const {},
   });
 
   final String name;
@@ -300,6 +305,20 @@ class PlayerState {
   final List<Quest> quests;
   final LifeEvent? lastEvent;
   final List<PersonalLoan> loans;
+  final String? cpiMonth;
+  final Map<String, double> cpiFactors;
+  final Map<String, double> utilityReceiptLines;
+
+  double cpiPrice(double base, String? division) =>
+      (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
+
+  Map<String, double> get utilityLines => isMinor ? const {} : utilityReceiptLines.isNotEmpty ? utilityReceiptLines : {
+    'Electricity': cpiPrice(100, '04'),
+    'Water': cpiPrice(30, '04'),
+    'Cooking gas': cpiPrice(20, '04'),
+  };
+
+  double get utilityTotal => (utilityLines.values.fold(0.0, (a, b) => a + b) * 100).round() / 100;
 
   double get loanPaymentDue => loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
 
@@ -343,6 +362,9 @@ class PlayerState {
     List<Quest>? quests,
     LifeEvent? lastEvent,
     List<PersonalLoan>? loans,
+    String? cpiMonth,
+    Map<String, double>? cpiFactors,
+    Map<String, double>? utilityReceiptLines,
   }) =>
       PlayerState(
         name: name,
@@ -363,6 +385,9 @@ class PlayerState {
         quests: quests ?? this.quests,
         lastEvent: lastEvent ?? this.lastEvent,
         loans: loans ?? this.loans,
+        cpiMonth: cpiMonth ?? this.cpiMonth,
+        cpiFactors: cpiFactors ?? this.cpiFactors,
+        utilityReceiptLines: utilityReceiptLines ?? this.utilityReceiptLines,
       );
 
   Map<String, dynamic> toJson() => {
@@ -383,9 +408,17 @@ class PlayerState {
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
         'loans': loans.map((loan) => loan.toJson()).toList(),
+        'cpiMonth': cpiMonth,
+        'cpiFactors': cpiFactors,
+        'utilityReceiptLines': utilityReceiptLines,
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
+        cpiMonth: json['cpiMonth'] as String?,
+        utilityReceiptLines: (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, (value as num).toDouble())),
         name: json['name'] as String,
         age: json['age'] as int,
         tier: HouseholdTier.values.byName(json['tier'] as String),

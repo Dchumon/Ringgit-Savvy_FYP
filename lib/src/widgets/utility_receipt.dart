@@ -32,11 +32,12 @@ class UtilityReceipt extends StatelessWidget {
               const SizedBox(height: 8),
               Text('Utility receipt · Month ${player.month}',
                   style: Theme.of(context).textTheme.titleMedium),
-              Text('UTIL-${player.month.toString().padLeft(4, '0')} · ${paid ? 'PAID' : 'PAYMENT REQUIRED'}'),
+              Text(
+                  'UTIL-${player.month.toString().padLeft(4, '0')} · ${paid ? 'PAID' : 'PAYMENT REQUIRED'}'),
               const Divider(),
-              line('Electricity', 100),
-              line('Water', 30),
-              line('Cooking gas', 20),
+              Text(controller.pricingDescription),
+              ...player.utilityLines.entries
+                  .map((entry) => line(entry.key, entry.value)),
               const Divider(),
               line('Total', controller.utilityBillTotal),
               line('Payments credited', controller.utilityBillPaid),
@@ -48,14 +49,17 @@ class UtilityReceipt extends StatelessWidget {
               if (!paid && player.bankBalance < due)
                 const Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text('Insufficient funds: paying will make your bank balance negative.'),
+                  child: Text(
+                      'Insufficient funds: paying will make your bank balance negative.'),
                 ),
               const SizedBox(height: 10),
               FilledButton.icon(
-                onPressed: paid ? null : () {
-                  controller.payUtilityReceipt();
-                  showMessage(context, 'Utility receipt paid.');
-                },
+                onPressed: paid
+                    ? null
+                    : () {
+                        controller.payUtilityReceipt();
+                        showMessage(context, 'Utility receipt paid.');
+                      },
                 icon: Icon(paid ? Icons.check_circle : Icons.payments_outlined),
                 label: Text(paid ? 'Paid' : 'Pay ${ringgit(due)}'),
               ),

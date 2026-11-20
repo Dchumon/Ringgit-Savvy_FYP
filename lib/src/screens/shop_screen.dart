@@ -18,30 +18,30 @@ class _ShopScreenState extends State<ShopScreen> {
   static const pageSize = 9;
 
   static const catalog = <ShopItem>[
-    ShopItem(id: 'phone_case', name: 'Phone Case', type: ProductType.tech, price: 29, description: 'A protective case with a patterned finish.', icon: ''),
-    ShopItem(id: 'custom_phone_accessory', name: 'Custom Phone Accessory', type: ProductType.tech, price: 15, description: 'A personalized accessory for your phone.', icon: ''),
-    ShopItem(id: 'screen_cleaning_kit', name: 'Screen Cleaning Kit', type: ProductType.tech, price: 18, description: 'A cloth and cleaner for your devices.', icon: ''),
-    ShopItem(id: 'portable_charger', name: 'Portable Charger', type: ProductType.tech, price: 79, description: 'Backup power for a day out.', icon: ''),
-    ShopItem(id: 'streetwear_tee', name: 'Streetwear Tee', type: ProductType.fashion, price: 55, description: 'A relaxed graphic tee.', icon: ''),
-    ShopItem(id: 'everyday_sneakers', name: 'Everyday Sneakers', type: ProductType.fashion, price: 145, description: 'Casual sneakers for daily wear.', icon: ''),
-    ShopItem(id: 'pre_loved_denim_jacket', name: 'Pre-loved Denim Jacket', type: ProductType.fashion, price: 65, description: 'A secondhand wardrobe staple.', icon: ''),
-    ShopItem(id: 'personalized_bracelet', name: 'Personalized Bracelet', type: ProductType.fashion, price: 39, description: 'A bracelet with a custom initial.', icon: ''),
-    ShopItem(id: 'clean_beauty_balm', name: 'Clean Beauty Balm', type: ProductType.beauty, price: 32, description: 'A fragrance-free multipurpose balm.', icon: ''),
-    ShopItem(id: 'teen_skincare_kit', name: 'Teen Skincare Kit', type: ProductType.beauty, price: 58, description: 'Gentle cleanser and moisturizer.', icon: ''),
-    ShopItem(id: 'tinted_lip_gloss', name: 'Tinted Lip Gloss', type: ProductType.beauty, price: 25, description: 'A light everyday tint.', icon: ''),
-    ShopItem(id: 'specialty_coffee', name: 'Specialty Coffee', type: ProductType.food, price: 15, description: 'A café-made single-origin coffee.', icon: ''),
-    ShopItem(id: 'bubble_tea', name: 'Bubble Tea', type: ProductType.food, price: 12, description: 'Milk tea with chewy pearls.', icon: ''),
-    ShopItem(id: 'viral_dessert_cup', name: 'Viral Dessert Cup', type: ProductType.food, price: 19, description: 'A layered chocolate and pistachio treat.', icon: ''),
-    ShopItem(id: 'casual_dining_set', name: 'Casual Dining Set', type: ProductType.food, price: 28, description: 'A main dish and a drink.', icon: ''),
-    ShopItem(id: 'music_streaming_pass', name: 'Music Streaming Pass', type: ProductType.subscription, price: 16, description: 'One month of music streaming.', icon: ''),
-    ShopItem(id: 'video_streaming_pass', name: 'Video Streaming Pass', type: ProductType.subscription, price: 29, description: 'One month of video streaming.', icon: ''),
-    ShopItem(id: 'digital_book_pass', name: 'Digital Book Pass', type: ProductType.subscription, price: 20, description: 'One month of access to a digital book library.', icon: ''),
-    ShopItem(id: 'delivered_meal', name: 'Delivered Meal', type: ProductType.delivery, price: 24, description: 'A ready-to-eat meal including delivery.', icon: ''),
-    ShopItem(id: 'grocery_delivery', name: 'Grocery Delivery', type: ProductType.delivery, price: 45, description: 'A small grocery order including delivery.', icon: ''),
-    ShopItem(id: 'concert_ticket', name: 'Concert Ticket', type: ProductType.entertainment, price: 120, description: 'Admission to a live show.', icon: ''),
-    ShopItem(id: 'gaming_pass', name: 'Gaming Pass', type: ProductType.entertainment, price: 30, description: 'Access to a collection of games for one month.', icon: ''),
-    ShopItem(id: 'fitness_class', name: 'Fitness Class', type: ProductType.entertainment, price: 35, description: 'A single instructor-led class.', icon: ''),
-    ShopItem(id: 'weekend_getaway', name: 'Weekend Getaway', type: ProductType.entertainment, price: 250, description: 'A short local trip package.', icon: ''),
+    ShopItem(id: 'phone_case', cpiDivision: '08', name: 'Phone Case', type: ProductType.tech, price: 29, description: 'A protective case with a patterned finish.', icon: ''),
+    ShopItem(id: 'custom_phone_accessory', cpiDivision: '08', name: 'Custom Phone Accessory', type: ProductType.tech, price: 15, description: 'A personalized accessory for your phone.', icon: ''),
+    ShopItem(id: 'screen_cleaning_kit', cpiDivision: '08', name: 'Screen Cleaning Kit', type: ProductType.tech, price: 18, description: 'A cloth and cleaner for your devices.', icon: ''),
+    ShopItem(id: 'portable_charger', cpiDivision: '08', name: 'Portable Charger', type: ProductType.tech, price: 79, description: 'Backup power for a day out.', icon: ''),
+    ShopItem(id: 'streetwear_tee', cpiDivision: '03', name: 'Streetwear Tee', type: ProductType.fashion, price: 55, description: 'A relaxed graphic tee.', icon: ''),
+    ShopItem(id: 'everyday_sneakers', cpiDivision: '03', name: 'Everyday Sneakers', type: ProductType.fashion, price: 145, description: 'Casual sneakers for daily wear.', icon: ''),
+    ShopItem(id: 'pre_loved_denim_jacket', cpiDivision: '03', name: 'Pre-loved Denim Jacket', type: ProductType.fashion, price: 65, description: 'A secondhand wardrobe staple.', icon: ''),
+    ShopItem(id: 'personalized_bracelet', cpiDivision: '13', name: 'Personalized Bracelet', type: ProductType.fashion, price: 39, description: 'A bracelet with a custom initial.', icon: ''),
+    ShopItem(id: 'clean_beauty_balm', cpiDivision: '13', name: 'Clean Beauty Balm', type: ProductType.beauty, price: 32, description: 'A fragrance-free multipurpose balm.', icon: ''),
+    ShopItem(id: 'teen_skincare_kit', cpiDivision: '13', name: 'Teen Skincare Kit', type: ProductType.beauty, price: 58, description: 'Gentle cleanser and moisturizer.', icon: ''),
+    ShopItem(id: 'tinted_lip_gloss', cpiDivision: '13', name: 'Tinted Lip Gloss', type: ProductType.beauty, price: 25, description: 'A light everyday tint.', icon: ''),
+    ShopItem(id: 'specialty_coffee', cpiDivision: '11', name: 'Specialty Coffee', type: ProductType.food, price: 15, description: 'A café-made single-origin coffee.', icon: ''),
+    ShopItem(id: 'bubble_tea', cpiDivision: '11', name: 'Bubble Tea', type: ProductType.food, price: 12, description: 'Milk tea with chewy pearls.', icon: ''),
+    ShopItem(id: 'viral_dessert_cup', cpiDivision: '11', name: 'Viral Dessert Cup', type: ProductType.food, price: 19, description: 'A layered chocolate and pistachio treat.', icon: ''),
+    ShopItem(id: 'casual_dining_set', cpiDivision: '11', name: 'Casual Dining Set', type: ProductType.food, price: 28, description: 'A main dish and a drink.', icon: ''),
+    ShopItem(id: 'music_streaming_pass', cpiDivision: '09', name: 'Music Streaming Pass', type: ProductType.subscription, price: 16, description: 'One month of music streaming.', icon: ''),
+    ShopItem(id: 'video_streaming_pass', cpiDivision: '09', name: 'Video Streaming Pass', type: ProductType.subscription, price: 29, description: 'One month of video streaming.', icon: ''),
+    ShopItem(id: 'digital_book_pass', cpiDivision: '09', name: 'Digital Book Pass', type: ProductType.subscription, price: 20, description: 'One month of access to a digital book library.', icon: ''),
+    ShopItem(id: 'delivered_meal', cpiDivision: '11', name: 'Delivered Meal', type: ProductType.delivery, price: 24, description: 'A ready-to-eat meal including delivery.', icon: ''),
+    ShopItem(id: 'grocery_delivery', cpiDivision: '01', name: 'Grocery Delivery', type: ProductType.delivery, price: 45, description: 'A small grocery order including delivery.', icon: ''),
+    ShopItem(id: 'concert_ticket', cpiDivision: '09', name: 'Concert Ticket', type: ProductType.entertainment, price: 120, description: 'Admission to a live show.', icon: ''),
+    ShopItem(id: 'gaming_pass', cpiDivision: '09', name: 'Gaming Pass', type: ProductType.entertainment, price: 30, description: 'Access to a collection of games for one month.', icon: ''),
+    ShopItem(id: 'fitness_class', cpiDivision: '09', name: 'Fitness Class', type: ProductType.entertainment, price: 35, description: 'A single instructor-led class.', icon: ''),
+    ShopItem(id: 'weekend_getaway', cpiDivision: '11', name: 'Weekend Getaway', type: ProductType.entertainment, price: 250, description: 'A short local trip package.', icon: ''),
     ShopItem(id: 'kampung_home', name: 'Rumah Kampung', type: ProductType.home, price: 95000, monthlyPayment: 720, description: 'A modest freehold home with room to grow.', icon: 'kampung', allowedPlans: [
       PaymentPlan.full,
       PaymentPlan.instalment
@@ -54,37 +54,37 @@ class _ShopScreenState extends State<ShopScreen> {
       PaymentPlan.full,
       PaymentPlan.instalment
     ]),
-    ShopItem(id: 'condo_rent', name: 'Condo Sewa', type: ProductType.home, price: 0, monthlyPayment: 1850, description: 'A rented condominium with shared facilities.', icon: 'condo', allowedPlans: [
+    ShopItem(id: 'condo_rent', cpiDivision: '04', name: 'Condo Sewa', type: ProductType.home, price: 0, monthlyPayment: 1850, description: 'A rented condominium with shared facilities.', icon: 'condo', allowedPlans: [
       PaymentPlan.rent
     ]),
     ShopItem(id: 'bungalow', name: 'Banglo Mewah', type: ProductType.home, price: 1450000, monthlyPayment: 8800, description: 'A prestige home for a resilient household.', icon: 'bungalow', allowedPlans: [
       PaymentPlan.full,
       PaymentPlan.instalment
     ]),
-    ShopItem(id: 'compact', name: 'Kereta Kompak', type: ProductType.car, price: 48000, monthlyPayment: 620, description: 'Fuel-efficient everyday transport.', icon: 'compact_car', allowedPlans: [
+    ShopItem(id: 'compact', cpiDivision: '07', name: 'Kereta Kompak', type: ProductType.car, price: 48000, monthlyPayment: 620, description: 'Fuel-efficient everyday transport.', icon: 'compact_car', allowedPlans: [
       PaymentPlan.full,
       PaymentPlan.instalment
     ]),
-    ShopItem(id: 'sedan', name: 'Sedan Keluarga', type: ProductType.car, price: 92000, monthlyPayment: 1080, description: 'Comfort and boot space for the family.', icon: 'sedan', allowedPlans: [
+    ShopItem(id: 'sedan', cpiDivision: '07', name: 'Sedan Keluarga', type: ProductType.car, price: 92000, monthlyPayment: 1080, description: 'Comfort and boot space for the family.', icon: 'sedan', allowedPlans: [
       PaymentPlan.full,
       PaymentPlan.instalment
     ]),
-    ShopItem(id: 'ev', name: 'EV Bandar', type: ProductType.car, price: 155000, monthlyPayment: 1720, description: 'Electric driving with lower routine fuel cost.', icon: 'ev', allowedPlans: [
+    ShopItem(id: 'ev', cpiDivision: '07', name: 'EV Bandar', type: ProductType.car, price: 155000, monthlyPayment: 1720, description: 'Electric driving with lower routine fuel cost.', icon: 'ev', allowedPlans: [
       PaymentPlan.full,
       PaymentPlan.instalment
     ]),
-    ShopItem(id: 'basket', name: 'Bakul Dapur', type: ProductType.groceries, price: 130, description: 'Rice, vegetables, protein and staples.', icon: 'basket'),
-    ShopItem(id: 'bulk', name: 'Pantry Bulk Pack', type: ProductType.groceries, price: 290, description: 'Larger-value household pantry bundle.', icon: 'bulk'),
-    ShopItem(id: 'pass', name: 'Transit Monthly Pass', type: ProductType.transport, price: 100, description: 'Predictable public-transport spending.', icon: 'pass'),
-    ShopItem(id: 'service', name: 'Vehicle Service', type: ProductType.transport, price: 260, description: 'Preventive maintenance before a breakdown.', icon: 'service'),
-    ShopItem(id: 'clinic', name: 'Clinic Visit', type: ProductType.healthcare, price: 85, description: 'Primary-care consultation and basic medicine.', icon: 'clinic'),
-    ShopItem(id: 'dental', name: 'Dental Check-up', type: ProductType.healthcare, price: 160, description: 'Routine examination and cleaning.', icon: 'dental'),
-    ShopItem(id: 'electricity_bill', name: 'Electricity Bill', type: ProductType.utilities, price: 100, description: 'One month of household electricity usage.', icon: ''),
-    ShopItem(id: 'water_bill', name: 'Water Bill', type: ProductType.utilities, price: 30, description: 'One month of household water usage.', icon: ''),
-    ShopItem(id: 'cooking_gas', name: 'Cooking Gas', type: ProductType.utilities, price: 20, description: 'A household cooking gas top-up for the month.', icon: ''),
-    ShopItem(id: 'internet', name: 'Home Internet', type: ProductType.service, price: 129, description: 'One month of household connectivity.', icon: 'internet'),
-    ShopItem(id: 'childcare', name: 'Childcare Day Pack', type: ProductType.service, price: 180, description: 'Flexible supervised childcare support.', icon: 'childcare'),
-    ShopItem(id: 'repair', name: 'Home Repair Visit', type: ProductType.service, price: 220, description: 'Basic plumbing or electrical call-out.', icon: 'repair'),
+    ShopItem(id: 'basket', cpiDivision: '01', name: 'Bakul Dapur', type: ProductType.groceries, price: 130, description: 'Rice, vegetables, protein and staples.', icon: 'basket'),
+    ShopItem(id: 'bulk', cpiDivision: '01', name: 'Pantry Bulk Pack', type: ProductType.groceries, price: 290, description: 'Larger-value household pantry bundle.', icon: 'bulk'),
+    ShopItem(id: 'pass', cpiDivision: '07', name: 'Transit Monthly Pass', type: ProductType.transport, price: 100, description: 'Predictable public-transport spending.', icon: 'pass'),
+    ShopItem(id: 'service', cpiDivision: '07', name: 'Vehicle Service', type: ProductType.transport, price: 260, description: 'Preventive maintenance before a breakdown.', icon: 'service'),
+    ShopItem(id: 'clinic', cpiDivision: '06', name: 'Clinic Visit', type: ProductType.healthcare, price: 85, description: 'Primary-care consultation and basic medicine.', icon: 'clinic'),
+    ShopItem(id: 'dental', cpiDivision: '06', name: 'Dental Check-up', type: ProductType.healthcare, price: 160, description: 'Routine examination and cleaning.', icon: 'dental'),
+    ShopItem(id: 'electricity_bill', cpiDivision: '04', name: 'Electricity Bill', type: ProductType.utilities, price: 100, description: 'One month of household electricity usage.', icon: ''),
+    ShopItem(id: 'water_bill', cpiDivision: '04', name: 'Water Bill', type: ProductType.utilities, price: 30, description: 'One month of household water usage.', icon: ''),
+    ShopItem(id: 'cooking_gas', cpiDivision: '04', name: 'Cooking Gas', type: ProductType.utilities, price: 20, description: 'A household cooking gas top-up for the month.', icon: ''),
+    ShopItem(id: 'internet', cpiDivision: '08', name: 'Home Internet', type: ProductType.service, price: 129, description: 'One month of household connectivity.', icon: 'internet'),
+    ShopItem(id: 'childcare', cpiDivision: '13', name: 'Childcare Day Pack', type: ProductType.service, price: 180, description: 'Flexible supervised childcare support.', icon: 'childcare'),
+    ShopItem(id: 'repair', cpiDivision: '04', name: 'Home Repair Visit', type: ProductType.service, price: 220, description: 'Basic plumbing or electrical call-out.', icon: 'repair'),
     ShopItem(id: 'donation', name: 'Community Contribution', type: ProductType.service, price: 250, description: 'Support a verified local community programme.', icon: 'donation'),
   ];
 
@@ -95,7 +95,7 @@ class _ShopScreenState extends State<ShopScreen> {
     final pageCount = (items.length + pageSize - 1) ~/ pageSize;
     return CustomScrollView(
       slivers: [
-        const SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: 'Browse everyday goods, services and household assets.')),
+        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: 'Browse everyday goods, services and household assets.\n${widget.controller.pricingDescription}')),
         SliverToBoxAdapter(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -132,11 +132,12 @@ class _ShopScreenState extends State<ShopScreen> {
             ),
             itemCount: visibleItems.length,
             itemBuilder: (context, index) {
-              final item = visibleItems[index];
+              final originalItem = visibleItems[index];
+              final item = widget.controller.pricedItem(originalItem);
               return Card(
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: () => _openItem(item),
+                  onTap: () => _openItem(originalItem),
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -172,7 +173,8 @@ class _ShopScreenState extends State<ShopScreen> {
     );
   }
 
-  Future<void> _openItem(ShopItem item) async {
+  Future<void> _openItem(ShopItem originalItem) async {
+    final item = widget.controller.pricedItem(originalItem);
     widget.controller.recordCatalogView(item);
     var submitted = false;
     await showModalBottomSheet<void>(
@@ -197,7 +199,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       onPressed: () {
                         if (submitted) return;
                         submitted = true;
-                        final error = widget.controller.buy(item, plan);
+                        final error = widget.controller.buy(originalItem, plan);
                         Navigator.pop(context);
                         showMessage(this.context, error ?? '${item.name} added successfully.');
                       },
