@@ -28,7 +28,7 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - **Mandatory utility receipts.** Home displays electricity, water and cooking gas charges, payments credited and the outstanding amount. Adults must settle the receipt before ending the month. Utility purchases count towards payment, and settling a paid receipt does not charge again. Insufficient funds are shown before payment, which can make the balance negative. Under-18 players are exempt.
 - **Essential targets.** Grocery, healthcare and utility targets follow the same CPI snapshot as their purchases. Under-18 targets retain allowance-based caps.
 - **Existing Supabase data.** The app reads `public.cpi_monthly`. The existing table has been shown to contain CPI observations; another `cpi_month` table is unnecessary. Use the verification query below to check the latest imported month and category coverage.
-- **Sync status.** Automatic fetching from DOSM through an Edge Function or schedule is not implemented. The app reads existing Supabase rows and falls back to its bundled dataset. Restart the app after importing newer data.
+- **Sync status.** The `sync-dosm-cpi` Edge Function is prepared locally for deployment. A deployed function and schedule have not been verified. The app reads existing Supabase rows and falls back to its bundled dataset. Restart the app after importing newer data.
 - **Validation.** All 75 tests passed and static analysis reported no issues after the CPI integration, including checkout, receipt payment, snapshot restoration and month rollover checks.
 
 ## Update — 18 November 2026
@@ -152,7 +152,32 @@ existing table, `create table if not exists` does not retrofit its types, primar
 key or constraints; verify compatibility before running the generated import.
 Its upsert requires a unique key on `(date, division)`. The import is unnecessary
 when the desired observations are already present. Automatic DOSM fetching and
-scheduled syncing remain pending; there is currently no deployed sync function.
+scheduled syncing require deployment and verification; the prepared function is
+`supabase/functions/sync-dosm-cpi/index.ts`.
+
+To deploy through the dashboard:
+
+1. Run `supabase/cpi_sync_setup.sql` in SQL Editor. This preserves existing data,
+   creates a unique index for upserts, and configures app read access. If duplicate
+   keys prevent index creation, inspect those records before proceeding.
+2. Create an Edge Function named `sync-dosm-cpi` and replace its greeting template
+   with the contents of `supabase/functions/sync-dosm-cpi/index.ts`.
+3. Disable the platform **Verify JWT** setting for this function. The handler still
+   authenticates callers using `withSupabase({ auth: "secret" })`.
+4. Deploy and invoke with POST, body `{}`, and an `apikey` header containing the
+   project's default secret API key. Keep this key server-side; do not add it to
+   Flutter or commit it. A publishable key or ordinary user token cannot trigger sync.
+5. Confirm `success: true`, `processed_rows`, and `latest_complete_month` in the
+   response, then run the data verification query above. Processed rows include
+   updates to existing records, not only new inserts. A failure may report partial
+   progress; rerunning safely repeats the upserts.
+6. Configure a scheduled invocation separately after the manual test succeeds.
+   Deploying the function alone does not schedule it.
+
+The function downloads the official DOSM CSV, preserves division codes, validates
+the input before writing, skips missing historical indices and upserts in batches.
+It does not delete historical observations. Node syntax validation was performed;
+Supabase runtime execution and database writes require the deployment test above.
 
 After importing newer observations, the next app session loads the
 latest complete cloud month (all 11 mapped divisions must be present). Missing
