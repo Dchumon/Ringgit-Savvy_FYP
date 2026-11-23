@@ -8,6 +8,28 @@ class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key, required this.controller});
   final GameController controller;
 
+  static List<ShopItem> catalogForAge(int age) {
+    if (age >= 18) return _ShopScreenState.catalog;
+    const excludedIds = {
+      'weekend_getaway', 'service', 'electricity_bill', 'water_bill',
+      'cooking_gas', 'internet', 'childcare', 'repair', 'donation',
+      'basket', 'bulk', 'grocery_delivery', 'specialty_coffee',
+    };
+    return [
+      ..._ShopScreenState.catalog.where((item) =>
+          item.type != ProductType.home &&
+          item.type != ProductType.car &&
+          !excludedIds.contains(item.id)),
+      const ShopItem(id: 'school_stationery', cpiDivision: '09', name: 'School Stationery Set', type: ProductType.entertainment, price: 18, description: 'Pens, pencils and notebooks for school.', icon: ''),
+      const ShopItem(id: 'school_backpack', cpiDivision: '03', name: 'School Backpack', type: ProductType.fashion, price: 65, description: 'An everyday bag for books and school supplies.', icon: ''),
+      const ShopItem(id: 'comic_book', cpiDivision: '09', name: 'Comic Book', type: ProductType.entertainment, price: 20, description: 'A new story to read in your free time.', icon: ''),
+      const ShopItem(id: 'badminton_set', cpiDivision: '09', name: 'Badminton Set', type: ProductType.entertainment, price: 45, description: 'A racket and shuttlecocks for games with friends.', icon: ''),
+      const ShopItem(id: 'snack_pack', cpiDivision: '01', name: 'School Snack Pack', type: ProductType.groceries, price: 10, description: 'Fruit, crackers and a drink for your school day.', icon: ''),
+      const ShopItem(id: 'lunch_ingredients', cpiDivision: '01', name: 'Packed Lunch Ingredients', type: ProductType.groceries, price: 18, description: 'Bread, eggs and fruit to prepare lunch at home.', icon: ''),
+      const ShopItem(id: 'mobile_data', cpiDivision: '08', name: 'Prepaid Mobile Data', type: ProductType.tech, price: 15, description: 'A prepaid data top-up for staying connected.', icon: ''),
+    ];
+  }
+
   @override
   State<ShopScreen> createState() => _ShopScreenState();
 }
@@ -90,12 +112,17 @@ class _ShopScreenState extends State<ShopScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final items = catalog.where((item) => filter == null || item.type == filter).toList();
-    final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
+    final isMinor = widget.controller.player!.isMinor;
+    final ageCatalog = ShopScreen.catalogForAge(widget.controller.player!.age);
+    final categories = ProductType.values.where((type) => ageCatalog.any((item) => item.type == type)).toList();
+    final activeFilter = categories.contains(filter) ? filter : null;
+    final items = ageCatalog.where((item) => activeFilter == null || item.type == activeFilter).toList();
     final pageCount = (items.length + pageSize - 1) ~/ pageSize;
+    if (page >= pageCount) page = pageCount > 0 ? pageCount - 1 : 0;
+    final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: 'Browse everyday goods, services and household assets.\n${widget.controller.pricingDescription}')),
+        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: '${isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.'}\n${widget.controller.pricingDescription}')),
         SliverToBoxAdapter(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -103,16 +130,16 @@ class _ShopScreenState extends State<ShopScreen> {
             child: Row(children: [
               ChoiceChip(
                   label: const Text('All'),
-                  selected: filter == null,
+                  selected: activeFilter == null,
                   onSelected: (_) => setState(() {
                         filter = null;
                         page = 0;
                       })),
-              ...ProductType.values.map((type) => Padding(
+              ...categories.map((type) => Padding(
                     padding: const EdgeInsets.only(left: 8),
                     child: ChoiceChip(
                         label: Text(type.label),
-                        selected: filter == type,
+                        selected: activeFilter == type,
                         onSelected: (_) => setState(() {
                               filter = type;
                               page = 0;
@@ -141,7 +168,7 @@ class _ShopScreenState extends State<ShopScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Expanded(child: _imagePlaceholder(item)),
+                      Expanded(child: _itemImage(item)),
                       const SizedBox(height: 5),
                       Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900)),
                       const SizedBox(height: 5),
@@ -185,7 +212,7 @@ class _ShopScreenState extends State<ShopScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(_itemIcon(item), size: 46, color: Theme.of(context).colorScheme.primary),
+            SizedBox(height: 150, width: double.infinity, child: _itemImage(item)),
             const SizedBox(height: 14),
             Text(item.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
@@ -222,6 +249,19 @@ class _ShopScreenState extends State<ShopScreen> {
         PaymentPlan.rent => 'Rent · ${ringgit(item.monthlyPayment)}/mo',
         PaymentPlan.once => 'Buy · ${ringgit(item.price)}',
       };
+
+  Widget _itemImage(ShopItem item) => ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.asset(
+          'assets/images/shop/${item.id}.png',
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.contain,
+          cacheWidth: 384,
+          semanticLabel: item.name,
+          errorBuilder: (context, error, stackTrace) => _imagePlaceholder(item),
+        ),
+      );
 
   Widget _imagePlaceholder(ShopItem item) => Container(
         width: double.infinity,

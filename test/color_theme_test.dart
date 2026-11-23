@@ -6,7 +6,7 @@ import 'package:rumah_ku_game/src/models.dart';
 
 void main() {
   test('color choice survives saves and independent brightness changes', () {
-    final player = GameEngine().createPlayer('Theme test', 30, HouseholdTier.b40);
+    final player = GameEngine().createPlayer('Theme test', 30, HouseholdTier.B40);
     for (final theme in AppColorTheme.values) {
       final selected = player.copyWith(colorTheme: theme, themeDark: true);
       final restored = PlayerState.fromJson(selected.toJson());
@@ -25,13 +25,14 @@ void main() {
     double contrast(Color a, Color b) {
       final first = a.computeLuminance();
       final second = b.computeLuminance();
-      return first > second
-          ? (first + .05) / (second + .05)
-          : (second + .05) / (first + .05);
+      return first > second ? (first + .05) / (second + .05) : (second + .05) / (first + .05);
     }
 
     for (final theme in AppColorTheme.values) {
-      for (final dark in [false, true]) {
+      for (final dark in [
+        false,
+        true
+      ]) {
         final scheme = theme.scheme(dark);
         expect(contrast(scheme.primary, scheme.onPrimary), greaterThanOrEqualTo(4.5));
         expect(contrast(scheme.primaryContainer, scheme.onPrimaryContainer), greaterThanOrEqualTo(4.5));

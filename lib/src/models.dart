@@ -1,6 +1,10 @@
 import 'loans.dart';
 
-enum HouseholdTier { b40, m40, t20 }
+enum HouseholdTier {
+  B40,
+  M40,
+  T20
+}
 
 extension HouseholdTierX on HouseholdTier {
   String get label => name.toUpperCase();
@@ -27,7 +31,12 @@ enum ProductType {
   final String label;
 }
 
-enum PaymentPlan { full, instalment, rent, once }
+enum PaymentPlan {
+  full,
+  instalment,
+  rent,
+  once
+}
 
 class Quest {
   const Quest({
@@ -150,7 +159,9 @@ class ShopItem {
     required this.icon,
     this.monthlyPayment = 0,
     this.cpiDivision,
-    this.allowedPlans = const [PaymentPlan.once],
+    this.allowedPlans = const [
+      PaymentPlan.once
+    ],
   });
 
   final String id;
@@ -217,11 +228,9 @@ class SpendingMonth {
   final Map<String, double> expenses;
 
   double get totalSpent => expenses.values.fold(0, (sum, value) => sum + value);
-  bool get fullBreakdown => expenses.containsKey('Life event') &&
-      expenses.containsKey('Asset payments');
+  bool get fullBreakdown => expenses.containsKey('Life event') && expenses.containsKey('Asset payments');
 
-  factory SpendingMonth.fromResult(PlayerState before, MonthResult result) =>
-      SpendingMonth(
+  factory SpendingMonth.fromResult(PlayerState before, MonthResult result) => SpendingMonth(
         month: before.month,
         income: before.monthlyIncome,
         score: result.score,
@@ -309,21 +318,23 @@ class PlayerState {
   final Map<String, double> cpiFactors;
   final Map<String, double> utilityReceiptLines;
 
-  double cpiPrice(double base, String? division) =>
-      (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
+  double cpiPrice(double base, String? division) => (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
 
-  Map<String, double> get utilityLines => isMinor ? const {} : utilityReceiptLines.isNotEmpty ? utilityReceiptLines : {
-    'Electricity': cpiPrice(100, '04'),
-    'Water': cpiPrice(30, '04'),
-    'Cooking gas': cpiPrice(20, '04'),
-  };
+  Map<String, double> get utilityLines => isMinor
+      ? const {}
+      : utilityReceiptLines.isNotEmpty
+          ? utilityReceiptLines
+          : {
+              'Electricity': cpiPrice(100, '04'),
+              'Water': cpiPrice(30, '04'),
+              'Cooking gas': cpiPrice(20, '04'),
+            };
 
   double get utilityTotal => (utilityLines.values.fold(0.0, (a, b) => a + b) * 100).round() / 100;
 
   double get loanPaymentDue => loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
 
-  double get purchaseTotal =>
-      purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
+  double get purchaseTotal => purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
 
   Map<String, double> recordSpending(ProductType type, double amount) => {
         ...purchaseSpending,
@@ -415,10 +426,8 @@ class PlayerState {
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
         cpiMonth: json['cpiMonth'] as String?,
-        utilityReceiptLines: (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {})
-            .map((key, value) => MapEntry(key, (value as num).toDouble())),
-        cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {})
-            .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        utilityReceiptLines: (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
+        cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
         name: json['name'] as String,
         age: json['age'] as int,
         tier: HouseholdTier.values.byName(json['tier'] as String),
@@ -432,19 +441,14 @@ class PlayerState {
         colorTheme: AppColorTheme.fromJson(json['colorTheme']),
         highScoreStreak: json['highScoreStreak'] as int? ?? 0,
         lowScoreStreak: json['lowScoreStreak'] as int? ?? 0,
-        purchaseSpending: (json['purchaseSpending'] as Map<String, dynamic>? ?? const {})
-            .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        purchaseSpending: (json['purchaseSpending'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
         assets: (json['assets'] as List<dynamic>? ?? [])
             .map((item) => OwnedAsset.fromJson(
                   item as Map<String, dynamic>,
                   legacyRentPaidThroughMonth: json['month'] as int,
                 ))
             .toList(),
-        quests: (json['quests'] as List<dynamic>? ?? [])
-            .map((item) => Quest.fromJson(item as Map<String, dynamic>))
-            .toList(),
-        loans: (json['loans'] as List<dynamic>? ?? [])
-            .map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>))
-            .toList(),
+        quests: (json['quests'] as List<dynamic>? ?? []).map((item) => Quest.fromJson(item as Map<String, dynamic>)).toList(),
+        loans: (json['loans'] as List<dynamic>? ?? []).map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>)).toList(),
       );
 }

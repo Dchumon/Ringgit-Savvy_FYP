@@ -1,0 +1,266 @@
+{
+  "generator": "Built-in image_gen",
+  "style": "Soft 3D clay illustrations on warm cream backgrounds, with teal and coral accents.",
+  "assets": [
+    {
+      "id": "phone_case",
+      "asset": "assets/images/shop/phone_case.png",
+      "prompt": "Use case: stylized-concept. Create one square catalog illustration for Ringgit Savvy, a friendly Malaysian finance learning game. Subject: a protective phone case with a simple geometric patterned finish, standing at a three-quarter angle. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents, pale warm cream studio background, soft ambient shadow. Center the subject, fill 70% of square, generous clear margins, readable at tiny thumbnail size. No lettering, numbers, logos, watermark, borders or collage. Single shop item illustration."
+    },
+    {
+      "id": "custom_phone_accessory",
+      "asset": "assets/images/shop/custom_phone_accessory.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a colorful beaded phone wrist strap with a small star charm, no phone."
+    },
+    {
+      "id": "screen_cleaning_kit",
+      "asset": "assets/images/shop/screen_cleaning_kit.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a small screen cleaning spray bottle and folded microfiber cloth."
+    },
+    {
+      "id": "portable_charger",
+      "asset": "assets/images/shop/portable_charger.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a portable power bank with short USB charging cable."
+    },
+    {
+      "id": "streetwear_tee",
+      "asset": "assets/images/shop/streetwear_tee.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a relaxed graphic T-shirt with abstract geometric shapes, no lettering."
+    },
+    {
+      "id": "everyday_sneakers",
+      "asset": "assets/images/shop/everyday_sneakers.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a pair of casual everyday sneakers."
+    },
+    {
+      "id": "pre_loved_denim_jacket",
+      "asset": "assets/images/shop/pre_loved_denim_jacket.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a lightly worn blue denim jacket neatly displayed."
+    },
+    {
+      "id": "personalized_bracelet",
+      "asset": "assets/images/shop/personalized_bracelet.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a delicate beaded bracelet with a blank round charm."
+    },
+    {
+      "id": "clean_beauty_balm",
+      "asset": "assets/images/shop/clean_beauty_balm.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: an open cosmetic balm tin showing smooth cream."
+    },
+    {
+      "id": "teen_skincare_kit",
+      "asset": "assets/images/shop/teen_skincare_kit.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a gentle cleanser pump bottle and moisturizer tube."
+    },
+    {
+      "id": "tinted_lip_gloss",
+      "asset": "assets/images/shop/tinted_lip_gloss.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a tinted lip gloss tube and its applicator."
+    },
+    {
+      "id": "specialty_coffee",
+      "asset": "assets/images/shop/specialty_coffee.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a cafe latte in a ceramic cup and saucer with latte art."
+    },
+    {
+      "id": "bubble_tea",
+      "asset": "assets/images/shop/bubble_tea.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a clear cup of milk bubble tea with dark tapioca pearls and a thick straw."
+    },
+    {
+      "id": "viral_dessert_cup",
+      "asset": "assets/images/shop/viral_dessert_cup.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a clear dessert cup layered with chocolate and green pistachio cream."
+    },
+    {
+      "id": "casual_dining_set",
+      "asset": "assets/images/shop/casual_dining_set.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a Malaysian chicken rice meal on a plate and a glass of iced tea."
+    },
+    {
+      "id": "music_streaming_pass",
+      "asset": "assets/images/shop/music_streaming_pass.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a music subscription represented by headphones and a musical note, no text."
+    },
+    {
+      "id": "video_streaming_pass",
+      "asset": "assets/images/shop/video_streaming_pass.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a video subscription represented by a tablet showing a simple play triangle and a popcorn tub."
+    },
+    {
+      "id": "digital_book_pass",
+      "asset": "assets/images/shop/digital_book_pass.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a digital book subscription represented by an e-reader with an open book illustration on screen."
+    },
+    {
+      "id": "delivered_meal",
+      "asset": "assets/images/shop/delivered_meal.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a delivered Malaysian rice meal in an open takeaway box with a delivery paper bag."
+    },
+    {
+      "id": "grocery_delivery",
+      "asset": "assets/images/shop/grocery_delivery.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a grocery delivery paper bag with vegetables fruit and a milk carton."
+    },
+    {
+      "id": "concert_ticket",
+      "asset": "assets/images/shop/concert_ticket.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: two blank concert admission tickets with a microphone and small musical notes."
+    },
+    {
+      "id": "gaming_pass",
+      "asset": "assets/images/shop/gaming_pass.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a game controller and a blank game access card."
+    },
+    {
+      "id": "fitness_class",
+      "asset": "assets/images/shop/fitness_class.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a rolled yoga mat, dumbbells and a water bottle."
+    },
+    {
+      "id": "weekend_getaway",
+      "asset": "assets/images/shop/weekend_getaway.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a small tropical Malaysian holiday vignette with travel suitcase palm tree and beach hut."
+    },
+    {
+      "id": "kampung_home",
+      "asset": "assets/images/shop/kampung_home.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a modest traditional Malaysian wooden kampung house raised on short stilts with steps and a pitched roof."
+    },
+    {
+      "id": "flat_home",
+      "asset": "assets/images/shop/flat_home.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a compact Malaysian urban low-cost apartment block with simple balconies."
+    },
+    {
+      "id": "terrace_home",
+      "asset": "assets/images/shop/terrace_home.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a Malaysian two-storey terrace house with adjoining narrow neighboring facades and a small car porch."
+    },
+    {
+      "id": "condo_rent",
+      "asset": "assets/images/shop/condo_rent.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a modern Malaysian condominium tower with balconies and small shared swimming pool."
+    },
+    {
+      "id": "bungalow",
+      "asset": "assets/images/shop/bungalow.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a luxury detached Malaysian bungalow with a garden and broad driveway."
+    },
+    {
+      "id": "compact",
+      "asset": "assets/images/shop/compact.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a small practical teal compact hatchback car, no brand."
+    },
+    {
+      "id": "sedan",
+      "asset": "assets/images/shop/sedan.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a coral four-door family sedan car, no brand."
+    },
+    {
+      "id": "ev",
+      "asset": "assets/images/shop/ev.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a modern teal electric hatchback car beside a small charging station, no brand."
+    },
+    {
+      "id": "basket",
+      "asset": "assets/images/shop/basket.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a woven grocery basket with rice, vegetables, eggs and fish."
+    },
+    {
+      "id": "bulk",
+      "asset": "assets/images/shop/bulk.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a pantry bulk pack of plain rice sacks cooking oil bottle tins and dry goods, no labels."
+    },
+    {
+      "id": "pass",
+      "asset": "assets/images/shop/pass.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a blank public transit smartcard with a stylized Malaysian metro train behind it."
+    },
+    {
+      "id": "service",
+      "asset": "assets/images/shop/service.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: vehicle maintenance represented by a car tire, wrench and oil bottle."
+    },
+    {
+      "id": "clinic",
+      "asset": "assets/images/shop/clinic.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a primary healthcare visit represented by a stethoscope first aid bag and medicine bottle, no lettering."
+    },
+    {
+      "id": "dental",
+      "asset": "assets/images/shop/dental.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a friendly dental check-up represented by a large clean tooth, dental mirror and toothbrush."
+    },
+    {
+      "id": "electricity_bill",
+      "asset": "assets/images/shop/electricity_bill.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: electricity expenses represented by a light bulb, wall plug and a blank bill sheet."
+    },
+    {
+      "id": "water_bill",
+      "asset": "assets/images/shop/water_bill.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: water expenses represented by a tap with a water droplet and a blank bill sheet."
+    },
+    {
+      "id": "cooking_gas",
+      "asset": "assets/images/shop/cooking_gas.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a household cooking LPG gas cylinder with a small stove burner beside it."
+    },
+    {
+      "id": "internet",
+      "asset": "assets/images/shop/internet.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a home Wi-Fi router with two antennae and a simple floating wireless signal."
+    },
+    {
+      "id": "childcare",
+      "asset": "assets/images/shop/childcare.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: supervised childcare represented by a teddy bear colorful stacking blocks and a small daycare house."
+    },
+    {
+      "id": "repair",
+      "asset": "assets/images/shop/repair.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a home repair visit represented by an open toolbox wrench and small house."
+    },
+    {
+      "id": "donation",
+      "asset": "assets/images/shop/donation.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: community giving represented by a donation box with heart symbol and a helping hand."
+    },
+    {
+      "id": "school_stationery",
+      "asset": "assets/images/shop/school_stationery.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: school stationery set of pens pencils an eraser and notebooks."
+    },
+    {
+      "id": "school_backpack",
+      "asset": "assets/images/shop/school_backpack.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a sturdy school backpack with front pocket and a small star charm."
+    },
+    {
+      "id": "comic_book",
+      "asset": "assets/images/shop/comic_book.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a colorful comic book with abstract superhero shapes on its cover and no lettering."
+    },
+    {
+      "id": "badminton_set",
+      "asset": "assets/images/shop/badminton_set.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a badminton racket and two feather shuttlecocks."
+    },
+    {
+      "id": "snack_pack",
+      "asset": "assets/images/shop/snack_pack.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: a school snack pack with an apple crackers and a small drink carton."
+    },
+    {
+      "id": "lunch_ingredients",
+      "asset": "assets/images/shop/lunch_ingredients.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: packed lunch ingredients of sliced bread eggs and fresh fruit."
+    },
+    {
+      "id": "mobile_data",
+      "asset": "assets/images/shop/mobile_data.png",
+      "prompt": "Use case: stylized-concept. Asset: one square shop thumbnail for Ringgit Savvy, a Malaysian finance learning game. Style: polished soft 3D clay illustration, rounded shapes, tactile matte materials, teal and warm coral accents with natural object colors, pale warm cream studio background and soft ambient shadow. Three-quarter view. Center the subject and keep the ENTIRE object visible within the middle 70% of the square, generous margins, readable at tiny thumbnail size. No lettering, numbers, brand logos, watermark, borders or collage. Subject: prepaid mobile data represented by a smartphone with signal bars and a small SIM card."
+    }
+  ]
+}

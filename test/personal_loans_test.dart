@@ -5,15 +5,12 @@ import 'package:rumah_ku_game/src/models.dart';
 
 class QuietLoanEngine extends GameEngine {
   @override
-  LifeEvent rollEvent(PlayerState player) =>
-      const LifeEvent('Quiet month', 'No unexpected cost.', 0, 'sparkles');
+  LifeEvent rollEvent(PlayerState player) => const LifeEvent('Quiet month', 'No unexpected cost.', 0, 'sparkles');
 }
 
 void main() {
   final engine = QuietLoanEngine();
-  PlayerState household({int age = 30, double income = 4000}) => engine
-      .createPlayer('Test household', age, HouseholdTier.b40)
-      .copyWith(monthlyIncome: income, quests: const []);
+  PlayerState household({int age = 30, double income = 4000}) => engine.createPlayer('Test household', age, HouseholdTier.B40).copyWith(monthlyIncome: income, quests: const []);
 
   for (final offer in personalLoanOffers) {
     test('under-18 players cannot take ${offer.id} loans', () {
@@ -26,18 +23,8 @@ void main() {
     });
 
     test('${offer.id} minimum income is enforced at the boundary', () {
-      expect(
-          engine
-              .takeLoan(household(income: offer.minimumIncome - 1), offer.id,
-                  offer.minimumAmount, 2)
-              .error,
-          isNotNull);
-      expect(
-          engine
-              .takeLoan(household(income: offer.minimumIncome), offer.id,
-                  offer.minimumAmount, 2)
-              .error,
-          isNull);
+      expect(engine.takeLoan(household(income: offer.minimumIncome - 1), offer.id, offer.minimumAmount, 2).error, isNotNull);
+      expect(engine.takeLoan(household(income: offer.minimumIncome), offer.id, offer.minimumAmount, 2).error, isNull);
     });
 
     test('${offer.id} instalments repay the exact quoted total', () {
@@ -59,8 +46,7 @@ void main() {
     });
   }
 
-  test('adult game eligibility starts at 18 and proceeds are credited once',
-      () {
+  test('adult game eligibility starts at 18 and proceeds are credited once', () {
     final before = household(age: 18);
     final outcome = engine.takeLoan(before, 'cimb', 5000, 2);
     expect(outcome.error, isNull);
@@ -85,7 +71,11 @@ void main() {
       expect(result.error, isNotNull);
       expect(result.player, same(before));
     }
-    for (final years in [0, 1, 8]) {
+    for (final years in [
+      0,
+      1,
+      8
+    ]) {
       expect(engine.takeLoan(before, 'cimb', 5000, years).error, isNotNull);
     }
     expect(engine.takeLoan(before, 'unknown', 5000, 2).error, isNotNull);
@@ -116,13 +106,9 @@ void main() {
     final next = engine.endMonth(first.player);
     expect(next.result.loanPayments, due);
     expect(next.result.balanceChange, first.player.monthlyIncome - due);
-    expect(
-        next.player.bankBalance,
-        closeTo(
-            first.player.bankBalance + first.player.monthlyIncome - due, .001));
+    expect(next.player.bankBalance, closeTo(first.player.bankBalance + first.player.monthlyIncome - due, .001));
     expect(next.player.loans.single.remainingMonths, 23);
-    expect(next.player.loans.single.remainingBalance,
-        closeTo(borrowed.loans.single.totalRepayment - due, .001));
+    expect(next.player.loans.single.remainingBalance, closeTo(borrowed.loans.single.totalRepayment - due, .001));
     final history = SpendingMonth.fromResult(first.player, next.result);
     expect(history.expenses['Loan repayments'], due);
     expect(history.totalSpent, due);
@@ -138,26 +124,18 @@ void main() {
         'Healthcare': 85,
         'Utilities': 150
       },
-      loans: [personalLoanOffers[1].quote(5000, 2, 1)],
+      loans: [
+        personalLoanOffers[1].quote(5000, 2, 1)
+      ],
       assets: const [
-        OwnedAsset(
-            id: 'car',
-            name: 'Car',
-            type: ProductType.car,
-            purchasePrice: 5000,
-            resaleValue: 2000,
-            remainingBalance: 900,
-            monthlyPayment: 100,
-            paymentPlan: PaymentPlan.instalment,
-            icon: 'sedan')
+        OwnedAsset(id: 'car', name: 'Car', type: ProductType.car, purchasePrice: 5000, resaleValue: 2000, remainingBalance: 900, monthlyPayment: 100, paymentPlan: PaymentPlan.instalment, icon: 'sedan')
       ],
     );
     final outcome = engine.endMonth(base);
     final history = SpendingMonth.fromResult(base, outcome.result);
     expect(outcome.result.assetPayments, 100);
     expect(history.totalSpent, base.purchaseTotal + 100 + base.loanPaymentDue);
-    expect(
-        outcome.result.balanceChange, base.monthlyIncome - history.totalSpent);
+    expect(outcome.result.balanceChange, base.monthlyIncome - history.totalSpent);
     expect(outcome.player.loans.single.remainingMonths, 23);
   });
 
@@ -168,8 +146,7 @@ void main() {
     final restored = PlayerState.fromJson(borrowed.toJson());
     expect(restored.bankBalance, borrowed.bankBalance);
     expect(restored.loans.single.toJson(), borrowed.loans.single.toJson());
-    final history =
-        SpendingMonth.fromResult(restored, engine.endMonth(restored).result);
+    final history = SpendingMonth.fromResult(restored, engine.endMonth(restored).result);
     final decoded = SpendingMonth.fromJson({
       'month_number': history.month,
       'income': history.income,

@@ -31,11 +31,9 @@ class BoundaryRandom implements Random {
 }
 
 class QuietIncomeEngine extends GameEngine {
-  QuietIncomeEngine(HouseholdIncomeData data)
-      : super(random: BoundaryRandom(), incomeData: data);
+  QuietIncomeEngine(HouseholdIncomeData data) : super(random: BoundaryRandom(), incomeData: data);
   @override
-  LifeEvent rollEvent(PlayerState player) =>
-      const LifeEvent('Quiet month', '', 0, 'sparkles');
+  LifeEvent rollEvent(PlayerState player) => const LifeEvent('Quiet month', '', 0, 'sparkles');
 }
 
 class IncomeRepository extends GameRepository {
@@ -69,34 +67,32 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final data = HouseholdIncomeData.tryFromRows(incomeRows())!;
 
-  test('income data groups the 40, 40 and 20 percentiles and derives means',
-      () {
+  test('income data groups the 40, 40 and 20 percentiles and derives means', () {
     expect(data.surveyYear, 2024);
-    expect(data.incomesFor(HouseholdTier.b40).length, 40);
-    expect(data.incomesFor(HouseholdTier.m40).length, 40);
-    expect(data.incomesFor(HouseholdTier.t20).length, 20);
-    expect(data.averageFor(HouseholdTier.b40), 3050);
-    expect(data.averageFor(HouseholdTier.m40), 7050);
-    expect(data.averageFor(HouseholdTier.t20), 10050);
+    expect(data.incomesFor(HouseholdTier.B40).length, 40);
+    expect(data.incomesFor(HouseholdTier.M40).length, 40);
+    expect(data.incomesFor(HouseholdTier.T20).length, 20);
+    expect(data.averageFor(HouseholdTier.B40), 3050);
+    expect(data.averageFor(HouseholdTier.M40), 7050);
+    expect(data.averageFor(HouseholdTier.T20), 10050);
   });
 
   test('tier boundaries select only the matching source percentiles', () {
     final first = GameEngine(random: BoundaryRandom(), incomeData: data);
-    final last =
-        GameEngine(random: BoundaryRandom(last: true), incomeData: data);
-    expect(first.incomeFor(HouseholdTier.b40), 1100);
-    expect(last.incomeFor(HouseholdTier.b40), 5000);
-    expect(first.incomeFor(HouseholdTier.m40), 5100);
-    expect(last.incomeFor(HouseholdTier.m40), 9000);
-    expect(first.incomeFor(HouseholdTier.t20), 9100);
-    expect(last.incomeFor(HouseholdTier.t20), 11000);
+    final last = GameEngine(random: BoundaryRandom(last: true), incomeData: data);
+    expect(first.incomeFor(HouseholdTier.B40), 1100);
+    expect(last.incomeFor(HouseholdTier.B40), 5000);
+    expect(first.incomeFor(HouseholdTier.M40), 5100);
+    expect(last.incomeFor(HouseholdTier.M40), 9000);
+    expect(first.incomeFor(HouseholdTier.T20), 9100);
+    expect(last.incomeFor(HouseholdTier.T20), 11000);
   });
 
   test('displayed tier means round to sen consistently with the SQL view', () {
     final rows = incomeRows();
     rows[0]['income'] = (rows[0]['income'] as int) + 19;
     final rounded = HouseholdIncomeData.tryFromRows(rows)!;
-    expect(rounded.averageFor(HouseholdTier.b40), 3050.48);
+    expect(rounded.averageFor(HouseholdTier.B40), 3050.48);
   });
 
   test('new households and next-month incomes both use DOSM rows', () {
@@ -107,71 +103,80 @@ void main() {
       final next = engine.endMonth(player.copyWith(highScoreStreak: 0)).player;
       expect(next.monthlyIncome, data.incomesFor(next.tier).first);
     }
-    final promoted = engine
-        .createPlayer('Household', 25, HouseholdTier.b40)
-        .copyWith(
-            highScoreStreak: 2,
-            quests: const [],
-            purchaseSpending: const {
-          'Groceries': 130,
-          'Healthcare': 85,
-          'Utilities': 150
-        });
+    final promoted = engine.createPlayer('Household', 25, HouseholdTier.B40).copyWith(highScoreStreak: 2, quests: const [], purchaseSpending: const {
+      'Groceries': 130,
+      'Healthcare': 85,
+      'Utilities': 150
+    });
     final next = engine.endMonth(promoted).player;
-    expect(next.tier, HouseholdTier.m40);
-    expect(next.monthlyIncome, data.incomesFor(HouseholdTier.m40).first);
+    expect(next.tier, HouseholdTier.M40);
+    expect(next.monthlyIncome, data.incomesFor(HouseholdTier.M40).first);
   });
 
-  test('under-18 allowance stays in its original range with DOSM data loaded',
-      () {
+  test('under-18 allowance stays in its original range with DOSM data loaded', () {
     final engine = QuietIncomeEngine(data);
-    final player = engine.createPlayer('Teen', 17, HouseholdTier.t20);
+    final player = engine.createPlayer('Teen', 17, HouseholdTier.T20);
     expect(player.monthlyIncome, inInclusiveRange(150, 600));
-    expect(engine.endMonth(player).player.monthlyIncome,
-        inInclusiveRange(150, 600));
+    expect(engine.endMonth(player).player.monthlyIncome, inInclusiveRange(150, 600));
   });
 
   test('fallback ranges remain available when a snapshot is absent', () {
     final engine = GameEngine(random: Random(4));
-    expect(engine.incomeFor(HouseholdTier.b40), inInclusiveRange(1800, 5249));
-    expect(engine.incomeFor(HouseholdTier.m40), inInclusiveRange(5250, 11819));
-    expect(engine.incomeFor(HouseholdTier.t20), inInclusiveRange(11820, 30000));
+    expect(engine.incomeFor(HouseholdTier.B40), inInclusiveRange(1800, 5249));
+    expect(engine.incomeFor(HouseholdTier.M40), inInclusiveRange(5250, 11819));
+    expect(engine.incomeFor(HouseholdTier.T20), inInclusiveRange(11820, 30000));
     expect(engine.incomeSourceDescription, contains('2022'));
-    expect(
-        GameEngine(incomeData: data).incomeSourceDescription, contains('2024'));
+    expect(GameEngine(incomeData: data).incomeSourceDescription, contains('2024'));
   });
 
   test('incomplete, duplicate, mixed-year and invalid data is rejected', () {
     expect(HouseholdIncomeData.tryFromRows([]), isNull);
     expect(HouseholdIncomeData.tryFromRows(incomeRows()..removeLast()), isNull);
     for (final invalidRow in [
-      {'percentile': 2},
-      {'percentile': 0},
-      {'percentile': 101},
-      {'percentile': 1.5},
-      {'income': null},
-      {'income': 0},
-      {'income': -1},
-      {'income': double.nan},
-      {'income': double.infinity},
-      {'date': '2022-01-01'},
-      {'date': 'invalid'},
+      {
+        'percentile': 2
+      },
+      {
+        'percentile': 0
+      },
+      {
+        'percentile': 101
+      },
+      {
+        'percentile': 1.5
+      },
+      {
+        'income': null
+      },
+      {
+        'income': 0
+      },
+      {
+        'income': -1
+      },
+      {
+        'income': double.nan
+      },
+      {
+        'income': double.infinity
+      },
+      {
+        'date': '2022-01-01'
+      },
+      {
+        'date': 'invalid'
+      },
     ]) {
       final rows = incomeRows();
       rows[0].addAll(invalidRow);
-      expect(HouseholdIncomeData.tryFromRows(rows), isNull,
-          reason: '$invalidRow');
+      expect(HouseholdIncomeData.tryFromRows(rows), isNull, reason: '$invalidRow');
     }
     final invalidDates = incomeRows();
     for (final row in invalidDates) {
       row['date'] = 'invalid';
     }
     expect(HouseholdIncomeData.tryFromRows(invalidDates), isNull);
-    expect(
-        HouseholdIncomeData.tryFromRows(incomeRows().reversed.toList())!
-            .incomesFor(HouseholdTier.b40)
-            .first,
-        1100);
+    expect(HouseholdIncomeData.tryFromRows(incomeRows().reversed.toList())!.incomesFor(HouseholdTier.B40).first, 1100);
   });
 
   group('controller income loading', () {
@@ -179,21 +184,13 @@ void main() {
     late GameController controller;
 
     setUp(() {
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(
-          const MethodChannel('xyz.luan/audioplayers.global'),
-          (_) async => null);
-      messenger.setMockMethodCallHandler(
-          const MethodChannel('xyz.luan/audioplayers.global/events'),
-          (_) async => null);
-      messenger.setMockMethodCallHandler(
-          const MethodChannel('xyz.luan/audioplayers'), (call) async {
+      final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers.global'), (_) async => null);
+      messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers.global/events'), (_) async => null);
+      messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers'), (call) async {
         if (call.method == 'create') {
           final id = (call.arguments as Map)['playerId'];
-          messenger.setMockMethodCallHandler(
-              MethodChannel('xyz.luan/audioplayers/events/$id'),
-              (_) async => null);
+          messenger.setMockMethodCallHandler(MethodChannel('xyz.luan/audioplayers/events/$id'), (_) async => null);
         }
         return null;
       });
@@ -203,35 +200,27 @@ void main() {
 
     tearDown(() => controller.dispose());
 
-    test('initialization and creation share a single load and wait for data',
-        () async {
+    test('initialization and creation share a single load and wait for data', () async {
       repository.barrier = Completer<void>();
       final initialization = controller.initialize();
       controller.playAsGuest();
-      final creation =
-          controller.createPlayer('Guest household', 25, HouseholdTier.t20);
+      final creation = controller.createPlayer('Guest household', 25, HouseholdTier.T20);
       expect(controller.player, isNull);
       expect(repository.incomeLoads, 1);
       repository.barrier!.complete();
-      await Future.wait([initialization, creation]);
-      expect(controller.player!.monthlyIncome,
-          isIn(data.incomesFor(HouseholdTier.t20)));
+      await Future.wait([
+        initialization,
+        creation
+      ]);
+      expect(controller.player!.monthlyIncome, isIn(data.incomesFor(HouseholdTier.T20)));
       expect(controller.engine.incomeData!.surveyYear, 2024);
       expect(controller.guestMode, isTrue);
       expect(repository.incomeLoads, 1);
     });
 
-    test('saved household income is preserved until the next game month',
-        () async {
-      repository.user = User(
-          id: 'user',
-          appMetadata: const {},
-          userMetadata: const {},
-          aud: 'authenticated',
-          createdAt: '');
-      repository.saved = controller.engine
-          .createPlayer('Saved household', 25, HouseholdTier.b40)
-          .copyWith(monthlyIncome: 7777);
+    test('saved household income is preserved until the next game month', () async {
+      repository.user = User(id: 'user', appMetadata: const {}, userMetadata: const {}, aud: 'authenticated', createdAt: '');
+      repository.saved = controller.engine.createPlayer('Saved household', 25, HouseholdTier.B40).copyWith(monthlyIncome: 7777);
       await controller.initialize();
       expect(controller.player!.monthlyIncome, 7777);
       expect(controller.engine.incomeData!.surveyYear, 2024);
@@ -243,7 +232,7 @@ void main() {
       repository.fail = true;
       await controller.initialize();
       controller.playAsGuest();
-      await controller.createPlayer('Guest', 25, HouseholdTier.b40);
+      await controller.createPlayer('Guest', 25, HouseholdTier.B40);
       expect(controller.loading, isFalse);
       expect(controller.engine.incomeData, isNull);
       expect(controller.player!.monthlyIncome, inInclusiveRange(1800, 5249));
@@ -256,8 +245,7 @@ void main() {
       expect(controller.loading, isFalse);
     });
 
-    test('a disposed controller can finish its pending request safely',
-        () async {
+    test('a disposed controller can finish its pending request safely', () async {
       repository.barrier = Completer<void>();
       final initialization = controller.initialize();
       controller.dispose();

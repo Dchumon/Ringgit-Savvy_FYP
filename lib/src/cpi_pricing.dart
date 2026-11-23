@@ -18,9 +18,34 @@ const cpiDivisions = [
   '13'
 ];
 
+const cpiDivisionLabels = {
+  '01': 'Food & beverages',
+  '03': 'Clothing & footwear',
+  '04': 'Housing & utilities',
+  '05': 'Furnishings & household maintenance',
+  '06': 'Health',
+  '07': 'Transport',
+  '08': 'Information & communication',
+  '09': 'Recreation, sport & culture',
+  '10': 'Education',
+  '11': 'Restaurants & accommodation',
+  '13': 'Personal care & miscellaneous services',
+};
+
 class CpiData {
   CpiData._(this.months);
   final Map<String, Map<String, double>> months;
+
+  /// Percentage change against the same calendar month one year earlier.
+  double? annualInflation(String month, String division) {
+    final date = DateTime.parse(month);
+    final previous =
+        '${date.year - 1}-${date.month.toString().padLeft(2, '0')}-01';
+    final current = months[month]?[division];
+    final baseline = months[previous]?[division];
+    if (current == null || baseline == null) return null;
+    return (current / baseline - 1) * 100;
+  }
 
   factory CpiData.fromJson(String source) => CpiData.fromRows(
       (jsonDecode(source) as List).cast<Map<String, dynamic>>());

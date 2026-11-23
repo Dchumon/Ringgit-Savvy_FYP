@@ -9,9 +9,7 @@ class GameEngine {
   final Random _random;
   HouseholdIncomeData? incomeData;
 
-  String get incomeSourceDescription => incomeData == null
-      ? 'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.'
-      : 'Income is sampled from DOSM ${incomeData!.surveyYear} gross monthly household income percentile means.';
+  String get incomeSourceDescription => incomeData == null ? 'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.' : 'Income is sampled from DOSM ${incomeData!.surveyYear} gross monthly household income percentile means.';
 
   static const autoQuestIds = <String>{
     'minor_budget',
@@ -64,46 +62,70 @@ class GameEngine {
     // DOSM 2022 household gross-income thresholds: B40 < 5,250,
     // M40 5,250–11,819, T20 >= 11,820. Upper T20 bound is a game cap.
     return switch (tier) {
-      HouseholdTier.b40 => _between(1800, 5249),
-      HouseholdTier.m40 => _between(5250, 11819),
-      HouseholdTier.t20 => _between(11820, 30000),
+      HouseholdTier.B40 => _between(1800, 5249),
+      HouseholdTier.M40 => _between(5250, 11819),
+      HouseholdTier.T20 => _between(11820, 30000),
     };
   }
 
-  Map<ProductType, double> essentialTargetsFor(PlayerState player) =>
-      player.isMinor
-          ? {
-              ProductType.groceries: min(player.cpiPrice(130, '01'), player.monthlyIncome * .20),
-              ProductType.healthcare: min(player.cpiPrice(85, '06'), player.monthlyIncome * .10),
-            }
-          : {
-              ProductType.groceries: player.cpiPrice(130, '01'),
-              ProductType.healthcare: player.cpiPrice(85, '06'),
-              ProductType.utilities: player.utilityTotal,
-            };
+  Map<ProductType, double> essentialTargetsFor(PlayerState player) => player.isMinor
+      ? {
+          ProductType.groceries: min(player.cpiPrice(130, '01'), player.monthlyIncome * .20),
+          ProductType.healthcare: min(player.cpiPrice(85, '06'), player.monthlyIncome * .10),
+        }
+      : {
+          ProductType.groceries: player.cpiPrice(130, '01'),
+          ProductType.healthcare: player.cpiPrice(85, '06'),
+          ProductType.utilities: player.utilityTotal,
+        };
 
-  ({PlayerState player, String? error}) takeLoan(
-      PlayerState player, String offerId, double amount, int years) {
-    if (player.isMinor) return (player: player, error: 'Loans are available from age 18.');
+  ({
+    PlayerState player,
+    String? error
+  }) takeLoan(PlayerState player, String offerId, double amount, int years) {
+    if (player.isMinor)
+      return (
+        player: player,
+        error: 'Loans are available from age 18.'
+      );
     if (player.loans.any((loan) => loan.active)) {
-      return (player: player, error: 'Repay your current personal loan before taking another.');
+      return (
+        player: player,
+        error: 'Repay your current personal loan before taking another.'
+      );
     }
     final offer = personalLoanOffers.where((offer) => offer.id == offerId).firstOrNull;
-    if (offer == null) return (player: player, error: 'Choose an available loan.');
+    if (offer == null)
+      return (
+        player: player,
+        error: 'Choose an available loan.'
+      );
     if (player.monthlyIncome < offer.minimumIncome) {
-      return (player: player, error: 'Your monthly income does not meet this loan’s requirement.');
+      return (
+        player: player,
+        error: 'Your monthly income does not meet this loan’s requirement.'
+      );
     }
     if (!amount.isFinite || amount < offer.minimumAmount || amount > offer.maximumAmount) {
-      return (player: player, error: 'Enter an amount within this loan’s limits.');
+      return (
+        player: player,
+        error: 'Enter an amount within this loan’s limits.'
+      );
     }
     if (years < 2 || years > offer.maximumYears) {
-      return (player: player, error: 'Choose a valid repayment term.');
+      return (
+        player: player,
+        error: 'Choose a valid repayment term.'
+      );
     }
     final loan = offer.quote(amount, years, player.month);
     return (
       player: player.copyWith(
         bankBalance: player.bankBalance + loan.principal,
-        loans: [...player.loans, loan],
+        loans: [
+          ...player.loans,
+          loan
+        ],
       ),
       error: null,
     );
@@ -126,23 +148,26 @@ class GameEngine {
       const Quest(id: 'groceries', title: 'Stock the dapur', description: 'Buy one grocery item from the shop.', target: 1, rewardXp: 60),
     ];
     final tierPool = switch (tier) {
-      HouseholdTier.b40 => <Quest>[
+      HouseholdTier.B40 => <Quest>[
           const Quest(id: 'save5', title: 'Safety buffer', description: 'Cover essentials and finish the month saving at least 5%.', target: 1, rewardXp: 100),
           const Quest(id: 'utility_budget', title: 'Utility essentials', description: 'Cover your monthly utility target and finish within your income.', target: 1, rewardXp: 80),
           const Quest(id: 'transit_plan', title: 'Move affordably', description: 'Buy one transport item or service.', target: 1, rewardXp: 75),
         ],
-      HouseholdTier.m40 => <Quest>[
+      HouseholdTier.M40 => <Quest>[
           const Quest(id: 'save15', title: 'Future fund', description: 'Cover essentials and finish the month saving at least 15%.', target: 1, rewardXp: 120),
           const Quest(id: 'emergency', title: 'Emergency builder', description: 'Cover essentials, shop in three categories and save at least 15% of your income.', target: 1, rewardXp: 90),
           const Quest(id: 'health_ready', title: 'Health ready', description: 'Buy one healthcare good or service.', target: 1, rewardXp: 75),
         ],
-      HouseholdTier.t20 => <Quest>[
+      HouseholdTier.T20 => <Quest>[
           const Quest(id: 'save25', title: 'Wealth discipline', description: 'Cover essentials and finish the month saving at least 25%.', target: 1, rewardXp: 140),
           const Quest(id: 'debt_free', title: 'Clear the title', description: 'Pay the remaining balance of a home or car in full.', target: 1, rewardXp: 110),
           const Quest(id: 'give', title: 'Community fund', description: 'Buy the Community Contribution service.', target: 1, rewardXp: 80),
         ],
     };
-    return _pick([...common, ...tierPool], 3);
+    return _pick([
+      ...common,
+      ...tierPool
+    ], 3);
   }
 
   LifeEvent rollEvent(PlayerState player) {
@@ -165,14 +190,16 @@ class GameEngine {
     return events[_random.nextInt(events.length)];
   }
 
-  ({PlayerState player, MonthResult result}) endMonth(PlayerState player) {
+  ({
+    PlayerState player,
+    MonthResult result
+  }) endMonth(PlayerState player) {
     final event = rollEvent(player);
     final actual = player.purchaseSpending;
-    double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent
-        ? (asset.rentPaidThroughMonth < player.month ? asset.monthlyPayment : 0)
-        : min(asset.remainingBalance, asset.monthlyPayment);
+    double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent ? (asset.rentPaidThroughMonth < player.month ? asset.monthlyPayment : 0) : min(asset.remainingBalance, asset.monthlyPayment);
     final debtPayments = player.assets.fold<double>(
-      0, (sum, asset) => sum + paymentDue(asset),
+      0,
+      (sum, asset) => sum + paymentDue(asset),
     );
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
@@ -181,24 +208,20 @@ class GameEngine {
     final savingsRate = change / player.monthlyIncome;
     final categoriesUsed = actual.values.where((amount) => amount > 0).length;
     final essentialTargets = essentialTargetsFor(player);
-    final unmetEssentials = essentialTargets.entries
-        .where((entry) => (actual[entry.key.label] ?? 0) < entry.value)
-        .map((entry) => entry.key.label)
-        .toList();
+    final unmetEssentials = essentialTargets.entries.where((entry) => (actual[entry.key.label] ?? 0) < entry.value).map((entry) => entry.key.label).toList();
     final essentialsMet = unmetEssentials.isEmpty;
     final essentialCoverage = essentialTargets.entries.fold<double>(
-      0,
-      (sum, entry) => sum +
-          ((actual[entry.key.label] ?? 0) / entry.value).clamp(0.0, 1.0),
-    ) / essentialTargets.length;
+          0,
+          (sum, entry) => sum + ((actual[entry.key.label] ?? 0) / entry.value).clamp(0.0, 1.0),
+        ) /
+        essentialTargets.length;
     final evaluatedQuests = player.quests.map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
         'minor_save' => essentialsMet && savingsRate >= .20,
         'save5' => essentialsMet && savingsRate >= .05,
         'save15' => essentialsMet && savingsRate >= .15,
         'save25' => essentialsMet && savingsRate >= .25,
-        'utility_budget' => (actual[ProductType.utilities.label] ?? 0) >=
-            (essentialTargets[ProductType.utilities] ?? 150) && change >= 0,
+        'utility_budget' => (actual[ProductType.utilities.label] ?? 0) >= (essentialTargets[ProductType.utilities] ?? 150) && change >= 0,
         'minor_budget' || 'budget_all' => essentialsMet && categoriesUsed >= 3 && change >= 0,
         'emergency' => essentialsMet && categoriesUsed >= 3 && savingsRate >= .15,
         _ => false,
@@ -214,9 +237,7 @@ class GameEngine {
     score += min(completed * 5, 15);
     final healthScore = (score * essentialCoverage).round().clamp(0, 100);
 
-    final questXp = evaluatedQuests
-        .where((quest) => quest.complete)
-        .fold<int>(0, (sum, quest) => sum + quest.rewardXp);
+    final questXp = evaluatedQuests.where((quest) => quest.complete).fold<int>(0, (sum, quest) => sum + quest.rewardXp);
     final xpGained = healthScore * 2 + questXp;
     final newXp = player.xp + xpGained;
     final newLevel = 1 + newXp ~/ 500;
@@ -224,11 +245,11 @@ class GameEngine {
     var low = healthScore < 35 ? player.lowScoreStreak + 1 : 0;
     var tier = player.tier;
     String? tierMessage;
-    if (high >= 3 && tier != HouseholdTier.t20) {
+    if (high >= 3 && tier != HouseholdTier.T20) {
       tier = HouseholdTier.values[tier.index + 1];
       tierMessage = 'Promoted to ${tier.label} after 3 strong months.';
       high = 0;
-    } else if (low >= 3 && tier != HouseholdTier.b40) {
+    } else if (low >= 3 && tier != HouseholdTier.B40) {
       tier = HouseholdTier.values[tier.index - 1];
       tierMessage = 'Moved to ${tier.label}. Rebuild your safety buffer.';
       low = 0;
@@ -279,6 +300,5 @@ class GameEngine {
     return values.take(count).toList();
   }
 
-  double _between(num min, num max) =>
-      min.toDouble() + _random.nextDouble() * (max.toDouble() - min.toDouble());
+  double _between(num min, num max) => min.toDouble() + _random.nextDouble() * (max.toDouble() - min.toDouble());
 }

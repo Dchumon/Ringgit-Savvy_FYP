@@ -15,7 +15,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final nameController = TextEditingController();
   int age = 25;
-  HouseholdTier tier = HouseholdTier.b40;
+  HouseholdTier tier = HouseholdTier.B40;
 
   @override
   void dispose() {
@@ -83,9 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           showSelectedIcon: false,
                         ),
                         const SizedBox(height: 8),
-                        Text(age < 18
-                            ? 'Your monthly allowance is randomized between RM150 and RM600.'
-                            : widget.controller.engine.incomeSourceDescription),
+                        Text(age < 18 ? 'Your monthly allowance is randomized between RM150 and RM600.' : widget.controller.engine.incomeSourceDescription),
                         if (age >= 18 && widget.controller.engine.incomeData != null)
                           Padding(
                             padding: const EdgeInsets.only(top: 8),

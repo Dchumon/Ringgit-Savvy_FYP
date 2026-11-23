@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/spending_pie.dart';
+import 'inflation_screen.dart';
 import 'loans_screen.dart';
 
 class BudgetScreen extends StatelessWidget {
@@ -38,6 +40,16 @@ class BudgetScreen extends StatelessWidget {
                     Text(ringgit(player.monthlyIncome - player.purchaseTotal)),
               ),
             ],
+          ),
+        ),
+        SpendingPie(spending: player.purchaseSpending),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => InflationScreen(data: controller.cpiData))),
+            icon: const Icon(Icons.trending_up_rounded),
+            label: const Text('View inflation by category'),
           ),
         ),
         Card(

@@ -4,23 +4,18 @@ import 'package:rumah_ku_game/src/models.dart';
 
 class QuietGameEngine extends GameEngine {
   @override
-  LifeEvent rollEvent(PlayerState player) =>
-      const LifeEvent('Quiet month', 'No surprise expenses.', 0, 'sparkles');
+  LifeEvent rollEvent(PlayerState player) => const LifeEvent('Quiet month', 'No surprise expenses.', 0, 'sparkles');
 }
 
 void main() {
   final engine = QuietGameEngine();
 
-  PlayerState household(
-          {HouseholdTier tier = HouseholdTier.b40, int age = 30}) =>
-      engine.createPlayer('Test household', age, tier).copyWith(
+  PlayerState household({HouseholdTier tier = HouseholdTier.B40, int age = 30}) => engine.createPlayer('Test household', age, tier).copyWith(
         monthlyIncome: age < 18 ? 150 : 4000,
         quests: const [],
       );
 
-  Map<String, double> coveredEssentials(PlayerState player) => engine
-      .essentialTargetsFor(player)
-      .map((type, target) => MapEntry(type.label, target));
+  Map<String, double> coveredEssentials(PlayerState player) => engine.essentialTargetsFor(player).map((type, target) => MapEntry(type.label, target));
 
   for (final tier in HouseholdTier.values) {
     test('${tier.label} cannot earn a positive result by spending nothing', () {
@@ -35,8 +30,13 @@ void main() {
       expect(outcome.result.xpGained, 0);
       expect(outcome.player.highScoreStreak, 0);
       expect(outcome.player.tier.index, lessThanOrEqualTo(tier.index));
-      expect(outcome.result.unmetEssentials,
-          containsAll(['Groceries', 'Healthcare', 'Utilities']));
+      expect(
+          outcome.result.unmetEssentials,
+          containsAll([
+            'Groceries',
+            'Healthcare',
+            'Utilities'
+          ]));
     });
   }
 
@@ -48,13 +48,7 @@ void main() {
         'Entertainment & Experiences': 100
       },
       quests: const [
-        Quest(
-            id: 'compare',
-            title: 'Compare',
-            description: '',
-            target: 1,
-            rewardXp: 60,
-            progress: 1)
+        Quest(id: 'compare', title: 'Compare', description: '', target: 1, rewardXp: 60, progress: 1)
       ],
     );
     expect(engine.endMonth(player).result.score, 0);
@@ -62,8 +56,7 @@ void main() {
 
   test('covering essentials within income produces a positive score', () {
     final player = household();
-    final outcome = engine
-        .endMonth(player.copyWith(purchaseSpending: coveredEssentials(player)));
+    final outcome = engine.endMonth(player.copyWith(purchaseSpending: coveredEssentials(player)));
 
     expect(outcome.result.score, 85);
     expect(outcome.result.positive, isTrue);
@@ -80,8 +73,7 @@ void main() {
     test('skipping ${missing.label} prevents a positive month', () {
       final player = household();
       final spending = coveredEssentials(player)..remove(missing.label);
-      final outcome =
-          engine.endMonth(player.copyWith(purchaseSpending: spending));
+      final outcome = engine.endMonth(player.copyWith(purchaseSpending: spending));
 
       expect(outcome.result.score, lessThan(55));
       expect(outcome.result.positive, isFalse);
@@ -92,11 +84,13 @@ void main() {
   test('larger optional purchases cannot inflate essential coverage', () {
     final player = household();
     final basics = coveredEssentials(player);
-    final essentialsScore =
-        engine.endMonth(player.copyWith(purchaseSpending: basics)).result.score;
+    final essentialsScore = engine.endMonth(player.copyWith(purchaseSpending: basics)).result.score;
     final extraScore = engine
         .endMonth(player.copyWith(
-          purchaseSpending: {...basics, 'Tech Accessories': 500},
+          purchaseSpending: {
+            ...basics,
+            'Tech Accessories': 500
+          },
         ))
         .result
         .score;
@@ -107,20 +101,27 @@ void main() {
   test('extra spending in one essential cannot replace another', () {
     final result = engine
         .endMonth(household().copyWith(
-          purchaseSpending: const {'Groceries': 1000},
+          purchaseSpending: const {
+            'Groceries': 1000
+          },
         ))
         .result;
 
     expect(result.score, lessThan(35));
-    expect(result.unmetEssentials, ['Healthcare', 'Utilities']);
+    expect(result.unmetEssentials, [
+      'Healthcare',
+      'Utilities'
+    ]);
   });
 
-  test('overspending still makes a month difficult after essentials are met',
-      () {
+  test('overspending still makes a month difficult after essentials are met', () {
     final player = household();
     final result = engine
         .endMonth(player.copyWith(
-          purchaseSpending: {...coveredEssentials(player), 'Cars': 5000},
+          purchaseSpending: {
+            ...coveredEssentials(player),
+            'Cars': 5000
+          },
         ))
         .result;
 
@@ -131,39 +132,33 @@ void main() {
 
   test('services do not complete the utility bill quest', () {
     final player = household().copyWith(
-      purchaseSpending: const {'Services': 250},
+      purchaseSpending: const {
+        'Services': 250
+      },
       quests: const [
-        Quest(
-            id: 'utility_budget',
-            title: 'Utility essentials',
-            description: '',
-            target: 1,
-            rewardXp: 80)
+        Quest(id: 'utility_budget', title: 'Utility essentials', description: '', target: 1, rewardXp: 80)
       ],
     );
     expect(engine.endMonth(player).result.questsCompleted, 0);
     expect(
         engine
-            .endMonth(
-                player.copyWith(purchaseSpending: const {'Utilities': 150}))
+            .endMonth(player.copyWith(purchaseSpending: const {
+              'Utilities': 150
+            }))
             .result
             .questsCompleted,
         1);
   });
 
-  test('under-18 essentials fit the lowest allowance without utility bills',
-      () {
+  test('under-18 essentials fit the lowest allowance without utility bills', () {
     final player = household(age: 16);
     final targets = engine.essentialTargetsFor(player);
-    expect(targets, {ProductType.groceries: 30, ProductType.healthcare: 15});
+    expect(targets, {
+      ProductType.groceries: 30,
+      ProductType.healthcare: 15
+    });
     expect(engine.endMonth(player).result.score, 0);
-    expect(
-        engine
-            .endMonth(
-                player.copyWith(purchaseSpending: coveredEssentials(player)))
-            .result
-            .positive,
-        isTrue);
+    expect(engine.endMonth(player.copyWith(purchaseSpending: coveredEssentials(player))).result.positive, isTrue);
   });
 
   test('existing saves and new utility spending round-trip correctly', () {

@@ -24,5 +24,6 @@ flutter:
   assets:
     - assets/data/cpi_2d.json
     - assets/images/ringgit_savvy_logo.png
+    - assets/images/shop/
     - assets/audio/happy.wav
     - assets/audio/sad.wav

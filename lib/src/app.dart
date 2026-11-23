@@ -398,6 +398,10 @@ class GameController extends ChangeNotifier {
   String? buy(ShopItem item, PaymentPlan plan) {
     item = pricedItem(item);
     final p = player!;
+    if (p.isMinor &&
+        (item.type == ProductType.home || item.type == ProductType.car)) {
+      return 'Homes and cars are available from age 18.';
+    }
     if (p.isMinor && plan == PaymentPlan.instalment) {
       return 'Instalment financing is available from age 18.';
     }

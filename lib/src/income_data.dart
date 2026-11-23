@@ -28,31 +28,25 @@ class HouseholdIncomeData {
     for (final row in rows) {
       final percentile = row['percentile'];
       final income = row['income'];
-      if (row['date'] != date ||
-          percentile is! int ||
-          percentile < 1 ||
-          percentile > 100 ||
-          percentiles.containsKey(percentile) ||
-          income is! num ||
-          !income.isFinite ||
-          income <= 0) {
+      if (row['date'] != date || percentile is! int || percentile < 1 || percentile > 100 || percentiles.containsKey(percentile) || income is! num || !income.isFinite || income <= 0) {
         return null;
       }
       percentiles[percentile] = income.toDouble();
     }
 
-    final incomes = {for (final tier in HouseholdTier.values) tier: <double>[]};
+    final incomes = {
+      for (final tier in HouseholdTier.values) tier: <double>[]
+    };
     for (var percentile = 1; percentile <= 100; percentile++) {
       final tier = percentile <= 40
-          ? HouseholdTier.b40
+          ? HouseholdTier.B40
           : percentile <= 80
-              ? HouseholdTier.m40
-              : HouseholdTier.t20;
+              ? HouseholdTier.M40
+              : HouseholdTier.T20;
       incomes[tier]!.add(percentiles[percentile]!);
     }
     return HouseholdIncomeData._(date, {
-      for (final tier in HouseholdTier.values)
-        tier: List<double>.unmodifiable(incomes[tier]!),
+      for (final tier in HouseholdTier.values) tier: List<double>.unmodifiable(incomes[tier]!),
     });
   }
 }

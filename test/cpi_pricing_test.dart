@@ -7,16 +7,39 @@ import 'package:rumah_ku_game/src/models.dart';
 
 List<Map<String, dynamic>> observations(String month, double index) => [
       for (final code in cpiDivisions)
-        {'date': month, 'division': code, 'index': index},
+        {
+          'date': month,
+          'division': code,
+          'index': index
+        },
     ];
 
 void main() {
+  test('annual inflation uses the same month last year and handles missing data', () {
+    final data = CpiData.fromRows([
+      ...observations('2025-09-01', 100),
+      ...observations(cpiBaseMonth, 104),
+      {
+        'date': '2026-10-01',
+        'division': '01',
+        'index': 90
+      },
+      {
+        'date': '2025-10-01',
+        'division': '01',
+        'index': 100
+      },
+    ]);
+    expect(data.annualInflation(cpiBaseMonth, '01'), closeTo(4, .0001));
+    expect(data.annualInflation('2026-10-01', '01'), closeTo(-10, .0001));
+    expect(data.annualInflation('2026-10-01', '03'), isNull);
+  });
+
   final engine = GameEngine();
-  PlayerState player() => engine.createPlayer('Test', 30, HouseholdTier.b40);
+  PlayerState player() => engine.createPlayer('Test', 30, HouseholdTier.B40);
 
   test('bundled base is complete and initially preserves all prices', () {
-    final data =
-        CpiData.fromJson(File('assets/data/cpi_2d.json').readAsStringSync());
+    final data = CpiData.fromJson(File('assets/data/cpi_2d.json').readAsStringSync());
     expect(data.latestCompleteMonth, cpiBaseMonth);
     final p = data.snapshot(player());
     for (final code in cpiDivisions) {
@@ -29,8 +52,7 @@ void main() {
       ...observations(cpiBaseMonth, 100),
       ...observations('2026-10-01', 105),
     ];
-    rows.firstWhere((r) => r['date'] == '2026-10-01' && r['division'] == '03')[
-        'index'] = 90;
+    rows.firstWhere((r) => r['date'] == '2026-10-01' && r['division'] == '03')['index'] = 90;
     final p = CpiData.fromRows(rows).snapshot(player());
     expect(p.cpiPrice(130, '01'), 136.5);
     expect(p.cpiPrice(100, '03'), 90);
@@ -44,14 +66,26 @@ void main() {
     final data = CpiData.fromRows([
       ...observations(cpiBaseMonth, 100),
       ...observations('2026-10-01', 105)..removeLast(),
-      {'date': '2026-11-01', 'division': '01', 'index': 0},
-      {'date': '2026-11-01', 'division': '03', 'index': null},
+      {
+        'date': '2026-11-01',
+        'division': '01',
+        'index': 0
+      },
+      {
+        'date': '2026-11-01',
+        'division': '03',
+        'index': null
+      },
     ]);
     expect(data.latestCompleteMonth, cpiBaseMonth);
     expect(
         () => CpiData.fromRows([
               ...observations(cpiBaseMonth, 100),
-              {'date': cpiBaseMonth, 'division': '01', 'index': 100},
+              {
+                'date': cpiBaseMonth,
+                'division': '01',
+                'index': 100
+              },
             ]),
         throwsFormatException);
   });
@@ -80,30 +114,17 @@ void main() {
   });
 
   test('new quotations scale while existing contracts stay fixed', () {
-    final p = player().copyWith(cpiFactors: const {'07': 1.1});
-    const item = ShopItem(
-        id: 'car',
-        name: 'Car',
-        type: ProductType.car,
-        price: 10000,
-        monthlyPayment: 100,
-        description: '',
-        icon: '',
-        cpiDivision: '07');
+    final p = player().copyWith(cpiFactors: const {
+      '07': 1.1
+    });
+    const item = ShopItem(id: 'car', name: 'Car', type: ProductType.car, price: 10000, monthlyPayment: 100, description: '', icon: '', cpiDivision: '07');
     final quote = priceItem(item, p);
     expect(quote.price, 11000);
     expect(quote.monthlyPayment, 110);
-    const asset = OwnedAsset(
-        id: 'owned',
-        name: 'Car',
-        type: ProductType.car,
-        purchasePrice: 10000,
-        resaleValue: 7500,
-        remainingBalance: 1000,
-        monthlyPayment: 100,
-        paymentPlan: PaymentPlan.instalment,
-        icon: '');
-    final outcome = engine.endMonth(p.copyWith(assets: const [asset]));
+    const asset = OwnedAsset(id: 'owned', name: 'Car', type: ProductType.car, purchasePrice: 10000, resaleValue: 7500, remainingBalance: 1000, monthlyPayment: 100, paymentPlan: PaymentPlan.instalment, icon: '');
+    final outcome = engine.endMonth(p.copyWith(assets: const [
+      asset
+    ]));
     expect(outcome.player.assets.single.monthlyPayment, 100);
     expect(outcome.player.assets.single.remainingBalance, 900);
   });
