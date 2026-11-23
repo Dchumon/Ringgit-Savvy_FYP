@@ -7,9 +7,12 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - B40, M40 and T20 incomes sampled from DOSM percentile data in Supabase, with DOSM 2022 ranges as a fallback
 - Under-18 allowance mode with youth expenses and quests
 - Automatic monthly spending totals by category
+- Spending pie chart with category amounts and percentage shares
+- Category inflation page with year-on-year DOSM CPI rates
 - Random life events and scheduled asset payments at month end
 - Household Health Score, XP, levels, class promotion and demotion
 - Compact shop pages with up to nine items in three columns and category filters
+- Illustrated shop items and an age-appropriate student catalogue
 - Interactive home/car assets: settle financing, sell, or end tenancy
 - Custom Ringgit Savvy logo in the game header, browser tab and web app install icons
 - Selectable yellow, green, blue, red and black themes, compact dashboard tiles and light/dark mode
@@ -20,6 +23,16 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - Monthly spending history with category breakdowns, events and asset payments
 - DOSM CPI category pricing with a saved monthly snapshot and offline data fallback
 - Mandatory monthly utility receipts with credit for utility purchases already paid
+
+## Updates — 23–24 November 2026
+
+- **Spending pie chart.** The Spending tab now shows **Spending by category** for the current game month. The colour legend lists each category's amount and percentage share, ordered from highest to lowest spending. Only positive recorded amounts appear; an empty chart explains that purchases are needed first. Month-end costs remain in spending history.
+- **Category inflation page.** Open **Spending → View inflation by category** to see the latest loaded complete CPI month and annual inflation for the 11 DOSM divisions used by game pricing. Rates are calculated as `(current index / same-month index one year earlier − 1) × 100`. Negative rates indicate falling prices; missing comparisons display **N/A**. DOSM divisions can cover multiple shop categories. The page uses the app's existing cloud data and bundled offline fallback; annual inflation is not applied again to game prices.
+- **Shop illustrations.** Adult and student catalogue items now have bundled PNG illustrations in `assets/images/shop/`. Shop cards retain a placeholder if an image cannot load. Restart the app to load the newly bundled assets.
+- **Student shopping restrictions.** Under-18 players see a student catalogue without homes, cars or utility bills. Home and car purchases, including rentals, are also blocked in the controller before checkout; adult catalogue access begins at 18.
+- **Uppercase household tiers.** Dart household tier identifiers and their references now use **B40**, **M40** and **T20**. Saved player JSON and monthly-history writes use the enum name, so this also changes serialized tier values. Existing lowercase saves and database constraints must be checked for compatibility before deployment.
+- **CPI scheduling script.** Added `supabase/cpi_schedule.sql` to register a daily `sync-dosm-cpi` invocation at **09:00 Malaysia time** (01:00 UTC with the default UTC cron settings). It requires `pg_cron`, `pg_net` and the named Supabase Vault secrets. The file's presence does not verify deployment or a successful scheduled sync; check function logs after execution.
+- **Validation.** The spending and inflation changes passed Flutter static analysis and the full 80-test suite. An additional empty-chart and inflation-navigation test passed alongside the four spending layout checks for narrow/wide screens in light/dark mode. Coverage also includes annual inflation calculations, missing comparisons, age restrictions and bundled image decoding. These results precede the subsequent uppercase enum rename.
 
 ## Update — 21 November 2026
 
@@ -172,6 +185,9 @@ To deploy through the dashboard:
    updates to existing records, not only new inserts. A failure may report partial
    progress; rerunning safely repeats the upserts.
 6. Configure a scheduled invocation separately after the manual test succeeds.
+   The supplied `supabase/cpi_schedule.sql` registers a daily 09:00 Malaysia-time
+   invocation using `pg_cron`, `pg_net` and Vault secrets. Follow its prerequisites
+   and check function logs after a scheduled run.
    Deploying the function alone does not schedule it.
 
 The function downloads the official DOSM CSV, preserves division codes, validates
@@ -238,9 +254,12 @@ lib/
   src/screens/               User-facing pages
   src/screens/auth_screen.dart Guest, email and Google entry screen
   src/screens/history_screen.dart Monthly expenditure breakdown
+  src/screens/inflation_screen.dart Annual inflation by DOSM CPI division
   src/services/repository.dart  Supabase persistence
   src/widgets/common.dart    Shared visual components
+  src/widgets/spending_pie.dart Current-month spending chart and legend
 supabase/schema.sql          Tables, constraints and row-level security
+supabase/cpi_schedule.sql    Daily CPI sync registration using Vault secrets
 outputs/prepare_cpi.ps1       Prepare bundled CPI data and optional manual SQL import
 assets/data/cpi_2d.json       Bundled DOSM CPI fallback
 assets/audio/                Happy and sad month-result sounds
