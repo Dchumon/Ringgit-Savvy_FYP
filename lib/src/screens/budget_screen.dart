@@ -167,7 +167,11 @@ class _SpendingCategoryCard extends StatelessWidget {
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
-          if (target != null) ...[
+          if (target == 0)
+            Text('No minimum · RM 0.00 target\nCovered by parents or guardians',
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant))
+          else if (target != null) ...[
             LinearProgressIndicator(
               value: (spent / target!).clamp(0.0, 1.0),
               color: accent,

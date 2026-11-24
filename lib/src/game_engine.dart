@@ -70,8 +70,8 @@ class GameEngine {
 
   Map<ProductType, double> essentialTargetsFor(PlayerState player) => player.isMinor
       ? {
-          ProductType.groceries: min(player.cpiPrice(130, '01'), player.monthlyIncome * .20),
-          ProductType.healthcare: min(player.cpiPrice(85, '06'), player.monthlyIncome * .10),
+          ProductType.groceries: 0,
+          ProductType.healthcare: 0,
         }
       : {
           ProductType.groceries: player.cpiPrice(130, '01'),
@@ -212,7 +212,7 @@ class GameEngine {
     final essentialsMet = unmetEssentials.isEmpty;
     final essentialCoverage = essentialTargets.entries.fold<double>(
           0,
-          (sum, entry) => sum + ((actual[entry.key.label] ?? 0) / entry.value).clamp(0.0, 1.0),
+          (sum, entry) => sum + (entry.value <= 0 ? 1.0 : ((actual[entry.key.label] ?? 0) / entry.value).clamp(0.0, 1.0)),
         ) /
         essentialTargets.length;
     final evaluatedQuests = player.quests.map((quest) {

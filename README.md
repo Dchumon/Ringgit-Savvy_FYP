@@ -24,6 +24,10 @@ A Flutter + Supabase Malaysian household finance simulation game. Players manage
 - DOSM CPI category pricing with a saved monthly snapshot and offline data fallback
 - Mandatory monthly utility receipts with credit for utility purchases already paid
 
+## Update — 25 November 2026
+
+- **Guardian-covered essentials.** Under-18 grocery and healthcare minimums are now RM0. These needs count as covered for health scores and savings quests without purchases. The Spending tab explains that parents or guardians cover these expenses. Adult targets remain unchanged.
+
 ## Updates — 23–24 November 2026
 
 - **Spending pie chart.** The Spending tab now shows **Spending by category** for the current game month. The colour legend lists each category's amount and percentage share, ordered from highest to lowest spending. Only positive recorded amounts appear; an empty chart explains that purchases are needed first. Month-end costs remain in spending history.
@@ -219,7 +223,7 @@ weekend packages use 11 as broad bundle proxies, without invented component weig
 Utility receipt totals sum rounded electricity/water/gas lines under division 04.
 The same total drives the mandatory payment and adult utility essential target.
 Groceries and healthcare use 01 and 06. Under-18 players remain utility-exempt and
-their essential targets retain allowance-based caps. The UI identifies the CPI
+have RM0 grocery and healthcare targets, reflecting support from parents or guardians. The UI identifies the CPI
 month and base period. Tests include rising/falling CPI, incomplete months, frozen
 and restored receipts, checkout amounts and unchanged existing contracts.
 
@@ -289,7 +293,7 @@ Reference pages checked on 14 November 2026. [Maybank](https://www.maybank2u.com
 
 ### Household progression
 
-- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult base targets are RM130 groceries, RM85 healthcare and RM150 utilities, adjusted using the saved monthly CPI snapshot. Under-18 targets are the lower of 20% of allowance and the CPI-adjusted grocery cap, and the lower of 10% of allowance and the CPI-adjusted healthcare cap, with no utility target. Adults must settle their utility receipt before month end. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
+- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult base targets are RM130 groceries, RM85 healthcare and RM150 utilities, adjusted using the saved monthly CPI snapshot. Under-18 grocery and healthcare targets are RM0 because these needs are covered by parents or guardians, with no utility target. Zero targets count as covered without spending. Adults must settle their utility receipt before month end. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.
 - Three consecutive scores below 35 can demote the household class.

@@ -150,14 +150,24 @@ void main() {
         1);
   });
 
-  test('under-18 essentials fit the lowest allowance without utility bills', () {
+  test('under-18 essentials are guardian-covered with no minimum spending', () {
     final player = household(age: 16);
     final targets = engine.essentialTargetsFor(player);
     expect(targets, {
-      ProductType.groceries: 30,
-      ProductType.healthcare: 15
+      ProductType.groceries: 0,
+      ProductType.healthcare: 0
     });
-    expect(engine.endMonth(player).result.score, 0);
+    expect(engine.endMonth(player).result.score, 85);
+    expect(engine.endMonth(player).result.unmetEssentials, isEmpty);
+    final saving = player.copyWith(quests: const [
+      Quest(id: 'minor_save', title: 'Allowance keeper', description: '', target: 1, rewardXp: 90),
+    ]);
+    expect(engine.endMonth(saving).result.questsCompleted, 1);
+    expect(engine.essentialTargetsFor(household(age: 18)), {
+      ProductType.groceries: 130,
+      ProductType.healthcare: 85,
+      ProductType.utilities: 150,
+    });
     expect(engine.endMonth(player.copyWith(purchaseSpending: coveredEssentials(player))).result.positive, isTrue);
   });
 

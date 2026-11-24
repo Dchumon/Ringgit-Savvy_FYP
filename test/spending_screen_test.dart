@@ -23,6 +23,18 @@ class SpendingController extends Fake implements GameController {
 }
 
 void main() {
+  testWidgets('under-18 zero targets explain guardian support without progress errors', (tester) async {
+    final player = GameEngine().createPlayer('Student', 17, HouseholdTier.B40);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: BudgetScreen(controller: SpendingController(player))),
+    ));
+    await tester.scrollUntilVisible(find.text('Groceries'), 200,
+        scrollable: find.byType(Scrollable));
+    expect(find.textContaining('Covered by parents or guardians'), findsNWidgets(2));
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('empty spending chart and inflation navigation', (tester) async {
     final player = GameEngine().createPlayer('Test', 30, HouseholdTier.B40);
     await tester.pumpWidget(MaterialApp(
