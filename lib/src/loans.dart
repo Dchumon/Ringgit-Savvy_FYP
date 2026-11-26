@@ -50,7 +50,7 @@ class PersonalLoanOffer {
 const personalLoanOffers = [
   PersonalLoanOffer(
     id: 'maybank',
-    name: 'Maybank Personal Loan / Financing-i',
+    name: 'Meibank Personal Loan / Financing-i',
     minimumIncome: 3500,
     minimumAmount: 5000,
     maximumAmount: 100000,
@@ -59,7 +59,7 @@ const personalLoanOffers = [
   ),
   PersonalLoanOffer(
     id: 'cimb',
-    name: 'CIMB Cash Plus Personal Loan',
+    name: 'Cemerlang Bank Personal Loan',
     minimumIncome: 2000,
     minimumAmount: 2000,
     maximumAmount: 200000,
@@ -68,7 +68,7 @@ const personalLoanOffers = [
   ),
   PersonalLoanOffer(
     id: 'hlb',
-    name: 'Hong Leong Personal Loan / Financing-i',
+    name: 'Harmoni Bank Personal Loan / Financing-i',
     minimumIncome: 2000,
     minimumAmount: 5000,
     maximumAmount: 250000,
@@ -152,7 +152,12 @@ class PersonalLoan {
   factory PersonalLoan.fromJson(Map<String, dynamic> json) => PersonalLoan(
         id: json['id'] as String,
         offerId: json['offerId'] as String,
-        name: json['name'] as String,
+        name: switch (json['offerId']) {
+          'maybank' => 'Meibank Personal Loan / Financing-i',
+          'cimb' => 'Cemerlang Bank Personal Loan',
+          'hlb' => 'Harmoni Bank Personal Loan / Financing-i',
+          _ => json['name'] as String,
+        },
         principalCents: (json['principalCents'] as num).toInt(),
         annualFlatRate: (json['annualFlatRate'] as num).toDouble(),
         termMonths: (json['termMonths'] as num).toInt(),

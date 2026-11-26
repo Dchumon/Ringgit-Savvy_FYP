@@ -35,6 +35,9 @@ class UtilityReceipt extends StatelessWidget {
               Text(
                   'UTIL-${player.month.toString().padLeft(4, '0')} · ${paid ? 'PAID' : 'PAYMENT REQUIRED'}'),
               const Divider(),
+              Text(player.currentHome == null
+                  ? 'No home owned or rented. No utility fees apply.'
+                  : 'Monthly utilities for ${player.currentHome!.name}. Fees update when you move home; payments already made this month remain credited.'),
               Text(controller.pricingDescription),
               ...player.utilityLines.entries
                   .map((entry) => line(entry.key, entry.value)),

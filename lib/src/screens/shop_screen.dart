@@ -14,6 +14,7 @@ class ShopScreen extends StatefulWidget {
       'weekend_getaway', 'service', 'electricity_bill', 'water_bill',
       'cooking_gas', 'internet', 'childcare', 'repair', 'donation',
       'basket', 'bulk', 'grocery_delivery', 'specialty_coffee',
+      'house_cleaning', 'petrol_top_up', 'parking_fee',
     };
     return [
       ..._ShopScreenState.catalog.where((item) =>
@@ -40,6 +41,69 @@ class _ShopScreenState extends State<ShopScreen> {
   static const pageSize = 9;
 
   static const catalog = <ShopItem>[
+    // Illustrative base prices for game budgeting; CPI adjustments apply at checkout.
+    ShopItem(id: 'charging_cable', cpiDivision: '08', name: 'Charging Cable', type: ProductType.tech, price: 15, description: 'A USB charging cable for everyday devices.', icon: ''),
+    ShopItem(id: 'wireless_mouse', cpiDivision: '08', name: 'Wireless Mouse', type: ProductType.tech, price: 45, description: 'A portable mouse for study and work.', icon: ''),
+    ShopItem(id: 'earphones', cpiDivision: '08', name: 'Earphones', type: ProductType.tech, price: 35, description: 'Wired earphones for music and calls.', icon: ''),
+    ShopItem(id: 'usb_drive', cpiDivision: '08', name: 'USB Drive', type: ProductType.tech, price: 25, description: 'Portable storage for school and work files.', icon: ''),
+    ShopItem(id: 'laptop_stand', cpiDivision: '08', name: 'Laptop Stand', type: ProductType.tech, price: 59, description: 'A stand to raise your laptop screen.', icon: ''),
+    ShopItem(id: 'school_shoes', cpiDivision: '03', name: 'School Shoes', type: ProductType.fashion, price: 49, description: 'A pair of everyday school shoes.', icon: ''),
+    ShopItem(id: 'sportswear', cpiDivision: '03', name: 'Sportswear', type: ProductType.fashion, price: 65, description: 'A comfortable outfit for exercise.', icon: ''),
+    ShopItem(id: 'raincoat', cpiDivision: '03', name: 'Raincoat', type: ProductType.fashion, price: 30, description: 'A lightweight coat for rainy days.', icon: ''),
+    ShopItem(id: 'socks', cpiDivision: '03', name: 'Socks', type: ProductType.fashion, price: 12, description: 'A pack of three pairs of everyday socks.', icon: ''),
+    ShopItem(id: 'everyday_trousers', cpiDivision: '03', name: 'Everyday Trousers', type: ProductType.fashion, price: 55, description: 'Comfortable trousers for daily wear.', icon: ''),
+    ShopItem(id: 'sunscreen', cpiDivision: '13', name: 'Sunscreen', type: ProductType.beauty, price: 28, description: 'A bottle of everyday sun protection.', icon: ''),
+    ShopItem(id: 'face_wash', cpiDivision: '13', name: 'Face Wash', type: ProductType.beauty, price: 18, description: 'A gentle daily facial cleanser.', icon: ''),
+    ShopItem(id: 'shampoo', cpiDivision: '13', name: 'Shampoo', type: ProductType.beauty, price: 16, description: 'A bottle of shampoo for regular hair care.', icon: ''),
+    ShopItem(id: 'body_wash', cpiDivision: '13', name: 'Body Wash', type: ProductType.beauty, price: 14, description: 'A bottle of everyday body wash.', icon: ''),
+    ShopItem(id: 'lip_balm', cpiDivision: '13', name: 'Lip Balm', type: ProductType.beauty, price: 10, description: 'A moisturizing balm for dry lips.', icon: ''),
+    ShopItem(id: 'nasi_lemak', cpiDivision: '11', name: 'Nasi Lemak', type: ProductType.food, price: 5, description: 'Coconut rice with sambal and traditional sides.', icon: ''),
+    ShopItem(id: 'chicken_rice', cpiDivision: '11', name: 'Chicken Rice', type: ProductType.food, price: 8, description: 'A serving of chicken with rice and soup.', icon: ''),
+    ShopItem(id: 'sandwiches', cpiDivision: '11', name: 'Sandwiches', type: ProductType.food, price: 6, description: 'Freshly prepared sandwiches for a quick meal.', icon: ''),
+    ShopItem(id: 'kuih', cpiDivision: '11', name: 'Kuih', type: ProductType.food, price: 4, description: 'A small selection of traditional kuih.', icon: ''),
+    ShopItem(id: 'fruit_cup', cpiDivision: '11', name: 'Fruit Cup', type: ProductType.food, price: 5, description: 'A cup of freshly cut fruit.', icon: ''),
+    ShopItem(id: 'cloud_storage', cpiDivision: '08', name: 'Cloud Storage', type: ProductType.subscription, price: 8, description: 'One month of extra online file storage.', icon: ''),
+    ShopItem(id: 'learning_platform', cpiDivision: '09', name: 'Learning Platform', type: ProductType.subscription, price: 25, description: 'One month of access to online study materials.', icon: ''),
+    ShopItem(id: 'language_learning', cpiDivision: '09', name: 'Language-learning Subscription', type: ProductType.subscription, price: 20, description: 'One month of language lessons and practice.', icon: ''),
+    ShopItem(id: 'digital_newspaper', cpiDivision: '09', name: 'Digital Newspaper', type: ProductType.subscription, price: 15, description: 'One month of digital news access.', icon: ''),
+    ShopItem(id: 'delivered_breakfast', cpiDivision: '11', name: 'Delivered Breakfast', type: ProductType.delivery, price: 12, description: 'A breakfast meal including delivery.', icon: ''),
+    ShopItem(id: 'family_meal_bundle', cpiDivision: '11', name: 'Family Meal Bundle', type: ProductType.delivery, price: 65, description: 'A shared family meal including delivery.', icon: ''),
+    ShopItem(id: 'vegetarian_lunch', cpiDivision: '11', name: 'Vegetarian Lunch', type: ProductType.delivery, price: 18, description: 'A meat-free lunch including delivery.', icon: ''),
+    ShopItem(id: 'dinner_set', cpiDivision: '11', name: 'Dinner Set', type: ProductType.delivery, price: 25, description: 'A main dish and sides including delivery.', icon: ''),
+    ShopItem(id: 'cinema_ticket', cpiDivision: '09', name: 'Cinema Ticket', type: ProductType.entertainment, price: 20, description: 'Admission to one movie screening.', icon: ''),
+    ShopItem(id: 'bowling_session', cpiDivision: '09', name: 'Bowling Session', type: ProductType.entertainment, price: 18, description: 'One game of bowling with shoe rental.', icon: ''),
+    ShopItem(id: 'museum_entry', cpiDivision: '09', name: 'Museum Entry', type: ProductType.entertainment, price: 10, description: 'Admission to a local museum.', icon: ''),
+    ShopItem(id: 'board_game', cpiDivision: '09', name: 'Board Game', type: ProductType.entertainment, price: 55, description: 'A tabletop game to play with family or friends.', icon: ''),
+    ShopItem(id: 'novel', cpiDivision: '09', name: 'Novel', type: ProductType.entertainment, price: 35, description: 'A paperback story for leisure reading.', icon: ''),
+    ShopItem(id: 'haircut', cpiDivision: '13', name: 'Haircut', type: ProductType.service, price: 20, description: 'A basic haircut at a local salon.', icon: ''),
+    ShopItem(id: 'laundry', cpiDivision: '03', name: 'Laundry', type: ProductType.service, price: 15, description: 'A wash-and-dry load of everyday clothes.', icon: ''),
+    ShopItem(id: 'phone_repair', cpiDivision: '08', name: 'Phone Repair', type: ProductType.service, price: 120, description: 'A basic phone repair service.', icon: ''),
+    ShopItem(id: 'house_cleaning', cpiDivision: '04', name: 'House Cleaning', type: ProductType.service, price: 90, description: 'A basic household cleaning session.', icon: ''),
+    ShopItem(id: 'tuition_session', cpiDivision: '10', name: 'Tuition Session', type: ProductType.service, price: 40, description: 'One guided academic tuition session.', icon: ''),
+    ShopItem(id: 'rice', cpiDivision: '01', name: 'Rice', type: ProductType.groceries, price: 28, description: 'A 5 kg bag of rice for home cooking.', icon: ''),
+    ShopItem(id: 'eggs', cpiDivision: '01', name: 'Eggs', type: ProductType.groceries, price: 8, description: 'A pack of ten eggs.', icon: ''),
+    ShopItem(id: 'bread', cpiDivision: '01', name: 'Bread', type: ProductType.groceries, price: 4, description: 'A loaf of sliced bread.', icon: ''),
+    ShopItem(id: 'milk', cpiDivision: '01', name: 'Milk', type: ProductType.groceries, price: 7, description: 'A 1 litre carton of milk.', icon: ''),
+    ShopItem(id: 'vegetables', cpiDivision: '01', name: 'Vegetables', type: ProductType.groceries, price: 10, description: 'A selection of fresh vegetables.', icon: ''),
+    ShopItem(id: 'chicken', cpiDivision: '01', name: 'Chicken', type: ProductType.groceries, price: 20, description: 'A 1 kg portion of fresh chicken.', icon: ''),
+    ShopItem(id: 'cooking_oil', cpiDivision: '01', name: 'Cooking Oil', type: ProductType.groceries, price: 14, description: 'A 2 kg bottle of cooking oil.', icon: ''),
+    ShopItem(id: 'bus_ticket', cpiDivision: '07', name: 'Bus Ticket', type: ProductType.transport, price: 3, description: 'A single local bus journey.', icon: ''),
+    ShopItem(id: 'train_fare', cpiDivision: '07', name: 'Train Fare', type: ProductType.transport, price: 5, description: 'A single local train journey.', icon: ''),
+    ShopItem(id: 'ride_hailing_trip', cpiDivision: '07', name: 'Ride-hailing Trip', type: ProductType.transport, price: 15, description: 'A short local ride-hailing journey.', icon: ''),
+    ShopItem(id: 'petrol_top_up', cpiDivision: '07', name: 'Petrol Top-up', type: ProductType.transport, price: 30, description: 'A fuel top-up for everyday driving.', icon: ''),
+    ShopItem(id: 'parking_fee', cpiDivision: '07', name: 'Parking Fee', type: ProductType.transport, price: 4, description: 'A short parking session.', icon: ''),
+    ShopItem(id: 'first_aid_kit', cpiDivision: '06', name: 'First-aid Kit', type: ProductType.healthcare, price: 35, description: 'Basic dressings and supplies for minor injuries.', icon: ''),
+    ShopItem(id: 'thermometer', cpiDivision: '06', name: 'Thermometer', type: ProductType.healthcare, price: 25, description: 'A digital thermometer for checking temperature.', icon: ''),
+    ShopItem(id: 'eye_examination', cpiDivision: '06', name: 'Eye Examination', type: ProductType.healthcare, price: 50, description: 'A routine vision examination.', icon: ''),
+    ShopItem(id: 'prescription_glasses', cpiDivision: '06', name: 'Prescription Glasses', type: ProductType.healthcare, price: 180, description: 'A basic frame and prescription lenses.', icon: ''),
+    ShopItem(id: 'rental_room', cpiDivision: '04', name: 'Rental Room', type: ProductType.home, price: 0, monthlyPayment: 450, description: 'A monthly rental for independent living.', icon: 'condo', allowedPlans: [PaymentPlan.rent]),
+    ShopItem(id: 'studio_apartment', cpiDivision: '04', name: 'Studio Apartment', type: ProductType.home, price: 0, monthlyPayment: 950, description: 'A monthly rental for independent living.', icon: 'condo', allowedPlans: [PaymentPlan.rent]),
+    ShopItem(id: 'affordable_apartment', name: 'Affordable Apartment', type: ProductType.home, price: 150000, monthlyPayment: 950, description: 'A home with purchase and instalment options.', icon: 'flat_home', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
+    ShopItem(id: 'semi_detached_house', name: 'Semi-detached House', type: ProductType.home, price: 650000, monthlyPayment: 4100, description: 'A home with purchase and instalment options.', icon: 'terrace_home', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
+    ShopItem(id: 'used_compact_car', cpiDivision: '07', name: 'Used Compact Car', type: ProductType.car, price: 24000, monthlyPayment: 350, description: 'An everyday vehicle with purchase and instalment options.', icon: 'compact', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
+    ShopItem(id: 'used_sedan', cpiDivision: '07', name: 'Used Sedan', type: ProductType.car, price: 42000, monthlyPayment: 580, description: 'An everyday vehicle with purchase and instalment options.', icon: 'sedan', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
+    ShopItem(id: 'family_mpv', cpiDivision: '07', name: 'Family MPV', type: ProductType.car, price: 110000, monthlyPayment: 1350, description: 'An everyday vehicle with purchase and instalment options.', icon: 'sedan', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
+    ShopItem(id: 'hybrid_car', cpiDivision: '07', name: 'Hybrid Car', type: ProductType.car, price: 125000, monthlyPayment: 1500, description: 'An everyday vehicle with purchase and instalment options.', icon: 'ev', allowedPlans: [PaymentPlan.full, PaymentPlan.instalment]),
     ShopItem(id: 'phone_case', cpiDivision: '08', name: 'Phone Case', type: ProductType.tech, price: 29, description: 'A protective case with a patterned finish.', icon: ''),
     ShopItem(id: 'custom_phone_accessory', cpiDivision: '08', name: 'Custom Phone Accessory', type: ProductType.tech, price: 15, description: 'A personalized accessory for your phone.', icon: ''),
     ShopItem(id: 'screen_cleaning_kit', cpiDivision: '08', name: 'Screen Cleaning Kit', type: ProductType.tech, price: 18, description: 'A cloth and cleaner for your devices.', icon: ''),
@@ -113,7 +177,9 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   Widget build(BuildContext context) {
     final isMinor = widget.controller.player!.isMinor;
-    final ageCatalog = ShopScreen.catalogForAge(widget.controller.player!.age);
+    final ageCatalog = ShopScreen.catalogForAge(widget.controller.player!.age)
+        .where((item) => item.type != ProductType.utilities || widget.controller.player!.currentHome != null)
+        .toList();
     final categories = ProductType.values.where((type) => ageCatalog.any((item) => item.type == type)).toList();
     final activeFilter = categories.contains(filter) ? filter : null;
     final items = ageCatalog.where((item) => activeFilter == null || item.type == activeFilter).toList();

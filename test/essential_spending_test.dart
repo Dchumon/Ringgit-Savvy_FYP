@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'home_fixture.dart';
 
 class QuietGameEngine extends GameEngine {
   @override
@@ -12,6 +13,7 @@ void main() {
 
   PlayerState household({HouseholdTier tier = HouseholdTier.B40, int age = 30}) => engine.createPlayer('Test household', age, tier).copyWith(
         monthlyIncome: age < 18 ? 150 : 4000,
+        assets: age < 18 ? const [] : const [testHome],
         quests: const [],
       );
 
@@ -19,7 +21,7 @@ void main() {
 
   for (final tier in HouseholdTier.values) {
     test('${tier.label} cannot earn a positive result by spending nothing', () {
-      final player = engine.createPlayer('Test household', 30, tier).copyWith(
+      final player = household(tier: tier).copyWith(
             highScoreStreak: 2,
           );
       final outcome = engine.endMonth(player);

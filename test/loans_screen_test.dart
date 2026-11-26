@@ -119,7 +119,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(home: LoansScreen(controller: controller)));
-    await tester.scrollUntilVisible(find.text('Hong Leong Personal Loan / Financing-i'), 200);
+    await tester.scrollUntilVisible(find.text('Harmoni Bank Personal Loan / Financing-i'), 200);
     expect(tester.takeException(), isNull);
   });
 }

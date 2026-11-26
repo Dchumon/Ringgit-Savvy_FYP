@@ -8,6 +8,7 @@ import 'package:rumah_ku_game/src/cpi_pricing.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/widgets/utility_receipt.dart';
+import 'home_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -44,9 +45,61 @@ void main() {
     });
     controller = GameController(GameRepository(supabaseEnabled: false));
     controller.guestMode = true;
-    controller.player = controller.engine.createPlayer('Household', 30, HouseholdTier.B40).copyWith(bankBalance: 500);
+    controller.player = controller.engine.createPlayer('Household', 30, HouseholdTier.B40).copyWith(bankBalance: 500, assets: const [testHome]);
   });
   tearDown(() => controller.dispose());
+
+  test('no residence has no bill, target or utility checkout', () async {
+    controller.player = controller.player!.copyWith(assets: const [],
+        utilityReceiptLines: const {'Electricity': 100, 'Water': 30, 'Cooking gas': 20});
+    expect(controller.utilityBillOutstanding, 0);
+    expect(controller.engine.essentialTargetsFor(controller.player!),
+        isNot(contains(ProductType.utilities)));
+    const electricity = ShopItem(id: 'electricity_bill', name: 'Electricity Bill',
+        type: ProductType.utilities, price: 100, description: '', icon: '');
+    expect(controller.buy(electricity, PaymentPlan.once), isNotNull);
+    final balance = controller.player!.bankBalance;
+    controller.payUtilityReceipt();
+    expect(controller.player!.bankBalance, balance);
+    await controller.endMonth();
+    expect(controller.player!.month, 2);
+  });
+
+  test('renting the RM450 room sets its fees and removing it clears the bill', () {
+    controller.player = controller.player!.copyWith(assets: const [], bankBalance: 2000);
+    const room = ShopItem(id: 'rental_room', name: 'Rental Room', type: ProductType.home,
+        price: 0, monthlyPayment: 450, description: '', icon: 'condo',
+        allowedPlans: [PaymentPlan.rent]);
+    expect(controller.buy(room, PaymentPlan.rent), isNull);
+    expect(controller.player!.utilityLines, {'Electricity': 45, 'Water': 10, 'Cooking gas': 5});
+    const electricity = ShopItem(id: 'electricity_bill', name: 'Electricity Bill',
+        type: ProductType.utilities, price: 100, description: '', icon: '', cpiDivision: '04');
+    expect(controller.pricedItem(electricity).price, 45);
+    expect(controller.utilityBillOutstanding, 60);
+    controller.payUtilityReceipt();
+    expect(controller.player!.bankBalance, 1490);
+    controller.payUtilityReceipt();
+    expect(controller.player!.bankBalance, 1490);
+    controller.player = PlayerState.fromJson(controller.player!.toJson());
+    expect(controller.utilityBillOutstanding, 0);
+    controller.sellAsset(controller.player!.currentHome!.id);
+    expect(controller.player!.utilityLines, isEmpty);
+  });
+
+  test('moving uses the current home and frozen CPI with prior payments credited', () {
+    controller.player = controller.player!.copyWith(bankBalance: 2000000,
+        cpiFactors: const {'04': 1.1},
+        purchaseSpending: const {'Utilities': 60},
+        utilityReceiptLines: const {'Electricity': 999});
+    const home = ShopItem(id: 'bungalow', name: 'Banglo Mewah', type: ProductType.home,
+        price: 1450000, description: '', icon: 'bungalow', allowedPlans: [PaymentPlan.full]);
+    expect(controller.buy(home, PaymentPlan.full), isNull);
+    expect(controller.player!.utilityLines['Electricity'], 275);
+    expect(controller.utilityBillTotal, 374);
+    expect(controller.utilityBillOutstanding, 314);
+    controller.sellAsset(controller.player!.currentHome!.id);
+    expect(controller.utilityBillTotal, 165);
+  });
 
   test('unpaid receipt prevents month advancement', () async {
     await expectLater(controller.endMonth(), throwsStateError);

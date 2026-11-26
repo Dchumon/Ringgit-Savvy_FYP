@@ -267,7 +267,7 @@ enum AppColorTheme {
 
   static AppColorTheme fromJson(Object? value) => values.firstWhere(
         (theme) => theme.name == value,
-        orElse: () => yellow,
+        orElse: () => blue,
       );
 }
 
@@ -283,7 +283,7 @@ class PlayerState {
     required this.level,
     required this.healthScore,
     required this.themeDark,
-    this.colorTheme = AppColorTheme.yellow,
+    this.colorTheme = AppColorTheme.blue,
     required this.highScoreStreak,
     required this.lowScoreStreak,
     required this.purchaseSpending,
@@ -320,15 +320,28 @@ class PlayerState {
 
   double cpiPrice(double base, String? division) => (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
 
-  Map<String, double> get utilityLines => isMinor
-      ? const {}
-      : utilityReceiptLines.isNotEmpty
-          ? utilityReceiptLines
-          : {
-              'Electricity': cpiPrice(100, '04'),
-              'Water': cpiPrice(30, '04'),
-              'Cooking gas': cpiPrice(20, '04'),
-            };
+  // Illustrative monthly game costs, based on the current residence.
+  // Use the frozen CPI factors rather than legacy fixed receipt amounts so
+  // moving home also updates the current month's bill.
+  Map<String, double> get utilityLines {
+    final home = currentHome;
+    if (isMinor || home == null) return const {};
+    final (electricity, water, gas) = switch (home.id) {
+      final id when id.startsWith('rental_room_') => (45.0, 10.0, 5.0),
+      final id when id.startsWith('studio_apartment_') => (65.0, 15.0, 10.0),
+      final id when id.startsWith('affordable_apartment_') || id.startsWith('flat_home_') => (80.0, 20.0, 15.0),
+      final id when id.startsWith('kampung_home_') => (70.0, 20.0, 20.0),
+      final id when id.startsWith('condo_rent_') => (120.0, 30.0, 20.0),
+      final id when id.startsWith('semi_detached_house_') => (160.0, 40.0, 25.0),
+      final id when id.startsWith('bungalow_') => (250.0, 60.0, 30.0),
+      _ => (100.0, 30.0, 20.0),
+    };
+    return {
+      'Electricity': cpiPrice(electricity, '04'),
+      'Water': cpiPrice(water, '04'),
+      'Cooking gas': cpiPrice(gas, '04'),
+    };
+  }
 
   double get utilityTotal => (utilityLines.values.fold(0.0, (a, b) => a + b) * 100).round() / 100;
 

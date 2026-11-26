@@ -150,7 +150,7 @@ class LoansScreen extends StatelessWidget {
                           )),
                         const SizedBox(height: 12),
                         const Text(
-                            'Quotes use simulated flat rates and exclude fees, insurance and rebates. CIMB’s starting rate is conditional in real applications. The Hong Leong 6.50% rate is a game assumption. Real bank eligibility starts at age 21 and includes further checks.'),
+                            'Bank names are fictional. Quotes use simulated flat rates and exclude fees, insurance and rebates. Rates and eligibility are game assumptions. Real lenders have their own eligibility criteria and approval checks.'),
                       ],
                     ],
                   ),

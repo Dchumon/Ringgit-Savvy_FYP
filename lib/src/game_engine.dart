@@ -76,7 +76,7 @@ class GameEngine {
       : {
           ProductType.groceries: player.cpiPrice(130, '01'),
           ProductType.healthcare: player.cpiPrice(85, '06'),
-          ProductType.utilities: player.utilityTotal,
+          if (player.utilityTotal > 0) ProductType.utilities: player.utilityTotal,
         };
 
   ({
@@ -221,7 +221,7 @@ class GameEngine {
         'save5' => essentialsMet && savingsRate >= .05,
         'save15' => essentialsMet && savingsRate >= .15,
         'save25' => essentialsMet && savingsRate >= .25,
-        'utility_budget' => (actual[ProductType.utilities.label] ?? 0) >= (essentialTargets[ProductType.utilities] ?? 150) && change >= 0,
+        'utility_budget' => player.utilityTotal > 0 && (actual[ProductType.utilities.label] ?? 0) >= player.utilityTotal && change >= 0,
         'minor_budget' || 'budget_all' => essentialsMet && categoriesUsed >= 3 && change >= 0,
         'emergency' => essentialsMet && categoriesUsed >= 3 && savingsRate >= .15,
         _ => false,

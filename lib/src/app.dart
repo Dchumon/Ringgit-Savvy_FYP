@@ -46,7 +46,7 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
         animation: controller,
         builder: (context, _) {
           final dark = controller.player?.themeDark ?? false;
-          final colorTheme = controller.player?.colorTheme ?? AppColorTheme.yellow;
+          final colorTheme = controller.player?.colorTheme ?? AppColorTheme.blue;
           final yellow = colorTheme == AppColorTheme.yellow;
           const seed = Color(0xFFFFE15A);
           final scheme = yellow ? ColorScheme.fromSeed(
@@ -398,6 +398,9 @@ class GameController extends ChangeNotifier {
   String? buy(ShopItem item, PaymentPlan plan) {
     item = pricedItem(item);
     final p = player!;
+    if (item.type == ProductType.utilities && (p.isMinor || p.currentHome == null)) {
+      return 'Utilities apply only when you own or rent a home.';
+    }
     if (p.isMinor &&
         (item.type == ProductType.home || item.type == ProductType.car)) {
       return 'Homes and cars are available from age 18.';

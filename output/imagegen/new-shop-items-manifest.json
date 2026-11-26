@@ -1,0 +1,315 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "charging_cable",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-337435fb-f5b4-4ff7-a8ad-dbcea1b11031.png",
+      "prompt": "Square product-mockup thumbnail of a neatly coiled USB-C charging cable with both ends visible; tactile clay-like 3D illustration, teal cable, coral accents, cream studio background, soft lighting, no text or logos. Built-in image_gen."
+    },
+    {
+      "id": "earphones",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-d865d6af-3e54-435b-9eee-6e42a8a07cb2.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: Earphones. Details: Wired earphones for music and calls. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "school_shoes",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-632d7c6c-c7a5-4351-bd47-f6cdbe77950b.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: School Shoes. Details: A pair of everyday school shoes. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "sportswear",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-1c062dc4-2e80-4ebc-b2f8-55ef6efdcc27.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: Sportswear. Details: A comfortable outfit for exercise. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "usb_drive",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-639dcbc0-a841-40bb-894d-128dfff2d1a3.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: USB Drive. Details: Portable storage for school and work files. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "wireless_mouse",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-58abce4b-5317-484b-bf81-7d0e513bcc29.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: Wireless Mouse. Details: A portable mouse for study and work. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "laptop_stand",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-1336dd06-3e6a-4cf7-a118-159beb37f504.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping thumbnail for a Malaysian budgeting game. Subject: Laptop Stand. Details: A stand to raise your laptop screen. Show a clear recognizable visual of this item or service, no text. Style: friendly polished tactile clay-like 3D illustration, warm cream studio backdrop, teal and coral accents with natural object colors, soft lighting and contact shadow, centered whole subject with generous margins. For services show a small simple relevant tool vignette, for digital subscriptions show a device with recognizable pictograms but no lettering. No logos, text, watermark, or borders. One image only."
+    },
+    {
+      "id": "shampoo",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-726c647f-4858-43d1-b8b2-ae35b90e2627.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Shampoo. Depict: An unbranded tall shampoo bottle with a hair-strand pictogram. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "everyday_trousers",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-1b13009c-3f3b-419f-adc1-a224e798afc8.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Everyday Trousers. Depict: Comfortable trousers for daily wear. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "face_wash",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-6776d7cf-e1bd-463e-8722-59814f0dfa40.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Face Wash. Depict: An unbranded facial cleanser tube with a water-drop pictogram. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "raincoat",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-d712ad7c-8591-4f27-b662-14bea9a3e2ba.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Raincoat. Depict: A yellow hooded raincoat on an invisible display form, no person. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "socks",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-804680bb-5cec-46f6-80ff-9aa137f52138.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Socks. Depict: Exactly three pairs of socks neatly folded. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "sunscreen",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-d08ebffc-3311-4f44-86bf-62274805ecdb.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Sunscreen. Depict: An unbranded sunscreen bottle with a sun pictogram. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "body_wash",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-6408f7af-1041-4741-8f44-84bb647418db.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Body Wash. Depict: An unbranded pump bottle with soap bubbles. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "lip_balm",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-ef222ee2-1d48-43d2-b236-4d7ebf93eca4.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Lip Balm. Depict: One small twist-up lip balm with cap alongside. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "fruit_cup",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-9cf30345-18b3-4467-90c0-b69ae66cb658.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Fruit Cup. Depict: A cup of freshly cut fruit. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "cloud_storage",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-131ead59-5187-43ee-b025-f11388e898fc.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Cloud Storage. Depict: A laptop with a large cloud and upload-arrow pictogram on its screen. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "sandwiches",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-fdb64686-4622-4c98-b985-c1ed75b2f7c5.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Sandwiches. Depict: Freshly prepared sandwiches for a quick meal. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "nasi_lemak",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-7d827688-3d02-4139-86a3-0eeff98dfe64.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Nasi Lemak. Depict: Malaysian nasi lemak on banana leaf with rice, sambal, boiled egg, cucumber, peanuts and anchovies. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "chicken_rice",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-89dfbc98-b20a-469a-8204-df2947af7f32.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Chicken Rice. Depict: Malaysian chicken rice: sliced cooked chicken, rice and small soup bowl. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "learning_platform",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-9c7ed883-3b34-4f6d-b43d-b77217960bac.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Learning Platform. Depict: A tablet displaying a graduation-cap pictogram, with books. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "language_learning",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-76104758-4a93-453a-bbf2-48bedf5ac2b6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Language-learning Subscription. Depict: A tablet with two speech bubbles and a globe, no letters. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "family_meal_bundle",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-14aa2ec6-4964-4c4f-94e0-fe4132d041db.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Family Meal Bundle. Depict: Four takeaway meal boxes grouped with a delivery bag. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "digital_newspaper",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-b679eca2-ce55-44c3-be6e-b9a1efab755e.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Digital Newspaper. Depict: A tablet displaying newspaper column shapes and an image rectangle, no readable text. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "vegetarian_lunch",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-06c068b8-fd19-4cbf-b757-b97142409a4d.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Vegetarian Lunch. Depict: A takeaway lunch box with rice, tofu and vegetables. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "kuih",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-a414ef4d-8bfb-4644-b955-1546bbcd0783.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Kuih. Depict: A small plate with colorful Malaysian kuih, including kuih lapis and onde-onde. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "delivered_breakfast",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-b097d405-3976-4471-911c-ee068a804946.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Delivered Breakfast. Depict: A takeaway breakfast box with toast and egg and a delivery paper bag. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "cinema_ticket",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-b93d0fc2-ffc5-41bd-bdf3-1adc140c1fd6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Cinema Ticket. Depict: A cinema admission ticket with a film-reel pictogram next to popcorn. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "museum_entry",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-a122ab1d-296f-445f-a424-bf7b368b0750.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Museum Entry. Depict: A tiny museum facade with classical columns and admission ticket. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "dinner_set",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-9585ebc8-49b4-4176-9a74-1c328e9802a6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Dinner Set. Depict: A takeaway dinner tray with rice, cooked chicken and vegetables. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "laundry",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-12f2f70d-1e79-4153-8417-5a8a372f09c8.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Laundry. Depict: A miniature washing machine beside folded clean clothes. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "board_game",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-abf0ceee-fe4d-481a-a470-8da8cadd0099.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Board Game. Depict: A colorful board game with dice and playing tokens. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "phone_repair",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-836a5034-7625-4e8c-98fc-0accd1a1faf6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Phone Repair. Depict: A smartphone beside a precision screwdriver and replacement screen. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "bowling_session",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-3ed72ec2-e647-4395-b742-5ddc288205ee.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Bowling Session. Depict: A bowling ball and three bowling pins. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "house_cleaning",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-73d1de71-67d0-4cf7-b890-28ca3ded1ac2.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: House Cleaning. Depict: A bucket, mop, brush and cleaning spray bottle. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "haircut",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-d61fb4cf-d91f-48b1-b6f8-c903f708e821.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Haircut. Depict: Salon scissors, comb and small barber mirror. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "bread",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-a50cb549-f703-44ae-bba9-04abd31c4545.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Bread. Depict: A loaf of sliced sandwich bread with two slices visible. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "novel",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-d623a56a-3e4c-4357-885d-0ec7fb105df6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Novel. Depict: A paperback novel with an illustrated landscape cover and no lettering. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "rice",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-1a5d9a34-2431-4809-9f5b-392bdf250840.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Rice. Depict: An open unbranded rice sack filled with uncooked rice and a scoop. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "milk",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-c59e8641-d28e-4a87-b1cb-363103507aa9.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Milk. Depict: A milk carton and a clear glass of milk. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "tuition_session",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-0ebaedf3-7f3a-4542-98fe-1f2768b1ddc6.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Tuition Session. Depict: An open workbook, pencil and small chalkboard with simple geometric shapes. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "vegetables",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-4aefc88d-59f5-47c4-8fef-befb48c86e9a.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Vegetables. Depict: Fresh carrots, leafy greens, broccoli and tomato. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "eggs",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-57401d05-0f92-438a-a441-4c8a1371b596.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Eggs. Depict: An open carton holding exactly ten eggs. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "cooking_oil",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-00523a08-f890-4d52-8e5e-a61ca42550a0.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Cooking Oil. Depict: A clear bottle of golden cooking oil with blank label. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "chicken",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-f9dd8e1a-81bc-413a-9e6c-ba5e77c29941.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Chicken. Depict: Fresh raw chicken pieces on a clean supermarket tray, no blood, no gore. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "train_fare",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-daa16540-fd37-4e1c-816b-79e7301e362a.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Train Fare. Depict: A miniature passenger train with an unlettered fare card. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "bus_ticket",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-2aba79b7-8e8d-4df9-87c3-4a4cbba066f2.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Bus Ticket. Depict: A miniature city bus with an unlettered ticket. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "ride_hailing_trip",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-64bd061e-8f6d-4548-ad66-ac45d806dba1.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Ride-hailing Trip. Depict: A compact car next to a phone displaying a map pin. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "first_aid_kit",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-55bf88b3-e8d7-40ff-869a-5416c3e750fc.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: First-aid Kit. Depict: An open first-aid case with bandages, gauze and scissors, simple cross emblem. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "rental_room",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-e2bba549-75f4-49a1-bde4-a897f0f88f03.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Rental Room. Depict: An isometric cutaway of one modest furnished bedroom with single bed, desk and wardrobe. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "thermometer",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-c593afed-9ed3-489a-836f-1f386abbda27.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Thermometer. Depict: A digital medical thermometer with neutral screen. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "studio_apartment",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-0d6dc986-e6b4-4e83-acdd-a714d68a05af.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Studio Apartment. Depict: An isometric cutaway studio apartment showing kitchenette, sofa and bed in one open space. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "parking_fee",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-33334c24-61e6-4966-a60d-1c8c2681a6fc.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Parking Fee. Depict: A parking meter next to a small car and coin. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "petrol_top_up",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-79e0485f-187c-4147-8750-5584afcfca6c.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Petrol Top-up. Depict: A petrol pump with a fuel nozzle. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "eye_examination",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-f38f9154-4b9b-43d5-9d59-32d98b8f1a2f.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Eye Examination. Depict: An optometry trial lens frame next to a small eye-chart card with decreasing circles. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "prescription_glasses",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-71d11ff4-b645-4e10-b52a-1ae0ce1b060f.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Prescription Glasses. Depict: A pair of everyday prescription eyeglasses and case. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "used_sedan",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-80fa4a56-0b96-4cc4-b89f-2a45c1ae0a27.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Used Sedan. Depict: An older four-door sedan, clean slightly worn paint, three-quarter front view. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "affordable_apartment",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-1a266e1e-40d9-4ab7-89bb-4fb81d6d73d5.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Affordable Apartment. Depict: A modest Malaysian mid-rise apartment building with balconies. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "family_mpv",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-c6ab8a3e-c65c-44fc-bca5-a31473f4b7ab.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Family MPV. Depict: A modern tall seven-seat family MPV, three-quarter front view. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "semi_detached_house",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-31485830-689a-461d-acfe-281a59e3c6ff.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Semi-detached House. Depict: A Malaysian semi-detached two-storey house with shared central wall and driveway. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "used_compact_car",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-ee101c8f-b4a7-4324-b77d-e12a81345b03.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Used Compact Car. Depict: A modest older compact hatchback, clean slightly worn paint, three-quarter front view. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    },
+    {
+      "id": "hybrid_car",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a2130e-9ac3-7610-a065-4007318bd32e\\exec-4e7b32b8-3902-46f0-b942-ac634558b3b0.png",
+      "prompt": "Use case: product-mockup. Asset: square shopping catalogue thumbnail for a Malaysian budgeting game. Primary subject: Hybrid Car. Depict: A modern hybrid hatchback with a small green leaf badge, three-quarter front view. Style: polished friendly tactile clay-like 3D illustration, warm cream studio background, soft diffuse lighting and contact shadows. Natural object colors with restrained teal and coral accents. Center the whole subject, generous margins, three-quarter view where appropriate. Readable at thumbnail size. No lettering, brands, logos, watermark, borders, or extra unrelated objects. One image only."
+    }
+  ]
+}

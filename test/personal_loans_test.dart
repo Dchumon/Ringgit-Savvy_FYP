@@ -83,13 +83,19 @@ void main() {
     expect(engine.takeLoan(before, 'hlb', 5000, 6).error, isNotNull);
   });
 
-  test('Maybank starting rate applies only to the matching amount tier', () {
+  test('Meibank starting rate applies only to the matching amount tier', () {
     final offer = personalLoanOffers.first;
     expect(offer.rateFor(20000), 8);
     expect(offer.rateFor(20001), 7);
     expect(offer.rateFor(50000), 7);
     expect(offer.rateFor(50001), 6.5);
     final quote = offer.quote(10000, 2, 1);
+    expect(quote.name, 'Meibank Personal Loan / Financing-i');
+    final legacy = quote.toJson()..['name'] = 'Maybank Personal Loan / Financing-i';
+    final restored = PersonalLoan.fromJson(legacy);
+    expect(restored.name, quote.name);
+    expect(restored.offerId, quote.offerId);
+    expect(restored.remainingCents, quote.remainingCents);
     expect(quote.totalInterest, 1600);
     expect(quote.totalRepayment, 11600);
     expect(quote.monthlyPayment, 483.34);

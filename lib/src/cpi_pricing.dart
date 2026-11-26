@@ -119,7 +119,13 @@ ShopItem priceItem(ShopItem item, PlayerState player) => ShopItem(
       id: item.id,
       name: item.name,
       type: item.type,
-      price: player.cpiPrice(item.price, item.cpiDivision),
+      price: item.type == ProductType.utilities
+          ? player.utilityLines[const {
+              'electricity_bill': 'Electricity',
+              'water_bill': 'Water',
+              'cooking_gas': 'Cooking gas',
+            }[item.id]] ?? player.cpiPrice(item.price, item.cpiDivision)
+          : player.cpiPrice(item.price, item.cpiDivision),
       monthlyPayment: player.cpiPrice(item.monthlyPayment, item.cpiDivision),
       description: item.description,
       icon: item.icon,

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rumah_ku_game/src/cpi_pricing.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'home_fixture.dart';
 
 List<Map<String, dynamic>> observations(String month, double index) => [
       for (final code in cpiDivisions)
@@ -36,7 +37,7 @@ void main() {
   });
 
   final engine = GameEngine();
-  PlayerState player() => engine.createPlayer('Test', 30, HouseholdTier.B40);
+  PlayerState player() => engine.createPlayer('Test', 30, HouseholdTier.B40).copyWith(assets: const [testHome]);
 
   test('bundled base is complete and initially preserves all prices', () {
     final data = CpiData.fromJson(File('assets/data/cpi_2d.json').readAsStringSync());
