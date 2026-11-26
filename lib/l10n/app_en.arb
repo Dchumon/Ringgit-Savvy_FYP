@@ -1,0 +1,1106 @@
+{
+  "@@locale": "en",
+  "wirelessMouse": "Wireless Mouse",
+  "chargingCable": "Charging Cable",
+  "phoneCase": "Phone Case",
+  "laptopStand": "Laptop Stand",
+  "screenCleaningKit": "Screen Cleaning Kit",
+  "portableCharger": "Portable Charger",
+  "earphones": "Earphones",
+  "uSBDrive": "USB Drive",
+  "customPhoneAccessory": "Custom Phone Accessory",
+  "streetwearTee": "Streetwear Tee",
+  "everydaySneakers": "Everyday Sneakers",
+  "personalizedBracelet": "Personalized Bracelet",
+  "preLovedDenimJacket": "Pre-loved Denim Jacket",
+  "everydayTrousers": "Everyday Trousers",
+  "sportswear": "Sportswear",
+  "socks": "Socks",
+  "raincoat": "Raincoat",
+  "faceWash": "Face Wash",
+  "lipBalm": "Lip Balm",
+  "sunscreen": "Sunscreen",
+  "cleanBeautyBalm": "Clean Beauty Balm",
+  "tintedLipGloss": "Tinted Lip Gloss",
+  "shampoo": "Shampoo",
+  "bodyWash": "Body Wash",
+  "teenSkincareKit": "Teen Skincare Kit",
+  "schoolBackpack": "School Backpack",
+  "schoolShoes": "School Shoes",
+  "schoolStationerySet": "School Stationery Set",
+  "schoolSnackPack": "School Snack Pack",
+  "packedLunchIngredients": "Packed Lunch Ingredients",
+  "bubbleTea": "Bubble Tea",
+  "viralDessertCup": "Viral Dessert Cup",
+  "chickenRice": "Chicken Rice",
+  "specialtyCoffee": "Specialty Coffee",
+  "sandwiches": "Sandwiches",
+  "fruitCup": "Fruit Cup",
+  "casualDiningSet": "Casual Dining Set",
+  "musicStreamingPass": "Music Streaming Pass",
+  "videoStreamingPass": "Video Streaming Pass",
+  "gamingPass": "Gaming Pass",
+  "digitalBookPass": "Digital Book Pass",
+  "cloudStorage": "Cloud Storage",
+  "languageLearningSubscription": "Language-learning Subscription",
+  "digitalNewspaper": "Digital Newspaper",
+  "learningPlatform": "Learning Platform",
+  "deliveredMeal": "Delivered Meal",
+  "deliveredBreakfast": "Delivered Breakfast",
+  "vegetarianLunch": "Vegetarian Lunch",
+  "familyMealBundle": "Family Meal Bundle",
+  "dinnerSet": "Dinner Set",
+  "groceryDelivery": "Grocery Delivery",
+  "cinemaTicket": "Cinema Ticket",
+  "concertTicket": "Concert Ticket",
+  "weekendGetaway": "Weekend Getaway",
+  "bowlingSession": "Bowling Session",
+  "museumEntry": "Museum Entry",
+  "fitnessClass": "Fitness Class",
+  "comicBook": "Comic Book",
+  "novel": "Novel",
+  "boardGame": "Board Game",
+  "badmintonSet": "Badminton Set",
+  "haircut": "Haircut",
+  "laundry": "Laundry",
+  "phoneRepair": "Phone Repair",
+  "tuitionSession": "Tuition Session",
+  "houseCleaning": "House Cleaning",
+  "homeRepairVisit": "Home Repair Visit",
+  "childcareDayPack": "Childcare Day Pack",
+  "communityContribution": "Community Contribution",
+  "rentalRoom": "Rental Room",
+  "studioApartment": "Studio Apartment",
+  "affordableApartment": "Affordable Apartment",
+  "semiDetachedHouse": "Semi-detached House",
+  "usedCompactCar": "Used Compact Car",
+  "usedSedan": "Used Sedan",
+  "hybridCar": "Hybrid Car",
+  "familyMPV": "Family MPV",
+  "pantryBulkPack": "Pantry Bulk Pack",
+  "rice": "Rice",
+  "cookingOil": "Cooking Oil",
+  "eggs": "Eggs",
+  "bread": "Bread",
+  "milk": "Milk",
+  "vegetables": "Vegetables",
+  "chicken": "Chicken",
+  "busTicket": "Bus Ticket",
+  "trainFare": "Train Fare",
+  "transitMonthlyPass": "Transit Monthly Pass",
+  "petrolTopUp": "Petrol Top-up",
+  "parkingFee": "Parking Fee",
+  "rideHailingTrip": "Ride-hailing Trip",
+  "vehicleService": "Vehicle Service",
+  "clinicVisit": "Clinic Visit",
+  "dentalCheckUp": "Dental Check-up",
+  "eyeExamination": "Eye Examination",
+  "prescriptionGlasses": "Prescription Glasses",
+  "firstAidKit": "First-aid Kit",
+  "thermometer": "Thermometer",
+  "electricityBill": "Electricity Bill",
+  "waterBill": "Water Bill",
+  "cookingGas": "Cooking Gas",
+  "homeInternet": "Home Internet",
+  "prepaidMobileData": "Prepaid Mobile Data",
+  "aPortableMouseForStudyAndWork": "A portable mouse for study and work.",
+  "aUSBChargingCableForEverydayDevices": "A USB charging cable for everyday devices.",
+  "aProtectiveCaseWithAPatternedFinish": "A protective case with a patterned finish.",
+  "aStandToRaiseYourLaptopScreen": "A stand to raise your laptop screen.",
+  "aClothAndCleanerForYourDevices": "A cloth and cleaner for your devices.",
+  "backupPowerForADayOut": "Backup power for a day out.",
+  "wiredEarphonesForMusicAndCalls": "Wired earphones for music and calls.",
+  "portableStorageForSchoolAndWorkFiles": "Portable storage for school and work files.",
+  "aPersonalizedAccessoryForYourPhone": "A personalized accessory for your phone.",
+  "aRelaxedGraphicTee": "A relaxed graphic tee.",
+  "casualSneakersForDailyWear": "Casual sneakers for daily wear.",
+  "aBraceletWithACustomInitial": "A bracelet with a custom initial.",
+  "aSecondhandWardrobeStaple": "A secondhand wardrobe staple.",
+  "comfortableTrousersForDailyWear": "Comfortable trousers for daily wear.",
+  "aComfortableOutfitForExercise": "A comfortable outfit for exercise.",
+  "aPackOfThreePairsOfEveryday": "A pack of three pairs of everyday socks.",
+  "aLightweightCoatForRainyDays": "A lightweight coat for rainy days.",
+  "aGentleDailyFacialCleanser": "A gentle daily facial cleanser.",
+  "aMoisturizingBalmForDryLips": "A moisturizing balm for dry lips.",
+  "aBottleOfEverydaySunProtection": "A bottle of everyday sun protection.",
+  "aFragranceFreeMultipurposeBalm": "A fragrance-free multipurpose balm.",
+  "aLightEverydayTint": "A light everyday tint.",
+  "aBottleOfShampooForRegularHair": "A bottle of shampoo for regular hair care.",
+  "aBottleOfEverydayBodyWash": "A bottle of everyday body wash.",
+  "gentleCleanserAndMoisturizer": "Gentle cleanser and moisturizer.",
+  "anEverydayBagForBooksAndSchool": "An everyday bag for books and school supplies.",
+  "aPairOfEverydaySchoolShoes": "A pair of everyday school shoes.",
+  "pensPencilsAndNotebooksForSchool": "Pens, pencils and notebooks for school.",
+  "fruitCrackersAndADrinkForYour": "Fruit, crackers and a drink for your school day.",
+  "breadEggsAndFruitToPrepareLunch": "Bread, eggs and fruit to prepare lunch at home.",
+  "milkTeaWithChewyPearls": "Milk tea with chewy pearls.",
+  "aLayeredChocolateAndPistachioTreat": "A layered chocolate and pistachio treat.",
+  "coconutRiceWithSambalAndTraditionalSides": "Coconut rice with sambal and traditional sides.",
+  "aServingOfChickenWithRiceAnd": "A serving of chicken with rice and soup.",
+  "aCafMadeSingleOriginCoffee": "A café-made single-origin coffee.",
+  "aSmallSelectionOfTraditionalKuih": "A small selection of traditional kuih.",
+  "freshlyPreparedSandwichesForAQuickMeal": "Freshly prepared sandwiches for a quick meal.",
+  "aCupOfFreshlyCutFruit": "A cup of freshly cut fruit.",
+  "aMainDishAndADrink": "A main dish and a drink.",
+  "oneMonthOfMusicStreaming": "One month of music streaming.",
+  "oneMonthOfVideoStreaming": "One month of video streaming.",
+  "accessToACollectionOfGamesFor": "Access to a collection of games for one month.",
+  "oneMonthOfAccessToADigital": "One month of access to a digital book library.",
+  "oneMonthOfExtraOnlineFileStorage": "One month of extra online file storage.",
+  "oneMonthOfLanguageLessonsAndPractice": "One month of language lessons and practice.",
+  "oneMonthOfDigitalNewsAccess": "One month of digital news access.",
+  "oneMonthOfAccessToOnlineStudy": "One month of access to online study materials.",
+  "aReadyToEatMealIncludingDelivery": "A ready-to-eat meal including delivery.",
+  "aBreakfastMealIncludingDelivery": "A breakfast meal including delivery.",
+  "aMeatFreeLunchIncludingDelivery": "A meat-free lunch including delivery.",
+  "aSharedFamilyMealIncludingDelivery": "A shared family meal including delivery.",
+  "aMainDishAndSidesIncludingDelivery": "A main dish and sides including delivery.",
+  "aSmallGroceryOrderIncludingDelivery": "A small grocery order including delivery.",
+  "admissionToOneMovieScreening": "Admission to one movie screening.",
+  "admissionToALiveShow": "Admission to a live show.",
+  "aShortLocalTripPackage": "A short local trip package.",
+  "oneGameOfBowlingWithShoeRental": "One game of bowling with shoe rental.",
+  "admissionToALocalMuseum": "Admission to a local museum.",
+  "aSingleInstructorLedClass": "A single instructor-led class.",
+  "aPaperbackStoryForLeisureReading": "A paperback story for leisure reading.",
+  "aNewStoryToReadInYour": "A new story to read in your free time.",
+  "aTabletopGameToPlayWithFamily": "A tabletop game to play with family or friends.",
+  "aRacketAndShuttlecocksForGamesWith": "A racket and shuttlecocks for games with friends.",
+  "aBasicHaircutAtALocalSalon": "A basic haircut at a local salon.",
+  "aWashAndDryLoadOfEveryday": "A wash-and-dry load of everyday clothes.",
+  "aBasicPhoneRepairService": "A basic phone repair service.",
+  "oneGuidedAcademicTuitionSession": "One guided academic tuition session.",
+  "aBasicHouseholdCleaningSession": "A basic household cleaning session.",
+  "basicPlumbingOrElectricalCallOut": "Basic plumbing or electrical call-out.",
+  "flexibleSupervisedChildcareSupport": "Flexible supervised childcare support.",
+  "supportAVerifiedLocalCommunityProgramme": "Support a verified local community programme.",
+  "aMonthlyRentalForIndependentLiving": "A monthly rental for independent living.",
+  "compactCityLivingNearTransit": "Compact city living near transit.",
+  "aHomeWithPurchaseAndInstalmentOptions": "A home with purchase and instalment options.",
+  "aModestFreeholdHomeWithRoomTo": "A modest freehold home with room to grow.",
+  "aPracticalFamilyTerraceHouse": "A practical family terrace house.",
+  "aRentedCondominiumWithSharedFacilities": "A rented condominium with shared facilities.",
+  "aPrestigeHomeForAResilientHousehold": "A prestige home for a resilient household.",
+  "fuelEfficientEverydayTransport": "Fuel-efficient everyday transport.",
+  "comfortAndBootSpaceForTheFamily": "Comfort and boot space for the family.",
+  "anEverydayVehicleWithPurchaseAndInstalment": "An everyday vehicle with purchase and instalment options.",
+  "electricDrivingWithLowerRoutineFuelCost": "Electric driving with lower routine fuel cost.",
+  "riceVegetablesProteinAndStaples": "Rice, vegetables, protein and staples.",
+  "largerValueHouseholdPantryBundle": "Larger-value household pantry bundle.",
+  "a5KgBagOfRiceFor": "A 5 kg bag of rice for home cooking.",
+  "a2KgBottleOfCookingOil": "A 2 kg bottle of cooking oil.",
+  "aPackOfTenEggs": "A pack of ten eggs.",
+  "aLoafOfSlicedBread": "A loaf of sliced bread.",
+  "a1LitreCartonOfMilk": "A 1 litre carton of milk.",
+  "aSelectionOfFreshVegetables": "A selection of fresh vegetables.",
+  "a1KgPortionOfFreshChicken": "A 1 kg portion of fresh chicken.",
+  "aSingleLocalBusJourney": "A single local bus journey.",
+  "aSingleLocalTrainJourney": "A single local train journey.",
+  "predictablePublicTransportSpending": "Predictable public-transport spending.",
+  "aFuelTopUpForEverydayDriving": "A fuel top-up for everyday driving.",
+  "aShortParkingSession": "A short parking session.",
+  "aShortLocalRideHailingJourney": "A short local ride-hailing journey.",
+  "preventiveMaintenanceBeforeABreakdown": "Preventive maintenance before a breakdown.",
+  "primaryCareConsultationAndBasicMedicine": "Primary-care consultation and basic medicine.",
+  "routineExaminationAndCleaning": "Routine examination and cleaning.",
+  "aRoutineVisionExamination": "A routine vision examination.",
+  "aBasicFrameAndPrescriptionLenses": "A basic frame and prescription lenses.",
+  "basicDressingsAndSuppliesForMinorInjuries": "Basic dressings and supplies for minor injuries.",
+  "aDigitalThermometerForCheckingTemperature": "A digital thermometer for checking temperature.",
+  "oneMonthOfHouseholdElectricityUsage": "One month of household electricity usage.",
+  "oneMonthOfHouseholdWaterUsage": "One month of household water usage.",
+  "aHouseholdCookingGasTopUpFor": "A household cooking gas top-up for the month.",
+  "oneMonthOfHouseholdConnectivity": "One month of household connectivity.",
+  "aPrepaidDataTopUpForStaying": "A prepaid data top-up for staying connected.",
+  "language": "Language",
+  "welcome": "Welcome, {arg0}",
+  "@welcome": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToRinggitSavvy": "Welcome to RinggitSavvy",
+  "buildAHomeBuildResilience": "Build a home.\nBuild resilience.",
+  "mALAYSIANMONEYSIM": "MALAYSIAN MONEY SIM",
+  "chooseHowYouWantToPlay": "Choose how you want to play.",
+  "playAsGuest": "Play as guest",
+  "playingAsGuest": "Playing as guest",
+  "guestProgressLastsOnlyForThisSession": "Guest progress lasts only for this session.",
+  "createAnAccount": "Create an account",
+  "logIn": "Log in",
+  "logOut": "Log out",
+  "register": "Register",
+  "email": "Email",
+  "password": "Password",
+  "enterAValidEmail": "Enter a valid email",
+  "useAtLeast6Characters": "Use at least 6 characters",
+  "forgotPassword": "Forgot password?",
+  "alreadyHaveAnAccountLogIn": "Already have an account? Log in",
+  "newHereRegister": "New here? Register",
+  "continueWithGoogle": "Continue with Google",
+  "accountSignInNeedsSupabaseConfiguration": "Account sign in needs Supabase configuration.",
+  "checkYourEmailToConfirmYourAccount": "Check your email to confirm your account, then log in.",
+  "signInFailed": "Sign in failed: {arg0}",
+  "@signInFailed": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "googleSignInFailed": "Google sign in failed: {arg0}",
+  "@googleSignInFailed": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "ifAnAccountExistsForThisEmail": "If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.",
+  "couldNotSendTheResetEmailCheck": "Could not send the reset email. Check your connection and try again.",
+  "couldNotCompleteThisRequestCheckYour": "Could not complete this request. Check your connection and try again.",
+  "passwordUpdated": "Password updated",
+  "resetYourPassword": "Reset your password",
+  "yourNewPasswordIsReadyToUse": "Your new password is ready to use.",
+  "continueToRinggitSavvy": "Continue to RinggitSavvy",
+  "openAValidResetLinkFromYour": "Open a valid reset link from your email to choose a new password.",
+  "openAValidPasswordResetLinkFrom": "Open a valid password reset link from your email.",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "updatePassword": "Update password",
+  "backToLogIn": "Back to log in",
+  "backToSignIn": "Back to sign in",
+  "yourResetSessionHasExpiredRequestA": "Your reset session has expired. Request a new reset email.",
+  "thisResetLinkIsInvalidOrHas": "This reset link is invalid or has expired. Request a new reset email.",
+  "invalidLoginCredentials": "Invalid login credentials",
+  "emailNotConfirmed": "Email not confirmed",
+  "userAlreadyRegistered": "User already registered",
+  "signupRequiresAValidPassword": "Signup requires a valid password",
+  "emailRateLimitExceeded": "Email rate limit exceeded",
+  "couldNotRestoreYourGame": "Could not restore your game",
+  "retryLoading": "Retry loading",
+  "couldNotLoadYourSavedGameCheck": "Could not load your saved game. Check your connection and the game_saves table permissions, then retry. Your cloud save has not been replaced.",
+  "restoreYourSavedGameBeforeStartingA": "Restore your saved game before starting a new one.",
+  "manageAHouseholdMonthByMonthYour": "Manage a household month by month. Your choices shape your bank balance, home and future.",
+  "householdName": "Household name",
+  "age": "Age",
+  "under18YouReceiveAParentalAllowance": "Under 18: you receive a parental allowance and age-appropriate expenses and quests.",
+  "message18YouIndependentlyManageHouseholdIncomeBills": "18+: you independently manage household income, bills, assets and debt.",
+  "chooseAHouseholdClass": "Choose a household class",
+  "yourMonthlyAllowanceIsRandomizedBetweenRM150": "Your monthly allowance is randomized between RM150 and RM600.",
+  "averageForPerMonth": "Average for {arg0} · {arg1} per month",
+  "@averageForPerMonth": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseOneOfThreeOccupations": "Choose one of three occupations",
+  "illustrativeGameRolesIncomeFollowsYourHousehold": "Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.",
+  "startHousehold": "Start household",
+  "retailFBStaff": "Retail & F&B staff",
+  "retailFBManager": "Retail & F&B manager",
+  "salesDirector": "Sales director",
+  "warehouseDeliveryWorker": "Warehouse & delivery worker",
+  "technicalLogisticsSpecialist": "Technical & logistics specialist",
+  "seniorTechnologySpecialist": "Senior technology specialist",
+  "customerServiceAdminAssistant": "Customer service & admin assistant",
+  "businessFinanceExecutive": "Business & finance executive",
+  "businessOwnerDirector": "Business owner / director",
+  "studentParentalAllowance": "Student (parental allowance)",
+  "allowanceMode": "Allowance mode",
+  "career": "{arg0} career",
+  "@career": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "home": "Home",
+  "spending": "Spending",
+  "shop": "Shop",
+  "quests": "Quests",
+  "assets": "Assets",
+  "resetProgress": "Reset progress",
+  "resetProgress2": "Reset progress?",
+  "returnToHouseholdSetupAndStartAgain": "Return to household setup and start again. Your current household progress will be lost.",
+  "returnToHouseholdSetupStartingANew": "Return to household setup. Starting a new household will replace your saved game. Your account and past spending history will be kept.",
+  "cancel": "Cancel",
+  "colorTheme": "Color theme",
+  "darkMode": "Dark mode",
+  "yellow": "Yellow",
+  "blue": "Blue",
+  "green": "Green",
+  "pink": "Pink",
+  "purple": "Purple",
+  "orange": "Orange",
+  "red": "Red",
+  "black": "Black",
+  "message": "{arg0} · {arg1}%",
+  "@message": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingHistory": "Spending history",
+  "account": "Account",
+  "exitGuestGame": "Exit guest game",
+  "howToPlay": "How to play",
+  "month": "Month {arg0} · {arg1}",
+  "@month": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "month2": "Month {arg0}",
+  "@month2": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "allowanceMonth": "Allowance month {arg0}",
+  "@allowanceMonth": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourHouseholdCommandCentre": "Your household command centre",
+  "bANKBALANCE": "BANK BALANCE",
+  "allowance": "Allowance",
+  "income": "Income",
+  "month3": "{arg0} {arg1} / month",
+  "@month3": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "healthScore": "Health score",
+  "householdClass": "Household class",
+  "spentThisMonth": "Spent this month",
+  "level": "Level {arg0} · {arg1}",
+  "@level": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "threeConsecutiveScores80CanPromoteYour": "Three consecutive scores ≥80 can promote your class; three below 35 can demote it.",
+  "viewSpendingHistory": "View spending history",
+  "endMonthCalculateResults": "End month & calculate results",
+  "guestSessionProgressResetsWhenYouReload": "Guest session · progress resets when you reload",
+  "cloudSavesAreNotConfigured": "Cloud saves are not configured",
+  "savingProgress": "Saving progress…",
+  "cloudSaveConnected": "Cloud save connected",
+  "cloudSaveUnavailableLogInOrRetry": "Cloud save unavailable · log in or retry",
+  "cloudSaveFailedRetryBeforeReloading": "Cloud save failed · retry before reloading",
+  "retryCloudSave": "Retry cloud save",
+  "cloudSaveIsUnavailableRetryLoadingYour": "Cloud save is unavailable. Retry loading your account first.",
+  "logInAgainToSaveYourProgress": "Log in again to save your progress.",
+  "accountChangedBeforeSaving": "Account changed before saving.",
+  "couldNotLoadSavedSpendingHistory": "Could not load saved spending history.",
+  "yourMonthlyResultIsAvailableInThis": "Your monthly result is available in this session, but spending history could not sync to the cloud.",
+  "monthlySpending": "Monthly spending",
+  "coverYourMonthlyEssentialsToBuildYour": "Cover your monthly essentials to build your health score. Purchases appear here automatically.",
+  "spentSoFar": "Spent so far",
+  "monthlyIncomeLessSpendingSoFar": "Monthly income less spending so far",
+  "spendingByCategory": "Spending by category",
+  "noSpendingYetMakeAPurchaseTo": "No spending yet. Make a purchase to see your category breakdown.",
+  "currentMonthSPurchasesMonthEndCosts": "Current month’s purchases. Month-end costs are shown in history.",
+  "spendingPieChartTotalSeeCategoryAmounts": "Spending pie chart. Total {arg0}. See category amounts and percentages below.",
+  "@spendingPieChartTotalSeeCategoryAmounts": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "viewInflationByCategory": "View inflation by category",
+  "loans": "Loans",
+  "dueAtMonthEnd": "{arg0} due at month end",
+  "@dueAtMonthEnd": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeAfterPurchasesAndLoanRepayments": "Income after purchases and loan repayments · {arg0}",
+  "@incomeAfterPurchasesAndLoanRepayments": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "loansAreUnavailableToPlayersUnder18": "Loans are unavailable to players under 18.",
+  "viewLoans": "View loans",
+  "essentialTargetsAreMonthlyGameGoalsExtra": "Essential targets are monthly game goals. Extra spending above a target earns no extra coverage. Month-end costs appear in spending history.",
+  "noMinimumRM000TargetCovered": "No minimum · RM 0.00 target\nCovered by parents or guardians",
+  "essentialCoveredTarget": "Essential covered · {arg0} target",
+  "@essentialCoveredTarget": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "essentialStillNeeded": "Essential · {arg0} still needed",
+  "@essentialStillNeeded": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "thisMonthSPurchases": "This month’s purchases",
+  "techAccessories": "Tech Accessories",
+  "fashionApparel": "Fashion & Apparel",
+  "beautySkincare": "Beauty & Skincare",
+  "foodSnacks": "Food & Snacks",
+  "subscriptionServices": "Subscription Services",
+  "foodDelivery": "Food Delivery",
+  "entertainmentExperiences": "Entertainment & Experiences",
+  "services": "Services",
+  "homes": "Homes",
+  "cars": "Cars",
+  "groceries": "Groceries",
+  "transport": "Transport",
+  "healthcare": "Healthcare",
+  "utilities": "Utilities",
+  "assetPayments": "Asset payments",
+  "loanRepayments": "Loan repayments",
+  "lifeEvent": "Life event",
+  "utilityReceiptMonth": "Utility receipt · Month {arg0}",
+  "@utilityReceiptMonth": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "uTIL": "UTIL-{arg0} · {arg1}",
+  "@uTIL": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "pAID": "PAID",
+  "pAYMENTREQUIRED": "PAYMENT REQUIRED",
+  "noHomeOwnedOrRentedNoUtility": "No home owned or rented. No utility fees apply.",
+  "monthlyUtilitiesForFeesUpdateWhenYou": "Monthly utilities for {arg0}. Fees update when you move home; payments already made this month remain credited.",
+  "@monthlyUtilitiesForFeesUpdateWhenYou": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "dOSMCPIBasePricesSep2026": "DOSM CPI: {arg0} · Base prices: Sep 2026",
+  "@dOSMCPIBasePricesSep2026": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "electricity": "Electricity",
+  "water": "Water",
+  "cookingGas2": "Cooking gas",
+  "total": "Total",
+  "paymentsCredited": "Payments credited",
+  "outstanding": "Outstanding",
+  "utilitiesSettledForThisMonth": "Utilities settled for this month.",
+  "settleThisReceiptBeforeEndingTheMonth": "Settle this receipt before ending the month. Utility purchases count towards this bill.",
+  "insufficientFundsPayingWillMakeYourBank": "Insufficient funds: paying will make your bank balance negative.",
+  "utilityReceiptPaid": "Utility receipt paid.",
+  "paid": "Paid",
+  "pay": "Pay {arg0}",
+  "@pay": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "payYourUtilityReceiptBeforeEndingThe": "Pay your utility receipt before ending the month.",
+  "payYourUtilityReceiptOnHomeBefore": "Pay your utility receipt on Home before ending the month.",
+  "utilitiesApplyOnlyWhenYouOwnOr": "Utilities apply only when you own or rent a home.",
+  "goodsServices": "Goods & services",
+  "browseEverydayGoodsServicesAndHouseholdAssets": "Browse everyday goods, services and household assets.",
+  "browseSchoolEssentialsSnacksHobbiesAndEveryday": "Browse school essentials, snacks, hobbies and everyday purchases.",
+  "all": "All",
+  "mo": "{arg0}/mo",
+  "@mo": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "previousShopPage": "Previous shop page",
+  "nextShopPage": "Next shop page",
+  "pageOf": "Page {arg0} of {arg1}",
+  "@pageOf": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addedSuccessfully": "{arg0} added successfully.",
+  "@addedSuccessfully": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "payInFull": "Pay in full · {arg0}",
+  "@payInFull": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "message10DepositMo": "10% deposit · {arg0} + {arg1}/mo",
+  "@message10DepositMo": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "rentMo": "Rent · {arg0}/mo",
+  "@rentMo": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "buy": "Buy · {arg0}",
+  "@buy": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "notEnoughBankBalanceForThisPayment": "Not enough bank balance for this payment.",
+  "notEnoughBankBalance": "Not enough bank balance.",
+  "paymentPlanUnavailable": "Payment plan unavailable.",
+  "homesAndCarsAreAvailableFromAge": "Homes and cars are available from age 18.",
+  "instalmentFinancingIsAvailableFromAge18": "Instalment financing is available from age 18.",
+  "yourAssets": "Your assets",
+  "tapAHomeOrCarToManage": "Tap a home or car to manage its financing or sell it.",
+  "noHomesOrCarsYet": "No homes or cars yet",
+  "visitTheShopToRentOrBuy": "Visit the shop to rent or buy your first asset.",
+  "monthTenancy": "{arg0}/month tenancy",
+  "@monthTenancy": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "remaining": "{arg0} remaining",
+  "@remaining": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "fullyPaid": "Fully paid",
+  "currentMonthlyRent": "Current monthly rent: {arg0}",
+  "@currentMonthlyRent": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedResaleValue": "Estimated resale value: {arg0}",
+  "@estimatedResaleValue": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "isNowPaidInFull": "{arg0} is now paid in full.",
+  "@isNowPaidInFull": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "payRemainingBalanceInFull": "Pay remaining balance in full",
+  "tenancyEnded": "Tenancy ended.",
+  "soldOutstandingFinanceWasSettled": "{arg0} sold; outstanding finance was settled.",
+  "@soldOutstandingFinanceWasSettled": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "endTenancy": "End tenancy",
+  "sellAsset": "Sell asset",
+  "thisAssetIsAlreadyFullyPaid": "This asset is already fully paid.",
+  "inflationByCategory": "Inflation by category",
+  "categoryInflationRates": "Category inflation rates",
+  "malaysiaDOSMConsumerPriceIndexCPI": "Malaysia · DOSM Consumer Price Index (CPI)",
+  "cPIDataIsUnavailablePleaseTryAgain": "CPI data is unavailable. Please try again after restarting the app.",
+  "latestLoadedCompleteMonthRatesComparePrices": "Latest loaded complete month: {arg0}. Rates compare prices with the same month one year earlier. Negative rates indicate falling prices. These are national CPI divisions; shop categories may cover multiple divisions.",
+  "@latestLoadedCompleteMonthRatesComparePrices": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "yearEarlierComparisonUnavailable": "Year-earlier comparison unavailable",
+  "yearOnYearCPI": "Year-on-year · CPI {arg0}",
+  "@yearOnYearCPI": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "nA": "N/A",
+  "sourceDOSMMonthlyCPIDataLoadedBy": "Source: DOSM monthly CPI data loaded by the app, with bundled offline fallback. Coverage shows the 11 divisions used by game pricing. Game prices use CPI changes from September 2026; annual inflation is not applied again each game month.",
+  "foodBeverages": "Food & beverages",
+  "clothingFootwear": "Clothing & footwear",
+  "housingUtilities": "Housing & utilities",
+  "furnishingsHouseholdMaintenance": "Furnishings & household maintenance",
+  "health": "Health",
+  "informationCommunication": "Information & communication",
+  "recreationSportCulture": "Recreation, sport & culture",
+  "education": "Education",
+  "restaurantsAccommodation": "Restaurants & accommodation",
+  "personalCareMiscellaneousServices": "Personal care & miscellaneous services",
+  "noCompletedMonthsYetEndAMonth": "No completed months yet. End a month to see your spending here.",
+  "spentScore100": "Spent {arg0} · Score {arg1}/100",
+  "@spentScore100": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "netForTheMonth": "Net for the month",
+  "thisOlderRecordHasCategorySpendingOnly": "This older record has category spending only; event and asset costs were not saved separately.",
+  "expenditures": "Expenditures",
+  "event": "Event: {arg0}",
+  "@event": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "quests2": "{arg0} quests",
+  "@quests2": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "youth": "Youth",
+  "progressUpdatesAutomaticallyFromYourPurchasesAnd": "Progress updates automatically from your purchases and month-end result.",
+  "aUTO": "AUTO",
+  "completedAutomatically": "Completed automatically",
+  "waitingForMatchingAction": "{arg0} / {arg1} · waiting for matching action",
+  "@waitingForMatchingAction": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "planYourAllowance": "Plan your allowance",
+  "allowanceKeeper": "Allowance keeper",
+  "smartShopper": "Smart shopper",
+  "chooseEssentials": "Choose essentials",
+  "planTheJourney": "Plan the journey",
+  "everyRinggitHasAJob": "Every ringgit has a job",
+  "compareBeforeBuying": "Compare before buying",
+  "stockTheDapur": "Stock the dapur",
+  "safetyBuffer": "Safety buffer",
+  "utilityEssentials": "Utility essentials",
+  "moveAffordably": "Move affordably",
+  "futureFund": "Future fund",
+  "emergencyBuilder": "Emergency builder",
+  "healthReady": "Health ready",
+  "wealthDiscipline": "Wealth discipline",
+  "clearTheTitle": "Clear the title",
+  "communityFund": "Community fund",
+  "shopInThreeCategoriesAndFinishWithin": "Shop in three categories and finish within your allowance.",
+  "coverEssentialsAndEndTheMonthWith": "Cover essentials and end the month with at least 20% of your allowance unspent.",
+  "openAndCompare2CatalogItems": "Open and compare 2 catalog items.",
+  "buyOneGroceryItemFromTheShop": "Buy one grocery item from the shop.",
+  "buyOneTransportItemOrService": "Buy one transport item or service.",
+  "shopInThreeCategoriesAndFinishWithin2": "Shop in three categories and finish within your income.",
+  "openAndCompare3GoodsOrServices": "Open and compare 3 goods or services.",
+  "coverEssentialsAndFinishTheMonthSaving": "Cover essentials and finish the month saving at least 5%.",
+  "coverYourMonthlyUtilityTargetAndFinish": "Cover your monthly utility target and finish within your income.",
+  "coverEssentialsAndFinishTheMonthSaving2": "Cover essentials and finish the month saving at least 15%.",
+  "coverEssentialsShopInThreeCategoriesAnd": "Cover essentials, shop in three categories and save at least 15% of your income.",
+  "buyOneHealthcareGoodOrService": "Buy one healthcare good or service.",
+  "coverEssentialsAndFinishTheMonthSaving3": "Cover essentials and finish the month saving at least 25%.",
+  "payTheRemainingBalanceOfAHome": "Pay the remaining balance of a home or car in full.",
+  "buyTheCommunityContributionService": "Buy the Community Contribution service.",
+  "monthComplete": "Month complete!",
+  "aDifficultMonth": "A difficult month",
+  "questsFulfilled": "Quests fulfilled",
+  "xPGained": "XP gained",
+  "monthlyEssentialTargetsStillToCover": "Monthly essential targets still to cover: {arg0}.",
+  "@monthlyEssentialTargetsStillToCover": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "message2": "{arg0}: {arg1} ({arg2})",
+  "@message2": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "promotedToAfter3StrongMonths": "Promoted to {arg0} after 3 strong months.",
+  "@promotedToAfter3StrongMonths": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "movedToRebuildYourSafetyBuffer": "Moved to {arg0}. Rebuild your safety buffer.",
+  "@movedToRebuildYourSafetyBuffer": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "careerUpdated": "{arg0} Career updated: {arg1}.",
+  "@careerUpdated": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "gameOverBankrupt": "Game over: bankrupt",
+  "yourBankBalanceFellBelowRM0": "Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.",
+  "startAgain": "Start again",
+  "schoolProject": "School project",
+  "materialsAreDueThisWeek": "Materials are due this week.",
+  "birthdayGift": "Birthday gift",
+  "aFriendInvitedYouToAParty": "A friend invited you to a party.",
+  "crackedScreen": "Cracked screen",
+  "aBasicPhoneRepairIsNeeded": "A basic phone repair is needed.",
+  "quietMonth": "Quiet month",
+  "noSurpriseSpendingThisMonth": "No surprise spending this month.",
+  "clinicVisit2": "Clinic visit",
+  "anUnexpectedHouseholdMedicalBill": "An unexpected household medical bill.",
+  "carBreakdown": "Car breakdown",
+  "aWornComponentNeedsReplacement": "A worn component needs replacement.",
+  "festiveSeason": "Festive season",
+  "celebrationsIncreaseHouseholdSpending": "Celebrations increase household spending.",
+  "applianceRepair": "Appliance repair",
+  "theRefrigeratorNeedsAttention": "The refrigerator needs attention.",
+  "familySupport": "Family support",
+  "aRelativeNeedsTemporaryHelp": "A relative needs temporary help.",
+  "noMajorSurpriseExpenseArrived": "No major surprise expense arrived.",
+  "personalLoans": "Personal loans",
+  "startOrLoadAHouseholdToView": "Start or load a household to view loans.",
+  "monthlyLoanRepayments": "Monthly loan repayments",
+  "dueAtTheEndOfMonth": "{arg0} due at the end of month {arg1}.",
+  "@dueAtTheEndOfMonth": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "loanProceedsIncreaseYourBankBalanceRepayments": "Loan proceeds increase your bank balance. Repayments reduce your monthly net and are recorded in spending history.",
+  "yourLoans": "Your loans",
+  "remainingRepayments": "Remaining repayments · {arg0}",
+  "@remainingRepayments": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "fullyRepaid": "Fully repaid",
+  "monthlyInstalment": "Monthly instalment · {arg0}",
+  "@monthlyInstalment": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "originalAmount": "Original amount · {arg0}",
+  "@originalAmount": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "flatInterestProfitRatePA": "Flat interest / profit rate · {arg0}% p.a.",
+  "@flatInterestProfitRatePA": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "ofPaymentsRemaining": "{arg0} of {arg1} payments remaining",
+  "@ofPaymentsRemaining": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "firstPaymentDueAtTheEndOf": "First payment due at the end of month {arg0}.",
+  "@firstPaymentDueAtTheEndOf": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "loanOptions": "Loan options",
+  "compareCostsBeforeBorrowing": "Compare costs before borrowing.",
+  "loansUnlockAtAge18": "Loans unlock at age 18",
+  "under18PlayersCannotTakePersonalLoans": "Under-18 players cannot take personal loans or finance shop purchases.",
+  "gameEligibilityUsesYourHouseholdSCurrent": "Game eligibility uses your household’s current monthly income. One active personal loan is available at a time.",
+  "minimumMonthlyIncome": "Minimum monthly income · {arg0}",
+  "@minimumMonthlyIncome": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPAFlat": "From {arg0}% p.a. flat",
+  "@fromPAFlat": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "amount": "Amount · {arg0}–{arg1}",
+  "@amount": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "term2Years": "Term · 2–{arg0} years",
+  "@term2Years": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "yourCurrentIncomeIsBelowThisLoan": "Your current income is below this loan’s minimum.",
+  "repayYourCurrentPersonalLoanToBorrow": "Repay your current personal loan to borrow again.",
+  "reviewLoan": "Review loan",
+  "bankNamesAreFictionalQuotesUseSimulated": "Bank names are fictional. Quotes use simulated flat rates and exclude fees, insurance and rebates. Rates and eligibility are game assumptions. Real lenders have their own eligibility criteria and approval checks.",
+  "loanAmountRM": "Loan amount (RM)",
+  "enter": "Enter {arg0}–{arg1}",
+  "@enter": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "repaymentTerm": "Repayment term",
+  "years": "{arg0} years",
+  "@years": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "amountReceived": "Amount received · {arg0}",
+  "@amountReceived": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "flatRatePA": "Flat rate · {arg0}% p.a.",
+  "@flatRatePA": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "totalInterestProfit": "Total interest / profit · {arg0}",
+  "@totalInterestProfit": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "totalRepayment": "Total repayment · {arg0}",
+  "@totalRepayment": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "firstRepaymentEndOfMonth": "First repayment · end of month {arg0}",
+  "@firstRepaymentEndOfMonth": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "repaymentsAreDeductedAutomaticallyAtMonthEnd": "Repayments are deducted automatically at month end. The final instalment is adjusted for rounding.",
+  "savingLoan": "Saving loan…",
+  "takeThisLoan": "Take this loan",
+  "loanAddedToYourBankBalanceRepayments": "Loan added to your bank balance. Repayments start next game month.",
+  "loansAreAvailableFromAge18": "Loans are available from age 18.",
+  "repayYourCurrentPersonalLoanBeforeTaking": "Repay your current personal loan before taking another.",
+  "chooseAnAvailableLoan": "Choose an available loan.",
+  "yourMonthlyIncomeDoesNotMeetThis": "Your monthly income does not meet this loan’s requirement.",
+  "chooseAValidRepaymentTerm": "Choose a valid repayment term.",
+  "enterAnAmountWithinThisLoanS": "Enter an amount within this loan’s limits.",
+  "yourLoanIsBeingSaved": "Your loan is being saved.",
+  "yourLoanIsActiveInThisSession": "Your loan is active in this session, but cloud sync failed. Retry saving your progress.",
+  "meibankPersonalLoanFinancingI": "Meibank Personal Loan / Financing-i",
+  "cemerlangBankPersonalLoan": "Cemerlang Bank Personal Loan",
+  "harmoniBankPersonalLoanFinancingI": "Harmoni Bank Personal Loan / Financing-i",
+  "howRinggitSavvyWorks": "How RinggitSavvy works",
+  "buildFinancialResilience": "Build financial resilience",
+  "aMonthByMonthMalaysianHouseholdSimulation": "A month-by-month Malaysian household simulation.",
+  "message1PlanYourMonth": "1. Plan your month",
+  "yourSalaryOrAllowanceIsRandomizedOpen": "Your salary or allowance is randomized. Open Spending to see shop purchases grouped by category.",
+  "message2MakeChoices": "2. Make choices",
+  "buyGoodsAndServicesHomesAndCars": "Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.",
+  "borrowAndRepay": "Borrow and repay",
+  "openSpendingViewLoansToCompareMeibank": "Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.",
+  "message3CompleteQuests": "3. Complete quests",
+  "questsUpdateAutomaticallyWhenYouCompareOr": "Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.",
+  "message4EndTheMonth": "4. End the month",
+  "incomeAnyRentAndInstalmentsDueAnd": "Income, any rent and instalments due, and one random life event are applied. Positive months play a happy sound; difficult months play a sad sound.",
+  "message5ReadYourScore": "5. Read your score",
+  "coverGroceriesHealthcareAndAnyHomeUtility": "Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.",
+  "message6GrowCarefully": "6. Grow carefully",
+  "every500XPUpgradesYourHouseholdAvatar": "Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.",
+  "avoidBankruptcy": "Avoid bankruptcy",
+  "ifBankBalanceFallsBelowRM0": "If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.",
+  "incomeUsesDOSM2022ClassRangesAs": "Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.",
+  "incomeIsSampledFromDOSMGrossMonthly": "Income is sampled from DOSM {arg0} gross monthly household income percentile means.",
+  "@incomeIsSampledFromDOSMGrossMonthly": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "b40SamplesPercentiles140M4041": "{arg0} B40 samples percentiles 1–40, M40 41–80 and T20 81–100 when DOSM data is available. The simulation is educational and not financial advice.",
+  "@b40SamplesPercentiles140M4041": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "continueButton": "Continue"
+}

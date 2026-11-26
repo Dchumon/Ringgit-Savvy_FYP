@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -31,13 +32,13 @@ class BudgetScreen extends StatelessWidget {
           child: Column(
             children: [
               ListTile(
-                title: const Text('Spent so far'),
-                trailing: Text(ringgit(player.purchaseTotal)),
+                title: const AppText('Spent so far'),
+                trailing: AppText(ringgit(player.purchaseTotal)),
               ),
               ListTile(
-                title: const Text('Monthly income less spending so far'),
+                title: const AppText('Monthly income less spending so far'),
                 trailing:
-                    Text(ringgit(player.monthlyIncome - player.purchaseTotal)),
+                    AppText(ringgit(player.monthlyIncome - player.purchaseTotal)),
               ),
             ],
           ),
@@ -49,7 +50,7 @@ class BudgetScreen extends StatelessWidget {
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => InflationScreen(data: controller.cpiData))),
             icon: const Icon(Icons.trending_up_rounded),
-            label: const Text('View inflation by category'),
+            label: const AppText('View inflation by category'),
           ),
         ),
         Card(
@@ -62,22 +63,22 @@ class BudgetScreen extends StatelessWidget {
               const Row(children: [
                 Icon(Icons.account_balance_rounded),
                 SizedBox(width: 10),
-                Text('Loans', style: TextStyle(fontWeight: FontWeight.w800))
+                AppText('Loans', style: TextStyle(fontWeight: FontWeight.w800))
               ]),
               const SizedBox(height: 12),
-              Text('${ringgit(player.loanPaymentDue)} due at month end',
+              AppText(appStrings(context).dueAtMonthEnd(translate(context, (ringgit(player.loanPaymentDue)).toString())),
                   style: Theme.of(context).textTheme.titleMedium),
-              Text(
-                  'Income after purchases and loan repayments · ${ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue)}'),
+              AppText(
+                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue)).toString()))),
               const SizedBox(height: 8),
               if (player.isMinor)
-                const Text('Loans are unavailable to players under 18.')
+                const AppText('Loans are unavailable to players under 18.')
               else
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => LoansScreen(controller: controller))),
                   icon: const Icon(Icons.account_balance_wallet_outlined),
-                  label: const Text('View loans'),
+                  label: const AppText('View loans'),
                 ),
             ]),
           ),
@@ -113,7 +114,7 @@ class BudgetScreen extends StatelessWidget {
         ),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
+          child: AppText(
               'Essential targets are monthly game goals. Extra spending above a target earns no extra coverage. Month-end costs appear in spending history.'),
         ),
       ],
@@ -158,17 +159,17 @@ class _SpendingCategoryCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-                child: Text(type.label,
+                child: AppText(type.label,
                     style: theme.textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 16),
-          Text(ringgit(spent),
+          AppText(ringgit(spent),
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
           if (target == 0)
-            Text('No minimum · RM 0.00 target\nCovered by parents or guardians',
+            AppText('No minimum · RM 0.00 target\nCovered by parents or guardians',
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant))
           else if (target != null) ...[
@@ -180,14 +181,14 @@ class _SpendingCategoryCard extends StatelessWidget {
               minHeight: 6,
             ),
             const SizedBox(height: 8),
-            Text(
+            AppText(
                 spent >= target!
-                    ? 'Essential covered · ${ringgit(target!)} target'
-                    : 'Essential · ${ringgit((target! - spent).clamp(0.0, target!))} still needed',
+                    ? appStrings(context).essentialCoveredTarget(translate(context, (ringgit(target!)).toString()))
+                    : appStrings(context).essentialStillNeeded(translate(context, (ringgit((target! - spent).clamp(0.0, target!))).toString())),
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ] else
-            Text('This month’s purchases',
+            AppText('This month’s purchases',
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ],

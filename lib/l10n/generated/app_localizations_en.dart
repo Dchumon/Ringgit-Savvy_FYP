@@ -1,0 +1,2108 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get wirelessMouse => 'Wireless Mouse';
+
+  @override
+  String get chargingCable => 'Charging Cable';
+
+  @override
+  String get phoneCase => 'Phone Case';
+
+  @override
+  String get laptopStand => 'Laptop Stand';
+
+  @override
+  String get screenCleaningKit => 'Screen Cleaning Kit';
+
+  @override
+  String get portableCharger => 'Portable Charger';
+
+  @override
+  String get earphones => 'Earphones';
+
+  @override
+  String get uSBDrive => 'USB Drive';
+
+  @override
+  String get customPhoneAccessory => 'Custom Phone Accessory';
+
+  @override
+  String get streetwearTee => 'Streetwear Tee';
+
+  @override
+  String get everydaySneakers => 'Everyday Sneakers';
+
+  @override
+  String get personalizedBracelet => 'Personalized Bracelet';
+
+  @override
+  String get preLovedDenimJacket => 'Pre-loved Denim Jacket';
+
+  @override
+  String get everydayTrousers => 'Everyday Trousers';
+
+  @override
+  String get sportswear => 'Sportswear';
+
+  @override
+  String get socks => 'Socks';
+
+  @override
+  String get raincoat => 'Raincoat';
+
+  @override
+  String get faceWash => 'Face Wash';
+
+  @override
+  String get lipBalm => 'Lip Balm';
+
+  @override
+  String get sunscreen => 'Sunscreen';
+
+  @override
+  String get cleanBeautyBalm => 'Clean Beauty Balm';
+
+  @override
+  String get tintedLipGloss => 'Tinted Lip Gloss';
+
+  @override
+  String get shampoo => 'Shampoo';
+
+  @override
+  String get bodyWash => 'Body Wash';
+
+  @override
+  String get teenSkincareKit => 'Teen Skincare Kit';
+
+  @override
+  String get schoolBackpack => 'School Backpack';
+
+  @override
+  String get schoolShoes => 'School Shoes';
+
+  @override
+  String get schoolStationerySet => 'School Stationery Set';
+
+  @override
+  String get schoolSnackPack => 'School Snack Pack';
+
+  @override
+  String get packedLunchIngredients => 'Packed Lunch Ingredients';
+
+  @override
+  String get bubbleTea => 'Bubble Tea';
+
+  @override
+  String get viralDessertCup => 'Viral Dessert Cup';
+
+  @override
+  String get chickenRice => 'Chicken Rice';
+
+  @override
+  String get specialtyCoffee => 'Specialty Coffee';
+
+  @override
+  String get sandwiches => 'Sandwiches';
+
+  @override
+  String get fruitCup => 'Fruit Cup';
+
+  @override
+  String get casualDiningSet => 'Casual Dining Set';
+
+  @override
+  String get musicStreamingPass => 'Music Streaming Pass';
+
+  @override
+  String get videoStreamingPass => 'Video Streaming Pass';
+
+  @override
+  String get gamingPass => 'Gaming Pass';
+
+  @override
+  String get digitalBookPass => 'Digital Book Pass';
+
+  @override
+  String get cloudStorage => 'Cloud Storage';
+
+  @override
+  String get languageLearningSubscription => 'Language-learning Subscription';
+
+  @override
+  String get digitalNewspaper => 'Digital Newspaper';
+
+  @override
+  String get learningPlatform => 'Learning Platform';
+
+  @override
+  String get deliveredMeal => 'Delivered Meal';
+
+  @override
+  String get deliveredBreakfast => 'Delivered Breakfast';
+
+  @override
+  String get vegetarianLunch => 'Vegetarian Lunch';
+
+  @override
+  String get familyMealBundle => 'Family Meal Bundle';
+
+  @override
+  String get dinnerSet => 'Dinner Set';
+
+  @override
+  String get groceryDelivery => 'Grocery Delivery';
+
+  @override
+  String get cinemaTicket => 'Cinema Ticket';
+
+  @override
+  String get concertTicket => 'Concert Ticket';
+
+  @override
+  String get weekendGetaway => 'Weekend Getaway';
+
+  @override
+  String get bowlingSession => 'Bowling Session';
+
+  @override
+  String get museumEntry => 'Museum Entry';
+
+  @override
+  String get fitnessClass => 'Fitness Class';
+
+  @override
+  String get comicBook => 'Comic Book';
+
+  @override
+  String get novel => 'Novel';
+
+  @override
+  String get boardGame => 'Board Game';
+
+  @override
+  String get badmintonSet => 'Badminton Set';
+
+  @override
+  String get haircut => 'Haircut';
+
+  @override
+  String get laundry => 'Laundry';
+
+  @override
+  String get phoneRepair => 'Phone Repair';
+
+  @override
+  String get tuitionSession => 'Tuition Session';
+
+  @override
+  String get houseCleaning => 'House Cleaning';
+
+  @override
+  String get homeRepairVisit => 'Home Repair Visit';
+
+  @override
+  String get childcareDayPack => 'Childcare Day Pack';
+
+  @override
+  String get communityContribution => 'Community Contribution';
+
+  @override
+  String get rentalRoom => 'Rental Room';
+
+  @override
+  String get studioApartment => 'Studio Apartment';
+
+  @override
+  String get affordableApartment => 'Affordable Apartment';
+
+  @override
+  String get semiDetachedHouse => 'Semi-detached House';
+
+  @override
+  String get usedCompactCar => 'Used Compact Car';
+
+  @override
+  String get usedSedan => 'Used Sedan';
+
+  @override
+  String get hybridCar => 'Hybrid Car';
+
+  @override
+  String get familyMPV => 'Family MPV';
+
+  @override
+  String get pantryBulkPack => 'Pantry Bulk Pack';
+
+  @override
+  String get rice => 'Rice';
+
+  @override
+  String get cookingOil => 'Cooking Oil';
+
+  @override
+  String get eggs => 'Eggs';
+
+  @override
+  String get bread => 'Bread';
+
+  @override
+  String get milk => 'Milk';
+
+  @override
+  String get vegetables => 'Vegetables';
+
+  @override
+  String get chicken => 'Chicken';
+
+  @override
+  String get busTicket => 'Bus Ticket';
+
+  @override
+  String get trainFare => 'Train Fare';
+
+  @override
+  String get transitMonthlyPass => 'Transit Monthly Pass';
+
+  @override
+  String get petrolTopUp => 'Petrol Top-up';
+
+  @override
+  String get parkingFee => 'Parking Fee';
+
+  @override
+  String get rideHailingTrip => 'Ride-hailing Trip';
+
+  @override
+  String get vehicleService => 'Vehicle Service';
+
+  @override
+  String get clinicVisit => 'Clinic Visit';
+
+  @override
+  String get dentalCheckUp => 'Dental Check-up';
+
+  @override
+  String get eyeExamination => 'Eye Examination';
+
+  @override
+  String get prescriptionGlasses => 'Prescription Glasses';
+
+  @override
+  String get firstAidKit => 'First-aid Kit';
+
+  @override
+  String get thermometer => 'Thermometer';
+
+  @override
+  String get electricityBill => 'Electricity Bill';
+
+  @override
+  String get waterBill => 'Water Bill';
+
+  @override
+  String get cookingGas => 'Cooking Gas';
+
+  @override
+  String get homeInternet => 'Home Internet';
+
+  @override
+  String get prepaidMobileData => 'Prepaid Mobile Data';
+
+  @override
+  String get aPortableMouseForStudyAndWork =>
+      'A portable mouse for study and work.';
+
+  @override
+  String get aUSBChargingCableForEverydayDevices =>
+      'A USB charging cable for everyday devices.';
+
+  @override
+  String get aProtectiveCaseWithAPatternedFinish =>
+      'A protective case with a patterned finish.';
+
+  @override
+  String get aStandToRaiseYourLaptopScreen =>
+      'A stand to raise your laptop screen.';
+
+  @override
+  String get aClothAndCleanerForYourDevices =>
+      'A cloth and cleaner for your devices.';
+
+  @override
+  String get backupPowerForADayOut => 'Backup power for a day out.';
+
+  @override
+  String get wiredEarphonesForMusicAndCalls =>
+      'Wired earphones for music and calls.';
+
+  @override
+  String get portableStorageForSchoolAndWorkFiles =>
+      'Portable storage for school and work files.';
+
+  @override
+  String get aPersonalizedAccessoryForYourPhone =>
+      'A personalized accessory for your phone.';
+
+  @override
+  String get aRelaxedGraphicTee => 'A relaxed graphic tee.';
+
+  @override
+  String get casualSneakersForDailyWear => 'Casual sneakers for daily wear.';
+
+  @override
+  String get aBraceletWithACustomInitial => 'A bracelet with a custom initial.';
+
+  @override
+  String get aSecondhandWardrobeStaple => 'A secondhand wardrobe staple.';
+
+  @override
+  String get comfortableTrousersForDailyWear =>
+      'Comfortable trousers for daily wear.';
+
+  @override
+  String get aComfortableOutfitForExercise =>
+      'A comfortable outfit for exercise.';
+
+  @override
+  String get aPackOfThreePairsOfEveryday =>
+      'A pack of three pairs of everyday socks.';
+
+  @override
+  String get aLightweightCoatForRainyDays =>
+      'A lightweight coat for rainy days.';
+
+  @override
+  String get aGentleDailyFacialCleanser => 'A gentle daily facial cleanser.';
+
+  @override
+  String get aMoisturizingBalmForDryLips => 'A moisturizing balm for dry lips.';
+
+  @override
+  String get aBottleOfEverydaySunProtection =>
+      'A bottle of everyday sun protection.';
+
+  @override
+  String get aFragranceFreeMultipurposeBalm =>
+      'A fragrance-free multipurpose balm.';
+
+  @override
+  String get aLightEverydayTint => 'A light everyday tint.';
+
+  @override
+  String get aBottleOfShampooForRegularHair =>
+      'A bottle of shampoo for regular hair care.';
+
+  @override
+  String get aBottleOfEverydayBodyWash => 'A bottle of everyday body wash.';
+
+  @override
+  String get gentleCleanserAndMoisturizer => 'Gentle cleanser and moisturizer.';
+
+  @override
+  String get anEverydayBagForBooksAndSchool =>
+      'An everyday bag for books and school supplies.';
+
+  @override
+  String get aPairOfEverydaySchoolShoes => 'A pair of everyday school shoes.';
+
+  @override
+  String get pensPencilsAndNotebooksForSchool =>
+      'Pens, pencils and notebooks for school.';
+
+  @override
+  String get fruitCrackersAndADrinkForYour =>
+      'Fruit, crackers and a drink for your school day.';
+
+  @override
+  String get breadEggsAndFruitToPrepareLunch =>
+      'Bread, eggs and fruit to prepare lunch at home.';
+
+  @override
+  String get milkTeaWithChewyPearls => 'Milk tea with chewy pearls.';
+
+  @override
+  String get aLayeredChocolateAndPistachioTreat =>
+      'A layered chocolate and pistachio treat.';
+
+  @override
+  String get coconutRiceWithSambalAndTraditionalSides =>
+      'Coconut rice with sambal and traditional sides.';
+
+  @override
+  String get aServingOfChickenWithRiceAnd =>
+      'A serving of chicken with rice and soup.';
+
+  @override
+  String get aCafMadeSingleOriginCoffee => 'A café-made single-origin coffee.';
+
+  @override
+  String get aSmallSelectionOfTraditionalKuih =>
+      'A small selection of traditional kuih.';
+
+  @override
+  String get freshlyPreparedSandwichesForAQuickMeal =>
+      'Freshly prepared sandwiches for a quick meal.';
+
+  @override
+  String get aCupOfFreshlyCutFruit => 'A cup of freshly cut fruit.';
+
+  @override
+  String get aMainDishAndADrink => 'A main dish and a drink.';
+
+  @override
+  String get oneMonthOfMusicStreaming => 'One month of music streaming.';
+
+  @override
+  String get oneMonthOfVideoStreaming => 'One month of video streaming.';
+
+  @override
+  String get accessToACollectionOfGamesFor =>
+      'Access to a collection of games for one month.';
+
+  @override
+  String get oneMonthOfAccessToADigital =>
+      'One month of access to a digital book library.';
+
+  @override
+  String get oneMonthOfExtraOnlineFileStorage =>
+      'One month of extra online file storage.';
+
+  @override
+  String get oneMonthOfLanguageLessonsAndPractice =>
+      'One month of language lessons and practice.';
+
+  @override
+  String get oneMonthOfDigitalNewsAccess => 'One month of digital news access.';
+
+  @override
+  String get oneMonthOfAccessToOnlineStudy =>
+      'One month of access to online study materials.';
+
+  @override
+  String get aReadyToEatMealIncludingDelivery =>
+      'A ready-to-eat meal including delivery.';
+
+  @override
+  String get aBreakfastMealIncludingDelivery =>
+      'A breakfast meal including delivery.';
+
+  @override
+  String get aMeatFreeLunchIncludingDelivery =>
+      'A meat-free lunch including delivery.';
+
+  @override
+  String get aSharedFamilyMealIncludingDelivery =>
+      'A shared family meal including delivery.';
+
+  @override
+  String get aMainDishAndSidesIncludingDelivery =>
+      'A main dish and sides including delivery.';
+
+  @override
+  String get aSmallGroceryOrderIncludingDelivery =>
+      'A small grocery order including delivery.';
+
+  @override
+  String get admissionToOneMovieScreening =>
+      'Admission to one movie screening.';
+
+  @override
+  String get admissionToALiveShow => 'Admission to a live show.';
+
+  @override
+  String get aShortLocalTripPackage => 'A short local trip package.';
+
+  @override
+  String get oneGameOfBowlingWithShoeRental =>
+      'One game of bowling with shoe rental.';
+
+  @override
+  String get admissionToALocalMuseum => 'Admission to a local museum.';
+
+  @override
+  String get aSingleInstructorLedClass => 'A single instructor-led class.';
+
+  @override
+  String get aPaperbackStoryForLeisureReading =>
+      'A paperback story for leisure reading.';
+
+  @override
+  String get aNewStoryToReadInYour => 'A new story to read in your free time.';
+
+  @override
+  String get aTabletopGameToPlayWithFamily =>
+      'A tabletop game to play with family or friends.';
+
+  @override
+  String get aRacketAndShuttlecocksForGamesWith =>
+      'A racket and shuttlecocks for games with friends.';
+
+  @override
+  String get aBasicHaircutAtALocalSalon => 'A basic haircut at a local salon.';
+
+  @override
+  String get aWashAndDryLoadOfEveryday =>
+      'A wash-and-dry load of everyday clothes.';
+
+  @override
+  String get aBasicPhoneRepairService => 'A basic phone repair service.';
+
+  @override
+  String get oneGuidedAcademicTuitionSession =>
+      'One guided academic tuition session.';
+
+  @override
+  String get aBasicHouseholdCleaningSession =>
+      'A basic household cleaning session.';
+
+  @override
+  String get basicPlumbingOrElectricalCallOut =>
+      'Basic plumbing or electrical call-out.';
+
+  @override
+  String get flexibleSupervisedChildcareSupport =>
+      'Flexible supervised childcare support.';
+
+  @override
+  String get supportAVerifiedLocalCommunityProgramme =>
+      'Support a verified local community programme.';
+
+  @override
+  String get aMonthlyRentalForIndependentLiving =>
+      'A monthly rental for independent living.';
+
+  @override
+  String get compactCityLivingNearTransit =>
+      'Compact city living near transit.';
+
+  @override
+  String get aHomeWithPurchaseAndInstalmentOptions =>
+      'A home with purchase and instalment options.';
+
+  @override
+  String get aModestFreeholdHomeWithRoomTo =>
+      'A modest freehold home with room to grow.';
+
+  @override
+  String get aPracticalFamilyTerraceHouse =>
+      'A practical family terrace house.';
+
+  @override
+  String get aRentedCondominiumWithSharedFacilities =>
+      'A rented condominium with shared facilities.';
+
+  @override
+  String get aPrestigeHomeForAResilientHousehold =>
+      'A prestige home for a resilient household.';
+
+  @override
+  String get fuelEfficientEverydayTransport =>
+      'Fuel-efficient everyday transport.';
+
+  @override
+  String get comfortAndBootSpaceForTheFamily =>
+      'Comfort and boot space for the family.';
+
+  @override
+  String get anEverydayVehicleWithPurchaseAndInstalment =>
+      'An everyday vehicle with purchase and instalment options.';
+
+  @override
+  String get electricDrivingWithLowerRoutineFuelCost =>
+      'Electric driving with lower routine fuel cost.';
+
+  @override
+  String get riceVegetablesProteinAndStaples =>
+      'Rice, vegetables, protein and staples.';
+
+  @override
+  String get largerValueHouseholdPantryBundle =>
+      'Larger-value household pantry bundle.';
+
+  @override
+  String get a5KgBagOfRiceFor => 'A 5 kg bag of rice for home cooking.';
+
+  @override
+  String get a2KgBottleOfCookingOil => 'A 2 kg bottle of cooking oil.';
+
+  @override
+  String get aPackOfTenEggs => 'A pack of ten eggs.';
+
+  @override
+  String get aLoafOfSlicedBread => 'A loaf of sliced bread.';
+
+  @override
+  String get a1LitreCartonOfMilk => 'A 1 litre carton of milk.';
+
+  @override
+  String get aSelectionOfFreshVegetables => 'A selection of fresh vegetables.';
+
+  @override
+  String get a1KgPortionOfFreshChicken => 'A 1 kg portion of fresh chicken.';
+
+  @override
+  String get aSingleLocalBusJourney => 'A single local bus journey.';
+
+  @override
+  String get aSingleLocalTrainJourney => 'A single local train journey.';
+
+  @override
+  String get predictablePublicTransportSpending =>
+      'Predictable public-transport spending.';
+
+  @override
+  String get aFuelTopUpForEverydayDriving =>
+      'A fuel top-up for everyday driving.';
+
+  @override
+  String get aShortParkingSession => 'A short parking session.';
+
+  @override
+  String get aShortLocalRideHailingJourney =>
+      'A short local ride-hailing journey.';
+
+  @override
+  String get preventiveMaintenanceBeforeABreakdown =>
+      'Preventive maintenance before a breakdown.';
+
+  @override
+  String get primaryCareConsultationAndBasicMedicine =>
+      'Primary-care consultation and basic medicine.';
+
+  @override
+  String get routineExaminationAndCleaning =>
+      'Routine examination and cleaning.';
+
+  @override
+  String get aRoutineVisionExamination => 'A routine vision examination.';
+
+  @override
+  String get aBasicFrameAndPrescriptionLenses =>
+      'A basic frame and prescription lenses.';
+
+  @override
+  String get basicDressingsAndSuppliesForMinorInjuries =>
+      'Basic dressings and supplies for minor injuries.';
+
+  @override
+  String get aDigitalThermometerForCheckingTemperature =>
+      'A digital thermometer for checking temperature.';
+
+  @override
+  String get oneMonthOfHouseholdElectricityUsage =>
+      'One month of household electricity usage.';
+
+  @override
+  String get oneMonthOfHouseholdWaterUsage =>
+      'One month of household water usage.';
+
+  @override
+  String get aHouseholdCookingGasTopUpFor =>
+      'A household cooking gas top-up for the month.';
+
+  @override
+  String get oneMonthOfHouseholdConnectivity =>
+      'One month of household connectivity.';
+
+  @override
+  String get aPrepaidDataTopUpForStaying =>
+      'A prepaid data top-up for staying connected.';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String welcome(String arg0) {
+    return 'Welcome, $arg0';
+  }
+
+  @override
+  String get welcomeToRinggitSavvy => 'Welcome to RinggitSavvy';
+
+  @override
+  String get buildAHomeBuildResilience => 'Build a home.\nBuild resilience.';
+
+  @override
+  String get mALAYSIANMONEYSIM => 'MALAYSIAN MONEY SIM';
+
+  @override
+  String get chooseHowYouWantToPlay => 'Choose how you want to play.';
+
+  @override
+  String get playAsGuest => 'Play as guest';
+
+  @override
+  String get playingAsGuest => 'Playing as guest';
+
+  @override
+  String get guestProgressLastsOnlyForThisSession =>
+      'Guest progress lasts only for this session.';
+
+  @override
+  String get createAnAccount => 'Create an account';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterAValidEmail => 'Enter a valid email';
+
+  @override
+  String get useAtLeast6Characters => 'Use at least 6 characters';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get alreadyHaveAnAccountLogIn => 'Already have an account? Log in';
+
+  @override
+  String get newHereRegister => 'New here? Register';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get accountSignInNeedsSupabaseConfiguration =>
+      'Account sign in needs Supabase configuration.';
+
+  @override
+  String get checkYourEmailToConfirmYourAccount =>
+      'Check your email to confirm your account, then log in.';
+
+  @override
+  String signInFailed(String arg0) {
+    return 'Sign in failed: $arg0';
+  }
+
+  @override
+  String googleSignInFailed(String arg0) {
+    return 'Google sign in failed: $arg0';
+  }
+
+  @override
+  String get ifAnAccountExistsForThisEmail =>
+      'If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.';
+
+  @override
+  String get couldNotSendTheResetEmailCheck =>
+      'Could not send the reset email. Check your connection and try again.';
+
+  @override
+  String get couldNotCompleteThisRequestCheckYour =>
+      'Could not complete this request. Check your connection and try again.';
+
+  @override
+  String get passwordUpdated => 'Password updated';
+
+  @override
+  String get resetYourPassword => 'Reset your password';
+
+  @override
+  String get yourNewPasswordIsReadyToUse =>
+      'Your new password is ready to use.';
+
+  @override
+  String get continueToRinggitSavvy => 'Continue to RinggitSavvy';
+
+  @override
+  String get openAValidResetLinkFromYour =>
+      'Open a valid reset link from your email to choose a new password.';
+
+  @override
+  String get openAValidPasswordResetLinkFrom =>
+      'Open a valid password reset link from your email.';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmNewPassword => 'Confirm new password';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get updatePassword => 'Update password';
+
+  @override
+  String get backToLogIn => 'Back to log in';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get yourResetSessionHasExpiredRequestA =>
+      'Your reset session has expired. Request a new reset email.';
+
+  @override
+  String get thisResetLinkIsInvalidOrHas =>
+      'This reset link is invalid or has expired. Request a new reset email.';
+
+  @override
+  String get invalidLoginCredentials => 'Invalid login credentials';
+
+  @override
+  String get emailNotConfirmed => 'Email not confirmed';
+
+  @override
+  String get userAlreadyRegistered => 'User already registered';
+
+  @override
+  String get signupRequiresAValidPassword => 'Signup requires a valid password';
+
+  @override
+  String get emailRateLimitExceeded => 'Email rate limit exceeded';
+
+  @override
+  String get couldNotRestoreYourGame => 'Could not restore your game';
+
+  @override
+  String get retryLoading => 'Retry loading';
+
+  @override
+  String get couldNotLoadYourSavedGameCheck =>
+      'Could not load your saved game. Check your connection and the game_saves table permissions, then retry. Your cloud save has not been replaced.';
+
+  @override
+  String get restoreYourSavedGameBeforeStartingA =>
+      'Restore your saved game before starting a new one.';
+
+  @override
+  String get manageAHouseholdMonthByMonthYour =>
+      'Manage a household month by month. Your choices shape your bank balance, home and future.';
+
+  @override
+  String get householdName => 'Household name';
+
+  @override
+  String get age => 'Age';
+
+  @override
+  String get under18YouReceiveAParentalAllowance =>
+      'Under 18: you receive a parental allowance and age-appropriate expenses and quests.';
+
+  @override
+  String get message18YouIndependentlyManageHouseholdIncomeBills =>
+      '18+: you independently manage household income, bills, assets and debt.';
+
+  @override
+  String get chooseAHouseholdClass => 'Choose a household class';
+
+  @override
+  String get yourMonthlyAllowanceIsRandomizedBetweenRM150 =>
+      'Your monthly allowance is randomized between RM150 and RM600.';
+
+  @override
+  String averageForPerMonth(String arg0, String arg1) {
+    return 'Average for $arg0 · $arg1 per month';
+  }
+
+  @override
+  String get chooseOneOfThreeOccupations => 'Choose one of three occupations';
+
+  @override
+  String get illustrativeGameRolesIncomeFollowsYourHousehold =>
+      'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.';
+
+  @override
+  String get startHousehold => 'Start household';
+
+  @override
+  String get retailFBStaff => 'Retail & F&B staff';
+
+  @override
+  String get retailFBManager => 'Retail & F&B manager';
+
+  @override
+  String get salesDirector => 'Sales director';
+
+  @override
+  String get warehouseDeliveryWorker => 'Warehouse & delivery worker';
+
+  @override
+  String get technicalLogisticsSpecialist => 'Technical & logistics specialist';
+
+  @override
+  String get seniorTechnologySpecialist => 'Senior technology specialist';
+
+  @override
+  String get customerServiceAdminAssistant =>
+      'Customer service & admin assistant';
+
+  @override
+  String get businessFinanceExecutive => 'Business & finance executive';
+
+  @override
+  String get businessOwnerDirector => 'Business owner / director';
+
+  @override
+  String get studentParentalAllowance => 'Student (parental allowance)';
+
+  @override
+  String get allowanceMode => 'Allowance mode';
+
+  @override
+  String career(String arg0) {
+    return '$arg0 career';
+  }
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get spending => 'Spending';
+
+  @override
+  String get shop => 'Shop';
+
+  @override
+  String get quests => 'Quests';
+
+  @override
+  String get assets => 'Assets';
+
+  @override
+  String get resetProgress => 'Reset progress';
+
+  @override
+  String get resetProgress2 => 'Reset progress?';
+
+  @override
+  String get returnToHouseholdSetupAndStartAgain =>
+      'Return to household setup and start again. Your current household progress will be lost.';
+
+  @override
+  String get returnToHouseholdSetupStartingANew =>
+      'Return to household setup. Starting a new household will replace your saved game. Your account and past spending history will be kept.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get colorTheme => 'Color theme';
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get yellow => 'Yellow';
+
+  @override
+  String get blue => 'Blue';
+
+  @override
+  String get green => 'Green';
+
+  @override
+  String get pink => 'Pink';
+
+  @override
+  String get purple => 'Purple';
+
+  @override
+  String get orange => 'Orange';
+
+  @override
+  String get red => 'Red';
+
+  @override
+  String get black => 'Black';
+
+  @override
+  String message(String arg0, String arg1) {
+    return '$arg0 · $arg1%';
+  }
+
+  @override
+  String get spendingHistory => 'Spending history';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get exitGuestGame => 'Exit guest game';
+
+  @override
+  String get howToPlay => 'How to play';
+
+  @override
+  String month(String arg0, String arg1) {
+    return 'Month $arg0 · $arg1';
+  }
+
+  @override
+  String month2(String arg0) {
+    return 'Month $arg0';
+  }
+
+  @override
+  String allowanceMonth(String arg0) {
+    return 'Allowance month $arg0';
+  }
+
+  @override
+  String get yourHouseholdCommandCentre => 'Your household command centre';
+
+  @override
+  String get bANKBALANCE => 'BANK BALANCE';
+
+  @override
+  String get allowance => 'Allowance';
+
+  @override
+  String get income => 'Income';
+
+  @override
+  String month3(String arg0, String arg1) {
+    return '$arg0 $arg1 / month';
+  }
+
+  @override
+  String get healthScore => 'Health score';
+
+  @override
+  String get householdClass => 'Household class';
+
+  @override
+  String get spentThisMonth => 'Spent this month';
+
+  @override
+  String level(String arg0, String arg1) {
+    return 'Level $arg0 · $arg1';
+  }
+
+  @override
+  String get threeConsecutiveScores80CanPromoteYour =>
+      'Three consecutive scores ≥80 can promote your class; three below 35 can demote it.';
+
+  @override
+  String get viewSpendingHistory => 'View spending history';
+
+  @override
+  String get endMonthCalculateResults => 'End month & calculate results';
+
+  @override
+  String get guestSessionProgressResetsWhenYouReload =>
+      'Guest session · progress resets when you reload';
+
+  @override
+  String get cloudSavesAreNotConfigured => 'Cloud saves are not configured';
+
+  @override
+  String get savingProgress => 'Saving progress…';
+
+  @override
+  String get cloudSaveConnected => 'Cloud save connected';
+
+  @override
+  String get cloudSaveUnavailableLogInOrRetry =>
+      'Cloud save unavailable · log in or retry';
+
+  @override
+  String get cloudSaveFailedRetryBeforeReloading =>
+      'Cloud save failed · retry before reloading';
+
+  @override
+  String get retryCloudSave => 'Retry cloud save';
+
+  @override
+  String get cloudSaveIsUnavailableRetryLoadingYour =>
+      'Cloud save is unavailable. Retry loading your account first.';
+
+  @override
+  String get logInAgainToSaveYourProgress =>
+      'Log in again to save your progress.';
+
+  @override
+  String get accountChangedBeforeSaving => 'Account changed before saving.';
+
+  @override
+  String get couldNotLoadSavedSpendingHistory =>
+      'Could not load saved spending history.';
+
+  @override
+  String get yourMonthlyResultIsAvailableInThis =>
+      'Your monthly result is available in this session, but spending history could not sync to the cloud.';
+
+  @override
+  String get monthlySpending => 'Monthly spending';
+
+  @override
+  String get coverYourMonthlyEssentialsToBuildYour =>
+      'Cover your monthly essentials to build your health score. Purchases appear here automatically.';
+
+  @override
+  String get spentSoFar => 'Spent so far';
+
+  @override
+  String get monthlyIncomeLessSpendingSoFar =>
+      'Monthly income less spending so far';
+
+  @override
+  String get spendingByCategory => 'Spending by category';
+
+  @override
+  String get noSpendingYetMakeAPurchaseTo =>
+      'No spending yet. Make a purchase to see your category breakdown.';
+
+  @override
+  String get currentMonthSPurchasesMonthEndCosts =>
+      'Current month’s purchases. Month-end costs are shown in history.';
+
+  @override
+  String spendingPieChartTotalSeeCategoryAmounts(String arg0) {
+    return 'Spending pie chart. Total $arg0. See category amounts and percentages below.';
+  }
+
+  @override
+  String get viewInflationByCategory => 'View inflation by category';
+
+  @override
+  String get loans => 'Loans';
+
+  @override
+  String dueAtMonthEnd(String arg0) {
+    return '$arg0 due at month end';
+  }
+
+  @override
+  String incomeAfterPurchasesAndLoanRepayments(String arg0) {
+    return 'Income after purchases and loan repayments · $arg0';
+  }
+
+  @override
+  String get loansAreUnavailableToPlayersUnder18 =>
+      'Loans are unavailable to players under 18.';
+
+  @override
+  String get viewLoans => 'View loans';
+
+  @override
+  String get essentialTargetsAreMonthlyGameGoalsExtra =>
+      'Essential targets are monthly game goals. Extra spending above a target earns no extra coverage. Month-end costs appear in spending history.';
+
+  @override
+  String get noMinimumRM000TargetCovered =>
+      'No minimum · RM 0.00 target\nCovered by parents or guardians';
+
+  @override
+  String essentialCoveredTarget(String arg0) {
+    return 'Essential covered · $arg0 target';
+  }
+
+  @override
+  String essentialStillNeeded(String arg0) {
+    return 'Essential · $arg0 still needed';
+  }
+
+  @override
+  String get thisMonthSPurchases => 'This month’s purchases';
+
+  @override
+  String get techAccessories => 'Tech Accessories';
+
+  @override
+  String get fashionApparel => 'Fashion & Apparel';
+
+  @override
+  String get beautySkincare => 'Beauty & Skincare';
+
+  @override
+  String get foodSnacks => 'Food & Snacks';
+
+  @override
+  String get subscriptionServices => 'Subscription Services';
+
+  @override
+  String get foodDelivery => 'Food Delivery';
+
+  @override
+  String get entertainmentExperiences => 'Entertainment & Experiences';
+
+  @override
+  String get services => 'Services';
+
+  @override
+  String get homes => 'Homes';
+
+  @override
+  String get cars => 'Cars';
+
+  @override
+  String get groceries => 'Groceries';
+
+  @override
+  String get transport => 'Transport';
+
+  @override
+  String get healthcare => 'Healthcare';
+
+  @override
+  String get utilities => 'Utilities';
+
+  @override
+  String get assetPayments => 'Asset payments';
+
+  @override
+  String get loanRepayments => 'Loan repayments';
+
+  @override
+  String get lifeEvent => 'Life event';
+
+  @override
+  String utilityReceiptMonth(String arg0) {
+    return 'Utility receipt · Month $arg0';
+  }
+
+  @override
+  String uTIL(String arg0, String arg1) {
+    return 'UTIL-$arg0 · $arg1';
+  }
+
+  @override
+  String get pAID => 'PAID';
+
+  @override
+  String get pAYMENTREQUIRED => 'PAYMENT REQUIRED';
+
+  @override
+  String get noHomeOwnedOrRentedNoUtility =>
+      'No home owned or rented. No utility fees apply.';
+
+  @override
+  String monthlyUtilitiesForFeesUpdateWhenYou(String arg0) {
+    return 'Monthly utilities for $arg0. Fees update when you move home; payments already made this month remain credited.';
+  }
+
+  @override
+  String dOSMCPIBasePricesSep2026(String arg0) {
+    return 'DOSM CPI: $arg0 · Base prices: Sep 2026';
+  }
+
+  @override
+  String get electricity => 'Electricity';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String get cookingGas2 => 'Cooking gas';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get paymentsCredited => 'Payments credited';
+
+  @override
+  String get outstanding => 'Outstanding';
+
+  @override
+  String get utilitiesSettledForThisMonth =>
+      'Utilities settled for this month.';
+
+  @override
+  String get settleThisReceiptBeforeEndingTheMonth =>
+      'Settle this receipt before ending the month. Utility purchases count towards this bill.';
+
+  @override
+  String get insufficientFundsPayingWillMakeYourBank =>
+      'Insufficient funds: paying will make your bank balance negative.';
+
+  @override
+  String get utilityReceiptPaid => 'Utility receipt paid.';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String pay(String arg0) {
+    return 'Pay $arg0';
+  }
+
+  @override
+  String get payYourUtilityReceiptBeforeEndingThe =>
+      'Pay your utility receipt before ending the month.';
+
+  @override
+  String get payYourUtilityReceiptOnHomeBefore =>
+      'Pay your utility receipt on Home before ending the month.';
+
+  @override
+  String get utilitiesApplyOnlyWhenYouOwnOr =>
+      'Utilities apply only when you own or rent a home.';
+
+  @override
+  String get goodsServices => 'Goods & services';
+
+  @override
+  String get browseEverydayGoodsServicesAndHouseholdAssets =>
+      'Browse everyday goods, services and household assets.';
+
+  @override
+  String get browseSchoolEssentialsSnacksHobbiesAndEveryday =>
+      'Browse school essentials, snacks, hobbies and everyday purchases.';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String mo(String arg0) {
+    return '$arg0/mo';
+  }
+
+  @override
+  String get previousShopPage => 'Previous shop page';
+
+  @override
+  String get nextShopPage => 'Next shop page';
+
+  @override
+  String pageOf(String arg0, String arg1) {
+    return 'Page $arg0 of $arg1';
+  }
+
+  @override
+  String addedSuccessfully(String arg0) {
+    return '$arg0 added successfully.';
+  }
+
+  @override
+  String payInFull(String arg0) {
+    return 'Pay in full · $arg0';
+  }
+
+  @override
+  String message10DepositMo(String arg0, String arg1) {
+    return '10% deposit · $arg0 + $arg1/mo';
+  }
+
+  @override
+  String rentMo(String arg0) {
+    return 'Rent · $arg0/mo';
+  }
+
+  @override
+  String buy(String arg0) {
+    return 'Buy · $arg0';
+  }
+
+  @override
+  String get notEnoughBankBalanceForThisPayment =>
+      'Not enough bank balance for this payment.';
+
+  @override
+  String get notEnoughBankBalance => 'Not enough bank balance.';
+
+  @override
+  String get paymentPlanUnavailable => 'Payment plan unavailable.';
+
+  @override
+  String get homesAndCarsAreAvailableFromAge =>
+      'Homes and cars are available from age 18.';
+
+  @override
+  String get instalmentFinancingIsAvailableFromAge18 =>
+      'Instalment financing is available from age 18.';
+
+  @override
+  String get yourAssets => 'Your assets';
+
+  @override
+  String get tapAHomeOrCarToManage =>
+      'Tap a home or car to manage its financing or sell it.';
+
+  @override
+  String get noHomesOrCarsYet => 'No homes or cars yet';
+
+  @override
+  String get visitTheShopToRentOrBuy =>
+      'Visit the shop to rent or buy your first asset.';
+
+  @override
+  String monthTenancy(String arg0) {
+    return '$arg0/month tenancy';
+  }
+
+  @override
+  String remaining(String arg0) {
+    return '$arg0 remaining';
+  }
+
+  @override
+  String get fullyPaid => 'Fully paid';
+
+  @override
+  String currentMonthlyRent(String arg0) {
+    return 'Current monthly rent: $arg0';
+  }
+
+  @override
+  String estimatedResaleValue(String arg0) {
+    return 'Estimated resale value: $arg0';
+  }
+
+  @override
+  String isNowPaidInFull(String arg0) {
+    return '$arg0 is now paid in full.';
+  }
+
+  @override
+  String get payRemainingBalanceInFull => 'Pay remaining balance in full';
+
+  @override
+  String get tenancyEnded => 'Tenancy ended.';
+
+  @override
+  String soldOutstandingFinanceWasSettled(String arg0) {
+    return '$arg0 sold; outstanding finance was settled.';
+  }
+
+  @override
+  String get endTenancy => 'End tenancy';
+
+  @override
+  String get sellAsset => 'Sell asset';
+
+  @override
+  String get thisAssetIsAlreadyFullyPaid => 'This asset is already fully paid.';
+
+  @override
+  String get inflationByCategory => 'Inflation by category';
+
+  @override
+  String get categoryInflationRates => 'Category inflation rates';
+
+  @override
+  String get malaysiaDOSMConsumerPriceIndexCPI =>
+      'Malaysia · DOSM Consumer Price Index (CPI)';
+
+  @override
+  String get cPIDataIsUnavailablePleaseTryAgain =>
+      'CPI data is unavailable. Please try again after restarting the app.';
+
+  @override
+  String latestLoadedCompleteMonthRatesComparePrices(String arg0) {
+    return 'Latest loaded complete month: $arg0. Rates compare prices with the same month one year earlier. Negative rates indicate falling prices. These are national CPI divisions; shop categories may cover multiple divisions.';
+  }
+
+  @override
+  String get yearEarlierComparisonUnavailable =>
+      'Year-earlier comparison unavailable';
+
+  @override
+  String yearOnYearCPI(String arg0) {
+    return 'Year-on-year · CPI $arg0';
+  }
+
+  @override
+  String get nA => 'N/A';
+
+  @override
+  String get sourceDOSMMonthlyCPIDataLoadedBy =>
+      'Source: DOSM monthly CPI data loaded by the app, with bundled offline fallback. Coverage shows the 11 divisions used by game pricing. Game prices use CPI changes from September 2026; annual inflation is not applied again each game month.';
+
+  @override
+  String get foodBeverages => 'Food & beverages';
+
+  @override
+  String get clothingFootwear => 'Clothing & footwear';
+
+  @override
+  String get housingUtilities => 'Housing & utilities';
+
+  @override
+  String get furnishingsHouseholdMaintenance =>
+      'Furnishings & household maintenance';
+
+  @override
+  String get health => 'Health';
+
+  @override
+  String get informationCommunication => 'Information & communication';
+
+  @override
+  String get recreationSportCulture => 'Recreation, sport & culture';
+
+  @override
+  String get education => 'Education';
+
+  @override
+  String get restaurantsAccommodation => 'Restaurants & accommodation';
+
+  @override
+  String get personalCareMiscellaneousServices =>
+      'Personal care & miscellaneous services';
+
+  @override
+  String get noCompletedMonthsYetEndAMonth =>
+      'No completed months yet. End a month to see your spending here.';
+
+  @override
+  String spentScore100(String arg0, String arg1) {
+    return 'Spent $arg0 · Score $arg1/100';
+  }
+
+  @override
+  String get netForTheMonth => 'Net for the month';
+
+  @override
+  String get thisOlderRecordHasCategorySpendingOnly =>
+      'This older record has category spending only; event and asset costs were not saved separately.';
+
+  @override
+  String get expenditures => 'Expenditures';
+
+  @override
+  String event(String arg0) {
+    return 'Event: $arg0';
+  }
+
+  @override
+  String quests2(String arg0) {
+    return '$arg0 quests';
+  }
+
+  @override
+  String get youth => 'Youth';
+
+  @override
+  String get progressUpdatesAutomaticallyFromYourPurchasesAnd =>
+      'Progress updates automatically from your purchases and month-end result.';
+
+  @override
+  String get aUTO => 'AUTO';
+
+  @override
+  String get completedAutomatically => 'Completed automatically';
+
+  @override
+  String waitingForMatchingAction(String arg0, String arg1) {
+    return '$arg0 / $arg1 · waiting for matching action';
+  }
+
+  @override
+  String get planYourAllowance => 'Plan your allowance';
+
+  @override
+  String get allowanceKeeper => 'Allowance keeper';
+
+  @override
+  String get smartShopper => 'Smart shopper';
+
+  @override
+  String get chooseEssentials => 'Choose essentials';
+
+  @override
+  String get planTheJourney => 'Plan the journey';
+
+  @override
+  String get everyRinggitHasAJob => 'Every ringgit has a job';
+
+  @override
+  String get compareBeforeBuying => 'Compare before buying';
+
+  @override
+  String get stockTheDapur => 'Stock the dapur';
+
+  @override
+  String get safetyBuffer => 'Safety buffer';
+
+  @override
+  String get utilityEssentials => 'Utility essentials';
+
+  @override
+  String get moveAffordably => 'Move affordably';
+
+  @override
+  String get futureFund => 'Future fund';
+
+  @override
+  String get emergencyBuilder => 'Emergency builder';
+
+  @override
+  String get healthReady => 'Health ready';
+
+  @override
+  String get wealthDiscipline => 'Wealth discipline';
+
+  @override
+  String get clearTheTitle => 'Clear the title';
+
+  @override
+  String get communityFund => 'Community fund';
+
+  @override
+  String get shopInThreeCategoriesAndFinishWithin =>
+      'Shop in three categories and finish within your allowance.';
+
+  @override
+  String get coverEssentialsAndEndTheMonthWith =>
+      'Cover essentials and end the month with at least 20% of your allowance unspent.';
+
+  @override
+  String get openAndCompare2CatalogItems => 'Open and compare 2 catalog items.';
+
+  @override
+  String get buyOneGroceryItemFromTheShop =>
+      'Buy one grocery item from the shop.';
+
+  @override
+  String get buyOneTransportItemOrService =>
+      'Buy one transport item or service.';
+
+  @override
+  String get shopInThreeCategoriesAndFinishWithin2 =>
+      'Shop in three categories and finish within your income.';
+
+  @override
+  String get openAndCompare3GoodsOrServices =>
+      'Open and compare 3 goods or services.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving =>
+      'Cover essentials and finish the month saving at least 5%.';
+
+  @override
+  String get coverYourMonthlyUtilityTargetAndFinish =>
+      'Cover your monthly utility target and finish within your income.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving2 =>
+      'Cover essentials and finish the month saving at least 15%.';
+
+  @override
+  String get coverEssentialsShopInThreeCategoriesAnd =>
+      'Cover essentials, shop in three categories and save at least 15% of your income.';
+
+  @override
+  String get buyOneHealthcareGoodOrService =>
+      'Buy one healthcare good or service.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving3 =>
+      'Cover essentials and finish the month saving at least 25%.';
+
+  @override
+  String get payTheRemainingBalanceOfAHome =>
+      'Pay the remaining balance of a home or car in full.';
+
+  @override
+  String get buyTheCommunityContributionService =>
+      'Buy the Community Contribution service.';
+
+  @override
+  String get monthComplete => 'Month complete!';
+
+  @override
+  String get aDifficultMonth => 'A difficult month';
+
+  @override
+  String get questsFulfilled => 'Quests fulfilled';
+
+  @override
+  String get xPGained => 'XP gained';
+
+  @override
+  String monthlyEssentialTargetsStillToCover(String arg0) {
+    return 'Monthly essential targets still to cover: $arg0.';
+  }
+
+  @override
+  String message2(String arg0, String arg1, String arg2) {
+    return '$arg0: $arg1 ($arg2)';
+  }
+
+  @override
+  String promotedToAfter3StrongMonths(String arg0) {
+    return 'Promoted to $arg0 after 3 strong months.';
+  }
+
+  @override
+  String movedToRebuildYourSafetyBuffer(String arg0) {
+    return 'Moved to $arg0. Rebuild your safety buffer.';
+  }
+
+  @override
+  String careerUpdated(String arg0, String arg1) {
+    return '$arg0 Career updated: $arg1.';
+  }
+
+  @override
+  String get gameOverBankrupt => 'Game over: bankrupt';
+
+  @override
+  String get yourBankBalanceFellBelowRM0 =>
+      'Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.';
+
+  @override
+  String get startAgain => 'Start again';
+
+  @override
+  String get schoolProject => 'School project';
+
+  @override
+  String get materialsAreDueThisWeek => 'Materials are due this week.';
+
+  @override
+  String get birthdayGift => 'Birthday gift';
+
+  @override
+  String get aFriendInvitedYouToAParty => 'A friend invited you to a party.';
+
+  @override
+  String get crackedScreen => 'Cracked screen';
+
+  @override
+  String get aBasicPhoneRepairIsNeeded => 'A basic phone repair is needed.';
+
+  @override
+  String get quietMonth => 'Quiet month';
+
+  @override
+  String get noSurpriseSpendingThisMonth => 'No surprise spending this month.';
+
+  @override
+  String get clinicVisit2 => 'Clinic visit';
+
+  @override
+  String get anUnexpectedHouseholdMedicalBill =>
+      'An unexpected household medical bill.';
+
+  @override
+  String get carBreakdown => 'Car breakdown';
+
+  @override
+  String get aWornComponentNeedsReplacement =>
+      'A worn component needs replacement.';
+
+  @override
+  String get festiveSeason => 'Festive season';
+
+  @override
+  String get celebrationsIncreaseHouseholdSpending =>
+      'Celebrations increase household spending.';
+
+  @override
+  String get applianceRepair => 'Appliance repair';
+
+  @override
+  String get theRefrigeratorNeedsAttention =>
+      'The refrigerator needs attention.';
+
+  @override
+  String get familySupport => 'Family support';
+
+  @override
+  String get aRelativeNeedsTemporaryHelp => 'A relative needs temporary help.';
+
+  @override
+  String get noMajorSurpriseExpenseArrived =>
+      'No major surprise expense arrived.';
+
+  @override
+  String get personalLoans => 'Personal loans';
+
+  @override
+  String get startOrLoadAHouseholdToView =>
+      'Start or load a household to view loans.';
+
+  @override
+  String get monthlyLoanRepayments => 'Monthly loan repayments';
+
+  @override
+  String dueAtTheEndOfMonth(String arg0, String arg1) {
+    return '$arg0 due at the end of month $arg1.';
+  }
+
+  @override
+  String get loanProceedsIncreaseYourBankBalanceRepayments =>
+      'Loan proceeds increase your bank balance. Repayments reduce your monthly net and are recorded in spending history.';
+
+  @override
+  String get yourLoans => 'Your loans';
+
+  @override
+  String remainingRepayments(String arg0) {
+    return 'Remaining repayments · $arg0';
+  }
+
+  @override
+  String get fullyRepaid => 'Fully repaid';
+
+  @override
+  String monthlyInstalment(String arg0) {
+    return 'Monthly instalment · $arg0';
+  }
+
+  @override
+  String originalAmount(String arg0) {
+    return 'Original amount · $arg0';
+  }
+
+  @override
+  String flatInterestProfitRatePA(String arg0) {
+    return 'Flat interest / profit rate · $arg0% p.a.';
+  }
+
+  @override
+  String ofPaymentsRemaining(String arg0, String arg1) {
+    return '$arg0 of $arg1 payments remaining';
+  }
+
+  @override
+  String firstPaymentDueAtTheEndOf(String arg0) {
+    return 'First payment due at the end of month $arg0.';
+  }
+
+  @override
+  String get loanOptions => 'Loan options';
+
+  @override
+  String get compareCostsBeforeBorrowing => 'Compare costs before borrowing.';
+
+  @override
+  String get loansUnlockAtAge18 => 'Loans unlock at age 18';
+
+  @override
+  String get under18PlayersCannotTakePersonalLoans =>
+      'Under-18 players cannot take personal loans or finance shop purchases.';
+
+  @override
+  String get gameEligibilityUsesYourHouseholdSCurrent =>
+      'Game eligibility uses your household’s current monthly income. One active personal loan is available at a time.';
+
+  @override
+  String minimumMonthlyIncome(String arg0) {
+    return 'Minimum monthly income · $arg0';
+  }
+
+  @override
+  String fromPAFlat(String arg0) {
+    return 'From $arg0% p.a. flat';
+  }
+
+  @override
+  String amount(String arg0, String arg1) {
+    return 'Amount · $arg0–$arg1';
+  }
+
+  @override
+  String term2Years(String arg0) {
+    return 'Term · 2–$arg0 years';
+  }
+
+  @override
+  String get yourCurrentIncomeIsBelowThisLoan =>
+      'Your current income is below this loan’s minimum.';
+
+  @override
+  String get repayYourCurrentPersonalLoanToBorrow =>
+      'Repay your current personal loan to borrow again.';
+
+  @override
+  String get reviewLoan => 'Review loan';
+
+  @override
+  String get bankNamesAreFictionalQuotesUseSimulated =>
+      'Bank names are fictional. Quotes use simulated flat rates and exclude fees, insurance and rebates. Rates and eligibility are game assumptions. Real lenders have their own eligibility criteria and approval checks.';
+
+  @override
+  String get loanAmountRM => 'Loan amount (RM)';
+
+  @override
+  String enter(String arg0, String arg1) {
+    return 'Enter $arg0–$arg1';
+  }
+
+  @override
+  String get repaymentTerm => 'Repayment term';
+
+  @override
+  String years(String arg0) {
+    return '$arg0 years';
+  }
+
+  @override
+  String amountReceived(String arg0) {
+    return 'Amount received · $arg0';
+  }
+
+  @override
+  String flatRatePA(String arg0) {
+    return 'Flat rate · $arg0% p.a.';
+  }
+
+  @override
+  String totalInterestProfit(String arg0) {
+    return 'Total interest / profit · $arg0';
+  }
+
+  @override
+  String totalRepayment(String arg0) {
+    return 'Total repayment · $arg0';
+  }
+
+  @override
+  String firstRepaymentEndOfMonth(String arg0) {
+    return 'First repayment · end of month $arg0';
+  }
+
+  @override
+  String get repaymentsAreDeductedAutomaticallyAtMonthEnd =>
+      'Repayments are deducted automatically at month end. The final instalment is adjusted for rounding.';
+
+  @override
+  String get savingLoan => 'Saving loan…';
+
+  @override
+  String get takeThisLoan => 'Take this loan';
+
+  @override
+  String get loanAddedToYourBankBalanceRepayments =>
+      'Loan added to your bank balance. Repayments start next game month.';
+
+  @override
+  String get loansAreAvailableFromAge18 => 'Loans are available from age 18.';
+
+  @override
+  String get repayYourCurrentPersonalLoanBeforeTaking =>
+      'Repay your current personal loan before taking another.';
+
+  @override
+  String get chooseAnAvailableLoan => 'Choose an available loan.';
+
+  @override
+  String get yourMonthlyIncomeDoesNotMeetThis =>
+      'Your monthly income does not meet this loan’s requirement.';
+
+  @override
+  String get chooseAValidRepaymentTerm => 'Choose a valid repayment term.';
+
+  @override
+  String get enterAnAmountWithinThisLoanS =>
+      'Enter an amount within this loan’s limits.';
+
+  @override
+  String get yourLoanIsBeingSaved => 'Your loan is being saved.';
+
+  @override
+  String get yourLoanIsActiveInThisSession =>
+      'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
+
+  @override
+  String get meibankPersonalLoanFinancingI =>
+      'Meibank Personal Loan / Financing-i';
+
+  @override
+  String get cemerlangBankPersonalLoan => 'Cemerlang Bank Personal Loan';
+
+  @override
+  String get harmoniBankPersonalLoanFinancingI =>
+      'Harmoni Bank Personal Loan / Financing-i';
+
+  @override
+  String get howRinggitSavvyWorks => 'How RinggitSavvy works';
+
+  @override
+  String get buildFinancialResilience => 'Build financial resilience';
+
+  @override
+  String get aMonthByMonthMalaysianHouseholdSimulation =>
+      'A month-by-month Malaysian household simulation.';
+
+  @override
+  String get message1PlanYourMonth => '1. Plan your month';
+
+  @override
+  String get yourSalaryOrAllowanceIsRandomizedOpen =>
+      'Your salary or allowance is randomized. Open Spending to see shop purchases grouped by category.';
+
+  @override
+  String get message2MakeChoices => '2. Make choices';
+
+  @override
+  String get buyGoodsAndServicesHomesAndCars =>
+      'Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.';
+
+  @override
+  String get borrowAndRepay => 'Borrow and repay';
+
+  @override
+  String get openSpendingViewLoansToCompareMeibank =>
+      'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.';
+
+  @override
+  String get message3CompleteQuests => '3. Complete quests';
+
+  @override
+  String get questsUpdateAutomaticallyWhenYouCompareOr =>
+      'Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.';
+
+  @override
+  String get message4EndTheMonth => '4. End the month';
+
+  @override
+  String get incomeAnyRentAndInstalmentsDueAnd =>
+      'Income, any rent and instalments due, and one random life event are applied. Positive months play a happy sound; difficult months play a sad sound.';
+
+  @override
+  String get message5ReadYourScore => '5. Read your score';
+
+  @override
+  String get coverGroceriesHealthcareAndAnyHomeUtility =>
+      'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.';
+
+  @override
+  String get message6GrowCarefully => '6. Grow carefully';
+
+  @override
+  String get every500XPUpgradesYourHouseholdAvatar =>
+      'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.';
+
+  @override
+  String get avoidBankruptcy => 'Avoid bankruptcy';
+
+  @override
+  String get ifBankBalanceFallsBelowRM0 =>
+      'If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.';
+
+  @override
+  String get incomeUsesDOSM2022ClassRangesAs =>
+      'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.';
+
+  @override
+  String incomeIsSampledFromDOSMGrossMonthly(String arg0) {
+    return 'Income is sampled from DOSM $arg0 gross monthly household income percentile means.';
+  }
+
+  @override
+  String b40SamplesPercentiles140M4041(String arg0) {
+    return '$arg0 B40 samples percentiles 1–40, M40 41–80 and T20 81–100 when DOSM data is available. The simulation is educational and not financial advice.';
+  }
+
+  @override
+  String get continueButton => 'Continue';
+}

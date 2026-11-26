@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -13,7 +14,7 @@ class QuestsScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 30),
       children: [
-        SectionTitle('${player.isMinor ? 'Youth' : player.tier.name} quests',
+        SectionTitle(appStrings(context).quests2(translate(context, (player.isMinor ? 'Youth' : player.tier.name).toString())),
             subtitle:
                 'Progress updates automatically from your purchases and month-end result.'),
         ...player.quests.map((quest) => Padding(
@@ -44,7 +45,7 @@ class QuestsScreen extends StatelessWidget {
                             children: [
                           Row(children: [
                             Expanded(
-                                child: Text(quest.title,
+                                child: AppText(quest.title,
                                     style: const TextStyle(
                                         fontWeight: FontWeight.w900))),
                             Container(
@@ -55,13 +56,13 @@ class QuestsScreen extends StatelessWidget {
                                         .colorScheme
                                         .secondaryContainer,
                                     borderRadius: BorderRadius.circular(99)),
-                                child: const Text('AUTO',
+                                child: const AppText('AUTO',
                                     style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w900)))
                           ]),
                           const SizedBox(height: 4),
-                          Text(quest.description),
+                          AppText(quest.description),
                           const SizedBox(height: 10),
                           LinearProgressIndicator(
                               value: quest.progress / quest.target,
@@ -70,14 +71,14 @@ class QuestsScreen extends StatelessWidget {
                           const SizedBox(height: 5),
                           Row(children: [
                             Expanded(
-                                child: Text(
+                                child: AppText(
                                     quest.complete
                                         ? 'Completed automatically'
-                                        : '${quest.progress} / ${quest.target} · waiting for matching action',
+                                        : appStrings(context).waitingForMatchingAction(translate(context, (quest.progress).toString()), translate(context, (quest.target).toString())),
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelMedium)),
-                            Text('+${quest.rewardXp} XP',
+                            AppText('+${quest.rewardXp} XP',
                                 style: TextStyle(
                                     color:
                                         Theme.of(context).colorScheme.primary,

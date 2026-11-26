@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -16,8 +17,8 @@ class UtilityReceipt extends StatelessWidget {
     Widget line(String label, double amount) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(children: [
-            Expanded(child: Text(label)),
-            Text(ringgit(amount)),
+            Expanded(child: AppText(label)),
+            AppText(ringgit(amount)),
           ]),
         );
     return Padding(
@@ -30,15 +31,15 @@ class UtilityReceipt extends StatelessWidget {
             children: [
               const Icon(Icons.receipt_long_rounded),
               const SizedBox(height: 8),
-              Text('Utility receipt · Month ${player.month}',
+              AppText(appStrings(context).utilityReceiptMonth(translate(context, (player.month).toString())),
                   style: Theme.of(context).textTheme.titleMedium),
-              Text(
-                  'UTIL-${player.month.toString().padLeft(4, '0')} · ${paid ? 'PAID' : 'PAYMENT REQUIRED'}'),
+              AppText(
+                  appStrings(context).uTIL(translate(context, (player.month.toString().padLeft(4, '0')).toString()), translate(context, (paid ? 'PAID' : 'PAYMENT REQUIRED').toString()))),
               const Divider(),
-              Text(player.currentHome == null
+              AppText(player.currentHome == null
                   ? 'No home owned or rented. No utility fees apply.'
-                  : 'Monthly utilities for ${player.currentHome!.name}. Fees update when you move home; payments already made this month remain credited.'),
-              Text(controller.pricingDescription),
+                  : appStrings(context).monthlyUtilitiesForFeesUpdateWhenYou(translate(context, (player.currentHome!.name).toString()))),
+              AppText(pricingText(context, controller.player?.cpiMonth)),
               ...player.utilityLines.entries
                   .map((entry) => line(entry.key, entry.value)),
               const Divider(),
@@ -46,13 +47,13 @@ class UtilityReceipt extends StatelessWidget {
               line('Payments credited', controller.utilityBillPaid),
               line('Outstanding', due),
               const SizedBox(height: 10),
-              Text(paid
+              AppText(paid
                   ? 'Utilities settled for this month.'
                   : 'Settle this receipt before ending the month. Utility purchases count towards this bill.'),
               if (!paid && player.bankBalance < due)
                 const Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text(
+                  child: AppText(
                       'Insufficient funds: paying will make your bank balance negative.'),
                 ),
               const SizedBox(height: 10),
@@ -64,7 +65,7 @@ class UtilityReceipt extends StatelessWidget {
                         showMessage(context, 'Utility receipt paid.');
                       },
                 icon: Icon(paid ? Icons.check_circle : Icons.payments_outlined),
-                label: Text(paid ? 'Paid' : 'Pay ${ringgit(due)}'),
+                label: AppText(paid ? 'Paid' : appStrings(context).pay(translate(context, (ringgit(due)).toString()))),
               ),
             ],
           ),

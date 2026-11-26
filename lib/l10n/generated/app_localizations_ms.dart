@@ -1,0 +1,2131 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Malay (`ms`).
+class AppLocalizationsMs extends AppLocalizations {
+  AppLocalizationsMs([String locale = 'ms']) : super(locale);
+
+  @override
+  String get wirelessMouse => 'Tetikus tanpa wayar';
+
+  @override
+  String get chargingCable => 'Kabel pengecas';
+
+  @override
+  String get phoneCase => 'Sarung telefon';
+
+  @override
+  String get laptopStand => 'Penyangga komputer riba';
+
+  @override
+  String get screenCleaningKit => 'Kit pembersihan skrin';
+
+  @override
+  String get portableCharger => 'Pengecas mudah alih';
+
+  @override
+  String get earphones => 'Fon telinga';
+
+  @override
+  String get uSBDrive => 'Pemacu USB';
+
+  @override
+  String get customPhoneAccessory => 'Aksesori telefon tersuai';
+
+  @override
+  String get streetwearTee => 'Kemeja-T kasual';
+
+  @override
+  String get everydaySneakers => 'Kasut sukan harian';
+
+  @override
+  String get personalizedBracelet => 'Gelang peribadi';
+
+  @override
+  String get preLovedDenimJacket => 'Jaket denim terpakai';
+
+  @override
+  String get everydayTrousers => 'Seluar harian';
+
+  @override
+  String get sportswear => 'Pakaian sukan';
+
+  @override
+  String get socks => 'Stoking';
+
+  @override
+  String get raincoat => 'Baju hujan';
+
+  @override
+  String get faceWash => 'Pencuci muka';
+
+  @override
+  String get lipBalm => 'Pelembap bibir';
+
+  @override
+  String get sunscreen => 'Pelindung matahari';
+
+  @override
+  String get cleanBeautyBalm => 'Balm kecantikan';
+
+  @override
+  String get tintedLipGloss => 'Pengilat bibir berwarna';
+
+  @override
+  String get shampoo => 'Syampu';
+
+  @override
+  String get bodyWash => 'Sabun mandian';
+
+  @override
+  String get teenSkincareKit => 'Kit penjagaan kulit remaja';
+
+  @override
+  String get schoolBackpack => 'Beg sekolah';
+
+  @override
+  String get schoolShoes => 'Kasut sekolah';
+
+  @override
+  String get schoolStationerySet => 'Set alat tulis sekolah';
+
+  @override
+  String get schoolSnackPack => 'Pek snek sekolah';
+
+  @override
+  String get packedLunchIngredients => 'Bahan bekal makan tengah hari';
+
+  @override
+  String get bubbleTea => 'Teh susu mutiara';
+
+  @override
+  String get viralDessertCup => 'Cawan pencuci mulut viral';
+
+  @override
+  String get chickenRice => 'Nasi ayam';
+
+  @override
+  String get specialtyCoffee => 'Kopi istimewa';
+
+  @override
+  String get sandwiches => 'Sandwic';
+
+  @override
+  String get fruitCup => 'Cawan buah';
+
+  @override
+  String get casualDiningSet => 'Set hidangan santai';
+
+  @override
+  String get musicStreamingPass => 'Pas penstriman muzik';
+
+  @override
+  String get videoStreamingPass => 'Pas penstriman video';
+
+  @override
+  String get gamingPass => 'Pas permainan';
+
+  @override
+  String get digitalBookPass => 'Pas buku digital';
+
+  @override
+  String get cloudStorage => 'Storan awan';
+
+  @override
+  String get languageLearningSubscription => 'Langganan pembelajaran bahasa';
+
+  @override
+  String get digitalNewspaper => 'Akhbar digital';
+
+  @override
+  String get learningPlatform => 'Platform pembelajaran';
+
+  @override
+  String get deliveredMeal => 'Hidangan dihantar';
+
+  @override
+  String get deliveredBreakfast => 'Sarapan dihantar';
+
+  @override
+  String get vegetarianLunch => 'Makan tengah hari vegetarian';
+
+  @override
+  String get familyMealBundle => 'Pakej hidangan keluarga';
+
+  @override
+  String get dinnerSet => 'Set makan malam';
+
+  @override
+  String get groceryDelivery => 'Penghantaran barangan dapur';
+
+  @override
+  String get cinemaTicket => 'Tiket wayang';
+
+  @override
+  String get concertTicket => 'Tiket konsert';
+
+  @override
+  String get weekendGetaway => 'Percutian hujung minggu';
+
+  @override
+  String get bowlingSession => 'Sesi boling';
+
+  @override
+  String get museumEntry => 'Tiket masuk muzium';
+
+  @override
+  String get fitnessClass => 'Kelas kecergasan';
+
+  @override
+  String get comicBook => 'Buku komik';
+
+  @override
+  String get novel => 'Novel';
+
+  @override
+  String get boardGame => 'Permainan papan';
+
+  @override
+  String get badmintonSet => 'Set badminton';
+
+  @override
+  String get haircut => 'Gunting rambut';
+
+  @override
+  String get laundry => 'Dobi';
+
+  @override
+  String get phoneRepair => 'Pembaikan telefon';
+
+  @override
+  String get tuitionSession => 'Sesi tuisyen';
+
+  @override
+  String get houseCleaning => 'Pembersihan rumah';
+
+  @override
+  String get homeRepairVisit => 'Lawatan pembaikan rumah';
+
+  @override
+  String get childcareDayPack => 'Pakej penjagaan kanak-kanak harian';
+
+  @override
+  String get communityContribution => 'Sumbangan komuniti';
+
+  @override
+  String get rentalRoom => 'Bilik sewa';
+
+  @override
+  String get studioApartment => 'Apartmen studio';
+
+  @override
+  String get affordableApartment => 'Apartmen mampu milik';
+
+  @override
+  String get semiDetachedHouse => 'Rumah berkembar';
+
+  @override
+  String get usedCompactCar => 'Kereta kompak terpakai';
+
+  @override
+  String get usedSedan => 'Sedan terpakai';
+
+  @override
+  String get hybridCar => 'Kereta hibrid';
+
+  @override
+  String get familyMPV => 'MPV keluarga';
+
+  @override
+  String get pantryBulkPack => 'Pek barangan dapur pukal';
+
+  @override
+  String get rice => 'Beras';
+
+  @override
+  String get cookingOil => 'Minyak masak';
+
+  @override
+  String get eggs => 'Telur';
+
+  @override
+  String get bread => 'Roti';
+
+  @override
+  String get milk => 'Susu';
+
+  @override
+  String get vegetables => 'Sayur-sayuran';
+
+  @override
+  String get chicken => 'Ayam';
+
+  @override
+  String get busTicket => 'Tiket bas';
+
+  @override
+  String get trainFare => 'Tambang tren';
+
+  @override
+  String get transitMonthlyPass => 'Pas transit bulanan';
+
+  @override
+  String get petrolTopUp => 'Isian petrol';
+
+  @override
+  String get parkingFee => 'Bayaran parkir';
+
+  @override
+  String get rideHailingTrip => 'Perjalanan e-panggilan';
+
+  @override
+  String get vehicleService => 'Servis kenderaan';
+
+  @override
+  String get clinicVisit => 'Lawatan klinik';
+
+  @override
+  String get dentalCheckUp => 'Pemeriksaan pergigian';
+
+  @override
+  String get eyeExamination => 'Pemeriksaan mata';
+
+  @override
+  String get prescriptionGlasses => 'Cermin mata preskripsi';
+
+  @override
+  String get firstAidKit => 'Kit pertolongan cemas';
+
+  @override
+  String get thermometer => 'Termometer';
+
+  @override
+  String get electricityBill => 'Bil elektrik';
+
+  @override
+  String get waterBill => 'Bil air';
+
+  @override
+  String get cookingGas => 'Gas memasak';
+
+  @override
+  String get homeInternet => 'Internet rumah';
+
+  @override
+  String get prepaidMobileData => 'Data mudah alih prabayar';
+
+  @override
+  String get aPortableMouseForStudyAndWork =>
+      'Tetikus mudah alih untuk belajar dan bekerja.';
+
+  @override
+  String get aUSBChargingCableForEverydayDevices =>
+      'Kabel pengecas USB untuk peranti harian.';
+
+  @override
+  String get aProtectiveCaseWithAPatternedFinish =>
+      'Sarung pelindung dengan corak hiasan.';
+
+  @override
+  String get aStandToRaiseYourLaptopScreen =>
+      'Penyangga untuk meninggikan skrin komputer riba anda.';
+
+  @override
+  String get aClothAndCleanerForYourDevices =>
+      'Kain dan bahan pencuci untuk peranti anda.';
+
+  @override
+  String get backupPowerForADayOut =>
+      'Kuasa tambahan untuk aktiviti sepanjang hari.';
+
+  @override
+  String get wiredEarphonesForMusicAndCalls =>
+      'Fon telinga berwayar untuk muzik dan panggilan.';
+
+  @override
+  String get portableStorageForSchoolAndWorkFiles =>
+      'Storan mudah alih untuk fail sekolah dan kerja.';
+
+  @override
+  String get aPersonalizedAccessoryForYourPhone =>
+      'Aksesori peribadi untuk telefon anda.';
+
+  @override
+  String get aRelaxedGraphicTee => 'Kemeja-T bercorak untuk gaya santai.';
+
+  @override
+  String get casualSneakersForDailyWear =>
+      'Kasut sukan kasual untuk kegunaan harian.';
+
+  @override
+  String get aBraceletWithACustomInitial =>
+      'Gelang dengan huruf awal pilihan anda.';
+
+  @override
+  String get aSecondhandWardrobeStaple =>
+      'Pakaian asas terpakai untuk almari anda.';
+
+  @override
+  String get comfortableTrousersForDailyWear =>
+      'Seluar yang selesa untuk kegunaan harian.';
+
+  @override
+  String get aComfortableOutfitForExercise =>
+      'Pakaian yang selesa untuk bersenam.';
+
+  @override
+  String get aPackOfThreePairsOfEveryday =>
+      'Pek tiga pasang stoking untuk kegunaan harian.';
+
+  @override
+  String get aLightweightCoatForRainyDays =>
+      'Baju hujan ringan untuk hari hujan.';
+
+  @override
+  String get aGentleDailyFacialCleanser =>
+      'Pencuci muka lembut untuk kegunaan harian.';
+
+  @override
+  String get aMoisturizingBalmForDryLips => 'Balm pelembap untuk bibir kering.';
+
+  @override
+  String get aBottleOfEverydaySunProtection =>
+      'Sebotol pelindung matahari untuk kegunaan harian.';
+
+  @override
+  String get aFragranceFreeMultipurposeBalm =>
+      'Balm pelbagai guna tanpa pewangi.';
+
+  @override
+  String get aLightEverydayTint => 'Warna ringan untuk kegunaan harian.';
+
+  @override
+  String get aBottleOfShampooForRegularHair =>
+      'Sebotol syampu untuk penjagaan rambut berkala.';
+
+  @override
+  String get aBottleOfEverydayBodyWash =>
+      'Sebotol sabun mandian untuk kegunaan harian.';
+
+  @override
+  String get gentleCleanserAndMoisturizer =>
+      'Pencuci dan pelembap yang lembut.';
+
+  @override
+  String get anEverydayBagForBooksAndSchool =>
+      'Beg harian untuk buku dan kelengkapan sekolah.';
+
+  @override
+  String get aPairOfEverydaySchoolShoes =>
+      'Sepasang kasut sekolah untuk kegunaan harian.';
+
+  @override
+  String get pensPencilsAndNotebooksForSchool =>
+      'Pen, pensel dan buku nota untuk sekolah.';
+
+  @override
+  String get fruitCrackersAndADrinkForYour =>
+      'Buah, biskut dan minuman untuk hari persekolahan anda.';
+
+  @override
+  String get breadEggsAndFruitToPrepareLunch =>
+      'Roti, telur dan buah untuk menyediakan makan tengah hari di rumah.';
+
+  @override
+  String get milkTeaWithChewyPearls =>
+      'Teh susu dengan bebola mutiara yang kenyal.';
+
+  @override
+  String get aLayeredChocolateAndPistachioTreat =>
+      'Manisan coklat dan pistachio berlapis.';
+
+  @override
+  String get coconutRiceWithSambalAndTraditionalSides =>
+      'Nasi lemak dengan sambal dan lauk tradisional.';
+
+  @override
+  String get aServingOfChickenWithRiceAnd =>
+      'Sajian ayam bersama nasi dan sup.';
+
+  @override
+  String get aCafMadeSingleOriginCoffee =>
+      'Kopi dari satu kawasan asal yang disediakan di kafe.';
+
+  @override
+  String get aSmallSelectionOfTraditionalKuih =>
+      'Pilihan kecil kuih tradisional.';
+
+  @override
+  String get freshlyPreparedSandwichesForAQuickMeal =>
+      'Sandwic segar untuk hidangan ringkas.';
+
+  @override
+  String get aCupOfFreshlyCutFruit => 'Secawan buah yang baru dipotong.';
+
+  @override
+  String get aMainDishAndADrink => 'Hidangan utama dan minuman.';
+
+  @override
+  String get oneMonthOfMusicStreaming => 'Penstriman muzik selama sebulan.';
+
+  @override
+  String get oneMonthOfVideoStreaming => 'Penstriman video selama sebulan.';
+
+  @override
+  String get accessToACollectionOfGamesFor =>
+      'Akses kepada koleksi permainan selama sebulan.';
+
+  @override
+  String get oneMonthOfAccessToADigital =>
+      'Akses kepada perpustakaan buku digital selama sebulan.';
+
+  @override
+  String get oneMonthOfExtraOnlineFileStorage =>
+      'Storan fail dalam talian tambahan selama sebulan.';
+
+  @override
+  String get oneMonthOfLanguageLessonsAndPractice =>
+      'Pelajaran dan latihan bahasa selama sebulan.';
+
+  @override
+  String get oneMonthOfDigitalNewsAccess =>
+      'Akses berita digital selama sebulan.';
+
+  @override
+  String get oneMonthOfAccessToOnlineStudy =>
+      'Akses bahan pembelajaran dalam talian selama sebulan.';
+
+  @override
+  String get aReadyToEatMealIncludingDelivery =>
+      'Hidangan siap dimakan termasuk penghantaran.';
+
+  @override
+  String get aBreakfastMealIncludingDelivery =>
+      'Hidangan sarapan termasuk penghantaran.';
+
+  @override
+  String get aMeatFreeLunchIncludingDelivery =>
+      'Makan tengah hari tanpa daging termasuk penghantaran.';
+
+  @override
+  String get aSharedFamilyMealIncludingDelivery =>
+      'Hidangan untuk dikongsi sekeluarga termasuk penghantaran.';
+
+  @override
+  String get aMainDishAndSidesIncludingDelivery =>
+      'Hidangan utama dan lauk sampingan termasuk penghantaran.';
+
+  @override
+  String get aSmallGroceryOrderIncludingDelivery =>
+      'Pesanan kecil barangan dapur termasuk penghantaran.';
+
+  @override
+  String get admissionToOneMovieScreening =>
+      'Kemasukan untuk satu tayangan filem.';
+
+  @override
+  String get admissionToALiveShow => 'Kemasukan ke persembahan langsung.';
+
+  @override
+  String get aShortLocalTripPackage => 'Pakej percutian singkat dalam negara.';
+
+  @override
+  String get oneGameOfBowlingWithShoeRental =>
+      'Satu permainan boling termasuk sewaan kasut.';
+
+  @override
+  String get admissionToALocalMuseum => 'Kemasukan ke muzium tempatan.';
+
+  @override
+  String get aSingleInstructorLedClass =>
+      'Satu kelas yang dikendalikan oleh pengajar.';
+
+  @override
+  String get aPaperbackStoryForLeisureReading =>
+      'Buku cerita kulit lembut untuk bacaan santai.';
+
+  @override
+  String get aNewStoryToReadInYour =>
+      'Cerita baharu untuk dibaca pada masa lapang.';
+
+  @override
+  String get aTabletopGameToPlayWithFamily =>
+      'Permainan papan untuk dimainkan bersama keluarga atau rakan.';
+
+  @override
+  String get aRacketAndShuttlecocksForGamesWith =>
+      'Raket dan bulu tangkis untuk bermain bersama rakan.';
+
+  @override
+  String get aBasicHaircutAtALocalSalon =>
+      'Guntingan rambut asas di salun tempatan.';
+
+  @override
+  String get aWashAndDryLoadOfEveryday =>
+      'Satu muatan pakaian harian untuk dibasuh dan dikeringkan.';
+
+  @override
+  String get aBasicPhoneRepairService => 'Perkhidmatan pembaikan asas telefon.';
+
+  @override
+  String get oneGuidedAcademicTuitionSession =>
+      'Satu sesi tuisyen akademik berpandu.';
+
+  @override
+  String get aBasicHouseholdCleaningSession =>
+      'Satu sesi pembersihan asas rumah.';
+
+  @override
+  String get basicPlumbingOrElectricalCallOut =>
+      'Lawatan pembaikan asas paip atau elektrik.';
+
+  @override
+  String get flexibleSupervisedChildcareSupport =>
+      'Penjagaan kanak-kanak berpengawasan yang fleksibel.';
+
+  @override
+  String get supportAVerifiedLocalCommunityProgramme =>
+      'Sokong program komuniti tempatan yang disahkan.';
+
+  @override
+  String get aMonthlyRentalForIndependentLiving =>
+      'Sewaan bulanan untuk hidup berdikari.';
+
+  @override
+  String get compactCityLivingNearTransit =>
+      'Kediaman bandar kompak berhampiran pengangkutan awam.';
+
+  @override
+  String get aHomeWithPurchaseAndInstalmentOptions =>
+      'Kediaman dengan pilihan pembelian dan ansuran.';
+
+  @override
+  String get aModestFreeholdHomeWithRoomTo =>
+      'Kediaman pegangan bebas sederhana dengan ruang untuk berkembang.';
+
+  @override
+  String get aPracticalFamilyTerraceHouse =>
+      'Rumah teres praktikal untuk keluarga.';
+
+  @override
+  String get aRentedCondominiumWithSharedFacilities =>
+      'Kondominium sewa dengan kemudahan bersama.';
+
+  @override
+  String get aPrestigeHomeForAResilientHousehold =>
+      'Kediaman berprestij untuk isi rumah yang berdaya tahan.';
+
+  @override
+  String get fuelEfficientEverydayTransport =>
+      'Pengangkutan harian yang menjimatkan bahan api.';
+
+  @override
+  String get comfortAndBootSpaceForTheFamily =>
+      'Keselesaan dan ruang but untuk keluarga.';
+
+  @override
+  String get anEverydayVehicleWithPurchaseAndInstalment =>
+      'Kenderaan harian dengan pilihan pembelian dan ansuran.';
+
+  @override
+  String get electricDrivingWithLowerRoutineFuelCost =>
+      'Pemanduan elektrik dengan kos tenaga harian yang lebih rendah.';
+
+  @override
+  String get riceVegetablesProteinAndStaples =>
+      'Beras, sayur-sayuran, protein dan makanan asas.';
+
+  @override
+  String get largerValueHouseholdPantryBundle =>
+      'Pakej barangan dapur isi rumah yang lebih berbaloi.';
+
+  @override
+  String get a5KgBagOfRiceFor => 'Sebeg beras 5 kg untuk masakan di rumah.';
+
+  @override
+  String get a2KgBottleOfCookingOil => 'Sebotol minyak masak 2 kg.';
+
+  @override
+  String get aPackOfTenEggs => 'Sepeket sepuluh biji telur.';
+
+  @override
+  String get aLoafOfSlicedBread => 'Sebuku roti yang dihiris.';
+
+  @override
+  String get a1LitreCartonOfMilk => 'Sekotak susu 1 liter.';
+
+  @override
+  String get aSelectionOfFreshVegetables => 'Pilihan sayur-sayuran segar.';
+
+  @override
+  String get a1KgPortionOfFreshChicken => 'Ayam segar seberat 1 kg.';
+
+  @override
+  String get aSingleLocalBusJourney => 'Satu perjalanan bas tempatan.';
+
+  @override
+  String get aSingleLocalTrainJourney => 'Satu perjalanan tren tempatan.';
+
+  @override
+  String get predictablePublicTransportSpending =>
+      'Perbelanjaan pengangkutan awam yang mudah dirancang.';
+
+  @override
+  String get aFuelTopUpForEverydayDriving =>
+      'Isian bahan api untuk pemanduan harian.';
+
+  @override
+  String get aShortParkingSession => 'Sesi parkir singkat.';
+
+  @override
+  String get aShortLocalRideHailingJourney =>
+      'Perjalanan e-panggilan tempatan yang singkat.';
+
+  @override
+  String get preventiveMaintenanceBeforeABreakdown =>
+      'Penyelenggaraan pencegahan sebelum kerosakan berlaku.';
+
+  @override
+  String get primaryCareConsultationAndBasicMedicine =>
+      'Konsultasi penjagaan kesihatan primer dan ubat asas.';
+
+  @override
+  String get routineExaminationAndCleaning =>
+      'Pemeriksaan dan pembersihan berkala.';
+
+  @override
+  String get aRoutineVisionExamination => 'Pemeriksaan penglihatan berkala.';
+
+  @override
+  String get aBasicFrameAndPrescriptionLenses =>
+      'Bingkai asas dan kanta preskripsi.';
+
+  @override
+  String get basicDressingsAndSuppliesForMinorInjuries =>
+      'Pembalut dan bekalan asas untuk kecederaan ringan.';
+
+  @override
+  String get aDigitalThermometerForCheckingTemperature =>
+      'Termometer digital untuk memeriksa suhu.';
+
+  @override
+  String get oneMonthOfHouseholdElectricityUsage =>
+      'Penggunaan elektrik isi rumah selama sebulan.';
+
+  @override
+  String get oneMonthOfHouseholdWaterUsage =>
+      'Penggunaan air isi rumah selama sebulan.';
+
+  @override
+  String get aHouseholdCookingGasTopUpFor =>
+      'Isian gas memasak isi rumah untuk bulan ini.';
+
+  @override
+  String get oneMonthOfHouseholdConnectivity =>
+      'Sambungan internet isi rumah selama sebulan.';
+
+  @override
+  String get aPrepaidDataTopUpForStaying =>
+      'Tambah nilai data prabayar untuk kekal berhubung.';
+
+  @override
+  String get language => 'Bahasa';
+
+  @override
+  String welcome(String arg0) {
+    return 'Selamat datang, $arg0';
+  }
+
+  @override
+  String get welcomeToRinggitSavvy => 'Selamat datang ke RinggitSavvy';
+
+  @override
+  String get buildAHomeBuildResilience => 'Bina rumah.\nBina daya tahan.';
+
+  @override
+  String get mALAYSIANMONEYSIM => 'SIMULASI KEWANGAN MALAYSIA';
+
+  @override
+  String get chooseHowYouWantToPlay => 'Pilih cara anda mahu bermain.';
+
+  @override
+  String get playAsGuest => 'Main sebagai tetamu';
+
+  @override
+  String get playingAsGuest => 'Bermain sebagai tetamu';
+
+  @override
+  String get guestProgressLastsOnlyForThisSession =>
+      'Kemajuan tetamu disimpan untuk sesi ini sahaja.';
+
+  @override
+  String get createAnAccount => 'Cipta akaun';
+
+  @override
+  String get logIn => 'Log masuk';
+
+  @override
+  String get logOut => 'Log keluar';
+
+  @override
+  String get register => 'Daftar';
+
+  @override
+  String get email => 'E-mel';
+
+  @override
+  String get password => 'Kata laluan';
+
+  @override
+  String get enterAValidEmail => 'Masukkan alamat e-mel yang sah';
+
+  @override
+  String get useAtLeast6Characters => 'Gunakan sekurang-kurangnya 6 aksara';
+
+  @override
+  String get forgotPassword => 'Lupa kata laluan?';
+
+  @override
+  String get alreadyHaveAnAccountLogIn => 'Sudah mempunyai akaun? Log masuk';
+
+  @override
+  String get newHereRegister => 'Pengguna baharu? Daftar';
+
+  @override
+  String get continueWithGoogle => 'Teruskan dengan Google';
+
+  @override
+  String get accountSignInNeedsSupabaseConfiguration =>
+      'Log masuk akaun memerlukan konfigurasi Supabase.';
+
+  @override
+  String get checkYourEmailToConfirmYourAccount =>
+      'Semak e-mel untuk mengesahkan akaun anda, kemudian log masuk.';
+
+  @override
+  String signInFailed(String arg0) {
+    return 'Log masuk gagal: $arg0';
+  }
+
+  @override
+  String googleSignInFailed(String arg0) {
+    return 'Log masuk Google gagal: $arg0';
+  }
+
+  @override
+  String get ifAnAccountExistsForThisEmail =>
+      'Jika terdapat akaun untuk e-mel ini, anda akan menerima pautan penetapan semula kata laluan. Semak peti masuk dan folder spam.';
+
+  @override
+  String get couldNotSendTheResetEmailCheck =>
+      'E-mel penetapan semula tidak dapat dihantar. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get couldNotCompleteThisRequestCheckYour =>
+      'Permintaan ini tidak dapat diselesaikan. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get passwordUpdated => 'Kata laluan dikemas kini';
+
+  @override
+  String get resetYourPassword => 'Tetapkan semula kata laluan anda';
+
+  @override
+  String get yourNewPasswordIsReadyToUse =>
+      'Kata laluan baharu anda sedia digunakan.';
+
+  @override
+  String get continueToRinggitSavvy => 'Teruskan ke RinggitSavvy';
+
+  @override
+  String get openAValidResetLinkFromYour =>
+      'Buka pautan penetapan semula yang sah daripada e-mel anda untuk memilih kata laluan baharu.';
+
+  @override
+  String get openAValidPasswordResetLinkFrom =>
+      'Buka pautan penetapan semula kata laluan yang sah daripada e-mel anda.';
+
+  @override
+  String get newPassword => 'Kata laluan baharu';
+
+  @override
+  String get confirmNewPassword => 'Sahkan kata laluan baharu';
+
+  @override
+  String get passwordsDoNotMatch => 'Kata laluan tidak sepadan';
+
+  @override
+  String get updatePassword => 'Kemas kini kata laluan';
+
+  @override
+  String get backToLogIn => 'Kembali ke log masuk';
+
+  @override
+  String get backToSignIn => 'Kembali ke log masuk';
+
+  @override
+  String get yourResetSessionHasExpiredRequestA =>
+      'Sesi penetapan semula anda telah tamat tempoh. Minta e-mel penetapan semula yang baharu.';
+
+  @override
+  String get thisResetLinkIsInvalidOrHas =>
+      'Pautan penetapan semula ini tidak sah atau telah tamat tempoh. Minta e-mel penetapan semula yang baharu.';
+
+  @override
+  String get invalidLoginCredentials => 'Maklumat log masuk tidak sah';
+
+  @override
+  String get emailNotConfirmed => 'E-mel belum disahkan';
+
+  @override
+  String get userAlreadyRegistered => 'Pengguna sudah berdaftar';
+
+  @override
+  String get signupRequiresAValidPassword =>
+      'Pendaftaran memerlukan kata laluan yang sah';
+
+  @override
+  String get emailRateLimitExceeded => 'Had penghantaran e-mel telah dicapai';
+
+  @override
+  String get couldNotRestoreYourGame => 'Permainan anda tidak dapat dipulihkan';
+
+  @override
+  String get retryLoading => 'Cuba muat semula';
+
+  @override
+  String get couldNotLoadYourSavedGameCheck =>
+      'Permainan tersimpan anda tidak dapat dimuatkan. Semak sambungan dan kebenaran jadual game_saves, kemudian cuba lagi. Simpanan awan anda tidak diganti.';
+
+  @override
+  String get restoreYourSavedGameBeforeStartingA =>
+      'Pulihkan permainan tersimpan sebelum memulakan permainan baharu.';
+
+  @override
+  String get manageAHouseholdMonthByMonthYour =>
+      'Urus isi rumah dari bulan ke bulan. Pilihan anda membentuk baki bank, kediaman dan masa depan anda.';
+
+  @override
+  String get householdName => 'Nama isi rumah';
+
+  @override
+  String get age => 'Umur';
+
+  @override
+  String get under18YouReceiveAParentalAllowance =>
+      'Bawah 18 tahun: anda menerima elaun ibu bapa serta perbelanjaan dan misi yang sesuai dengan umur.';
+
+  @override
+  String get message18YouIndependentlyManageHouseholdIncomeBills =>
+      '18 tahun ke atas: anda mengurus sendiri pendapatan isi rumah, bil, aset dan hutang.';
+
+  @override
+  String get chooseAHouseholdClass => 'Pilih kumpulan pendapatan isi rumah';
+
+  @override
+  String get yourMonthlyAllowanceIsRandomizedBetweenRM150 =>
+      'Elaun bulanan anda dipilih secara rawak antara RM150 hingga RM600.';
+
+  @override
+  String averageForPerMonth(String arg0, String arg1) {
+    return 'Purata bagi $arg0 · $arg1 sebulan';
+  }
+
+  @override
+  String get chooseOneOfThreeOccupations =>
+      'Pilih satu daripada tiga pekerjaan';
+
+  @override
+  String get illustrativeGameRolesIncomeFollowsYourHousehold =>
+      'Pekerjaan ini ialah contoh dalam permainan. Pendapatan mengikut kumpulan isi rumah anda. Kerjaya anda meningkat apabila kumpulan pendapatan anda meningkat.';
+
+  @override
+  String get startHousehold => 'Mulakan isi rumah';
+
+  @override
+  String get retailFBStaff => 'Kakitangan peruncitan dan makanan & minuman';
+
+  @override
+  String get retailFBManager => 'Pengurus peruncitan dan makanan & minuman';
+
+  @override
+  String get salesDirector => 'Pengarah jualan';
+
+  @override
+  String get warehouseDeliveryWorker => 'Pekerja gudang dan penghantaran';
+
+  @override
+  String get technicalLogisticsSpecialist => 'Pakar teknikal dan logistik';
+
+  @override
+  String get seniorTechnologySpecialist => 'Pakar teknologi kanan';
+
+  @override
+  String get customerServiceAdminAssistant =>
+      'Pembantu khidmat pelanggan dan pentadbiran';
+
+  @override
+  String get businessFinanceExecutive => 'Eksekutif perniagaan dan kewangan';
+
+  @override
+  String get businessOwnerDirector => 'Pemilik perniagaan / pengarah';
+
+  @override
+  String get studentParentalAllowance => 'Pelajar (elaun ibu bapa)';
+
+  @override
+  String get allowanceMode => 'Mod elaun';
+
+  @override
+  String career(String arg0) {
+    return 'Kerjaya $arg0';
+  }
+
+  @override
+  String get home => 'Utama';
+
+  @override
+  String get spending => 'Perbelanjaan';
+
+  @override
+  String get shop => 'Kedai';
+
+  @override
+  String get quests => 'Misi';
+
+  @override
+  String get assets => 'Aset';
+
+  @override
+  String get resetProgress => 'Tetapkan semula kemajuan';
+
+  @override
+  String get resetProgress2 => 'Tetapkan semula kemajuan?';
+
+  @override
+  String get returnToHouseholdSetupAndStartAgain =>
+      'Kembali ke persediaan isi rumah dan mulakan semula. Kemajuan isi rumah semasa anda akan hilang.';
+
+  @override
+  String get returnToHouseholdSetupStartingANew =>
+      'Kembali ke persediaan isi rumah. Memulakan isi rumah baharu akan menggantikan permainan tersimpan anda. Akaun dan sejarah perbelanjaan terdahulu anda akan dikekalkan.';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get colorTheme => 'Tema warna';
+
+  @override
+  String get darkMode => 'Mod gelap';
+
+  @override
+  String get yellow => 'Kuning';
+
+  @override
+  String get blue => 'Biru';
+
+  @override
+  String get green => 'Hijau';
+
+  @override
+  String get pink => 'Merah jambu';
+
+  @override
+  String get purple => 'Ungu';
+
+  @override
+  String get orange => 'Jingga';
+
+  @override
+  String get red => 'Merah';
+
+  @override
+  String get black => 'Hitam';
+
+  @override
+  String message(String arg0, String arg1) {
+    return '$arg0 · $arg1%';
+  }
+
+  @override
+  String get spendingHistory => 'Sejarah perbelanjaan';
+
+  @override
+  String get account => 'Akaun';
+
+  @override
+  String get exitGuestGame => 'Keluar daripada permainan tetamu';
+
+  @override
+  String get howToPlay => 'Cara bermain';
+
+  @override
+  String month(String arg0, String arg1) {
+    return 'Bulan $arg0 · $arg1';
+  }
+
+  @override
+  String month2(String arg0) {
+    return 'Bulan $arg0';
+  }
+
+  @override
+  String allowanceMonth(String arg0) {
+    return 'Elaun bulan $arg0';
+  }
+
+  @override
+  String get yourHouseholdCommandCentre => 'Pusat pengurusan isi rumah anda';
+
+  @override
+  String get bANKBALANCE => 'BAKI BANK';
+
+  @override
+  String get allowance => 'Elaun';
+
+  @override
+  String get income => 'Pendapatan';
+
+  @override
+  String month3(String arg0, String arg1) {
+    return '$arg0 $arg1 / bulan';
+  }
+
+  @override
+  String get healthScore => 'Skor kesejahteraan';
+
+  @override
+  String get householdClass => 'Kumpulan pendapatan isi rumah';
+
+  @override
+  String get spentThisMonth => 'Dibelanjakan bulan ini';
+
+  @override
+  String level(String arg0, String arg1) {
+    return 'Tahap $arg0 · $arg1';
+  }
+
+  @override
+  String get threeConsecutiveScores80CanPromoteYour =>
+      'Tiga skor berturut-turut ≥80 boleh menaikkan kumpulan pendapatan anda; tiga skor di bawah 35 boleh menurunkannya.';
+
+  @override
+  String get viewSpendingHistory => 'Lihat sejarah perbelanjaan';
+
+  @override
+  String get endMonthCalculateResults => 'Tamatkan bulan & kira keputusan';
+
+  @override
+  String get guestSessionProgressResetsWhenYouReload =>
+      'Sesi tetamu · kemajuan ditetapkan semula apabila halaman dimuat semula';
+
+  @override
+  String get cloudSavesAreNotConfigured => 'Simpanan awan belum dikonfigurasi';
+
+  @override
+  String get savingProgress => 'Menyimpan kemajuan…';
+
+  @override
+  String get cloudSaveConnected => 'Simpanan awan disambungkan';
+
+  @override
+  String get cloudSaveUnavailableLogInOrRetry =>
+      'Simpanan awan tidak tersedia · log masuk atau cuba lagi';
+
+  @override
+  String get cloudSaveFailedRetryBeforeReloading =>
+      'Simpanan awan gagal · cuba lagi sebelum memuat semula halaman';
+
+  @override
+  String get retryCloudSave => 'Cuba simpan ke awan semula';
+
+  @override
+  String get cloudSaveIsUnavailableRetryLoadingYour =>
+      'Simpanan awan tidak tersedia. Cuba muatkan akaun anda semula terlebih dahulu.';
+
+  @override
+  String get logInAgainToSaveYourProgress =>
+      'Log masuk semula untuk menyimpan kemajuan anda.';
+
+  @override
+  String get accountChangedBeforeSaving =>
+      'Akaun telah berubah sebelum penyimpanan.';
+
+  @override
+  String get couldNotLoadSavedSpendingHistory =>
+      'Sejarah perbelanjaan tersimpan tidak dapat dimuatkan.';
+
+  @override
+  String get yourMonthlyResultIsAvailableInThis =>
+      'Keputusan bulanan anda tersedia dalam sesi ini, tetapi sejarah perbelanjaan tidak dapat disegerakkan ke awan.';
+
+  @override
+  String get monthlySpending => 'Perbelanjaan bulanan';
+
+  @override
+  String get coverYourMonthlyEssentialsToBuildYour =>
+      'Penuhi keperluan asas bulanan untuk meningkatkan skor kesejahteraan anda. Pembelian dipaparkan di sini secara automatik.';
+
+  @override
+  String get spentSoFar => 'Dibelanjakan setakat ini';
+
+  @override
+  String get monthlyIncomeLessSpendingSoFar =>
+      'Pendapatan bulanan selepas perbelanjaan setakat ini';
+
+  @override
+  String get spendingByCategory => 'Perbelanjaan mengikut kategori';
+
+  @override
+  String get noSpendingYetMakeAPurchaseTo =>
+      'Belum ada perbelanjaan. Buat pembelian untuk melihat pecahan mengikut kategori.';
+
+  @override
+  String get currentMonthSPurchasesMonthEndCosts =>
+      'Pembelian bulan semasa. Kos akhir bulan dipaparkan dalam sejarah.';
+
+  @override
+  String spendingPieChartTotalSeeCategoryAmounts(String arg0) {
+    return 'Carta pai perbelanjaan. Jumlah $arg0. Lihat amaun dan peratusan kategori di bawah.';
+  }
+
+  @override
+  String get viewInflationByCategory => 'Lihat inflasi mengikut kategori';
+
+  @override
+  String get loans => 'Pinjaman';
+
+  @override
+  String dueAtMonthEnd(String arg0) {
+    return '$arg0 perlu dibayar pada akhir bulan';
+  }
+
+  @override
+  String incomeAfterPurchasesAndLoanRepayments(String arg0) {
+    return 'Pendapatan selepas pembelian dan bayaran balik pinjaman · $arg0';
+  }
+
+  @override
+  String get loansAreUnavailableToPlayersUnder18 =>
+      'Pinjaman tidak tersedia kepada pemain bawah 18 tahun.';
+
+  @override
+  String get viewLoans => 'Lihat pinjaman';
+
+  @override
+  String get essentialTargetsAreMonthlyGameGoalsExtra =>
+      'Sasaran keperluan asas ialah matlamat bulanan permainan. Perbelanjaan melebihi sasaran tidak menambah liputan keperluan. Kos akhir bulan dipaparkan dalam sejarah perbelanjaan.';
+
+  @override
+  String get noMinimumRM000TargetCovered =>
+      'Tiada minimum · sasaran RM 0.00\nDitanggung oleh ibu bapa atau penjaga';
+
+  @override
+  String essentialCoveredTarget(String arg0) {
+    return 'Keperluan asas dipenuhi · sasaran $arg0';
+  }
+
+  @override
+  String essentialStillNeeded(String arg0) {
+    return 'Keperluan asas · masih memerlukan $arg0';
+  }
+
+  @override
+  String get thisMonthSPurchases => 'Pembelian bulan ini';
+
+  @override
+  String get techAccessories => 'Aksesori teknologi';
+
+  @override
+  String get fashionApparel => 'Fesyen & pakaian';
+
+  @override
+  String get beautySkincare => 'Kecantikan & penjagaan kulit';
+
+  @override
+  String get foodSnacks => 'Makanan & snek';
+
+  @override
+  String get subscriptionServices => 'Perkhidmatan langganan';
+
+  @override
+  String get foodDelivery => 'Penghantaran makanan';
+
+  @override
+  String get entertainmentExperiences => 'Hiburan & pengalaman';
+
+  @override
+  String get services => 'Perkhidmatan';
+
+  @override
+  String get homes => 'Kediaman';
+
+  @override
+  String get cars => 'Kereta';
+
+  @override
+  String get groceries => 'Barangan dapur';
+
+  @override
+  String get transport => 'Pengangkutan';
+
+  @override
+  String get healthcare => 'Penjagaan kesihatan';
+
+  @override
+  String get utilities => 'Utiliti';
+
+  @override
+  String get assetPayments => 'Bayaran aset';
+
+  @override
+  String get loanRepayments => 'Bayaran balik pinjaman';
+
+  @override
+  String get lifeEvent => 'Peristiwa kehidupan';
+
+  @override
+  String utilityReceiptMonth(String arg0) {
+    return 'Resit utiliti · Bulan $arg0';
+  }
+
+  @override
+  String uTIL(String arg0, String arg1) {
+    return 'UTIL-$arg0 · $arg1';
+  }
+
+  @override
+  String get pAID => 'SUDAH DIBAYAR';
+
+  @override
+  String get pAYMENTREQUIRED => 'PERLU DIBAYAR';
+
+  @override
+  String get noHomeOwnedOrRentedNoUtility =>
+      'Tiada kediaman dimiliki atau disewa. Tiada caj utiliti dikenakan.';
+
+  @override
+  String monthlyUtilitiesForFeesUpdateWhenYou(String arg0) {
+    return 'Utiliti bulanan untuk $arg0. Caj dikemas kini apabila anda berpindah; bayaran yang dibuat bulan ini kekal dikreditkan.';
+  }
+
+  @override
+  String dOSMCPIBasePricesSep2026(String arg0) {
+    return 'IHP DOSM: $arg0 · Harga asas: Sep 2026';
+  }
+
+  @override
+  String get electricity => 'Elektrik';
+
+  @override
+  String get water => 'Air';
+
+  @override
+  String get cookingGas2 => 'Gas memasak';
+
+  @override
+  String get total => 'Jumlah';
+
+  @override
+  String get paymentsCredited => 'Bayaran dikreditkan';
+
+  @override
+  String get outstanding => 'Baki belum dibayar';
+
+  @override
+  String get utilitiesSettledForThisMonth =>
+      'Utiliti bulan ini telah dijelaskan.';
+
+  @override
+  String get settleThisReceiptBeforeEndingTheMonth =>
+      'Jelaskan resit ini sebelum menamatkan bulan. Pembelian utiliti dikira sebagai bayaran bil ini.';
+
+  @override
+  String get insufficientFundsPayingWillMakeYourBank =>
+      'Dana tidak mencukupi: bayaran ini akan menjadikan baki bank anda negatif.';
+
+  @override
+  String get utilityReceiptPaid => 'Resit utiliti telah dibayar.';
+
+  @override
+  String get paid => 'Sudah dibayar';
+
+  @override
+  String pay(String arg0) {
+    return 'Bayar $arg0';
+  }
+
+  @override
+  String get payYourUtilityReceiptBeforeEndingThe =>
+      'Bayar resit utiliti anda sebelum menamatkan bulan.';
+
+  @override
+  String get payYourUtilityReceiptOnHomeBefore =>
+      'Bayar resit utiliti pada halaman Utama sebelum menamatkan bulan.';
+
+  @override
+  String get utilitiesApplyOnlyWhenYouOwnOr =>
+      'Utiliti dikenakan hanya apabila anda memiliki atau menyewa kediaman.';
+
+  @override
+  String get goodsServices => 'Barangan & perkhidmatan';
+
+  @override
+  String get browseEverydayGoodsServicesAndHouseholdAssets =>
+      'Layari barangan harian, perkhidmatan dan aset isi rumah.';
+
+  @override
+  String get browseSchoolEssentialsSnacksHobbiesAndEveryday =>
+      'Layari keperluan sekolah, snek, hobi dan pembelian harian.';
+
+  @override
+  String get all => 'Semua';
+
+  @override
+  String mo(String arg0) {
+    return '$arg0/bulan';
+  }
+
+  @override
+  String get previousShopPage => 'Halaman kedai sebelumnya';
+
+  @override
+  String get nextShopPage => 'Halaman kedai seterusnya';
+
+  @override
+  String pageOf(String arg0, String arg1) {
+    return 'Halaman $arg0 daripada $arg1';
+  }
+
+  @override
+  String addedSuccessfully(String arg0) {
+    return '$arg0 berjaya ditambah.';
+  }
+
+  @override
+  String payInFull(String arg0) {
+    return 'Bayar penuh · $arg0';
+  }
+
+  @override
+  String message10DepositMo(String arg0, String arg1) {
+    return 'Deposit 10% · $arg0 + $arg1/bulan';
+  }
+
+  @override
+  String rentMo(String arg0) {
+    return 'Sewa · $arg0/bulan';
+  }
+
+  @override
+  String buy(String arg0) {
+    return 'Beli · $arg0';
+  }
+
+  @override
+  String get notEnoughBankBalanceForThisPayment =>
+      'Baki bank tidak mencukupi untuk bayaran ini.';
+
+  @override
+  String get notEnoughBankBalance => 'Baki bank tidak mencukupi.';
+
+  @override
+  String get paymentPlanUnavailable => 'Pelan bayaran tidak tersedia.';
+
+  @override
+  String get homesAndCarsAreAvailableFromAge =>
+      'Kediaman dan kereta tersedia mulai umur 18 tahun.';
+
+  @override
+  String get instalmentFinancingIsAvailableFromAge18 =>
+      'Pembiayaan ansuran tersedia mulai umur 18 tahun.';
+
+  @override
+  String get yourAssets => 'Aset anda';
+
+  @override
+  String get tapAHomeOrCarToManage =>
+      'Tekan kediaman atau kereta untuk mengurus pembiayaannya atau menjualnya.';
+
+  @override
+  String get noHomesOrCarsYet => 'Belum ada kediaman atau kereta';
+
+  @override
+  String get visitTheShopToRentOrBuy =>
+      'Kunjungi kedai untuk menyewa atau membeli aset pertama anda.';
+
+  @override
+  String monthTenancy(String arg0) {
+    return 'Sewaan $arg0/bulan';
+  }
+
+  @override
+  String remaining(String arg0) {
+    return 'Baki $arg0';
+  }
+
+  @override
+  String get fullyPaid => 'Dibayar penuh';
+
+  @override
+  String currentMonthlyRent(String arg0) {
+    return 'Sewa bulanan semasa: $arg0';
+  }
+
+  @override
+  String estimatedResaleValue(String arg0) {
+    return 'Anggaran nilai jualan semula: $arg0';
+  }
+
+  @override
+  String isNowPaidInFull(String arg0) {
+    return '$arg0 kini telah dibayar penuh.';
+  }
+
+  @override
+  String get payRemainingBalanceInFull => 'Bayar penuh baki yang tinggal';
+
+  @override
+  String get tenancyEnded => 'Sewaan ditamatkan.';
+
+  @override
+  String soldOutstandingFinanceWasSettled(String arg0) {
+    return '$arg0 telah dijual; baki pembiayaan telah dijelaskan.';
+  }
+
+  @override
+  String get endTenancy => 'Tamatkan sewaan';
+
+  @override
+  String get sellAsset => 'Jual aset';
+
+  @override
+  String get thisAssetIsAlreadyFullyPaid => 'Aset ini sudah dibayar penuh.';
+
+  @override
+  String get inflationByCategory => 'Inflasi mengikut kategori';
+
+  @override
+  String get categoryInflationRates => 'Kadar inflasi mengikut kategori';
+
+  @override
+  String get malaysiaDOSMConsumerPriceIndexCPI =>
+      'Malaysia · Indeks Harga Pengguna (IHP) DOSM';
+
+  @override
+  String get cPIDataIsUnavailablePleaseTryAgain =>
+      'Data IHP tidak tersedia. Cuba lagi selepas memulakan semula aplikasi.';
+
+  @override
+  String latestLoadedCompleteMonthRatesComparePrices(String arg0) {
+    return 'Bulan lengkap terkini yang dimuatkan: $arg0. Kadar membandingkan harga dengan bulan yang sama setahun sebelumnya. Kadar negatif menunjukkan penurunan harga. Ini ialah bahagian IHP negara; kategori kedai mungkin merangkumi beberapa bahagian.';
+  }
+
+  @override
+  String get yearEarlierComparisonUnavailable =>
+      'Perbandingan dengan tahun sebelumnya tidak tersedia';
+
+  @override
+  String yearOnYearCPI(String arg0) {
+    return 'Tahun ke tahun · IHP $arg0';
+  }
+
+  @override
+  String get nA => 'T/B';
+
+  @override
+  String get sourceDOSMMonthlyCPIDataLoadedBy =>
+      'Sumber: Data IHP bulanan DOSM yang dimuatkan oleh aplikasi, dengan data luar talian disertakan sebagai sandaran. Paparan merangkumi 11 bahagian yang digunakan untuk harga permainan. Harga permainan menggunakan perubahan IHP sejak September 2026; inflasi tahunan tidak dikenakan semula setiap bulan permainan.';
+
+  @override
+  String get foodBeverages => 'Makanan & minuman';
+
+  @override
+  String get clothingFootwear => 'Pakaian & kasut';
+
+  @override
+  String get housingUtilities => 'Perumahan & utiliti';
+
+  @override
+  String get furnishingsHouseholdMaintenance =>
+      'Hiasan & penyelenggaraan isi rumah';
+
+  @override
+  String get health => 'Kesihatan';
+
+  @override
+  String get informationCommunication => 'Maklumat & komunikasi';
+
+  @override
+  String get recreationSportCulture => 'Rekreasi, sukan & kebudayaan';
+
+  @override
+  String get education => 'Pendidikan';
+
+  @override
+  String get restaurantsAccommodation => 'Restoran & penginapan';
+
+  @override
+  String get personalCareMiscellaneousServices =>
+      'Penjagaan diri & perkhidmatan pelbagai';
+
+  @override
+  String get noCompletedMonthsYetEndAMonth =>
+      'Belum ada bulan yang selesai. Tamatkan satu bulan untuk melihat perbelanjaan anda di sini.';
+
+  @override
+  String spentScore100(String arg0, String arg1) {
+    return 'Dibelanjakan $arg0 · Skor $arg1/100';
+  }
+
+  @override
+  String get netForTheMonth => 'Baki bersih bulan ini';
+
+  @override
+  String get thisOlderRecordHasCategorySpendingOnly =>
+      'Rekod lama ini hanya mempunyai perbelanjaan kategori; kos peristiwa dan aset tidak disimpan secara berasingan.';
+
+  @override
+  String get expenditures => 'Perbelanjaan';
+
+  @override
+  String event(String arg0) {
+    return 'Peristiwa: $arg0';
+  }
+
+  @override
+  String quests2(String arg0) {
+    return 'Misi $arg0';
+  }
+
+  @override
+  String get youth => 'Remaja';
+
+  @override
+  String get progressUpdatesAutomaticallyFromYourPurchasesAnd =>
+      'Kemajuan dikemas kini secara automatik berdasarkan pembelian dan keputusan akhir bulan anda.';
+
+  @override
+  String get aUTO => 'AUTO';
+
+  @override
+  String get completedAutomatically => 'Selesai secara automatik';
+
+  @override
+  String waitingForMatchingAction(String arg0, String arg1) {
+    return '$arg0 / $arg1 · menunggu tindakan yang sepadan';
+  }
+
+  @override
+  String get planYourAllowance => 'Rancang elaun anda';
+
+  @override
+  String get allowanceKeeper => 'Penjaga elaun';
+
+  @override
+  String get smartShopper => 'Pembeli bijak';
+
+  @override
+  String get chooseEssentials => 'Pilih keperluan asas';
+
+  @override
+  String get planTheJourney => 'Rancang perjalanan';
+
+  @override
+  String get everyRinggitHasAJob => 'Setiap ringgit ada tujuannya';
+
+  @override
+  String get compareBeforeBuying => 'Bandingkan sebelum membeli';
+
+  @override
+  String get stockTheDapur => 'Lengkapkan dapur';
+
+  @override
+  String get safetyBuffer => 'Dana penampan';
+
+  @override
+  String get utilityEssentials => 'Keperluan utiliti';
+
+  @override
+  String get moveAffordably => 'Bergerak dengan berjimat';
+
+  @override
+  String get futureFund => 'Dana masa depan';
+
+  @override
+  String get emergencyBuilder => 'Pembina dana kecemasan';
+
+  @override
+  String get healthReady => 'Persediaan kesihatan';
+
+  @override
+  String get wealthDiscipline => 'Disiplin kekayaan';
+
+  @override
+  String get clearTheTitle => 'Bebaskan aset daripada hutang';
+
+  @override
+  String get communityFund => 'Dana komuniti';
+
+  @override
+  String get shopInThreeCategoriesAndFinishWithin =>
+      'Beli daripada tiga kategori dan tamatkan bulan dalam had elaun anda.';
+
+  @override
+  String get coverEssentialsAndEndTheMonthWith =>
+      'Penuhi keperluan asas dan tamatkan bulan dengan sekurang-kurangnya 20% elaun anda belum dibelanjakan.';
+
+  @override
+  String get openAndCompare2CatalogItems =>
+      'Buka dan bandingkan 2 barangan katalog.';
+
+  @override
+  String get buyOneGroceryItemFromTheShop =>
+      'Beli satu barangan dapur daripada kedai.';
+
+  @override
+  String get buyOneTransportItemOrService =>
+      'Beli satu barangan atau perkhidmatan pengangkutan.';
+
+  @override
+  String get shopInThreeCategoriesAndFinishWithin2 =>
+      'Beli daripada tiga kategori dan tamatkan bulan dalam had pendapatan anda.';
+
+  @override
+  String get openAndCompare3GoodsOrServices =>
+      'Buka dan bandingkan 3 barangan atau perkhidmatan.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving =>
+      'Penuhi keperluan asas dan tamatkan bulan dengan simpanan sekurang-kurangnya 5%.';
+
+  @override
+  String get coverYourMonthlyUtilityTargetAndFinish =>
+      'Penuhi sasaran utiliti bulanan dan tamatkan bulan dalam had pendapatan anda.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving2 =>
+      'Penuhi keperluan asas dan tamatkan bulan dengan simpanan sekurang-kurangnya 15%.';
+
+  @override
+  String get coverEssentialsShopInThreeCategoriesAnd =>
+      'Penuhi keperluan asas, beli daripada tiga kategori dan simpan sekurang-kurangnya 15% pendapatan anda.';
+
+  @override
+  String get buyOneHealthcareGoodOrService =>
+      'Beli satu barangan atau perkhidmatan penjagaan kesihatan.';
+
+  @override
+  String get coverEssentialsAndFinishTheMonthSaving3 =>
+      'Penuhi keperluan asas dan tamatkan bulan dengan simpanan sekurang-kurangnya 25%.';
+
+  @override
+  String get payTheRemainingBalanceOfAHome =>
+      'Bayar penuh baki kediaman atau kereta.';
+
+  @override
+  String get buyTheCommunityContributionService =>
+      'Beli perkhidmatan Sumbangan Komuniti.';
+
+  @override
+  String get monthComplete => 'Bulan selesai!';
+
+  @override
+  String get aDifficultMonth => 'Bulan yang mencabar';
+
+  @override
+  String get questsFulfilled => 'Misi diselesaikan';
+
+  @override
+  String get xPGained => 'XP diperoleh';
+
+  @override
+  String monthlyEssentialTargetsStillToCover(String arg0) {
+    return 'Sasaran keperluan asas bulanan yang belum dipenuhi: $arg0.';
+  }
+
+  @override
+  String message2(String arg0, String arg1, String arg2) {
+    return '$arg0: $arg1 ($arg2)';
+  }
+
+  @override
+  String promotedToAfter3StrongMonths(String arg0) {
+    return 'Naik ke $arg0 selepas 3 bulan yang cemerlang.';
+  }
+
+  @override
+  String movedToRebuildYourSafetyBuffer(String arg0) {
+    return 'Berpindah ke $arg0. Bina semula dana penampan anda.';
+  }
+
+  @override
+  String careerUpdated(String arg0, String arg1) {
+    return '$arg0 Kerjaya dikemas kini: $arg1.';
+  }
+
+  @override
+  String get gameOverBankrupt => 'Permainan tamat: muflis';
+
+  @override
+  String get yourBankBalanceFellBelowRM0 =>
+      'Baki bank anda jatuh di bawah RM 0. Dalam permainan seterusnya, utamakan keperluan asas, pantau perbelanjaan berbanding pendapatan, dan sediakan ruang untuk ansuran serta kecemasan.';
+
+  @override
+  String get startAgain => 'Mulakan semula';
+
+  @override
+  String get schoolProject => 'Projek sekolah';
+
+  @override
+  String get materialsAreDueThisWeek => 'Bahan diperlukan minggu ini.';
+
+  @override
+  String get birthdayGift => 'Hadiah hari lahir';
+
+  @override
+  String get aFriendInvitedYouToAParty =>
+      'Rakan menjemput anda ke majlis hari lahir.';
+
+  @override
+  String get crackedScreen => 'Skrin retak';
+
+  @override
+  String get aBasicPhoneRepairIsNeeded => 'Pembaikan asas telefon diperlukan.';
+
+  @override
+  String get quietMonth => 'Bulan yang tenang';
+
+  @override
+  String get noSurpriseSpendingThisMonth =>
+      'Tiada perbelanjaan mengejut bulan ini.';
+
+  @override
+  String get clinicVisit2 => 'Lawatan klinik';
+
+  @override
+  String get anUnexpectedHouseholdMedicalBill =>
+      'Bil perubatan isi rumah yang tidak dijangka.';
+
+  @override
+  String get carBreakdown => 'Kerosakan kereta';
+
+  @override
+  String get aWornComponentNeedsReplacement =>
+      'Komponen yang haus perlu diganti.';
+
+  @override
+  String get festiveSeason => 'Musim perayaan';
+
+  @override
+  String get celebrationsIncreaseHouseholdSpending =>
+      'Sambutan perayaan meningkatkan perbelanjaan isi rumah.';
+
+  @override
+  String get applianceRepair => 'Pembaikan perkakas';
+
+  @override
+  String get theRefrigeratorNeedsAttention =>
+      'Peti sejuk memerlukan pembaikan.';
+
+  @override
+  String get familySupport => 'Bantuan keluarga';
+
+  @override
+  String get aRelativeNeedsTemporaryHelp =>
+      'Ahli keluarga memerlukan bantuan sementara.';
+
+  @override
+  String get noMajorSurpriseExpenseArrived =>
+      'Tiada perbelanjaan mengejut yang besar berlaku.';
+
+  @override
+  String get personalLoans => 'Pinjaman peribadi';
+
+  @override
+  String get startOrLoadAHouseholdToView =>
+      'Mulakan atau muatkan isi rumah untuk melihat pinjaman.';
+
+  @override
+  String get monthlyLoanRepayments => 'Bayaran balik pinjaman bulanan';
+
+  @override
+  String dueAtTheEndOfMonth(String arg0, String arg1) {
+    return '$arg0 perlu dibayar pada akhir bulan $arg1.';
+  }
+
+  @override
+  String get loanProceedsIncreaseYourBankBalanceRepayments =>
+      'Wang pinjaman menambah baki bank anda. Bayaran balik mengurangkan baki bersih bulanan dan direkodkan dalam sejarah perbelanjaan.';
+
+  @override
+  String get yourLoans => 'Pinjaman anda';
+
+  @override
+  String remainingRepayments(String arg0) {
+    return 'Baki bayaran balik · $arg0';
+  }
+
+  @override
+  String get fullyRepaid => 'Dibayar balik sepenuhnya';
+
+  @override
+  String monthlyInstalment(String arg0) {
+    return 'Ansuran bulanan · $arg0';
+  }
+
+  @override
+  String originalAmount(String arg0) {
+    return 'Amaun asal · $arg0';
+  }
+
+  @override
+  String flatInterestProfitRatePA(String arg0) {
+    return 'Kadar faedah / keuntungan rata · $arg0% setahun';
+  }
+
+  @override
+  String ofPaymentsRemaining(String arg0, String arg1) {
+    return 'Baki $arg0 daripada $arg1 bayaran';
+  }
+
+  @override
+  String firstPaymentDueAtTheEndOf(String arg0) {
+    return 'Bayaran pertama perlu dibayar pada akhir bulan $arg0.';
+  }
+
+  @override
+  String get loanOptions => 'Pilihan pinjaman';
+
+  @override
+  String get compareCostsBeforeBorrowing => 'Bandingkan kos sebelum meminjam.';
+
+  @override
+  String get loansUnlockAtAge18 => 'Pinjaman tersedia mulai umur 18 tahun';
+
+  @override
+  String get under18PlayersCannotTakePersonalLoans =>
+      'Pemain bawah 18 tahun tidak boleh mengambil pinjaman peribadi atau membiayai pembelian kedai.';
+
+  @override
+  String get gameEligibilityUsesYourHouseholdSCurrent =>
+      'Kelayakan permainan menggunakan pendapatan bulanan semasa isi rumah anda. Hanya satu pinjaman peribadi boleh aktif pada satu masa.';
+
+  @override
+  String minimumMonthlyIncome(String arg0) {
+    return 'Pendapatan bulanan minimum · $arg0';
+  }
+
+  @override
+  String fromPAFlat(String arg0) {
+    return 'Daripada $arg0% setahun pada kadar rata';
+  }
+
+  @override
+  String amount(String arg0, String arg1) {
+    return 'Amaun · $arg0–$arg1';
+  }
+
+  @override
+  String term2Years(String arg0) {
+    return 'Tempoh · 2–$arg0 tahun';
+  }
+
+  @override
+  String get yourCurrentIncomeIsBelowThisLoan =>
+      'Pendapatan semasa anda di bawah syarat minimum pinjaman ini.';
+
+  @override
+  String get repayYourCurrentPersonalLoanToBorrow =>
+      'Bayar balik pinjaman peribadi semasa untuk meminjam lagi.';
+
+  @override
+  String get reviewLoan => 'Semak pinjaman';
+
+  @override
+  String get bankNamesAreFictionalQuotesUseSimulated =>
+      'Nama bank adalah rekaan. Sebut harga menggunakan kadar rata simulasi dan tidak termasuk fi, insurans dan rebat. Kadar dan kelayakan ialah andaian permainan. Pemberi pinjaman sebenar mempunyai syarat kelayakan dan semakan kelulusan sendiri.';
+
+  @override
+  String get loanAmountRM => 'Amaun pinjaman (RM)';
+
+  @override
+  String enter(String arg0, String arg1) {
+    return 'Masukkan $arg0–$arg1';
+  }
+
+  @override
+  String get repaymentTerm => 'Tempoh bayaran balik';
+
+  @override
+  String years(String arg0) {
+    return '$arg0 tahun';
+  }
+
+  @override
+  String amountReceived(String arg0) {
+    return 'Amaun diterima · $arg0';
+  }
+
+  @override
+  String flatRatePA(String arg0) {
+    return 'Kadar rata · $arg0% setahun';
+  }
+
+  @override
+  String totalInterestProfit(String arg0) {
+    return 'Jumlah faedah / keuntungan · $arg0';
+  }
+
+  @override
+  String totalRepayment(String arg0) {
+    return 'Jumlah bayaran balik · $arg0';
+  }
+
+  @override
+  String firstRepaymentEndOfMonth(String arg0) {
+    return 'Bayaran balik pertama · akhir bulan $arg0';
+  }
+
+  @override
+  String get repaymentsAreDeductedAutomaticallyAtMonthEnd =>
+      'Bayaran balik ditolak secara automatik pada akhir bulan. Ansuran terakhir diselaraskan untuk pembundaran.';
+
+  @override
+  String get savingLoan => 'Menyimpan pinjaman…';
+
+  @override
+  String get takeThisLoan => 'Ambil pinjaman ini';
+
+  @override
+  String get loanAddedToYourBankBalanceRepayments =>
+      'Pinjaman ditambah ke baki bank anda. Bayaran balik bermula pada bulan permainan seterusnya.';
+
+  @override
+  String get loansAreAvailableFromAge18 =>
+      'Pinjaman tersedia mulai umur 18 tahun.';
+
+  @override
+  String get repayYourCurrentPersonalLoanBeforeTaking =>
+      'Bayar balik pinjaman peribadi semasa sebelum mengambil pinjaman lain.';
+
+  @override
+  String get chooseAnAvailableLoan => 'Pilih pinjaman yang tersedia.';
+
+  @override
+  String get yourMonthlyIncomeDoesNotMeetThis =>
+      'Pendapatan bulanan anda tidak memenuhi syarat pinjaman ini.';
+
+  @override
+  String get chooseAValidRepaymentTerm =>
+      'Pilih tempoh bayaran balik yang sah.';
+
+  @override
+  String get enterAnAmountWithinThisLoanS =>
+      'Masukkan amaun dalam had pinjaman ini.';
+
+  @override
+  String get yourLoanIsBeingSaved => 'Pinjaman anda sedang disimpan.';
+
+  @override
+  String get yourLoanIsActiveInThisSession =>
+      'Pinjaman anda aktif dalam sesi ini, tetapi penyegerakan awan gagal. Cuba simpan kemajuan anda semula.';
+
+  @override
+  String get meibankPersonalLoanFinancingI =>
+      'Pinjaman Peribadi / Pembiayaan-i Meibank';
+
+  @override
+  String get cemerlangBankPersonalLoan => 'Pinjaman Peribadi Cemerlang Bank';
+
+  @override
+  String get harmoniBankPersonalLoanFinancingI =>
+      'Pinjaman Peribadi / Pembiayaan-i Harmoni Bank';
+
+  @override
+  String get howRinggitSavvyWorks => 'Cara RinggitSavvy berfungsi';
+
+  @override
+  String get buildFinancialResilience => 'Bina daya tahan kewangan';
+
+  @override
+  String get aMonthByMonthMalaysianHouseholdSimulation =>
+      'Simulasi isi rumah Malaysia dari bulan ke bulan.';
+
+  @override
+  String get message1PlanYourMonth => '1. Rancang bulan anda';
+
+  @override
+  String get yourSalaryOrAllowanceIsRandomizedOpen =>
+      'Gaji atau elaun anda dipilih secara rawak. Buka Perbelanjaan untuk melihat pembelian kedai mengikut kategori.';
+
+  @override
+  String get message2MakeChoices => '2. Buat pilihan';
+
+  @override
+  String get buyGoodsAndServicesHomesAndCars =>
+      'Beli barangan dan perkhidmatan. Kediaman dan kereta boleh dibayar penuh atau dibiayai; kediaman sewa juga tersedia dalam kategori Kediaman.';
+
+  @override
+  String get borrowAndRepay => 'Pinjam dan bayar balik';
+
+  @override
+  String get openSpendingViewLoansToCompareMeibank =>
+      'Buka Perbelanjaan → Lihat pinjaman untuk membandingkan simulasi Meibank, Cemerlang Bank dan Harmoni Bank. Pinjaman permainan bermula pada umur 18 tahun dan bergantung pada pendapatan bulanan. Hanya satu pinjaman peribadi boleh aktif pada satu masa. Amaun diterima menambah baki bank; ansuran bermula bulan permainan seterusnya dan dipaparkan dalam sejarah perbelanjaan. Pemain bawah 18 tahun tidak boleh meminjam atau membiayai pembelian kedai.';
+
+  @override
+  String get message3CompleteQuests => '3. Selesaikan misi';
+
+  @override
+  String get questsUpdateAutomaticallyWhenYouCompareOr =>
+      'Misi dikemas kini secara automatik apabila anda membandingkan atau membeli barangan, mengurus aset dan menamatkan bulan. Isi rumah B40, M40, T20 dan pemain bawah 18 tahun menerima cabaran berbeza.';
+
+  @override
+  String get message4EndTheMonth => '4. Tamatkan bulan';
+
+  @override
+  String get incomeAnyRentAndInstalmentsDueAnd =>
+      'Pendapatan, sewa dan ansuran yang perlu dibayar, serta satu peristiwa kehidupan rawak akan dikira. Bulan yang positif memainkan bunyi gembira; bulan yang mencabar memainkan bunyi sedih.';
+
+  @override
+  String get message5ReadYourScore => '5. Fahami skor anda';
+
+  @override
+  String get coverGroceriesHealthcareAndAnyHomeUtility =>
+      'Penuhi keperluan barangan dapur, penjagaan kesihatan dan caj utiliti kediaman setiap bulan. Utiliti dikenakan hanya apabila anda memiliki atau menyewa kediaman, dan bergantung pada tempat tinggal semasa. Bilik sewa RM450 bermula dengan elektrik RM45, air RM10 dan gas memasak RM5 sebulan, sebelum pelarasan inflasi. Perbelanjaan memaparkan setiap sasaran keperluan asas dan kemajuan anda. Pemenuhan keperluan asas menentukan Skor Kesejahteraan Isi Rumah 0–100; berbelanja dalam had pendapatan, menyimpan dan menyelesaikan misi memberi bonus. Mengabaikan semua keperluan asas menghasilkan skor 0. Pemain bawah 18 tahun mempunyai sasaran barangan dapur dan penjagaan kesihatan RM0 kerana keperluan ini ditanggung ibu bapa atau penjaga, dan tiada sasaran utiliti. Keputusan anda menentukan XP.';
+
+  @override
+  String get message6GrowCarefully => '6. Maju dengan cermat';
+
+  @override
+  String get every500XPUpgradesYourHouseholdAvatar =>
+      'Setiap 500 XP menaikkan tahap avatar isi rumah anda. Tiga skor 80+ boleh menaikkan kumpulan pendapatan; tiga skor di bawah 35 boleh menurunkannya.';
+
+  @override
+  String get avoidBankruptcy => 'Elakkan muflis';
+
+  @override
+  String get ifBankBalanceFallsBelowRM0 =>
+      'Jika baki bank jatuh di bawah RM 0, permainan tamat. Utamakan keperluan asas, simpan dana kecemasan dan semak ansuran bulanan sebelum membeli.';
+
+  @override
+  String get incomeUsesDOSM2022ClassRangesAs =>
+      'Pendapatan menggunakan julat kumpulan DOSM 2022 sebagai sandaran. Had pendapatan T20 dalam permainan ialah RM30,000.';
+
+  @override
+  String incomeIsSampledFromDOSMGrossMonthly(String arg0) {
+    return 'Pendapatan disampel daripada purata persentil pendapatan kasar bulanan isi rumah DOSM $arg0.';
+  }
+
+  @override
+  String b40SamplesPercentiles140M4041(String arg0) {
+    return '$arg0 B40 menggunakan persentil 1–40, M40 41–80 dan T20 81–100 apabila data DOSM tersedia. Simulasi ini untuk pendidikan dan bukan nasihat kewangan.';
+  }
+
+  @override
+  String get continueButton => 'Teruskan';
+}

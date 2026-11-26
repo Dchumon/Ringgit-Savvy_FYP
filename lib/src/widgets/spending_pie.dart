@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -28,20 +29,20 @@ class SpendingPie extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Spending by category',
+          AppText('Spending by category',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
-          const Text(
+          const AppText(
               'Current month’s purchases. Month-end costs are shown in history.'),
           const SizedBox(height: 16),
           if (entries.isEmpty)
-            const Text(
+            const AppText(
                 'No spending yet. Make a purchase to see your category breakdown.')
           else ...[
             Center(
               child: Semantics(
                 label:
-                    'Spending pie chart. Total ${ringgit(total)}. See category amounts and percentages below.',
+                    translate(context, appStrings(context).spendingPieChartTotalSeeCategoryAmounts(translate(context, (ringgit(total)).toString()))),
                 image: true,
                 child: SizedBox.square(
                   dimension: 210,
@@ -62,10 +63,10 @@ class SpendingPie extends StatelessWidget {
                   Container(width: 12, height: 12, color: colorFor(entry.key)),
                   const SizedBox(width: 10),
                   Expanded(
-                      child: Text(
-                          '${entry.key} · ${(entry.value / total * 100).toStringAsFixed(1)}%')),
+                      child: AppText(
+                          appStrings(context).message(translate(context, (entry.key).toString()), translate(context, ((entry.value / total * 100).toStringAsFixed(1)).toString())))),
                   const SizedBox(width: 8),
-                  Text(ringgit(entry.value)),
+                  AppText(ringgit(entry.value)),
                 ]),
               ),
           ],

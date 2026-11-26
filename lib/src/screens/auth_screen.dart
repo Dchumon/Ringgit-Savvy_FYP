@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -36,7 +37,7 @@ class _AuthScreenState extends State<AuthScreen> {
         );
         if (mounted && !signedIn) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Check your email to confirm your account, then log in.'),
+            content: AppText('Check your email to confirm your account, then log in.'),
           ));
         }
       } else {
@@ -45,7 +46,7 @@ class _AuthScreenState extends State<AuthScreen> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Sign in failed: $error')),
+          SnackBar(content: AppText(appStrings(context).signInFailed(translate(context, (error).toString())))),
         );
       }
     } finally {
@@ -60,7 +61,7 @@ class _AuthScreenState extends State<AuthScreen> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Google sign in failed: $error')),
+          SnackBar(content: AppText(appStrings(context).googleSignInFailed(translate(context, (error).toString())))),
         );
       }
     } finally {
@@ -75,19 +76,19 @@ class _AuthScreenState extends State<AuthScreen> {
       await widget.controller.requestPasswordReset(_email.text.trim());
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.'),
+          content: AppText('If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.'),
         ));
       }
     } on AuthException catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.message)),
+          SnackBar(content: AppText(error.message)),
         );
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Could not send the reset email. Check your connection and try again.'),
+          content: AppText('Could not send the reset email. Check your connection and try again.'),
         ));
       }
     } finally {
@@ -109,27 +110,28 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        Align(alignment: Alignment.centerRight, child: LanguageButton(onSelected: widget.controller.setLanguage)),
                         Icon(Icons.home_rounded, size: 52,
                             color: Theme.of(context).colorScheme.primary),
                         const SizedBox(height: 12),
-                        Text('Welcome to RinggitSavvy',
+                        AppText('Welcome to RinggitSavvy',
                             textAlign: TextAlign.center,
                             style: Theme.of(context).textTheme.headlineSmall),
                         const SizedBox(height: 8),
-                        const Text('Choose how you want to play.',
+                        const AppText('Choose how you want to play.',
                             textAlign: TextAlign.center),
                         const SizedBox(height: 24),
                         FilledButton.tonalIcon(
                           onPressed: _busy ? null : widget.controller.playAsGuest,
                           icon: const Icon(Icons.person_outline_rounded),
-                          label: const Text('Play as guest'),
+                          label: const AppText('Play as guest'),
                         ),
                         const SizedBox(height: 8),
-                        const Text('Guest progress lasts only for this session.',
+                        const AppText('Guest progress lasts only for this session.',
                             textAlign: TextAlign.center),
                         if (widget.controller.repository.supabaseEnabled) ...[
                           const Divider(height: 36),
-                          Text(_registering ? 'Create an account' : 'Log in',
+                          AppText(_registering ? 'Create an account' : 'Log in',
                               style: Theme.of(context).textTheme.titleLarge),
                           const SizedBox(height: 12),
                           Form(
@@ -141,10 +143,10 @@ class _AuthScreenState extends State<AuthScreen> {
                                 enabled: !_busy,
                                 keyboardType: TextInputType.emailAddress,
                                 autofillHints: const [AutofillHints.email],
-                                decoration: const InputDecoration(labelText: 'Email'),
+                                decoration: InputDecoration(labelText: translate(context, 'Email')),
                                 validator: (value) => value != null &&
                                         RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim())
-                                    ? null : 'Enter a valid email',
+                                    ? null : translate(context, 'Enter a valid email'),
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
@@ -154,9 +156,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                 autofillHints: [
                                   _registering ? AutofillHints.newPassword : AutofillHints.password,
                                 ],
-                                decoration: const InputDecoration(labelText: 'Password'),
+                                decoration: InputDecoration(labelText: translate(context, 'Password')),
                                 validator: (value) => value != null && value.length >= 6
-                                    ? null : 'Use at least 6 characters',
+                                    ? null : translate(context, 'Use at least 6 characters'),
                               ),
                             ]),
                           ),
@@ -165,20 +167,20 @@ class _AuthScreenState extends State<AuthScreen> {
                               alignment: Alignment.centerRight,
                               child: TextButton(
                                 onPressed: _busy ? null : _forgotPassword,
-                                child: const Text('Forgot password?'),
+                                child: const AppText('Forgot password?'),
                               ),
                             ),
                           const SizedBox(height: 16),
                           FilledButton(
                             onPressed: _busy ? null : _submit,
-                            child: Text(_registering ? 'Register' : 'Log in'),
+                            child: AppText(_registering ? 'Register' : 'Log in'),
                           ),
                           TextButton(
                             onPressed: _busy ? null : () => setState(() {
                               _registering = !_registering;
                               _formKey.currentState?.reset();
                             }),
-                            child: Text(_registering
+                            child: AppText(_registering
                                 ? 'Already have an account? Log in'
                                 : 'New here? Register'),
                           ),
@@ -186,11 +188,11 @@ class _AuthScreenState extends State<AuthScreen> {
                           OutlinedButton.icon(
                             onPressed: _busy ? null : _google,
                             icon: const Icon(Icons.login_rounded),
-                            label: const Text('Continue with Google'),
+                            label: const AppText('Continue with Google'),
                           ),
                         ] else ...[
                           const SizedBox(height: 16),
-                          const Text('Account sign in needs Supabase configuration.',
+                          const AppText('Account sign in needs Supabase configuration.',
                               textAlign: TextAlign.center),
                         ],
                         if (_busy) const Padding(

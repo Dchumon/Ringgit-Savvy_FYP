@@ -2,6 +2,14 @@
 
 A Flutter + Supabase Malaysian household finance simulation game. Players manage a randomized household income, respond to life events, buy goods and services, manage financed assets, complete tier-specific quests and grow from *Rumah Papan* to *Banglo Mewah*.
 
+The translate icon offers **English** and **Bahasa Melayu** on the sign-in and household setup screens and in the game's top bar. The choice is stored on the current device, including for guests. Bundled translations cover screens, validation, shop descriptions, careers, quests, events, receipts, history, and help; no translation service or API key is needed. Existing Malay product names and branding are retained. Unknown messages supplied by an authentication provider remain in their original wording. Language changes leave saved game data and category identifiers intact.
+
+Maintain English in `lib/l10n/app_en.arb` and Malay in `lib/l10n/app_ms.arb`, using the same message keys. New UI code uses generated accessors, for example `Text(appStrings(context).householdName)`. Messages with values use typed functions such as `appStrings(context).welcome(player.name)`; placeholders are declared in the English ARB metadata. Flutter handles ICU message escaping through `l10n.yaml`.
+
+After editing translations, run `./tools/update_localizations.ps1`. This runs Flutter's `gen-l10n`, refreshes the compatibility lookup, and checks coverage. `untranslated_messages.json` reports missing translations. Generated files in `lib/l10n/generated` are output, not files to maintain by hand. `AppText` and `translate(context, text)` retain exact lookups for existing screen labels and saved English catalogue/quest/event values; dynamic UI sentences use generated functions with explicit arguments, without runtime sentence parsing. Saved category identifiers remain unchanged.
+
+Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
+
 ## Included features
 
 - B40, M40 and T20 incomes sampled from DOSM percentile data in Supabase, with DOSM 2022 ranges as a fallback

@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -188,14 +189,14 @@ class _ShopScreenState extends State<ShopScreen> {
     final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: '${isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.'}\n${widget.controller.pricingDescription}')),
+        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: '${translate(context, isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.')}\n${pricingText(context, widget.controller.player?.cpiMonth)}')),
         SliverToBoxAdapter(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             child: Row(children: [
               ChoiceChip(
-                  label: const Text('All'),
+                  label: const AppText('All'),
                   selected: activeFilter == null,
                   onSelected: (_) => setState(() {
                         filter = null;
@@ -204,7 +205,7 @@ class _ShopScreenState extends State<ShopScreen> {
               ...categories.map((type) => Padding(
                     padding: const EdgeInsets.only(left: 8),
                     child: ChoiceChip(
-                        label: Text(type.label),
+                        label: AppText(type.label),
                         selected: activeFilter == type,
                         onSelected: (_) => setState(() {
                               filter = type;
@@ -236,9 +237,9 @@ class _ShopScreenState extends State<ShopScreen> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Expanded(child: _itemImage(item)),
                       const SizedBox(height: 5),
-                      Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900)),
+                      AppText(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900)),
                       const SizedBox(height: 5),
-                      Text(item.price == 0 ? '${ringgit(item.monthlyPayment)}/mo' : ringgit(item.price), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
+                      AppText(item.price == 0 ? appStrings(context).mo(translate(context, (ringgit(item.monthlyPayment)).toString())) : ringgit(item.price), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
                     ]),
                   ),
                 ),
@@ -250,13 +251,13 @@ class _ShopScreenState extends State<ShopScreen> {
           SliverToBoxAdapter(
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               IconButton(
-                tooltip: 'Previous shop page',
+                tooltip: translate(context, 'Previous shop page'),
                 onPressed: page > 0 ? () => setState(() => page--) : null,
                 icon: const Icon(Icons.chevron_left),
               ),
-              Text('Page ${page + 1} of $pageCount'),
+              AppText(appStrings(context).pageOf(translate(context, (page + 1).toString()), translate(context, (pageCount).toString()))),
               IconButton(
-                tooltip: 'Next shop page',
+                tooltip: translate(context, 'Next shop page'),
                 onPressed: page + 1 < pageCount ? () => setState(() => page++) : null,
                 icon: const Icon(Icons.chevron_right),
               ),
@@ -280,9 +281,9 @@ class _ShopScreenState extends State<ShopScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(height: 150, width: double.infinity, child: _itemImage(item)),
             const SizedBox(height: 14),
-            Text(item.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+            AppText(item.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
-            Text(item.description),
+            AppText(item.description),
             const SizedBox(height: 18),
             ...item.allowedPlans.map((plan) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
@@ -294,11 +295,11 @@ class _ShopScreenState extends State<ShopScreen> {
                         submitted = true;
                         final error = widget.controller.buy(originalItem, plan);
                         Navigator.pop(context);
-                        showMessage(this.context, error ?? '${item.name} added successfully.');
+                        showMessage(this.context, error ?? appStrings(context).addedSuccessfully(translate(context, (item.name).toString())));
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 13),
-                        child: Text(_planLabel(item, plan)),
+                        child: AppText(_planLabel(item, plan)),
                       ),
                     ),
                   ),
@@ -310,10 +311,10 @@ class _ShopScreenState extends State<ShopScreen> {
   }
 
   String _planLabel(ShopItem item, PaymentPlan plan) => switch (plan) {
-        PaymentPlan.full => 'Pay in full · ${ringgit(item.price)}',
-        PaymentPlan.instalment => '10% deposit · ${ringgit(item.price * .1)} + ${ringgit(item.monthlyPayment)}/mo',
-        PaymentPlan.rent => 'Rent · ${ringgit(item.monthlyPayment)}/mo',
-        PaymentPlan.once => 'Buy · ${ringgit(item.price)}',
+        PaymentPlan.full => appStrings(context).payInFull(translate(context, (ringgit(item.price)).toString())),
+        PaymentPlan.instalment => appStrings(context).message10DepositMo(translate(context, (ringgit(item.price * .1)).toString()), translate(context, (ringgit(item.monthlyPayment)).toString())),
+        PaymentPlan.rent => appStrings(context).rentMo(translate(context, (ringgit(item.monthlyPayment)).toString())),
+        PaymentPlan.once => appStrings(context).buy(translate(context, (ringgit(item.price)).toString())),
       };
 
   Widget _itemImage(ShopItem item) => ClipRRect(
@@ -324,7 +325,7 @@ class _ShopScreenState extends State<ShopScreen> {
           height: double.infinity,
           fit: BoxFit.contain,
           cacheWidth: 384,
-          semanticLabel: item.name,
+          semanticLabel: translate(context, item.name),
           errorBuilder: (context, error, stackTrace) => _imagePlaceholder(item),
         ),
       );

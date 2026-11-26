@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -38,14 +39,20 @@ class ShellScreen extends StatelessWidget {
               height: 42,
               fit: BoxFit.contain,
               alignment: Alignment.centerLeft,
-              semanticLabel: 'Ringgit Savvy',
+              semanticLabel: translate(context, 'Ringgit Savvy'),
             ),
-            Text('Month ${player.month} · ${player.tier.label}', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
+            AppText(appStrings(context).month(translate(context, (player.month).toString()), translate(context, (player.tier.label).toString())), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
           ])),
         ]),
         actions: [
+          LanguageButton(onSelected: controller.setLanguage),
+          IconButton(
+            tooltip: translate(context, 'Reset progress'),
+            onPressed: () => _resetProgress(context),
+            icon: const Icon(Icons.restart_alt_rounded),
+          ),
           PopupMenuButton<String>(
-            tooltip: 'Color theme',
+            tooltip: translate(context, 'Color theme'),
             icon: const Icon(Icons.palette_outlined),
             onSelected: (value) {
               if (value == 'brightness') {
@@ -70,26 +77,26 @@ class ShellScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text(theme.label),
+                    AppText(theme.label),
                   ]),
                 ),
               const PopupMenuDivider(),
               CheckedPopupMenuItem<String>(
                 value: 'brightness',
                 checked: player.themeDark,
-                child: const Text('Dark mode'),
+                child: const AppText('Dark mode'),
               ),
             ],
           ),
           IconButton(
-            tooltip: 'Spending history',
+            tooltip: translate(context, 'Spending history'),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => HistoryScreen(controller: controller),
             )),
             icon: const Icon(Icons.history_rounded),
           ),
           PopupMenuButton<String>(
-            tooltip: 'Account',
+            tooltip: translate(context, 'Account'),
             icon: const Icon(Icons.account_circle_outlined),
             onSelected: (value) {
               if (value == 'leave') controller.leaveSession();
@@ -97,17 +104,17 @@ class ShellScreen extends StatelessWidget {
             itemBuilder: (context) => [
               PopupMenuItem<String>(
                 enabled: false,
-                child: Text(controller.guestMode
+                child: AppText(controller.guestMode
                     ? 'Playing as guest'
                     : controller.repository.currentUser?.email ?? 'Account'),
               ),
               PopupMenuItem<String>(
                 value: 'leave',
-                child: Text(controller.guestMode ? 'Exit guest game' : 'Log out'),
+                child: AppText(controller.guestMode ? 'Exit guest game' : 'Log out'),
               ),
             ],
           ),
-          IconButton(tooltip: 'How to play', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HelpScreen(controller: controller))), icon: const Icon(Icons.help_outline_rounded)),
+          IconButton(tooltip: translate(context, 'How to play'), onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HelpScreen(controller: controller))), icon: const Icon(Icons.help_outline_rounded)),
           const SizedBox(width: 8),
         ],
       ),
@@ -115,15 +122,41 @@ class ShellScreen extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: controller.selectedTab,
         onDestinationSelected: controller.setTab,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.space_dashboard_outlined), selectedIcon: Icon(Icons.space_dashboard_rounded), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_rounded), label: 'Spending'),
-          NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront_rounded), label: 'Shop'),
-          NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag_rounded), label: 'Quests'),
-          NavigationDestination(icon: Icon(Icons.key_outlined), selectedIcon: Icon(Icons.key_rounded), label: 'Assets'),
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.space_dashboard_outlined), selectedIcon: Icon(Icons.space_dashboard_rounded), label: translate(context, 'Home')),
+          NavigationDestination(icon: Icon(Icons.receipt_long_rounded), label: translate(context, 'Spending')),
+          NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront_rounded), label: translate(context, 'Shop')),
+          NavigationDestination(icon: Icon(Icons.flag_outlined), selectedIcon: Icon(Icons.flag_rounded), label: translate(context, 'Quests')),
+          NavigationDestination(icon: Icon(Icons.key_outlined), selectedIcon: Icon(Icons.key_rounded), label: translate(context, 'Assets')),
         ],
       ),
     );
+  }
+
+  Future<void> _resetProgress(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.restart_alt_rounded),
+        title: const AppText('Reset progress?'),
+        content: AppText(controller.guestMode
+            ? 'Return to household setup and start again. Your current household progress will be lost.'
+            : 'Return to household setup. Starting a new household will replace your saved game. Your account and past spending history will be kept.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const AppText('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const AppText('Reset progress'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await controller.restart();
+    }
   }
 
   Future<void> _endMonth(BuildContext context) async {
@@ -131,6 +164,7 @@ class ShellScreen extends StatelessWidget {
       showMessage(context, 'Pay your utility receipt on Home before ending the month.');
       return;
     }
+    final previousTier = controller.player!.tier;
     final result = await controller.endMonth();
     if (!context.mounted) return;
     await showDialog<void>(
@@ -138,7 +172,7 @@ class ShellScreen extends StatelessWidget {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: Icon(result.positive ? Icons.celebration_rounded : Icons.monitor_heart_outlined, size: 44),
-        title: Text(result.positive ? 'Month complete!' : 'A difficult month'),
+        title: AppText(result.positive ? 'Month complete!' : 'A difficult month'),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           _ResultRow('Health score', '${result.score}/100'),
           _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
@@ -148,17 +182,17 @@ class ShellScreen extends StatelessWidget {
             _ResultRow('Loan repayments', ringgit(result.loanPayments)),
           if (result.unmetEssentials.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('Monthly essential targets still to cover: ${result.unmetEssentials.join(', ')}.'),
+            AppText(appStrings(context).monthlyEssentialTargetsStillToCover(translate(context, (result.unmetEssentials.map((label) => translate(context, label)).join(', ')).toString()))),
           ],
           const Divider(height: 26),
-          Text('${result.event.title}: ${result.event.description} (${ringgit(result.event.cost)})'),
+          AppText(appStrings(context).message2(translate(context, (result.event.title).toString()), translate(context, (result.event.description).toString()), translate(context, (ringgit(result.event.cost)).toString()))),
           if (result.tierMessage != null) ...[
             const SizedBox(height: 10),
-            Text(result.tierMessage!, style: const TextStyle(fontWeight: FontWeight.w800))
+            AppText(tierChangeText(context, previousTier, controller.player!), style: const TextStyle(fontWeight: FontWeight.w800))
           ],
         ]),
         actions: [
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Continue'))
+          FilledButton(onPressed: () => Navigator.pop(context), child: const AppText('Continue'))
         ],
       ),
     );
@@ -168,15 +202,15 @@ class ShellScreen extends StatelessWidget {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.warning_amber_rounded, size: 48),
-        title: const Text('Game over: bankrupt'),
-        content: const Text('Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.'),
+        title: const AppText('Game over: bankrupt'),
+        content: const AppText('Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.'),
         actions: [
           FilledButton(
               onPressed: () {
                 Navigator.pop(context);
                 controller.restart();
               },
-              child: const Text('Start again'))
+              child: const AppText('Start again'))
         ],
       ),
     );
@@ -192,8 +226,8 @@ class _ResultRow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(children: [
-          Expanded(child: Text(label)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w900))
+          Expanded(child: AppText(label)),
+          AppText(value, style: const TextStyle(fontWeight: FontWeight.w900))
         ]),
       );
 }

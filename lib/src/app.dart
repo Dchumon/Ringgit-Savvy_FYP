@@ -1,3 +1,5 @@
+import '../l10n/generated/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 import 'dart:async';
 
@@ -47,68 +49,100 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
         animation: controller,
         builder: (context, _) {
           final dark = controller.player?.themeDark ?? false;
-          final colorTheme = controller.player?.colorTheme ?? AppColorTheme.blue;
+          final colorTheme =
+              controller.player?.colorTheme ?? AppColorTheme.blue;
           final yellow = colorTheme == AppColorTheme.yellow;
           const seed = Color(0xFFFFE15A);
-          final scheme = yellow ? ColorScheme.fromSeed(
-            seedColor: seed,
-            brightness: dark ? Brightness.dark : Brightness.light,
-          ).copyWith(
-            primary: dark ? const Color(0xFFFFE15A) : const Color(0xFF765900),
-            onPrimary: dark ? const Color(0xFF302400) : Colors.white,
-            primaryContainer: dark ? const Color(0xFF574300) : seed,
-            onPrimaryContainer: dark ? const Color(0xFFFFEAA0) : const Color(0xFF302400),
-            secondary: dark ? const Color(0xFFA9C7FF) : const Color(0xFF064BA8),
-            onSecondary: dark ? const Color(0xFF002C68) : Colors.white,
-            secondaryContainer: dark ? const Color(0xFF153969) : const Color(0xFFE8F0FF),
-            onSecondaryContainer: dark ? const Color(0xFFD7E6FF) : const Color(0xFF103466),
-            surface: dark ? const Color(0xFF211E16) : const Color(0xFFFFFDF5),
-            onSurface: dark ? const Color(0xFFF4EDDB) : const Color(0xFF29271E),
-            onSurfaceVariant: dark ? const Color(0xFFD2C8AF) : const Color(0xFF645D49),
-            outlineVariant: dark ? const Color(0xFF554C32) : const Color(0xFFE8DDAF),
-          ) : colorTheme.scheme(dark);
+          final scheme = yellow
+              ? ColorScheme.fromSeed(
+                  seedColor: seed,
+                  brightness: dark ? Brightness.dark : Brightness.light,
+                ).copyWith(
+                  primary:
+                      dark ? const Color(0xFFFFE15A) : const Color(0xFF765900),
+                  onPrimary: dark ? const Color(0xFF302400) : Colors.white,
+                  primaryContainer: dark ? const Color(0xFF574300) : seed,
+                  onPrimaryContainer:
+                      dark ? const Color(0xFFFFEAA0) : const Color(0xFF302400),
+                  secondary:
+                      dark ? const Color(0xFFA9C7FF) : const Color(0xFF064BA8),
+                  onSecondary: dark ? const Color(0xFF002C68) : Colors.white,
+                  secondaryContainer:
+                      dark ? const Color(0xFF153969) : const Color(0xFFE8F0FF),
+                  onSecondaryContainer:
+                      dark ? const Color(0xFFD7E6FF) : const Color(0xFF103466),
+                  surface:
+                      dark ? const Color(0xFF211E16) : const Color(0xFFFFFDF5),
+                  onSurface:
+                      dark ? const Color(0xFFF4EDDB) : const Color(0xFF29271E),
+                  onSurfaceVariant:
+                      dark ? const Color(0xFFD2C8AF) : const Color(0xFF645D49),
+                  outlineVariant:
+                      dark ? const Color(0xFF554C32) : const Color(0xFFE8DDAF),
+                )
+              : colorTheme.scheme(dark);
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'RinggitSavvy',
+            locale: Locale(controller.languageCode),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
             theme: ThemeData(
               colorScheme: scheme,
               useMaterial3: true,
               textTheme: GoogleFonts.nunitoSansTextTheme(
-                ThemeData(brightness: dark ? Brightness.dark : Brightness.light).textTheme,
+                ThemeData(brightness: dark ? Brightness.dark : Brightness.light)
+                    .textTheme,
               ),
-              scaffoldBackgroundColor: yellow ? (dark ? const Color(0xFF17150F) : const Color(0xFFFFF9E7)) : scheme.surfaceContainerLow,
+              scaffoldBackgroundColor: yellow
+                  ? (dark ? const Color(0xFF17150F) : const Color(0xFFFFF9E7))
+                  : scheme.surfaceContainerLow,
               appBarTheme: AppBarTheme(
-                backgroundColor: yellow ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE)) : scheme.surfaceContainerHighest,
+                backgroundColor: yellow
+                    ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE))
+                    : scheme.surfaceContainerHighest,
                 foregroundColor: scheme.onSurface,
                 surfaceTintColor: Colors.transparent,
                 elevation: 0,
               ),
               navigationBarTheme: NavigationBarThemeData(
-                backgroundColor: yellow ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE)) : scheme.surfaceContainerHighest,
-                indicatorColor: yellow ? (dark ? const Color(0xFF6A5100) : seed) : scheme.primaryContainer,
+                backgroundColor: yellow
+                    ? (dark ? const Color(0xFF292313) : const Color(0xFFFFF0AE))
+                    : scheme.surfaceContainerHighest,
+                indicatorColor: yellow
+                    ? (dark ? const Color(0xFF6A5100) : seed)
+                    : scheme.primaryContainer,
                 surfaceTintColor: Colors.transparent,
               ),
               filledButtonTheme: FilledButtonThemeData(
                 style: FilledButton.styleFrom(
                   backgroundColor: yellow ? seed : scheme.primary,
-                  foregroundColor: yellow ? const Color(0xFF302400) : scheme.onPrimary,
+                  foregroundColor:
+                      yellow ? const Color(0xFF302400) : scheme.onPrimary,
                 ),
               ),
               progressIndicatorTheme: ProgressIndicatorThemeData(
-                color: yellow ? (dark ? seed : const Color(0xFFCA9700)) : scheme.primary,
-                linearTrackColor: yellow ? (dark ? const Color(0xFF413822) : const Color(0xFFFFEDAA)) : scheme.surfaceContainerHighest,
+                color: yellow
+                    ? (dark ? seed : const Color(0xFFCA9700))
+                    : scheme.primary,
+                linearTrackColor: yellow
+                    ? (dark ? const Color(0xFF413822) : const Color(0xFFFFEDAA))
+                    : scheme.surfaceContainerHighest,
               ),
               cardTheme: CardThemeData(
                 elevation: 0,
                 color: scheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(22),
-                  side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
+                  side: BorderSide(
+                      color: scheme.outlineVariant.withValues(alpha: .55)),
                 ),
               ),
               inputDecorationTheme: InputDecorationTheme(
                 filled: true,
-                fillColor: yellow ? (dark ? const Color(0xFF302A1C) : const Color(0xFFFFF4CE)) : scheme.surfaceContainerHighest,
+                fillColor: yellow
+                    ? (dark ? const Color(0xFF302A1C) : const Color(0xFFFFF4CE))
+                    : scheme.surfaceContainerHighest,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
@@ -121,11 +155,11 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                     ? const _LoadingScreen()
                     : controller.restoreError != null
                         ? CloudRestoreScreen(controller: controller)
-                    : !controller.sessionSelected
-                        ? AuthScreen(controller: controller)
-                        : controller.player == null
-                            ? OnboardingScreen(controller: controller)
-                            : ShellScreen(controller: controller),
+                        : !controller.sessionSelected
+                            ? AuthScreen(controller: controller)
+                            : controller.player == null
+                                ? OnboardingScreen(controller: controller)
+                                : ShellScreen(controller: controller),
           );
         },
       );
@@ -150,7 +184,8 @@ class GameController extends ChangeNotifier {
         notifyListeners();
       }
       if (state.event == AuthChangeEvent.signedOut && passwordRecovery) {
-        passwordRecoveryError = 'Your reset session has expired. Request a new reset email.';
+        passwordRecoveryError =
+            'Your reset session has expired. Request a new reset email.';
         notifyListeners();
       }
       if (state.event == AuthChangeEvent.signedIn &&
@@ -161,11 +196,35 @@ class GameController extends ChangeNotifier {
       }
     }, onError: (Object error, StackTrace stackTrace) {
       if (passwordRecovery) {
-        passwordRecoveryError = 'This reset link is invalid or has expired. Request a new reset email.';
+        passwordRecoveryError =
+            'This reset link is invalid or has expired. Request a new reset email.';
         notifyListeners();
       }
     });
   }
+  String languageCode = 'en';
+  Future<void> setLanguage(String code) async {
+    if (code != 'en' && code != 'ms') return;
+    languageCode = code;
+    notifyListeners();
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString('ringgit_savvy_language', code);
+    } catch (_) {
+      // The choice still applies to this session if device storage is blocked.
+    }
+  }
+
+  Future<void> _loadLanguage() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final saved = preferences.getString('ringgit_savvy_language');
+      if (saved == 'en' || saved == 'ms') languageCode = saved!;
+    } catch (_) {
+      // English is the default when device storage is unavailable.
+    }
+  }
+
   final GameRepository repository;
   final GameEngine engine = GameEngine();
   final AudioPlayer _audio = AudioPlayer();
@@ -178,10 +237,12 @@ class GameController extends ChangeNotifier {
   Future<void> _loadCpiData() => _cpiLoad ??= _fetchCpiData();
 
   Future<void> _fetchCpiData() async {
-    final bundled = CpiData.fromJson(await rootBundle.loadString('assets/data/cpi_2d.json'));
+    final bundled = CpiData.fromJson(
+        await rootBundle.loadString('assets/data/cpi_2d.json'));
     cpiData = bundled;
     try {
-      final rows = await repository.loadCpiRows().timeout(const Duration(seconds: 10));
+      final rows =
+          await repository.loadCpiRows().timeout(const Duration(seconds: 10));
       final merged = bundled.withRows(rows);
       merged.latestCompleteMonth; // Validate before replacing the fallback.
       cpiData = merged;
@@ -194,7 +255,8 @@ class GameController extends ChangeNotifier {
     final p = player;
     if (p == null || p.cpiMonth != null || cpiData == null) return;
     // Existing saves keep base prices for their already-started month.
-    player = p.copyWith(cpiMonth: cpiBaseMonth,
+    player = p.copyWith(
+        cpiMonth: cpiBaseMonth,
         cpiFactors: {for (final code in cpiDivisions) code: 1.0},
         utilityReceiptLines: Map.of(p.utilityLines));
   }
@@ -239,7 +301,8 @@ class GameController extends ChangeNotifier {
 
   Future<void> _fetchIncomeData() async {
     try {
-      final rows = await repository.loadIncomePercentiles()
+      final rows = await repository
+          .loadIncomePercentiles()
           .timeout(const Duration(seconds: 10));
       final data = HouseholdIncomeData.tryFromRows(rows);
       if (data != null) engine.incomeData = data;
@@ -249,6 +312,8 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
+    await _loadLanguage();
+    if (_disposed) return;
     if (passwordRecovery) {
       loading = false;
       notifyListeners();
@@ -261,7 +326,8 @@ class GameController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (repository.currentUser != null && repository.currentUser!.isAnonymous == false) {
+    if (repository.currentUser != null &&
+        repository.currentUser!.isAnonymous == false) {
       await useAccount();
       return;
     }
@@ -281,12 +347,14 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> useAccount() => _accountLoad ??= _useAccount()
-      .whenComplete(() => _accountLoad = null);
+  Future<void> useAccount() =>
+      _accountLoad ??= _useAccount().whenComplete(() => _accountLoad = null);
 
   Future<void> _useAccount() async {
     if (passwordRecovery) return;
-    if (repository.currentUser == null || repository.currentUser!.isAnonymous) return;
+    if (repository.currentUser == null || repository.currentUser!.isAnonymous) {
+      return;
+    }
     loading = true;
     restoreError = null;
     notifyListeners();
@@ -304,8 +372,11 @@ class GameController extends ChangeNotifier {
     await _loadCpiData();
     if (_disposed) return;
     _ensurePricingSnapshot();
-    if (player != null && player!.quests.any((quest) => !GameEngine.autoQuestIds.contains(quest.id))) {
-      player = player!.copyWith(quests: engine.generateQuests(player!.tier, player!.age));
+    if (player != null &&
+        player!.quests
+            .any((quest) => !GameEngine.autoQuestIds.contains(quest.id))) {
+      player = player!
+          .copyWith(quests: engine.generateQuests(player!.tier, player!.age));
     }
     await _loadHistory();
     guestMode = false;
@@ -332,9 +403,11 @@ class GameController extends ChangeNotifier {
       repository.requestPasswordReset(email);
 
   Future<void> updatePassword(String password) async {
-    if (!passwordRecovery || repository.currentUser == null ||
+    if (!passwordRecovery ||
+        repository.currentUser == null ||
         passwordRecoveryError != null) {
-      throw const AuthException('Open a valid password reset link from your email.');
+      throw const AuthException(
+          'Open a valid password reset link from your email.');
     }
     await repository.updatePassword(password);
   }
@@ -383,18 +456,25 @@ class GameController extends ChangeNotifier {
     try {
       await _save(rethrowFailure: true);
     } catch (_) {
-      loanSaveError = 'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
+      loanSaveError =
+          'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
     } finally {
       loanSaving = false;
       notifyListeners();
     }
   }
 
-  Future<void> createPlayer(String name, int age, HouseholdTier tier) async {
-    if (restoreError != null) throw StateError('Restore your saved game before starting a new one.');
+  Future<void> createPlayer(String name, int age, HouseholdTier tier,
+      {CareerPath careerPath = CareerPath.service}) async {
+    if (restoreError != null) {
+      throw StateError('Restore your saved game before starting a new one.');
+    }
     await Future.wait([_loadIncomeData(), _loadCpiData()]);
     if (_disposed) return;
-    player = engine.createPlayer(name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier);
+    player = engine
+        .createPlayer(
+            name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier)
+        .copyWith(careerPath: careerPath);
     player = cpiData!.snapshot(player!);
     notifyListeners();
     await _save();
@@ -419,10 +499,7 @@ class GameController extends ChangeNotifier {
 
   void recordCatalogView(ShopItem item) {
     if (!_viewedCatalogItems.add(item.id)) return;
-    player = _incrementQuests(player!, {
-      'compare',
-      'minor_compare'
-    });
+    player = _incrementQuests(player!, {'compare', 'minor_compare'});
     notifyListeners();
     _save();
   }
@@ -430,7 +507,8 @@ class GameController extends ChangeNotifier {
   String? buy(ShopItem item, PaymentPlan plan) {
     item = pricedItem(item);
     final p = player!;
-    if (item.type == ProductType.utilities && (p.isMinor || p.currentHome == null)) {
+    if (item.type == ProductType.utilities &&
+        (p.isMinor || p.currentHome == null)) {
       return 'Utilities apply only when you own or rent a home.';
     }
     if (p.isMinor &&
@@ -446,12 +524,16 @@ class GameController extends ChangeNotifier {
       PaymentPlan.instalment => item.price * .10,
       PaymentPlan.rent => item.monthlyPayment,
     };
-    if (p.bankBalance < upfront) return 'Not enough bank balance for this payment.';
+    if (p.bankBalance < upfront) {
+      return 'Not enough bank balance for this payment.';
+    }
 
     var assets = List<OwnedAsset>.of(p.assets);
     if (item.type == ProductType.home || item.type == ProductType.car) {
       if (item.type == ProductType.home) {
-        assets.removeWhere((asset) => asset.type == ProductType.home && asset.paymentPlan == PaymentPlan.rent);
+        assets.removeWhere((asset) =>
+            asset.type == ProductType.home &&
+            asset.paymentPlan == PaymentPlan.rent);
       }
       final balance = plan == PaymentPlan.instalment ? item.price * .90 : 0.0;
       assets.add(OwnedAsset(
@@ -473,20 +555,10 @@ class GameController extends ChangeNotifier {
       purchaseSpending: p.recordSpending(item.type, upfront),
     );
     final questIds = switch (item.type) {
-      ProductType.groceries => {
-          'groceries',
-          'minor_grocery'
-        },
-      ProductType.transport => {
-          'transit_plan',
-          'minor_transport'
-        },
-      ProductType.healthcare => {
-          'health_ready'
-        },
-      ProductType.service when item.id == 'donation' => {
-          'give'
-        },
+      ProductType.groceries => {'groceries', 'minor_grocery'},
+      ProductType.transport => {'transit_plan', 'minor_transport'},
+      ProductType.healthcare => {'health_ready'},
+      ProductType.service when item.id == 'donation' => {'give'},
       _ => <String>{},
     };
     updated = _incrementQuests(updated, questIds);
@@ -499,16 +571,20 @@ class GameController extends ChangeNotifier {
   String? payAssetInFull(String assetId) {
     final asset = player!.assets.firstWhere((item) => item.id == assetId);
     if (asset.remainingBalance <= 0) return 'This asset is already fully paid.';
-    if (player!.bankBalance < asset.remainingBalance) return 'Not enough bank balance.';
-    final updated = player!.assets.map((item) => item.id == assetId ? item.copyWith(remainingBalance: 0) : item).toList();
+    if (player!.bankBalance < asset.remainingBalance) {
+      return 'Not enough bank balance.';
+    }
+    final updated = player!.assets
+        .map((item) =>
+            item.id == assetId ? item.copyWith(remainingBalance: 0) : item)
+        .toList();
     var next = player!.copyWith(
       bankBalance: player!.bankBalance - asset.remainingBalance,
-      purchaseSpending: player!.recordSpending(asset.type, asset.remainingBalance),
+      purchaseSpending:
+          player!.recordSpending(asset.type, asset.remainingBalance),
       assets: updated,
     );
-    next = _completeQuests(next, {
-      'debt_free'
-    });
+    next = _completeQuests(next, {'debt_free'});
     player = next;
     notifyListeners();
     _save();
@@ -532,7 +608,8 @@ class GameController extends ChangeNotifier {
   double get utilityBillPaid => min(utilityBillTotal,
       max(0.0, player!.purchaseSpending[ProductType.utilities.label] ?? 0));
 
-  double get utilityBillOutstanding => ((utilityBillTotal - utilityBillPaid) * 100).round() / 100;
+  double get utilityBillOutstanding =>
+      ((utilityBillTotal - utilityBillPaid) * 100).round() / 100;
 
   void payUtilityReceipt() {
     final due = utilityBillOutstanding;
@@ -560,25 +637,29 @@ class GameController extends ChangeNotifier {
     // Results must not depend on the network or the browser's audio support.
     if (!guestMode) {
       unawaited(_save());
-      unawaited(_recordMonthHistory(historyEntry, before.tier, outcome.result.xpGained));
+      unawaited(_recordMonthHistory(
+          historyEntry, before.tier, outcome.result.xpGained));
     }
     unawaited(_playMonthSound(outcome.result.positive));
     return outcome.result;
   }
 
-  Future<void> _recordMonthHistory(SpendingMonth entry, HouseholdTier tier, int xp) async {
+  Future<void> _recordMonthHistory(
+      SpendingMonth entry, HouseholdTier tier, int xp) async {
     try {
       await repository.recordMonth(entry, tier, xp);
       historyError = null;
     } catch (_) {
-      historyError = 'Your monthly result is available in this session, but spending history could not sync to the cloud.';
+      historyError =
+          'Your monthly result is available in this session, but spending history could not sync to the cloud.';
     }
     if (!_disposed) notifyListeners();
   }
 
   Future<void> _playMonthSound(bool positive) async {
     try {
-      await _audio.play(AssetSource(positive ? 'audio/happy.wav' : 'audio/sad.wav'));
+      await _audio
+          .play(AssetSource(positive ? 'audio/happy.wav' : 'audio/sad.wav'));
     } catch (_) {
       // A blocked or unavailable sound must not hide the month's result.
     }
@@ -634,8 +715,13 @@ class GameController extends ChangeNotifier {
     );
   }
 
-  PlayerState _completeQuests(PlayerState state, Set<String> ids) => state.copyWith(
-        quests: state.quests.map((quest) => ids.contains(quest.id) ? quest.copyWith(progress: quest.target) : quest).toList(),
+  PlayerState _completeQuests(PlayerState state, Set<String> ids) =>
+      state.copyWith(
+        quests: state.quests
+            .map((quest) => ids.contains(quest.id)
+                ? quest.copyWith(progress: quest.target)
+                : quest)
+            .toList(),
       );
 
   @override

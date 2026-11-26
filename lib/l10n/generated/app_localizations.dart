@@ -1,0 +1,3715 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ms.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ms')
+  ];
+
+  /// No description provided for @wirelessMouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Wireless Mouse'**
+  String get wirelessMouse;
+
+  /// No description provided for @chargingCable.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging Cable'**
+  String get chargingCable;
+
+  /// No description provided for @phoneCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Case'**
+  String get phoneCase;
+
+  /// No description provided for @laptopStand.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop Stand'**
+  String get laptopStand;
+
+  /// No description provided for @screenCleaningKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen Cleaning Kit'**
+  String get screenCleaningKit;
+
+  /// No description provided for @portableCharger.
+  ///
+  /// In en, this message translates to:
+  /// **'Portable Charger'**
+  String get portableCharger;
+
+  /// No description provided for @earphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Earphones'**
+  String get earphones;
+
+  /// No description provided for @uSBDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'USB Drive'**
+  String get uSBDrive;
+
+  /// No description provided for @customPhoneAccessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Phone Accessory'**
+  String get customPhoneAccessory;
+
+  /// No description provided for @streetwearTee.
+  ///
+  /// In en, this message translates to:
+  /// **'Streetwear Tee'**
+  String get streetwearTee;
+
+  /// No description provided for @everydaySneakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Sneakers'**
+  String get everydaySneakers;
+
+  /// No description provided for @personalizedBracelet.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized Bracelet'**
+  String get personalizedBracelet;
+
+  /// No description provided for @preLovedDenimJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-loved Denim Jacket'**
+  String get preLovedDenimJacket;
+
+  /// No description provided for @everydayTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Trousers'**
+  String get everydayTrousers;
+
+  /// No description provided for @sportswear.
+  ///
+  /// In en, this message translates to:
+  /// **'Sportswear'**
+  String get sportswear;
+
+  /// No description provided for @socks.
+  ///
+  /// In en, this message translates to:
+  /// **'Socks'**
+  String get socks;
+
+  /// No description provided for @raincoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Raincoat'**
+  String get raincoat;
+
+  /// No description provided for @faceWash.
+  ///
+  /// In en, this message translates to:
+  /// **'Face Wash'**
+  String get faceWash;
+
+  /// No description provided for @lipBalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Lip Balm'**
+  String get lipBalm;
+
+  /// No description provided for @sunscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunscreen'**
+  String get sunscreen;
+
+  /// No description provided for @cleanBeautyBalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Beauty Balm'**
+  String get cleanBeautyBalm;
+
+  /// No description provided for @tintedLipGloss.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinted Lip Gloss'**
+  String get tintedLipGloss;
+
+  /// No description provided for @shampoo.
+  ///
+  /// In en, this message translates to:
+  /// **'Shampoo'**
+  String get shampoo;
+
+  /// No description provided for @bodyWash.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Wash'**
+  String get bodyWash;
+
+  /// No description provided for @teenSkincareKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Teen Skincare Kit'**
+  String get teenSkincareKit;
+
+  /// No description provided for @schoolBackpack.
+  ///
+  /// In en, this message translates to:
+  /// **'School Backpack'**
+  String get schoolBackpack;
+
+  /// No description provided for @schoolShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'School Shoes'**
+  String get schoolShoes;
+
+  /// No description provided for @schoolStationerySet.
+  ///
+  /// In en, this message translates to:
+  /// **'School Stationery Set'**
+  String get schoolStationerySet;
+
+  /// No description provided for @schoolSnackPack.
+  ///
+  /// In en, this message translates to:
+  /// **'School Snack Pack'**
+  String get schoolSnackPack;
+
+  /// No description provided for @packedLunchIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed Lunch Ingredients'**
+  String get packedLunchIngredients;
+
+  /// No description provided for @bubbleTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubble Tea'**
+  String get bubbleTea;
+
+  /// No description provided for @viralDessertCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Viral Dessert Cup'**
+  String get viralDessertCup;
+
+  /// No description provided for @chickenRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken Rice'**
+  String get chickenRice;
+
+  /// No description provided for @specialtyCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialty Coffee'**
+  String get specialtyCoffee;
+
+  /// No description provided for @sandwiches.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandwiches'**
+  String get sandwiches;
+
+  /// No description provided for @fruitCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit Cup'**
+  String get fruitCup;
+
+  /// No description provided for @casualDiningSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual Dining Set'**
+  String get casualDiningSet;
+
+  /// No description provided for @musicStreamingPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Streaming Pass'**
+  String get musicStreamingPass;
+
+  /// No description provided for @videoStreamingPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Video Streaming Pass'**
+  String get videoStreamingPass;
+
+  /// No description provided for @gamingPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming Pass'**
+  String get gamingPass;
+
+  /// No description provided for @digitalBookPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Book Pass'**
+  String get digitalBookPass;
+
+  /// No description provided for @cloudStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Storage'**
+  String get cloudStorage;
+
+  /// No description provided for @languageLearningSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Language-learning Subscription'**
+  String get languageLearningSubscription;
+
+  /// No description provided for @digitalNewspaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Newspaper'**
+  String get digitalNewspaper;
+
+  /// No description provided for @learningPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Platform'**
+  String get learningPlatform;
+
+  /// No description provided for @deliveredMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered Meal'**
+  String get deliveredMeal;
+
+  /// No description provided for @deliveredBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered Breakfast'**
+  String get deliveredBreakfast;
+
+  /// No description provided for @vegetarianLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian Lunch'**
+  String get vegetarianLunch;
+
+  /// No description provided for @familyMealBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Meal Bundle'**
+  String get familyMealBundle;
+
+  /// No description provided for @dinnerSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner Set'**
+  String get dinnerSet;
+
+  /// No description provided for @groceryDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery Delivery'**
+  String get groceryDelivery;
+
+  /// No description provided for @cinemaTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema Ticket'**
+  String get cinemaTicket;
+
+  /// No description provided for @concertTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Concert Ticket'**
+  String get concertTicket;
+
+  /// No description provided for @weekendGetaway.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend Getaway'**
+  String get weekendGetaway;
+
+  /// No description provided for @bowlingSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowling Session'**
+  String get bowlingSession;
+
+  /// No description provided for @museumEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum Entry'**
+  String get museumEntry;
+
+  /// No description provided for @fitnessClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness Class'**
+  String get fitnessClass;
+
+  /// No description provided for @comicBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Comic Book'**
+  String get comicBook;
+
+  /// No description provided for @novel.
+  ///
+  /// In en, this message translates to:
+  /// **'Novel'**
+  String get novel;
+
+  /// No description provided for @boardGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Board Game'**
+  String get boardGame;
+
+  /// No description provided for @badmintonSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Badminton Set'**
+  String get badmintonSet;
+
+  /// No description provided for @haircut.
+  ///
+  /// In en, this message translates to:
+  /// **'Haircut'**
+  String get haircut;
+
+  /// No description provided for @laundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get laundry;
+
+  /// No description provided for @phoneRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Repair'**
+  String get phoneRepair;
+
+  /// No description provided for @tuitionSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition Session'**
+  String get tuitionSession;
+
+  /// No description provided for @houseCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'House Cleaning'**
+  String get houseCleaning;
+
+  /// No description provided for @homeRepairVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Repair Visit'**
+  String get homeRepairVisit;
+
+  /// No description provided for @childcareDayPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Childcare Day Pack'**
+  String get childcareDayPack;
+
+  /// No description provided for @communityContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Contribution'**
+  String get communityContribution;
+
+  /// No description provided for @rentalRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Room'**
+  String get rentalRoom;
+
+  /// No description provided for @studioApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio Apartment'**
+  String get studioApartment;
+
+  /// No description provided for @affordableApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Affordable Apartment'**
+  String get affordableApartment;
+
+  /// No description provided for @semiDetachedHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Semi-detached House'**
+  String get semiDetachedHouse;
+
+  /// No description provided for @usedCompactCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Used Compact Car'**
+  String get usedCompactCar;
+
+  /// No description provided for @usedSedan.
+  ///
+  /// In en, this message translates to:
+  /// **'Used Sedan'**
+  String get usedSedan;
+
+  /// No description provided for @hybridCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid Car'**
+  String get hybridCar;
+
+  /// No description provided for @familyMPV.
+  ///
+  /// In en, this message translates to:
+  /// **'Family MPV'**
+  String get familyMPV;
+
+  /// No description provided for @pantryBulkPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Bulk Pack'**
+  String get pantryBulkPack;
+
+  /// No description provided for @rice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice'**
+  String get rice;
+
+  /// No description provided for @cookingOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking Oil'**
+  String get cookingOil;
+
+  /// No description provided for @eggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get eggs;
+
+  /// No description provided for @bread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get bread;
+
+  /// No description provided for @milk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get milk;
+
+  /// No description provided for @vegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get vegetables;
+
+  /// No description provided for @chicken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get chicken;
+
+  /// No description provided for @busTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus Ticket'**
+  String get busTicket;
+
+  /// No description provided for @trainFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Train Fare'**
+  String get trainFare;
+
+  /// No description provided for @transitMonthlyPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit Monthly Pass'**
+  String get transitMonthlyPass;
+
+  /// No description provided for @petrolTopUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol Top-up'**
+  String get petrolTopUp;
+
+  /// No description provided for @parkingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking Fee'**
+  String get parkingFee;
+
+  /// No description provided for @rideHailingTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride-hailing Trip'**
+  String get rideHailingTrip;
+
+  /// No description provided for @vehicleService.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Service'**
+  String get vehicleService;
+
+  /// No description provided for @clinicVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic Visit'**
+  String get clinicVisit;
+
+  /// No description provided for @dentalCheckUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Dental Check-up'**
+  String get dentalCheckUp;
+
+  /// No description provided for @eyeExamination.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye Examination'**
+  String get eyeExamination;
+
+  /// No description provided for @prescriptionGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription Glasses'**
+  String get prescriptionGlasses;
+
+  /// No description provided for @firstAidKit.
+  ///
+  /// In en, this message translates to:
+  /// **'First-aid Kit'**
+  String get firstAidKit;
+
+  /// No description provided for @thermometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermometer'**
+  String get thermometer;
+
+  /// No description provided for @electricityBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity Bill'**
+  String get electricityBill;
+
+  /// No description provided for @waterBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Bill'**
+  String get waterBill;
+
+  /// No description provided for @cookingGas.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking Gas'**
+  String get cookingGas;
+
+  /// No description provided for @homeInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Internet'**
+  String get homeInternet;
+
+  /// No description provided for @prepaidMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepaid Mobile Data'**
+  String get prepaidMobileData;
+
+  /// No description provided for @aPortableMouseForStudyAndWork.
+  ///
+  /// In en, this message translates to:
+  /// **'A portable mouse for study and work.'**
+  String get aPortableMouseForStudyAndWork;
+
+  /// No description provided for @aUSBChargingCableForEverydayDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'A USB charging cable for everyday devices.'**
+  String get aUSBChargingCableForEverydayDevices;
+
+  /// No description provided for @aProtectiveCaseWithAPatternedFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'A protective case with a patterned finish.'**
+  String get aProtectiveCaseWithAPatternedFinish;
+
+  /// No description provided for @aStandToRaiseYourLaptopScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'A stand to raise your laptop screen.'**
+  String get aStandToRaiseYourLaptopScreen;
+
+  /// No description provided for @aClothAndCleanerForYourDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'A cloth and cleaner for your devices.'**
+  String get aClothAndCleanerForYourDevices;
+
+  /// No description provided for @backupPowerForADayOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup power for a day out.'**
+  String get backupPowerForADayOut;
+
+  /// No description provided for @wiredEarphonesForMusicAndCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Wired earphones for music and calls.'**
+  String get wiredEarphonesForMusicAndCalls;
+
+  /// No description provided for @portableStorageForSchoolAndWorkFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Portable storage for school and work files.'**
+  String get portableStorageForSchoolAndWorkFiles;
+
+  /// No description provided for @aPersonalizedAccessoryForYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'A personalized accessory for your phone.'**
+  String get aPersonalizedAccessoryForYourPhone;
+
+  /// No description provided for @aRelaxedGraphicTee.
+  ///
+  /// In en, this message translates to:
+  /// **'A relaxed graphic tee.'**
+  String get aRelaxedGraphicTee;
+
+  /// No description provided for @casualSneakersForDailyWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual sneakers for daily wear.'**
+  String get casualSneakersForDailyWear;
+
+  /// No description provided for @aBraceletWithACustomInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'A bracelet with a custom initial.'**
+  String get aBraceletWithACustomInitial;
+
+  /// No description provided for @aSecondhandWardrobeStaple.
+  ///
+  /// In en, this message translates to:
+  /// **'A secondhand wardrobe staple.'**
+  String get aSecondhandWardrobeStaple;
+
+  /// No description provided for @comfortableTrousersForDailyWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable trousers for daily wear.'**
+  String get comfortableTrousersForDailyWear;
+
+  /// No description provided for @aComfortableOutfitForExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'A comfortable outfit for exercise.'**
+  String get aComfortableOutfitForExercise;
+
+  /// No description provided for @aPackOfThreePairsOfEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'A pack of three pairs of everyday socks.'**
+  String get aPackOfThreePairsOfEveryday;
+
+  /// No description provided for @aLightweightCoatForRainyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'A lightweight coat for rainy days.'**
+  String get aLightweightCoatForRainyDays;
+
+  /// No description provided for @aGentleDailyFacialCleanser.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle daily facial cleanser.'**
+  String get aGentleDailyFacialCleanser;
+
+  /// No description provided for @aMoisturizingBalmForDryLips.
+  ///
+  /// In en, this message translates to:
+  /// **'A moisturizing balm for dry lips.'**
+  String get aMoisturizingBalmForDryLips;
+
+  /// No description provided for @aBottleOfEverydaySunProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'A bottle of everyday sun protection.'**
+  String get aBottleOfEverydaySunProtection;
+
+  /// No description provided for @aFragranceFreeMultipurposeBalm.
+  ///
+  /// In en, this message translates to:
+  /// **'A fragrance-free multipurpose balm.'**
+  String get aFragranceFreeMultipurposeBalm;
+
+  /// No description provided for @aLightEverydayTint.
+  ///
+  /// In en, this message translates to:
+  /// **'A light everyday tint.'**
+  String get aLightEverydayTint;
+
+  /// No description provided for @aBottleOfShampooForRegularHair.
+  ///
+  /// In en, this message translates to:
+  /// **'A bottle of shampoo for regular hair care.'**
+  String get aBottleOfShampooForRegularHair;
+
+  /// No description provided for @aBottleOfEverydayBodyWash.
+  ///
+  /// In en, this message translates to:
+  /// **'A bottle of everyday body wash.'**
+  String get aBottleOfEverydayBodyWash;
+
+  /// No description provided for @gentleCleanserAndMoisturizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle cleanser and moisturizer.'**
+  String get gentleCleanserAndMoisturizer;
+
+  /// No description provided for @anEverydayBagForBooksAndSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'An everyday bag for books and school supplies.'**
+  String get anEverydayBagForBooksAndSchool;
+
+  /// No description provided for @aPairOfEverydaySchoolShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'A pair of everyday school shoes.'**
+  String get aPairOfEverydaySchoolShoes;
+
+  /// No description provided for @pensPencilsAndNotebooksForSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Pens, pencils and notebooks for school.'**
+  String get pensPencilsAndNotebooksForSchool;
+
+  /// No description provided for @fruitCrackersAndADrinkForYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit, crackers and a drink for your school day.'**
+  String get fruitCrackersAndADrinkForYour;
+
+  /// No description provided for @breadEggsAndFruitToPrepareLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread, eggs and fruit to prepare lunch at home.'**
+  String get breadEggsAndFruitToPrepareLunch;
+
+  /// No description provided for @milkTeaWithChewyPearls.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk tea with chewy pearls.'**
+  String get milkTeaWithChewyPearls;
+
+  /// No description provided for @aLayeredChocolateAndPistachioTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'A layered chocolate and pistachio treat.'**
+  String get aLayeredChocolateAndPistachioTreat;
+
+  /// No description provided for @coconutRiceWithSambalAndTraditionalSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Coconut rice with sambal and traditional sides.'**
+  String get coconutRiceWithSambalAndTraditionalSides;
+
+  /// No description provided for @aServingOfChickenWithRiceAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'A serving of chicken with rice and soup.'**
+  String get aServingOfChickenWithRiceAnd;
+
+  /// No description provided for @aCafMadeSingleOriginCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'A café-made single-origin coffee.'**
+  String get aCafMadeSingleOriginCoffee;
+
+  /// No description provided for @aSmallSelectionOfTraditionalKuih.
+  ///
+  /// In en, this message translates to:
+  /// **'A small selection of traditional kuih.'**
+  String get aSmallSelectionOfTraditionalKuih;
+
+  /// No description provided for @freshlyPreparedSandwichesForAQuickMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Freshly prepared sandwiches for a quick meal.'**
+  String get freshlyPreparedSandwichesForAQuickMeal;
+
+  /// No description provided for @aCupOfFreshlyCutFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'A cup of freshly cut fruit.'**
+  String get aCupOfFreshlyCutFruit;
+
+  /// No description provided for @aMainDishAndADrink.
+  ///
+  /// In en, this message translates to:
+  /// **'A main dish and a drink.'**
+  String get aMainDishAndADrink;
+
+  /// No description provided for @oneMonthOfMusicStreaming.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of music streaming.'**
+  String get oneMonthOfMusicStreaming;
+
+  /// No description provided for @oneMonthOfVideoStreaming.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of video streaming.'**
+  String get oneMonthOfVideoStreaming;
+
+  /// No description provided for @accessToACollectionOfGamesFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Access to a collection of games for one month.'**
+  String get accessToACollectionOfGamesFor;
+
+  /// No description provided for @oneMonthOfAccessToADigital.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of access to a digital book library.'**
+  String get oneMonthOfAccessToADigital;
+
+  /// No description provided for @oneMonthOfExtraOnlineFileStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of extra online file storage.'**
+  String get oneMonthOfExtraOnlineFileStorage;
+
+  /// No description provided for @oneMonthOfLanguageLessonsAndPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of language lessons and practice.'**
+  String get oneMonthOfLanguageLessonsAndPractice;
+
+  /// No description provided for @oneMonthOfDigitalNewsAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of digital news access.'**
+  String get oneMonthOfDigitalNewsAccess;
+
+  /// No description provided for @oneMonthOfAccessToOnlineStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of access to online study materials.'**
+  String get oneMonthOfAccessToOnlineStudy;
+
+  /// No description provided for @aReadyToEatMealIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready-to-eat meal including delivery.'**
+  String get aReadyToEatMealIncludingDelivery;
+
+  /// No description provided for @aBreakfastMealIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A breakfast meal including delivery.'**
+  String get aBreakfastMealIncludingDelivery;
+
+  /// No description provided for @aMeatFreeLunchIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A meat-free lunch including delivery.'**
+  String get aMeatFreeLunchIncludingDelivery;
+
+  /// No description provided for @aSharedFamilyMealIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A shared family meal including delivery.'**
+  String get aSharedFamilyMealIncludingDelivery;
+
+  /// No description provided for @aMainDishAndSidesIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A main dish and sides including delivery.'**
+  String get aMainDishAndSidesIncludingDelivery;
+
+  /// No description provided for @aSmallGroceryOrderIncludingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'A small grocery order including delivery.'**
+  String get aSmallGroceryOrderIncludingDelivery;
+
+  /// No description provided for @admissionToOneMovieScreening.
+  ///
+  /// In en, this message translates to:
+  /// **'Admission to one movie screening.'**
+  String get admissionToOneMovieScreening;
+
+  /// No description provided for @admissionToALiveShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Admission to a live show.'**
+  String get admissionToALiveShow;
+
+  /// No description provided for @aShortLocalTripPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'A short local trip package.'**
+  String get aShortLocalTripPackage;
+
+  /// No description provided for @oneGameOfBowlingWithShoeRental.
+  ///
+  /// In en, this message translates to:
+  /// **'One game of bowling with shoe rental.'**
+  String get oneGameOfBowlingWithShoeRental;
+
+  /// No description provided for @admissionToALocalMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Admission to a local museum.'**
+  String get admissionToALocalMuseum;
+
+  /// No description provided for @aSingleInstructorLedClass.
+  ///
+  /// In en, this message translates to:
+  /// **'A single instructor-led class.'**
+  String get aSingleInstructorLedClass;
+
+  /// No description provided for @aPaperbackStoryForLeisureReading.
+  ///
+  /// In en, this message translates to:
+  /// **'A paperback story for leisure reading.'**
+  String get aPaperbackStoryForLeisureReading;
+
+  /// No description provided for @aNewStoryToReadInYour.
+  ///
+  /// In en, this message translates to:
+  /// **'A new story to read in your free time.'**
+  String get aNewStoryToReadInYour;
+
+  /// No description provided for @aTabletopGameToPlayWithFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'A tabletop game to play with family or friends.'**
+  String get aTabletopGameToPlayWithFamily;
+
+  /// No description provided for @aRacketAndShuttlecocksForGamesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'A racket and shuttlecocks for games with friends.'**
+  String get aRacketAndShuttlecocksForGamesWith;
+
+  /// No description provided for @aBasicHaircutAtALocalSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'A basic haircut at a local salon.'**
+  String get aBasicHaircutAtALocalSalon;
+
+  /// No description provided for @aWashAndDryLoadOfEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'A wash-and-dry load of everyday clothes.'**
+  String get aWashAndDryLoadOfEveryday;
+
+  /// No description provided for @aBasicPhoneRepairService.
+  ///
+  /// In en, this message translates to:
+  /// **'A basic phone repair service.'**
+  String get aBasicPhoneRepairService;
+
+  /// No description provided for @oneGuidedAcademicTuitionSession.
+  ///
+  /// In en, this message translates to:
+  /// **'One guided academic tuition session.'**
+  String get oneGuidedAcademicTuitionSession;
+
+  /// No description provided for @aBasicHouseholdCleaningSession.
+  ///
+  /// In en, this message translates to:
+  /// **'A basic household cleaning session.'**
+  String get aBasicHouseholdCleaningSession;
+
+  /// No description provided for @basicPlumbingOrElectricalCallOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic plumbing or electrical call-out.'**
+  String get basicPlumbingOrElectricalCallOut;
+
+  /// No description provided for @flexibleSupervisedChildcareSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible supervised childcare support.'**
+  String get flexibleSupervisedChildcareSupport;
+
+  /// No description provided for @supportAVerifiedLocalCommunityProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Support a verified local community programme.'**
+  String get supportAVerifiedLocalCommunityProgramme;
+
+  /// No description provided for @aMonthlyRentalForIndependentLiving.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly rental for independent living.'**
+  String get aMonthlyRentalForIndependentLiving;
+
+  /// No description provided for @compactCityLivingNearTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact city living near transit.'**
+  String get compactCityLivingNearTransit;
+
+  /// No description provided for @aHomeWithPurchaseAndInstalmentOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'A home with purchase and instalment options.'**
+  String get aHomeWithPurchaseAndInstalmentOptions;
+
+  /// No description provided for @aModestFreeholdHomeWithRoomTo.
+  ///
+  /// In en, this message translates to:
+  /// **'A modest freehold home with room to grow.'**
+  String get aModestFreeholdHomeWithRoomTo;
+
+  /// No description provided for @aPracticalFamilyTerraceHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'A practical family terrace house.'**
+  String get aPracticalFamilyTerraceHouse;
+
+  /// No description provided for @aRentedCondominiumWithSharedFacilities.
+  ///
+  /// In en, this message translates to:
+  /// **'A rented condominium with shared facilities.'**
+  String get aRentedCondominiumWithSharedFacilities;
+
+  /// No description provided for @aPrestigeHomeForAResilientHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'A prestige home for a resilient household.'**
+  String get aPrestigeHomeForAResilientHousehold;
+
+  /// No description provided for @fuelEfficientEverydayTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel-efficient everyday transport.'**
+  String get fuelEfficientEverydayTransport;
+
+  /// No description provided for @comfortAndBootSpaceForTheFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfort and boot space for the family.'**
+  String get comfortAndBootSpaceForTheFamily;
+
+  /// No description provided for @anEverydayVehicleWithPurchaseAndInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'An everyday vehicle with purchase and instalment options.'**
+  String get anEverydayVehicleWithPurchaseAndInstalment;
+
+  /// No description provided for @electricDrivingWithLowerRoutineFuelCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric driving with lower routine fuel cost.'**
+  String get electricDrivingWithLowerRoutineFuelCost;
+
+  /// No description provided for @riceVegetablesProteinAndStaples.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice, vegetables, protein and staples.'**
+  String get riceVegetablesProteinAndStaples;
+
+  /// No description provided for @largerValueHouseholdPantryBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger-value household pantry bundle.'**
+  String get largerValueHouseholdPantryBundle;
+
+  /// No description provided for @a5KgBagOfRiceFor.
+  ///
+  /// In en, this message translates to:
+  /// **'A 5 kg bag of rice for home cooking.'**
+  String get a5KgBagOfRiceFor;
+
+  /// No description provided for @a2KgBottleOfCookingOil.
+  ///
+  /// In en, this message translates to:
+  /// **'A 2 kg bottle of cooking oil.'**
+  String get a2KgBottleOfCookingOil;
+
+  /// No description provided for @aPackOfTenEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'A pack of ten eggs.'**
+  String get aPackOfTenEggs;
+
+  /// No description provided for @aLoafOfSlicedBread.
+  ///
+  /// In en, this message translates to:
+  /// **'A loaf of sliced bread.'**
+  String get aLoafOfSlicedBread;
+
+  /// No description provided for @a1LitreCartonOfMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'A 1 litre carton of milk.'**
+  String get a1LitreCartonOfMilk;
+
+  /// No description provided for @aSelectionOfFreshVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'A selection of fresh vegetables.'**
+  String get aSelectionOfFreshVegetables;
+
+  /// No description provided for @a1KgPortionOfFreshChicken.
+  ///
+  /// In en, this message translates to:
+  /// **'A 1 kg portion of fresh chicken.'**
+  String get a1KgPortionOfFreshChicken;
+
+  /// No description provided for @aSingleLocalBusJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'A single local bus journey.'**
+  String get aSingleLocalBusJourney;
+
+  /// No description provided for @aSingleLocalTrainJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'A single local train journey.'**
+  String get aSingleLocalTrainJourney;
+
+  /// No description provided for @predictablePublicTransportSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictable public-transport spending.'**
+  String get predictablePublicTransportSpending;
+
+  /// No description provided for @aFuelTopUpForEverydayDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'A fuel top-up for everyday driving.'**
+  String get aFuelTopUpForEverydayDriving;
+
+  /// No description provided for @aShortParkingSession.
+  ///
+  /// In en, this message translates to:
+  /// **'A short parking session.'**
+  String get aShortParkingSession;
+
+  /// No description provided for @aShortLocalRideHailingJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'A short local ride-hailing journey.'**
+  String get aShortLocalRideHailingJourney;
+
+  /// No description provided for @preventiveMaintenanceBeforeABreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Preventive maintenance before a breakdown.'**
+  String get preventiveMaintenanceBeforeABreakdown;
+
+  /// No description provided for @primaryCareConsultationAndBasicMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary-care consultation and basic medicine.'**
+  String get primaryCareConsultationAndBasicMedicine;
+
+  /// No description provided for @routineExaminationAndCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine examination and cleaning.'**
+  String get routineExaminationAndCleaning;
+
+  /// No description provided for @aRoutineVisionExamination.
+  ///
+  /// In en, this message translates to:
+  /// **'A routine vision examination.'**
+  String get aRoutineVisionExamination;
+
+  /// No description provided for @aBasicFrameAndPrescriptionLenses.
+  ///
+  /// In en, this message translates to:
+  /// **'A basic frame and prescription lenses.'**
+  String get aBasicFrameAndPrescriptionLenses;
+
+  /// No description provided for @basicDressingsAndSuppliesForMinorInjuries.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic dressings and supplies for minor injuries.'**
+  String get basicDressingsAndSuppliesForMinorInjuries;
+
+  /// No description provided for @aDigitalThermometerForCheckingTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'A digital thermometer for checking temperature.'**
+  String get aDigitalThermometerForCheckingTemperature;
+
+  /// No description provided for @oneMonthOfHouseholdElectricityUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of household electricity usage.'**
+  String get oneMonthOfHouseholdElectricityUsage;
+
+  /// No description provided for @oneMonthOfHouseholdWaterUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of household water usage.'**
+  String get oneMonthOfHouseholdWaterUsage;
+
+  /// No description provided for @aHouseholdCookingGasTopUpFor.
+  ///
+  /// In en, this message translates to:
+  /// **'A household cooking gas top-up for the month.'**
+  String get aHouseholdCookingGasTopUpFor;
+
+  /// No description provided for @oneMonthOfHouseholdConnectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'One month of household connectivity.'**
+  String get oneMonthOfHouseholdConnectivity;
+
+  /// No description provided for @aPrepaidDataTopUpForStaying.
+  ///
+  /// In en, this message translates to:
+  /// **'A prepaid data top-up for staying connected.'**
+  String get aPrepaidDataTopUpForStaying;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {arg0}'**
+  String welcome(String arg0);
+
+  /// No description provided for @welcomeToRinggitSavvy.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to RinggitSavvy'**
+  String get welcomeToRinggitSavvy;
+
+  /// No description provided for @buildAHomeBuildResilience.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a home.\nBuild resilience.'**
+  String get buildAHomeBuildResilience;
+
+  /// No description provided for @mALAYSIANMONEYSIM.
+  ///
+  /// In en, this message translates to:
+  /// **'MALAYSIAN MONEY SIM'**
+  String get mALAYSIANMONEYSIM;
+
+  /// No description provided for @chooseHowYouWantToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to play.'**
+  String get chooseHowYouWantToPlay;
+
+  /// No description provided for @playAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Play as guest'**
+  String get playAsGuest;
+
+  /// No description provided for @playingAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing as guest'**
+  String get playingAsGuest;
+
+  /// No description provided for @guestProgressLastsOnlyForThisSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest progress lasts only for this session.'**
+  String get guestProgressLastsOnlyForThisSession;
+
+  /// No description provided for @createAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get createAnAccount;
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @enterAValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enterAValidEmail;
+
+  /// No description provided for @useAtLeast6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get useAtLeast6Characters;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @alreadyHaveAnAccountLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get alreadyHaveAnAccountLogIn;
+
+  /// No description provided for @newHereRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Register'**
+  String get newHereRegister;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @accountSignInNeedsSupabaseConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Account sign in needs Supabase configuration.'**
+  String get accountSignInNeedsSupabaseConfiguration;
+
+  /// No description provided for @checkYourEmailToConfirmYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then log in.'**
+  String get checkYourEmailToConfirmYourAccount;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in failed: {arg0}'**
+  String signInFailed(String arg0);
+
+  /// No description provided for @googleSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign in failed: {arg0}'**
+  String googleSignInFailed(String arg0);
+
+  /// No description provided for @ifAnAccountExistsForThisEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for this email, you will receive a password reset link. Check your inbox and spam folder.'**
+  String get ifAnAccountExistsForThisEmail;
+
+  /// No description provided for @couldNotSendTheResetEmailCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the reset email. Check your connection and try again.'**
+  String get couldNotSendTheResetEmailCheck;
+
+  /// No description provided for @couldNotCompleteThisRequestCheckYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this request. Check your connection and try again.'**
+  String get couldNotCompleteThisRequestCheckYour;
+
+  /// No description provided for @passwordUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated'**
+  String get passwordUpdated;
+
+  /// No description provided for @resetYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get resetYourPassword;
+
+  /// No description provided for @yourNewPasswordIsReadyToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new password is ready to use.'**
+  String get yourNewPasswordIsReadyToUse;
+
+  /// No description provided for @continueToRinggitSavvy.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to RinggitSavvy'**
+  String get continueToRinggitSavvy;
+
+  /// No description provided for @openAValidResetLinkFromYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a valid reset link from your email to choose a new password.'**
+  String get openAValidResetLinkFromYour;
+
+  /// No description provided for @openAValidPasswordResetLinkFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a valid password reset link from your email.'**
+  String get openAValidPasswordResetLinkFrom;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @updatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get updatePassword;
+
+  /// No description provided for @backToLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogIn;
+
+  /// No description provided for @backToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// No description provided for @yourResetSessionHasExpiredRequestA.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reset session has expired. Request a new reset email.'**
+  String get yourResetSessionHasExpiredRequestA;
+
+  /// No description provided for @thisResetLinkIsInvalidOrHas.
+  ///
+  /// In en, this message translates to:
+  /// **'This reset link is invalid or has expired. Request a new reset email.'**
+  String get thisResetLinkIsInvalidOrHas;
+
+  /// No description provided for @invalidLoginCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid login credentials'**
+  String get invalidLoginCredentials;
+
+  /// No description provided for @emailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not confirmed'**
+  String get emailNotConfirmed;
+
+  /// No description provided for @userAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'User already registered'**
+  String get userAlreadyRegistered;
+
+  /// No description provided for @signupRequiresAValidPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Signup requires a valid password'**
+  String get signupRequiresAValidPassword;
+
+  /// No description provided for @emailRateLimitExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Email rate limit exceeded'**
+  String get emailRateLimitExceeded;
+
+  /// No description provided for @couldNotRestoreYourGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore your game'**
+  String get couldNotRestoreYourGame;
+
+  /// No description provided for @retryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry loading'**
+  String get retryLoading;
+
+  /// No description provided for @couldNotLoadYourSavedGameCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your saved game. Check your connection and the game_saves table permissions, then retry. Your cloud save has not been replaced.'**
+  String get couldNotLoadYourSavedGameCheck;
+
+  /// No description provided for @restoreYourSavedGameBeforeStartingA.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore your saved game before starting a new one.'**
+  String get restoreYourSavedGameBeforeStartingA;
+
+  /// No description provided for @manageAHouseholdMonthByMonthYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage a household month by month. Your choices shape your bank balance, home and future.'**
+  String get manageAHouseholdMonthByMonthYour;
+
+  /// No description provided for @householdName.
+  ///
+  /// In en, this message translates to:
+  /// **'Household name'**
+  String get householdName;
+
+  /// No description provided for @age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get age;
+
+  /// No description provided for @under18YouReceiveAParentalAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18: you receive a parental allowance and age-appropriate expenses and quests.'**
+  String get under18YouReceiveAParentalAllowance;
+
+  /// No description provided for @message18YouIndependentlyManageHouseholdIncomeBills.
+  ///
+  /// In en, this message translates to:
+  /// **'18+: you independently manage household income, bills, assets and debt.'**
+  String get message18YouIndependentlyManageHouseholdIncomeBills;
+
+  /// No description provided for @chooseAHouseholdClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a household class'**
+  String get chooseAHouseholdClass;
+
+  /// No description provided for @yourMonthlyAllowanceIsRandomizedBetweenRM150.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly allowance is randomized between RM150 and RM600.'**
+  String get yourMonthlyAllowanceIsRandomizedBetweenRM150;
+
+  /// No description provided for @averageForPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Average for {arg0} · {arg1} per month'**
+  String averageForPerMonth(String arg0, String arg1);
+
+  /// No description provided for @chooseOneOfThreeOccupations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of three occupations'**
+  String get chooseOneOfThreeOccupations;
+
+  /// No description provided for @illustrativeGameRolesIncomeFollowsYourHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.'**
+  String get illustrativeGameRolesIncomeFollowsYourHousehold;
+
+  /// No description provided for @startHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Start household'**
+  String get startHousehold;
+
+  /// No description provided for @retailFBStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail & F&B staff'**
+  String get retailFBStaff;
+
+  /// No description provided for @retailFBManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail & F&B manager'**
+  String get retailFBManager;
+
+  /// No description provided for @salesDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales director'**
+  String get salesDirector;
+
+  /// No description provided for @warehouseDeliveryWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse & delivery worker'**
+  String get warehouseDeliveryWorker;
+
+  /// No description provided for @technicalLogisticsSpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical & logistics specialist'**
+  String get technicalLogisticsSpecialist;
+
+  /// No description provided for @seniorTechnologySpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior technology specialist'**
+  String get seniorTechnologySpecialist;
+
+  /// No description provided for @customerServiceAdminAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer service & admin assistant'**
+  String get customerServiceAdminAssistant;
+
+  /// No description provided for @businessFinanceExecutive.
+  ///
+  /// In en, this message translates to:
+  /// **'Business & finance executive'**
+  String get businessFinanceExecutive;
+
+  /// No description provided for @businessOwnerDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Business owner / director'**
+  String get businessOwnerDirector;
+
+  /// No description provided for @studentParentalAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Student (parental allowance)'**
+  String get studentParentalAllowance;
+
+  /// No description provided for @allowanceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance mode'**
+  String get allowanceMode;
+
+  /// No description provided for @career.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} career'**
+  String career(String arg0);
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @spending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get spending;
+
+  /// No description provided for @shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shop;
+
+  /// No description provided for @quests.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get quests;
+
+  /// No description provided for @assets.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets'**
+  String get assets;
+
+  /// No description provided for @resetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress'**
+  String get resetProgress;
+
+  /// No description provided for @resetProgress2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress?'**
+  String get resetProgress2;
+
+  /// No description provided for @returnToHouseholdSetupAndStartAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to household setup and start again. Your current household progress will be lost.'**
+  String get returnToHouseholdSetupAndStartAgain;
+
+  /// No description provided for @returnToHouseholdSetupStartingANew.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to household setup. Starting a new household will replace your saved game. Your account and past spending history will be kept.'**
+  String get returnToHouseholdSetupStartingANew;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @colorTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Color theme'**
+  String get colorTheme;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// No description provided for @yellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get yellow;
+
+  /// No description provided for @blue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get blue;
+
+  /// No description provided for @green.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get green;
+
+  /// No description provided for @pink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get pink;
+
+  /// No description provided for @purple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get purple;
+
+  /// No description provided for @orange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get orange;
+
+  /// No description provided for @red.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get red;
+
+  /// No description provided for @black.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get black;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} · {arg1}%'**
+  String message(String arg0, String arg1);
+
+  /// No description provided for @spendingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending history'**
+  String get spendingHistory;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @exitGuestGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit guest game'**
+  String get exitGuestGame;
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get howToPlay;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month {arg0} · {arg1}'**
+  String month(String arg0, String arg1);
+
+  /// No description provided for @month2.
+  ///
+  /// In en, this message translates to:
+  /// **'Month {arg0}'**
+  String month2(String arg0);
+
+  /// No description provided for @allowanceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance month {arg0}'**
+  String allowanceMonth(String arg0);
+
+  /// No description provided for @yourHouseholdCommandCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Your household command centre'**
+  String get yourHouseholdCommandCentre;
+
+  /// No description provided for @bANKBALANCE.
+  ///
+  /// In en, this message translates to:
+  /// **'BANK BALANCE'**
+  String get bANKBALANCE;
+
+  /// No description provided for @allowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance'**
+  String get allowance;
+
+  /// No description provided for @income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get income;
+
+  /// No description provided for @month3.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} {arg1} / month'**
+  String month3(String arg0, String arg1);
+
+  /// No description provided for @healthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Health score'**
+  String get healthScore;
+
+  /// No description provided for @householdClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Household class'**
+  String get householdClass;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this month'**
+  String get spentThisMonth;
+
+  /// No description provided for @level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {arg0} · {arg1}'**
+  String level(String arg0, String arg1);
+
+  /// No description provided for @threeConsecutiveScores80CanPromoteYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Three consecutive scores ≥80 can promote your class; three below 35 can demote it.'**
+  String get threeConsecutiveScores80CanPromoteYour;
+
+  /// No description provided for @viewSpendingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View spending history'**
+  String get viewSpendingHistory;
+
+  /// No description provided for @endMonthCalculateResults.
+  ///
+  /// In en, this message translates to:
+  /// **'End month & calculate results'**
+  String get endMonthCalculateResults;
+
+  /// No description provided for @guestSessionProgressResetsWhenYouReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest session · progress resets when you reload'**
+  String get guestSessionProgressResetsWhenYouReload;
+
+  /// No description provided for @cloudSavesAreNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud saves are not configured'**
+  String get cloudSavesAreNotConfigured;
+
+  /// No description provided for @savingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving progress…'**
+  String get savingProgress;
+
+  /// No description provided for @cloudSaveConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud save connected'**
+  String get cloudSaveConnected;
+
+  /// No description provided for @cloudSaveUnavailableLogInOrRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud save unavailable · log in or retry'**
+  String get cloudSaveUnavailableLogInOrRetry;
+
+  /// No description provided for @cloudSaveFailedRetryBeforeReloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud save failed · retry before reloading'**
+  String get cloudSaveFailedRetryBeforeReloading;
+
+  /// No description provided for @retryCloudSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry cloud save'**
+  String get retryCloudSave;
+
+  /// No description provided for @cloudSaveIsUnavailableRetryLoadingYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud save is unavailable. Retry loading your account first.'**
+  String get cloudSaveIsUnavailableRetryLoadingYour;
+
+  /// No description provided for @logInAgainToSaveYourProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in again to save your progress.'**
+  String get logInAgainToSaveYourProgress;
+
+  /// No description provided for @accountChangedBeforeSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Account changed before saving.'**
+  String get accountChangedBeforeSaving;
+
+  /// No description provided for @couldNotLoadSavedSpendingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load saved spending history.'**
+  String get couldNotLoadSavedSpendingHistory;
+
+  /// No description provided for @yourMonthlyResultIsAvailableInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly result is available in this session, but spending history could not sync to the cloud.'**
+  String get yourMonthlyResultIsAvailableInThis;
+
+  /// No description provided for @monthlySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending'**
+  String get monthlySpending;
+
+  /// No description provided for @coverYourMonthlyEssentialsToBuildYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover your monthly essentials to build your health score. Purchases appear here automatically.'**
+  String get coverYourMonthlyEssentialsToBuildYour;
+
+  /// No description provided for @spentSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent so far'**
+  String get spentSoFar;
+
+  /// No description provided for @monthlyIncomeLessSpendingSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly income less spending so far'**
+  String get monthlyIncomeLessSpendingSoFar;
+
+  /// No description provided for @spendingByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get spendingByCategory;
+
+  /// No description provided for @noSpendingYetMakeAPurchaseTo.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending yet. Make a purchase to see your category breakdown.'**
+  String get noSpendingYetMakeAPurchaseTo;
+
+  /// No description provided for @currentMonthSPurchasesMonthEndCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Current month’s purchases. Month-end costs are shown in history.'**
+  String get currentMonthSPurchasesMonthEndCosts;
+
+  /// No description provided for @spendingPieChartTotalSeeCategoryAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending pie chart. Total {arg0}. See category amounts and percentages below.'**
+  String spendingPieChartTotalSeeCategoryAmounts(String arg0);
+
+  /// No description provided for @viewInflationByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View inflation by category'**
+  String get viewInflationByCategory;
+
+  /// No description provided for @loans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get loans;
+
+  /// No description provided for @dueAtMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} due at month end'**
+  String dueAtMonthEnd(String arg0);
+
+  /// No description provided for @incomeAfterPurchasesAndLoanRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Income after purchases and loan repayments · {arg0}'**
+  String incomeAfterPurchasesAndLoanRepayments(String arg0);
+
+  /// No description provided for @loansAreUnavailableToPlayersUnder18.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans are unavailable to players under 18.'**
+  String get loansAreUnavailableToPlayersUnder18;
+
+  /// No description provided for @viewLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'View loans'**
+  String get viewLoans;
+
+  /// No description provided for @essentialTargetsAreMonthlyGameGoalsExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential targets are monthly game goals. Extra spending above a target earns no extra coverage. Month-end costs appear in spending history.'**
+  String get essentialTargetsAreMonthlyGameGoalsExtra;
+
+  /// No description provided for @noMinimumRM000TargetCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'No minimum · RM 0.00 target\nCovered by parents or guardians'**
+  String get noMinimumRM000TargetCovered;
+
+  /// No description provided for @essentialCoveredTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential covered · {arg0} target'**
+  String essentialCoveredTarget(String arg0);
+
+  /// No description provided for @essentialStillNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential · {arg0} still needed'**
+  String essentialStillNeeded(String arg0);
+
+  /// No description provided for @thisMonthSPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'This month’s purchases'**
+  String get thisMonthSPurchases;
+
+  /// No description provided for @techAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech Accessories'**
+  String get techAccessories;
+
+  /// No description provided for @fashionApparel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fashion & Apparel'**
+  String get fashionApparel;
+
+  /// No description provided for @beautySkincare.
+  ///
+  /// In en, this message translates to:
+  /// **'Beauty & Skincare'**
+  String get beautySkincare;
+
+  /// No description provided for @foodSnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & Snacks'**
+  String get foodSnacks;
+
+  /// No description provided for @subscriptionServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Services'**
+  String get subscriptionServices;
+
+  /// No description provided for @foodDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Delivery'**
+  String get foodDelivery;
+
+  /// No description provided for @entertainmentExperiences.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment & Experiences'**
+  String get entertainmentExperiences;
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @homes.
+  ///
+  /// In en, this message translates to:
+  /// **'Homes'**
+  String get homes;
+
+  /// No description provided for @cars.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars'**
+  String get cars;
+
+  /// No description provided for @groceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get groceries;
+
+  /// No description provided for @transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get transport;
+
+  /// No description provided for @healthcare.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthcare'**
+  String get healthcare;
+
+  /// No description provided for @utilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilities;
+
+  /// No description provided for @assetPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset payments'**
+  String get assetPayments;
+
+  /// No description provided for @loanRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan repayments'**
+  String get loanRepayments;
+
+  /// No description provided for @lifeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Life event'**
+  String get lifeEvent;
+
+  /// No description provided for @utilityReceiptMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility receipt · Month {arg0}'**
+  String utilityReceiptMonth(String arg0);
+
+  /// No description provided for @uTIL.
+  ///
+  /// In en, this message translates to:
+  /// **'UTIL-{arg0} · {arg1}'**
+  String uTIL(String arg0, String arg1);
+
+  /// No description provided for @pAID.
+  ///
+  /// In en, this message translates to:
+  /// **'PAID'**
+  String get pAID;
+
+  /// No description provided for @pAYMENTREQUIRED.
+  ///
+  /// In en, this message translates to:
+  /// **'PAYMENT REQUIRED'**
+  String get pAYMENTREQUIRED;
+
+  /// No description provided for @noHomeOwnedOrRentedNoUtility.
+  ///
+  /// In en, this message translates to:
+  /// **'No home owned or rented. No utility fees apply.'**
+  String get noHomeOwnedOrRentedNoUtility;
+
+  /// No description provided for @monthlyUtilitiesForFeesUpdateWhenYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly utilities for {arg0}. Fees update when you move home; payments already made this month remain credited.'**
+  String monthlyUtilitiesForFeesUpdateWhenYou(String arg0);
+
+  /// No description provided for @dOSMCPIBasePricesSep2026.
+  ///
+  /// In en, this message translates to:
+  /// **'DOSM CPI: {arg0} · Base prices: Sep 2026'**
+  String dOSMCPIBasePricesSep2026(String arg0);
+
+  /// No description provided for @electricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get electricity;
+
+  /// No description provided for @water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get water;
+
+  /// No description provided for @cookingGas2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking gas'**
+  String get cookingGas2;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @paymentsCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments credited'**
+  String get paymentsCredited;
+
+  /// No description provided for @outstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get outstanding;
+
+  /// No description provided for @utilitiesSettledForThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities settled for this month.'**
+  String get utilitiesSettledForThisMonth;
+
+  /// No description provided for @settleThisReceiptBeforeEndingTheMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle this receipt before ending the month. Utility purchases count towards this bill.'**
+  String get settleThisReceiptBeforeEndingTheMonth;
+
+  /// No description provided for @insufficientFundsPayingWillMakeYourBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient funds: paying will make your bank balance negative.'**
+  String get insufficientFundsPayingWillMakeYourBank;
+
+  /// No description provided for @utilityReceiptPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility receipt paid.'**
+  String get utilityReceiptPaid;
+
+  /// No description provided for @paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paid;
+
+  /// No description provided for @pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {arg0}'**
+  String pay(String arg0);
+
+  /// No description provided for @payYourUtilityReceiptBeforeEndingThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your utility receipt before ending the month.'**
+  String get payYourUtilityReceiptBeforeEndingThe;
+
+  /// No description provided for @payYourUtilityReceiptOnHomeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your utility receipt on Home before ending the month.'**
+  String get payYourUtilityReceiptOnHomeBefore;
+
+  /// No description provided for @utilitiesApplyOnlyWhenYouOwnOr.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities apply only when you own or rent a home.'**
+  String get utilitiesApplyOnlyWhenYouOwnOr;
+
+  /// No description provided for @goodsServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods & services'**
+  String get goodsServices;
+
+  /// No description provided for @browseEverydayGoodsServicesAndHouseholdAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse everyday goods, services and household assets.'**
+  String get browseEverydayGoodsServicesAndHouseholdAssets;
+
+  /// No description provided for @browseSchoolEssentialsSnacksHobbiesAndEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse school essentials, snacks, hobbies and everyday purchases.'**
+  String get browseSchoolEssentialsSnacksHobbiesAndEveryday;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @mo.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0}/mo'**
+  String mo(String arg0);
+
+  /// No description provided for @previousShopPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous shop page'**
+  String get previousShopPage;
+
+  /// No description provided for @nextShopPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next shop page'**
+  String get nextShopPage;
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {arg0} of {arg1}'**
+  String pageOf(String arg0, String arg1);
+
+  /// No description provided for @addedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} added successfully.'**
+  String addedSuccessfully(String arg0);
+
+  /// No description provided for @payInFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in full · {arg0}'**
+  String payInFull(String arg0);
+
+  /// No description provided for @message10DepositMo.
+  ///
+  /// In en, this message translates to:
+  /// **'10% deposit · {arg0} + {arg1}/mo'**
+  String message10DepositMo(String arg0, String arg1);
+
+  /// No description provided for @rentMo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent · {arg0}/mo'**
+  String rentMo(String arg0);
+
+  /// No description provided for @buy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy · {arg0}'**
+  String buy(String arg0);
+
+  /// No description provided for @notEnoughBankBalanceForThisPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough bank balance for this payment.'**
+  String get notEnoughBankBalanceForThisPayment;
+
+  /// No description provided for @notEnoughBankBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough bank balance.'**
+  String get notEnoughBankBalance;
+
+  /// No description provided for @paymentPlanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment plan unavailable.'**
+  String get paymentPlanUnavailable;
+
+  /// No description provided for @homesAndCarsAreAvailableFromAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Homes and cars are available from age 18.'**
+  String get homesAndCarsAreAvailableFromAge;
+
+  /// No description provided for @instalmentFinancingIsAvailableFromAge18.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment financing is available from age 18.'**
+  String get instalmentFinancingIsAvailableFromAge18;
+
+  /// No description provided for @yourAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your assets'**
+  String get yourAssets;
+
+  /// No description provided for @tapAHomeOrCarToManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a home or car to manage its financing or sell it.'**
+  String get tapAHomeOrCarToManage;
+
+  /// No description provided for @noHomesOrCarsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No homes or cars yet'**
+  String get noHomesOrCarsYet;
+
+  /// No description provided for @visitTheShopToRentOrBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the shop to rent or buy your first asset.'**
+  String get visitTheShopToRentOrBuy;
+
+  /// No description provided for @monthTenancy.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0}/month tenancy'**
+  String monthTenancy(String arg0);
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} remaining'**
+  String remaining(String arg0);
+
+  /// No description provided for @fullyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully paid'**
+  String get fullyPaid;
+
+  /// No description provided for @currentMonthlyRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current monthly rent: {arg0}'**
+  String currentMonthlyRent(String arg0);
+
+  /// No description provided for @estimatedResaleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated resale value: {arg0}'**
+  String estimatedResaleValue(String arg0);
+
+  /// No description provided for @isNowPaidInFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} is now paid in full.'**
+  String isNowPaidInFull(String arg0);
+
+  /// No description provided for @payRemainingBalanceInFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay remaining balance in full'**
+  String get payRemainingBalanceInFull;
+
+  /// No description provided for @tenancyEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenancy ended.'**
+  String get tenancyEnded;
+
+  /// No description provided for @soldOutstandingFinanceWasSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} sold; outstanding finance was settled.'**
+  String soldOutstandingFinanceWasSettled(String arg0);
+
+  /// No description provided for @endTenancy.
+  ///
+  /// In en, this message translates to:
+  /// **'End tenancy'**
+  String get endTenancy;
+
+  /// No description provided for @sellAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell asset'**
+  String get sellAsset;
+
+  /// No description provided for @thisAssetIsAlreadyFullyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This asset is already fully paid.'**
+  String get thisAssetIsAlreadyFullyPaid;
+
+  /// No description provided for @inflationByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inflation by category'**
+  String get inflationByCategory;
+
+  /// No description provided for @categoryInflationRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Category inflation rates'**
+  String get categoryInflationRates;
+
+  /// No description provided for @malaysiaDOSMConsumerPriceIndexCPI.
+  ///
+  /// In en, this message translates to:
+  /// **'Malaysia · DOSM Consumer Price Index (CPI)'**
+  String get malaysiaDOSMConsumerPriceIndexCPI;
+
+  /// No description provided for @cPIDataIsUnavailablePleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'CPI data is unavailable. Please try again after restarting the app.'**
+  String get cPIDataIsUnavailablePleaseTryAgain;
+
+  /// No description provided for @latestLoadedCompleteMonthRatesComparePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest loaded complete month: {arg0}. Rates compare prices with the same month one year earlier. Negative rates indicate falling prices. These are national CPI divisions; shop categories may cover multiple divisions.'**
+  String latestLoadedCompleteMonthRatesComparePrices(String arg0);
+
+  /// No description provided for @yearEarlierComparisonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Year-earlier comparison unavailable'**
+  String get yearEarlierComparisonUnavailable;
+
+  /// No description provided for @yearOnYearCPI.
+  ///
+  /// In en, this message translates to:
+  /// **'Year-on-year · CPI {arg0}'**
+  String yearOnYearCPI(String arg0);
+
+  /// No description provided for @nA.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get nA;
+
+  /// No description provided for @sourceDOSMMonthlyCPIDataLoadedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: DOSM monthly CPI data loaded by the app, with bundled offline fallback. Coverage shows the 11 divisions used by game pricing. Game prices use CPI changes from September 2026; annual inflation is not applied again each game month.'**
+  String get sourceDOSMMonthlyCPIDataLoadedBy;
+
+  /// No description provided for @foodBeverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & beverages'**
+  String get foodBeverages;
+
+  /// No description provided for @clothingFootwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing & footwear'**
+  String get clothingFootwear;
+
+  /// No description provided for @housingUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Housing & utilities'**
+  String get housingUtilities;
+
+  /// No description provided for @furnishingsHouseholdMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Furnishings & household maintenance'**
+  String get furnishingsHouseholdMaintenance;
+
+  /// No description provided for @health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get health;
+
+  /// No description provided for @informationCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'Information & communication'**
+  String get informationCommunication;
+
+  /// No description provided for @recreationSportCulture.
+  ///
+  /// In en, this message translates to:
+  /// **'Recreation, sport & culture'**
+  String get recreationSportCulture;
+
+  /// No description provided for @education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get education;
+
+  /// No description provided for @restaurantsAccommodation.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants & accommodation'**
+  String get restaurantsAccommodation;
+
+  /// No description provided for @personalCareMiscellaneousServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal care & miscellaneous services'**
+  String get personalCareMiscellaneousServices;
+
+  /// No description provided for @noCompletedMonthsYetEndAMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed months yet. End a month to see your spending here.'**
+  String get noCompletedMonthsYetEndAMonth;
+
+  /// No description provided for @spentScore100.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent {arg0} · Score {arg1}/100'**
+  String spentScore100(String arg0, String arg1);
+
+  /// No description provided for @netForTheMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net for the month'**
+  String get netForTheMonth;
+
+  /// No description provided for @thisOlderRecordHasCategorySpendingOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This older record has category spending only; event and asset costs were not saved separately.'**
+  String get thisOlderRecordHasCategorySpendingOnly;
+
+  /// No description provided for @expenditures.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenditures'**
+  String get expenditures;
+
+  /// No description provided for @event.
+  ///
+  /// In en, this message translates to:
+  /// **'Event: {arg0}'**
+  String event(String arg0);
+
+  /// No description provided for @quests2.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} quests'**
+  String quests2(String arg0);
+
+  /// No description provided for @youth.
+  ///
+  /// In en, this message translates to:
+  /// **'Youth'**
+  String get youth;
+
+  /// No description provided for @progressUpdatesAutomaticallyFromYourPurchasesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress updates automatically from your purchases and month-end result.'**
+  String get progressUpdatesAutomaticallyFromYourPurchasesAnd;
+
+  /// No description provided for @aUTO.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTO'**
+  String get aUTO;
+
+  /// No description provided for @completedAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed automatically'**
+  String get completedAutomatically;
+
+  /// No description provided for @waitingForMatchingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} / {arg1} · waiting for matching action'**
+  String waitingForMatchingAction(String arg0, String arg1);
+
+  /// No description provided for @planYourAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your allowance'**
+  String get planYourAllowance;
+
+  /// No description provided for @allowanceKeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance keeper'**
+  String get allowanceKeeper;
+
+  /// No description provided for @smartShopper.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart shopper'**
+  String get smartShopper;
+
+  /// No description provided for @chooseEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose essentials'**
+  String get chooseEssentials;
+
+  /// No description provided for @planTheJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the journey'**
+  String get planTheJourney;
+
+  /// No description provided for @everyRinggitHasAJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Every ringgit has a job'**
+  String get everyRinggitHasAJob;
+
+  /// No description provided for @compareBeforeBuying.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare before buying'**
+  String get compareBeforeBuying;
+
+  /// No description provided for @stockTheDapur.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock the dapur'**
+  String get stockTheDapur;
+
+  /// No description provided for @safetyBuffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety buffer'**
+  String get safetyBuffer;
+
+  /// No description provided for @utilityEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility essentials'**
+  String get utilityEssentials;
+
+  /// No description provided for @moveAffordably.
+  ///
+  /// In en, this message translates to:
+  /// **'Move affordably'**
+  String get moveAffordably;
+
+  /// No description provided for @futureFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Future fund'**
+  String get futureFund;
+
+  /// No description provided for @emergencyBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency builder'**
+  String get emergencyBuilder;
+
+  /// No description provided for @healthReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Health ready'**
+  String get healthReady;
+
+  /// No description provided for @wealthDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth discipline'**
+  String get wealthDiscipline;
+
+  /// No description provided for @clearTheTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the title'**
+  String get clearTheTitle;
+
+  /// No description provided for @communityFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Community fund'**
+  String get communityFund;
+
+  /// No description provided for @shopInThreeCategoriesAndFinishWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop in three categories and finish within your allowance.'**
+  String get shopInThreeCategoriesAndFinishWithin;
+
+  /// No description provided for @coverEssentialsAndEndTheMonthWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and end the month with at least 20% of your allowance unspent.'**
+  String get coverEssentialsAndEndTheMonthWith;
+
+  /// No description provided for @openAndCompare2CatalogItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and compare 2 catalog items.'**
+  String get openAndCompare2CatalogItems;
+
+  /// No description provided for @buyOneGroceryItemFromTheShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy one grocery item from the shop.'**
+  String get buyOneGroceryItemFromTheShop;
+
+  /// No description provided for @buyOneTransportItemOrService.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy one transport item or service.'**
+  String get buyOneTransportItemOrService;
+
+  /// No description provided for @shopInThreeCategoriesAndFinishWithin2.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop in three categories and finish within your income.'**
+  String get shopInThreeCategoriesAndFinishWithin2;
+
+  /// No description provided for @openAndCompare3GoodsOrServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and compare 3 goods or services.'**
+  String get openAndCompare3GoodsOrServices;
+
+  /// No description provided for @coverEssentialsAndFinishTheMonthSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and finish the month saving at least 5%.'**
+  String get coverEssentialsAndFinishTheMonthSaving;
+
+  /// No description provided for @coverYourMonthlyUtilityTargetAndFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover your monthly utility target and finish within your income.'**
+  String get coverYourMonthlyUtilityTargetAndFinish;
+
+  /// No description provided for @coverEssentialsAndFinishTheMonthSaving2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and finish the month saving at least 15%.'**
+  String get coverEssentialsAndFinishTheMonthSaving2;
+
+  /// No description provided for @coverEssentialsShopInThreeCategoriesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials, shop in three categories and save at least 15% of your income.'**
+  String get coverEssentialsShopInThreeCategoriesAnd;
+
+  /// No description provided for @buyOneHealthcareGoodOrService.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy one healthcare good or service.'**
+  String get buyOneHealthcareGoodOrService;
+
+  /// No description provided for @coverEssentialsAndFinishTheMonthSaving3.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and finish the month saving at least 25%.'**
+  String get coverEssentialsAndFinishTheMonthSaving3;
+
+  /// No description provided for @payTheRemainingBalanceOfAHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the remaining balance of a home or car in full.'**
+  String get payTheRemainingBalanceOfAHome;
+
+  /// No description provided for @buyTheCommunityContributionService.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy the Community Contribution service.'**
+  String get buyTheCommunityContributionService;
+
+  /// No description provided for @monthComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Month complete!'**
+  String get monthComplete;
+
+  /// No description provided for @aDifficultMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'A difficult month'**
+  String get aDifficultMonth;
+
+  /// No description provided for @questsFulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests fulfilled'**
+  String get questsFulfilled;
+
+  /// No description provided for @xPGained.
+  ///
+  /// In en, this message translates to:
+  /// **'XP gained'**
+  String get xPGained;
+
+  /// No description provided for @monthlyEssentialTargetsStillToCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly essential targets still to cover: {arg0}.'**
+  String monthlyEssentialTargetsStillToCover(String arg0);
+
+  /// No description provided for @message2.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0}: {arg1} ({arg2})'**
+  String message2(String arg0, String arg1, String arg2);
+
+  /// No description provided for @promotedToAfter3StrongMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoted to {arg0} after 3 strong months.'**
+  String promotedToAfter3StrongMonths(String arg0);
+
+  /// No description provided for @movedToRebuildYourSafetyBuffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {arg0}. Rebuild your safety buffer.'**
+  String movedToRebuildYourSafetyBuffer(String arg0);
+
+  /// No description provided for @careerUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} Career updated: {arg1}.'**
+  String careerUpdated(String arg0, String arg1);
+
+  /// No description provided for @gameOverBankrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Game over: bankrupt'**
+  String get gameOverBankrupt;
+
+  /// No description provided for @yourBankBalanceFellBelowRM0.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.'**
+  String get yourBankBalanceFellBelowRM0;
+
+  /// No description provided for @startAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get startAgain;
+
+  /// No description provided for @schoolProject.
+  ///
+  /// In en, this message translates to:
+  /// **'School project'**
+  String get schoolProject;
+
+  /// No description provided for @materialsAreDueThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials are due this week.'**
+  String get materialsAreDueThisWeek;
+
+  /// No description provided for @birthdayGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday gift'**
+  String get birthdayGift;
+
+  /// No description provided for @aFriendInvitedYouToAParty.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend invited you to a party.'**
+  String get aFriendInvitedYouToAParty;
+
+  /// No description provided for @crackedScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cracked screen'**
+  String get crackedScreen;
+
+  /// No description provided for @aBasicPhoneRepairIsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'A basic phone repair is needed.'**
+  String get aBasicPhoneRepairIsNeeded;
+
+  /// No description provided for @quietMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet month'**
+  String get quietMonth;
+
+  /// No description provided for @noSurpriseSpendingThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No surprise spending this month.'**
+  String get noSurpriseSpendingThisMonth;
+
+  /// No description provided for @clinicVisit2.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic visit'**
+  String get clinicVisit2;
+
+  /// No description provided for @anUnexpectedHouseholdMedicalBill.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected household medical bill.'**
+  String get anUnexpectedHouseholdMedicalBill;
+
+  /// No description provided for @carBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Car breakdown'**
+  String get carBreakdown;
+
+  /// No description provided for @aWornComponentNeedsReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'A worn component needs replacement.'**
+  String get aWornComponentNeedsReplacement;
+
+  /// No description provided for @festiveSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Festive season'**
+  String get festiveSeason;
+
+  /// No description provided for @celebrationsIncreaseHouseholdSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations increase household spending.'**
+  String get celebrationsIncreaseHouseholdSpending;
+
+  /// No description provided for @applianceRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Appliance repair'**
+  String get applianceRepair;
+
+  /// No description provided for @theRefrigeratorNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'The refrigerator needs attention.'**
+  String get theRefrigeratorNeedsAttention;
+
+  /// No description provided for @familySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Family support'**
+  String get familySupport;
+
+  /// No description provided for @aRelativeNeedsTemporaryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A relative needs temporary help.'**
+  String get aRelativeNeedsTemporaryHelp;
+
+  /// No description provided for @noMajorSurpriseExpenseArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'No major surprise expense arrived.'**
+  String get noMajorSurpriseExpenseArrived;
+
+  /// No description provided for @personalLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal loans'**
+  String get personalLoans;
+
+  /// No description provided for @startOrLoadAHouseholdToView.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or load a household to view loans.'**
+  String get startOrLoadAHouseholdToView;
+
+  /// No description provided for @monthlyLoanRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly loan repayments'**
+  String get monthlyLoanRepayments;
+
+  /// No description provided for @dueAtTheEndOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} due at the end of month {arg1}.'**
+  String dueAtTheEndOfMonth(String arg0, String arg1);
+
+  /// No description provided for @loanProceedsIncreaseYourBankBalanceRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan proceeds increase your bank balance. Repayments reduce your monthly net and are recorded in spending history.'**
+  String get loanProceedsIncreaseYourBankBalanceRepayments;
+
+  /// No description provided for @yourLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Your loans'**
+  String get yourLoans;
+
+  /// No description provided for @remainingRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining repayments · {arg0}'**
+  String remainingRepayments(String arg0);
+
+  /// No description provided for @fullyRepaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully repaid'**
+  String get fullyRepaid;
+
+  /// No description provided for @monthlyInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment · {arg0}'**
+  String monthlyInstalment(String arg0);
+
+  /// No description provided for @originalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Original amount · {arg0}'**
+  String originalAmount(String arg0);
+
+  /// No description provided for @flatInterestProfitRatePA.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat interest / profit rate · {arg0}% p.a.'**
+  String flatInterestProfitRatePA(String arg0);
+
+  /// No description provided for @ofPaymentsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} of {arg1} payments remaining'**
+  String ofPaymentsRemaining(String arg0, String arg1);
+
+  /// No description provided for @firstPaymentDueAtTheEndOf.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment due at the end of month {arg0}.'**
+  String firstPaymentDueAtTheEndOf(String arg0);
+
+  /// No description provided for @loanOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan options'**
+  String get loanOptions;
+
+  /// No description provided for @compareCostsBeforeBorrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare costs before borrowing.'**
+  String get compareCostsBeforeBorrowing;
+
+  /// No description provided for @loansUnlockAtAge18.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans unlock at age 18'**
+  String get loansUnlockAtAge18;
+
+  /// No description provided for @under18PlayersCannotTakePersonalLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Under-18 players cannot take personal loans or finance shop purchases.'**
+  String get under18PlayersCannotTakePersonalLoans;
+
+  /// No description provided for @gameEligibilityUsesYourHouseholdSCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Game eligibility uses your household’s current monthly income. One active personal loan is available at a time.'**
+  String get gameEligibilityUsesYourHouseholdSCurrent;
+
+  /// No description provided for @minimumMonthlyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum monthly income · {arg0}'**
+  String minimumMonthlyIncome(String arg0);
+
+  /// No description provided for @fromPAFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'From {arg0}% p.a. flat'**
+  String fromPAFlat(String arg0);
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount · {arg0}–{arg1}'**
+  String amount(String arg0, String arg1);
+
+  /// No description provided for @term2Years.
+  ///
+  /// In en, this message translates to:
+  /// **'Term · 2–{arg0} years'**
+  String term2Years(String arg0);
+
+  /// No description provided for @yourCurrentIncomeIsBelowThisLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current income is below this loan’s minimum.'**
+  String get yourCurrentIncomeIsBelowThisLoan;
+
+  /// No description provided for @repayYourCurrentPersonalLoanToBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Repay your current personal loan to borrow again.'**
+  String get repayYourCurrentPersonalLoanToBorrow;
+
+  /// No description provided for @reviewLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Review loan'**
+  String get reviewLoan;
+
+  /// No description provided for @bankNamesAreFictionalQuotesUseSimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank names are fictional. Quotes use simulated flat rates and exclude fees, insurance and rebates. Rates and eligibility are game assumptions. Real lenders have their own eligibility criteria and approval checks.'**
+  String get bankNamesAreFictionalQuotesUseSimulated;
+
+  /// No description provided for @loanAmountRM.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount (RM)'**
+  String get loanAmountRM;
+
+  /// No description provided for @enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {arg0}–{arg1}'**
+  String enter(String arg0, String arg1);
+
+  /// No description provided for @repaymentTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment term'**
+  String get repaymentTerm;
+
+  /// No description provided for @years.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} years'**
+  String years(String arg0);
+
+  /// No description provided for @amountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received · {arg0}'**
+  String amountReceived(String arg0);
+
+  /// No description provided for @flatRatePA.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat rate · {arg0}% p.a.'**
+  String flatRatePA(String arg0);
+
+  /// No description provided for @totalInterestProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest / profit · {arg0}'**
+  String totalInterestProfit(String arg0);
+
+  /// No description provided for @totalRepayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Total repayment · {arg0}'**
+  String totalRepayment(String arg0);
+
+  /// No description provided for @firstRepaymentEndOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'First repayment · end of month {arg0}'**
+  String firstRepaymentEndOfMonth(String arg0);
+
+  /// No description provided for @repaymentsAreDeductedAutomaticallyAtMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayments are deducted automatically at month end. The final instalment is adjusted for rounding.'**
+  String get repaymentsAreDeductedAutomaticallyAtMonthEnd;
+
+  /// No description provided for @savingLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving loan…'**
+  String get savingLoan;
+
+  /// No description provided for @takeThisLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Take this loan'**
+  String get takeThisLoan;
+
+  /// No description provided for @loanAddedToYourBankBalanceRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan added to your bank balance. Repayments start next game month.'**
+  String get loanAddedToYourBankBalanceRepayments;
+
+  /// No description provided for @loansAreAvailableFromAge18.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans are available from age 18.'**
+  String get loansAreAvailableFromAge18;
+
+  /// No description provided for @repayYourCurrentPersonalLoanBeforeTaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Repay your current personal loan before taking another.'**
+  String get repayYourCurrentPersonalLoanBeforeTaking;
+
+  /// No description provided for @chooseAnAvailableLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an available loan.'**
+  String get chooseAnAvailableLoan;
+
+  /// No description provided for @yourMonthlyIncomeDoesNotMeetThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly income does not meet this loan’s requirement.'**
+  String get yourMonthlyIncomeDoesNotMeetThis;
+
+  /// No description provided for @chooseAValidRepaymentTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid repayment term.'**
+  String get chooseAValidRepaymentTerm;
+
+  /// No description provided for @enterAnAmountWithinThisLoanS.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount within this loan’s limits.'**
+  String get enterAnAmountWithinThisLoanS;
+
+  /// No description provided for @yourLoanIsBeingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your loan is being saved.'**
+  String get yourLoanIsBeingSaved;
+
+  /// No description provided for @yourLoanIsActiveInThisSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your loan is active in this session, but cloud sync failed. Retry saving your progress.'**
+  String get yourLoanIsActiveInThisSession;
+
+  /// No description provided for @meibankPersonalLoanFinancingI.
+  ///
+  /// In en, this message translates to:
+  /// **'Meibank Personal Loan / Financing-i'**
+  String get meibankPersonalLoanFinancingI;
+
+  /// No description provided for @cemerlangBankPersonalLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Cemerlang Bank Personal Loan'**
+  String get cemerlangBankPersonalLoan;
+
+  /// No description provided for @harmoniBankPersonalLoanFinancingI.
+  ///
+  /// In en, this message translates to:
+  /// **'Harmoni Bank Personal Loan / Financing-i'**
+  String get harmoniBankPersonalLoanFinancingI;
+
+  /// No description provided for @howRinggitSavvyWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How RinggitSavvy works'**
+  String get howRinggitSavvyWorks;
+
+  /// No description provided for @buildFinancialResilience.
+  ///
+  /// In en, this message translates to:
+  /// **'Build financial resilience'**
+  String get buildFinancialResilience;
+
+  /// No description provided for @aMonthByMonthMalaysianHouseholdSimulation.
+  ///
+  /// In en, this message translates to:
+  /// **'A month-by-month Malaysian household simulation.'**
+  String get aMonthByMonthMalaysianHouseholdSimulation;
+
+  /// No description provided for @message1PlanYourMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Plan your month'**
+  String get message1PlanYourMonth;
+
+  /// No description provided for @yourSalaryOrAllowanceIsRandomizedOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your salary or allowance is randomized. Open Spending to see shop purchases grouped by category.'**
+  String get yourSalaryOrAllowanceIsRandomizedOpen;
+
+  /// No description provided for @message2MakeChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Make choices'**
+  String get message2MakeChoices;
+
+  /// No description provided for @buyGoodsAndServicesHomesAndCars.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.'**
+  String get buyGoodsAndServicesHomesAndCars;
+
+  /// No description provided for @borrowAndRepay.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow and repay'**
+  String get borrowAndRepay;
+
+  /// No description provided for @openSpendingViewLoansToCompareMeibank.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'**
+  String get openSpendingViewLoansToCompareMeibank;
+
+  /// No description provided for @message3CompleteQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Complete quests'**
+  String get message3CompleteQuests;
+
+  /// No description provided for @questsUpdateAutomaticallyWhenYouCompareOr.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.'**
+  String get questsUpdateAutomaticallyWhenYouCompareOr;
+
+  /// No description provided for @message4EndTheMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'4. End the month'**
+  String get message4EndTheMonth;
+
+  /// No description provided for @incomeAnyRentAndInstalmentsDueAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, any rent and instalments due, and one random life event are applied. Positive months play a happy sound; difficult months play a sad sound.'**
+  String get incomeAnyRentAndInstalmentsDueAnd;
+
+  /// No description provided for @message5ReadYourScore.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Read your score'**
+  String get message5ReadYourScore;
+
+  /// No description provided for @coverGroceriesHealthcareAndAnyHomeUtility.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.'**
+  String get coverGroceriesHealthcareAndAnyHomeUtility;
+
+  /// No description provided for @message6GrowCarefully.
+  ///
+  /// In en, this message translates to:
+  /// **'6. Grow carefully'**
+  String get message6GrowCarefully;
+
+  /// No description provided for @every500XPUpgradesYourHouseholdAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.'**
+  String get every500XPUpgradesYourHouseholdAvatar;
+
+  /// No description provided for @avoidBankruptcy.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid bankruptcy'**
+  String get avoidBankruptcy;
+
+  /// No description provided for @ifBankBalanceFallsBelowRM0.
+  ///
+  /// In en, this message translates to:
+  /// **'If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.'**
+  String get ifBankBalanceFallsBelowRM0;
+
+  /// No description provided for @incomeUsesDOSM2022ClassRangesAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.'**
+  String get incomeUsesDOSM2022ClassRangesAs;
+
+  /// No description provided for @incomeIsSampledFromDOSMGrossMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Income is sampled from DOSM {arg0} gross monthly household income percentile means.'**
+  String incomeIsSampledFromDOSMGrossMonthly(String arg0);
+
+  /// No description provided for @b40SamplesPercentiles140M4041.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} B40 samples percentiles 1–40, M40 41–80 and T20 81–100 when DOSM data is available. The simulation is educational and not financial advice.'**
+  String b40SamplesPercentiles140M4041(String arg0);
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ms'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ms':
+      return AppLocalizationsMs();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -12,12 +13,12 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final months = controller.spendingHistory;
     return Scaffold(
-      appBar: AppBar(title: const Text('Spending history')),
+      appBar: AppBar(title: const AppText('Spending history')),
       body: months.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(
+                child: AppText(
                   controller.historyError ??
                       'No completed months yet. End a month to see your spending here.',
                   textAlign: TextAlign.center,
@@ -45,9 +46,9 @@ class _MonthCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ExpansionTile(
-        title: Text('Month ${month.month}',
+        title: AppText(appStrings(context).month2(translate(context, (month.month).toString())),
             style: const TextStyle(fontWeight: FontWeight.w900)),
-        subtitle: Text('Spent ${ringgit(month.totalSpent)} · Score ${month.score}/100'),
+        subtitle: AppText(appStrings(context).spentScore100(translate(context, (ringgit(month.totalSpent)).toString()), translate(context, (month.score).toString()))),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
         children: [
           const Divider(),
@@ -56,7 +57,7 @@ class _MonthCard extends StatelessWidget {
           if (!month.fullBreakdown)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Text(
+              child: AppText(
                 'This older record has category spending only; event and asset costs were not saved separately.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -64,7 +65,7 @@ class _MonthCard extends StatelessWidget {
           const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text('Expenditures',
+            child: AppText('Expenditures',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800)),
           ),
@@ -73,8 +74,8 @@ class _MonthCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 14),
                 child: Column(children: [
                   Row(children: [
-                    Expanded(child: Text(entry.key)),
-                    Text(ringgit(entry.value),
+                    Expanded(child: AppText(entry.key)),
+                    AppText(ringgit(entry.value),
                         style: const TextStyle(fontWeight: FontWeight.w800)),
                   ]),
                   const SizedBox(height: 6),
@@ -87,7 +88,7 @@ class _MonthCard extends StatelessWidget {
               )),
           Align(
             alignment: Alignment.centerLeft,
-            child: Text('Event: ${month.eventTitle}',
+            child: AppText(appStrings(context).event(translate(context, (month.eventTitle).toString())),
                 style: Theme.of(context).textTheme.bodySmall),
           ),
         ],
@@ -105,8 +106,8 @@ class _AmountRow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(children: [
-          Expanded(child: Text(label)),
-          Text(ringgit(amount),
+          Expanded(child: AppText(label)),
+          AppText(ringgit(amount),
               style: const TextStyle(fontWeight: FontWeight.w700)),
         ]),
       );

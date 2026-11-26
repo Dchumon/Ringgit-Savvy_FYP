@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -76,27 +77,28 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                        Align(alignment: Alignment.centerRight, child: LanguageButton(onSelected: widget.controller.setLanguage)),
                       Icon(Icons.lock_reset_rounded,
                           size: 52,
                           color: Theme.of(context).colorScheme.primary),
                       const SizedBox(height: 12),
-                      Text(
+                      AppText(
                           _updated ? 'Password updated' : 'Reset your password',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.headlineSmall),
                       const SizedBox(height: 16),
                       if (_updated) ...[
-                        const Text('Your new password is ready to use.',
+                        const AppText('Your new password is ready to use.',
                             textAlign: TextAlign.center),
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: _busy
                               ? null
                               : () => _run(controller.finishPasswordRecovery),
-                          child: const Text('Continue to RinggitSavvy'),
+                          child: const AppText('Continue to RinggitSavvy'),
                         ),
                       ] else ...[
-                        Text(
+                        AppText(
                             controller.repository.currentUser?.email ??
                                 'Open a valid reset link from your email to choose a new password.',
                             textAlign: TextAlign.center),
@@ -109,12 +111,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               enabled: !_busy && canReset,
                               obscureText: true,
                               autofillHints: const [AutofillHints.newPassword],
-                              decoration: const InputDecoration(
-                                  labelText: 'New password'),
+                              decoration: InputDecoration(
+                                  labelText: translate(context, 'New password')),
                               validator: (value) =>
                                   value != null && value.length >= 6
                                       ? null
-                                      : 'Use at least 6 characters',
+                                      : translate(context, 'Use at least 6 characters'),
                             ),
                             const SizedBox(height: 12),
                             TextFormField(
@@ -122,11 +124,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               enabled: !_busy && canReset,
                               obscureText: true,
                               autofillHints: const [AutofillHints.newPassword],
-                              decoration: const InputDecoration(
-                                  labelText: 'Confirm new password'),
+                              decoration: InputDecoration(
+                                  labelText: translate(context, 'Confirm new password')),
                               validator: (value) => value == _password.text
                                   ? null
-                                  : 'Passwords do not match',
+                                  : translate(context, 'Passwords do not match'),
                               onFieldSubmitted:
                                   _busy || !canReset ? null : (_) => _submit(),
                             ),
@@ -135,19 +137,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: _busy || !canReset ? null : _submit,
-                          child: const Text('Update password'),
+                          child: const AppText('Update password'),
                         ),
                       ],
                       if (recoveryError != null || _error != null) ...[
                         const SizedBox(height: 12),
-                        Text(recoveryError ?? _error!,
+                        AppText(recoveryError ?? _error!,
                             style: TextStyle(
                                 color: Theme.of(context).colorScheme.error)),
                       ],
                       TextButton(
                         onPressed:
                             _busy ? null : () => _run(controller.leaveSession),
-                        child: const Text('Back to log in'),
+                        child: const AppText('Back to log in'),
                       ),
                       if (_busy) const LinearProgressIndicator(),
                     ],

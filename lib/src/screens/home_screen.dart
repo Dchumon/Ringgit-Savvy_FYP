@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -24,9 +25,9 @@ class HomeScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
-        SectionTitle('Selamat datang, ${player.name}',
+        SectionTitle(appStrings(context).welcome((player.name).toString()),
             subtitle: player.isMinor
-                ? 'Allowance month ${player.month}'
+                ? appStrings(context).allowanceMonth(translate(context, (player.month).toString()))
                 : 'Your household command centre'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -39,7 +40,7 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                      Text('BANK BALANCE',
+                      AppText('BANK BALANCE',
                           style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme
@@ -48,19 +49,22 @@ class HomeScreen extends StatelessWidget {
                               fontWeight: FontWeight.w900,
                               letterSpacing: 1.2)),
                       const SizedBox(height: 6),
-                      Text(ringgit(player.bankBalance),
+                      AppText(ringgit(player.bankBalance),
                           style: Theme.of(context)
                               .textTheme
                               .headlineMedium
                               ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimaryContainer,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer,
                                   fontWeight: FontWeight.w900)),
                       const SizedBox(height: 12),
-                      Text(
-                          '${player.isMinor ? 'Allowance' : 'Income'} ${ringgit(player.monthlyIncome)} / month',
+                      AppText(
+                          appStrings(context).month3(translate(context, (player.isMinor ? 'Allowance' : 'Income').toString()), translate(context, (ringgit(player.monthlyIncome)).toString())),
                           style: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimaryContainer)),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimaryContainer)),
                     ])),
                 Container(
                   width: 76,
@@ -72,13 +76,14 @@ class HomeScreen extends StatelessWidget {
                           .onPrimaryContainer
                           .withValues(alpha: .12)),
                   child: Center(
-                      child: Text('${player.healthScore}',
+                      child: AppText('${player.healthScore}',
                           style: Theme.of(context)
                               .textTheme
                               .headlineMedium
                               ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimaryContainer,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer,
                                   fontWeight: FontWeight.w900))),
                 ),
               ]),
@@ -86,10 +91,18 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(child: ListTile(
+            leading: const Icon(Icons.work_outline_rounded),
+            title: AppText(player.occupation),
+            subtitle: AppText(player.isMinor ? 'Allowance mode' : appStrings(context).career(translate(context, (player.tier.name).toString()))),
+          )),
+        ),
+        Padding(
           padding: const EdgeInsets.all(16),
           child: GridView.count(
             crossAxisCount: MediaQuery.sizeOf(context).width > 650 ? 4 : 2,
-            mainAxisExtent: 156,
+            mainAxisExtent: MediaQuery.textScalerOf(context).scale(184),
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 10,
@@ -125,13 +138,13 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Row(children: [
                       Expanded(
-                          child: Text(
-                              'Level ${player.level} · ${player.avatarName}',
+                          child: AppText(
+                              appStrings(context).level(translate(context, (player.level).toString()), translate(context, (player.avatarName).toString())),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
                                   ?.copyWith(fontWeight: FontWeight.w900))),
-                      Text('${player.xp % 500}/500 XP',
+                      AppText('${player.xp % 500}/500 XP',
                           style: const TextStyle(fontWeight: FontWeight.w800)),
                     ]),
                     const SizedBox(height: 12),
@@ -140,7 +153,7 @@ class HomeScreen extends StatelessWidget {
                         minHeight: 11,
                         borderRadius: BorderRadius.circular(99)),
                     const SizedBox(height: 10),
-                    Text(
+                    AppText(
                         'Three consecutive scores ≥80 can promote your class; three below 35 can demote it.'),
                   ]),
             ),
@@ -154,7 +167,7 @@ class HomeScreen extends StatelessWidget {
               builder: (_) => HistoryScreen(controller: controller),
             )),
             icon: const Icon(Icons.history_rounded),
-            label: const Text('View spending history'),
+            label: const AppText('View spending history'),
           ),
         ),
         Padding(
@@ -164,23 +177,25 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.skip_next_rounded),
             label: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 15),
-                child: Text('End month & calculate results')),
+                child: AppText('End month & calculate results')),
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
-          child: Text(
-              controller.cloudSaveStatus,
+          child: AppText(controller.cloudSaveStatus,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ),
         if (controller.saveError != null)
-          TextButton(onPressed: controller.saving ? null : controller.retryCloudSave,
-              child: const Text('Retry cloud save')),
+          TextButton(
+              onPressed: controller.saving ? null : controller.retryCloudSave,
+              child: const AppText('Retry cloud save')),
         if (controller.historyError != null)
-          Padding(padding: const EdgeInsets.all(12),
-              child: Text(controller.historyError!, textAlign: TextAlign.center)),
+          Padding(
+              padding: const EdgeInsets.all(12),
+              child:
+                  AppText(controller.historyError!, textAlign: TextAlign.center)),
       ],
     );
   }

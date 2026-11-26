@@ -1,14 +1,39 @@
 import 'loans.dart';
 
-enum HouseholdTier {
-  B40,
-  M40,
-  T20
-}
+enum HouseholdTier { B40, M40, T20 }
 
 extension HouseholdTierX on HouseholdTier {
   String get label => name.toUpperCase();
   int get rank => index;
+}
+
+/// Illustrative career progression for the simulation.
+enum CareerPath {
+  service,
+  technical,
+  business;
+
+  String occupationFor(HouseholdTier tier) => switch (this) {
+        CareerPath.service => [
+            'Retail & F&B staff',
+            'Retail & F&B manager',
+            'Sales director'
+          ][tier.index],
+        CareerPath.technical => [
+            'Warehouse & delivery worker',
+            'Technical & logistics specialist',
+            'Senior technology specialist'
+          ][tier.index],
+        CareerPath.business => [
+            'Customer service & admin assistant',
+            'Business & finance executive',
+            'Business owner / director'
+          ][tier.index],
+      };
+
+  static CareerPath fromJson(Object? value) =>
+      values.firstWhere((path) => path.name == value,
+          orElse: () => CareerPath.service);
 }
 
 enum ProductType {
@@ -31,12 +56,7 @@ enum ProductType {
   final String label;
 }
 
-enum PaymentPlan {
-  full,
-  instalment,
-  rent,
-  once
-}
+enum PaymentPlan { full, instalment, rent, once }
 
 class Quest {
   const Quest({
@@ -135,7 +155,9 @@ class OwnedAsset {
         'icon': icon,
       };
 
-  factory OwnedAsset.fromJson(Map<String, dynamic> json, {int legacyRentPaidThroughMonth = 0}) => OwnedAsset(
+  factory OwnedAsset.fromJson(Map<String, dynamic> json,
+          {int legacyRentPaidThroughMonth = 0}) =>
+      OwnedAsset(
         id: json['id'] as String,
         name: json['name'] as String,
         type: ProductType.values.byName(json['type'] as String),
@@ -144,7 +166,8 @@ class OwnedAsset {
         remainingBalance: (json['remainingBalance'] as num).toDouble(),
         monthlyPayment: (json['monthlyPayment'] as num).toDouble(),
         paymentPlan: PaymentPlan.values.byName(json['paymentPlan'] as String),
-        rentPaidThroughMonth: json['rentPaidThroughMonth'] as int? ?? legacyRentPaidThroughMonth,
+        rentPaidThroughMonth:
+            json['rentPaidThroughMonth'] as int? ?? legacyRentPaidThroughMonth,
         icon: json['icon'] as String,
       );
 }
@@ -159,9 +182,7 @@ class ShopItem {
     required this.icon,
     this.monthlyPayment = 0,
     this.cpiDivision,
-    this.allowedPlans = const [
-      PaymentPlan.once
-    ],
+    this.allowedPlans = const [PaymentPlan.once],
   });
 
   final String id;
@@ -228,9 +249,12 @@ class SpendingMonth {
   final Map<String, double> expenses;
 
   double get totalSpent => expenses.values.fold(0, (sum, value) => sum + value);
-  bool get fullBreakdown => expenses.containsKey('Life event') && expenses.containsKey('Asset payments');
+  bool get fullBreakdown =>
+      expenses.containsKey('Life event') &&
+      expenses.containsKey('Asset payments');
 
-  factory SpendingMonth.fromResult(PlayerState before, MonthResult result) => SpendingMonth(
+  factory SpendingMonth.fromResult(PlayerState before, MonthResult result) =>
+      SpendingMonth(
         month: before.month,
         income: before.monthlyIncome,
         score: result.score,
@@ -276,6 +300,7 @@ class PlayerState {
     required this.name,
     required this.age,
     required this.tier,
+    this.careerPath = CareerPath.service,
     required this.monthlyIncome,
     required this.bankBalance,
     required this.month,
@@ -299,6 +324,9 @@ class PlayerState {
   final String name;
   final int age;
   final HouseholdTier tier;
+  final CareerPath careerPath;
+  String get occupation =>
+      isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
   final double monthlyIncome;
   final double bankBalance;
   final int month;
@@ -318,7 +346,8 @@ class PlayerState {
   final Map<String, double> cpiFactors;
   final Map<String, double> utilityReceiptLines;
 
-  double cpiPrice(double base, String? division) => (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
+  double cpiPrice(double base, String? division) =>
+      (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
 
   // Illustrative monthly game costs, based on the current residence.
   // Use the frozen CPI factors rather than legacy fixed receipt amounts so
@@ -329,10 +358,17 @@ class PlayerState {
     final (electricity, water, gas) = switch (home.id) {
       final id when id.startsWith('rental_room_') => (45.0, 10.0, 5.0),
       final id when id.startsWith('studio_apartment_') => (65.0, 15.0, 10.0),
-      final id when id.startsWith('affordable_apartment_') || id.startsWith('flat_home_') => (80.0, 20.0, 15.0),
+      final id
+          when id.startsWith('affordable_apartment_') ||
+              id.startsWith('flat_home_') =>
+        (80.0, 20.0, 15.0),
       final id when id.startsWith('kampung_home_') => (70.0, 20.0, 20.0),
       final id when id.startsWith('condo_rent_') => (120.0, 30.0, 20.0),
-      final id when id.startsWith('semi_detached_house_') => (160.0, 40.0, 25.0),
+      final id when id.startsWith('semi_detached_house_') => (
+          160.0,
+          40.0,
+          25.0
+        ),
       final id when id.startsWith('bungalow_') => (250.0, 60.0, 30.0),
       _ => (100.0, 30.0, 20.0),
     };
@@ -343,11 +379,14 @@ class PlayerState {
     };
   }
 
-  double get utilityTotal => (utilityLines.values.fold(0.0, (a, b) => a + b) * 100).round() / 100;
+  double get utilityTotal =>
+      (utilityLines.values.fold(0.0, (a, b) => a + b) * 100).round() / 100;
 
-  double get loanPaymentDue => loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
+  double get loanPaymentDue =>
+      loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
 
-  double get purchaseTotal => purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
+  double get purchaseTotal =>
+      purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
 
   Map<String, double> recordSpending(ProductType type, double amount) => {
         ...purchaseSpending,
@@ -371,6 +410,7 @@ class PlayerState {
 
   PlayerState copyWith({
     HouseholdTier? tier,
+    CareerPath? careerPath,
     double? monthlyIncome,
     double? bankBalance,
     int? month,
@@ -394,6 +434,7 @@ class PlayerState {
         name: name,
         age: age,
         tier: tier ?? this.tier,
+        careerPath: careerPath ?? this.careerPath,
         monthlyIncome: monthlyIncome ?? this.monthlyIncome,
         bankBalance: bankBalance ?? this.bankBalance,
         month: month ?? this.month,
@@ -418,6 +459,7 @@ class PlayerState {
         'name': name,
         'age': age,
         'tier': tier.name,
+        'careerPath': careerPath.name,
         'monthlyIncome': monthlyIncome,
         'bankBalance': bankBalance,
         'month': month,
@@ -438,12 +480,17 @@ class PlayerState {
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
+        careerPath: CareerPath.fromJson(json['careerPath']),
         cpiMonth: json['cpiMonth'] as String?,
-        utilityReceiptLines: (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
-        cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
+        utilityReceiptLines:
+            (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {})
+                .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, (value as num).toDouble())),
         name: json['name'] as String,
         age: json['age'] as int,
-        tier: HouseholdTier.values.byName((json['tier'] as String).toUpperCase()),
+        tier:
+            HouseholdTier.values.byName((json['tier'] as String).toUpperCase()),
         monthlyIncome: (json['monthlyIncome'] as num).toDouble(),
         bankBalance: (json['bankBalance'] as num).toDouble(),
         month: json['month'] as int,
@@ -454,14 +501,20 @@ class PlayerState {
         colorTheme: AppColorTheme.fromJson(json['colorTheme']),
         highScoreStreak: json['highScoreStreak'] as int? ?? 0,
         lowScoreStreak: json['lowScoreStreak'] as int? ?? 0,
-        purchaseSpending: (json['purchaseSpending'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
+        purchaseSpending:
+            (json['purchaseSpending'] as Map<String, dynamic>? ?? const {})
+                .map((key, value) => MapEntry(key, (value as num).toDouble())),
         assets: (json['assets'] as List<dynamic>? ?? [])
             .map((item) => OwnedAsset.fromJson(
                   item as Map<String, dynamic>,
                   legacyRentPaidThroughMonth: json['month'] as int,
                 ))
             .toList(),
-        quests: (json['quests'] as List<dynamic>? ?? []).map((item) => Quest.fromJson(item as Map<String, dynamic>)).toList(),
-        loans: (json['loans'] as List<dynamic>? ?? []).map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>)).toList(),
+        quests: (json['quests'] as List<dynamic>? ?? [])
+            .map((item) => Quest.fromJson(item as Map<String, dynamic>))
+            .toList(),
+        loans: (json['loans'] as List<dynamic>? ?? [])
+            .map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>))
+            .toList(),
       );
 }

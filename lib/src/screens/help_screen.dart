@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -9,7 +10,7 @@ class HelpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('How RinggitSavvy works')),
+        appBar: AppBar(title: const AppText('How RinggitSavvy works')),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 30),
           children: [
@@ -24,7 +25,7 @@ class HelpScreen extends StatelessWidget {
             _Rule(icon: Icons.upgrade_rounded, title: '6. Grow carefully', body: 'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.'),
             _Rule(icon: Icons.warning_amber_rounded, title: 'Avoid bankruptcy', body: 'If bank balance falls below RM 0, the run ends. Prioritize essentials, keep an emergency buffer and check monthly instalments before buying.'),
             ],
-            Padding(padding: const EdgeInsets.all(20), child: Text('${controller.engine.incomeSourceDescription} B40 samples percentiles 1–40, M40 41–80 and T20 81–100 when DOSM data is available. The simulation is educational and not financial advice.')),
+            Padding(padding: const EdgeInsets.all(20), child: AppText(appStrings(context).b40SamplesPercentiles140M4041(translate(context, (incomeSourceText(context, controller.engine.incomeData?.surveyYear)).toString())))),
           ],
         ),
       );
@@ -47,9 +48,9 @@ class _Rule extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+                AppText(title, style: const TextStyle(fontWeight: FontWeight.w900)),
                 const SizedBox(height: 5),
-                Text(body)
+                AppText(body)
               ])),
             ]),
           ),

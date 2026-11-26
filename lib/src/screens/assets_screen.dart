@@ -1,3 +1,4 @@
+import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -18,7 +19,7 @@ class AssetsScreen extends StatelessWidget {
         if (assets.isEmpty)
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Card(child: Padding(padding: const EdgeInsets.all(28), child: Column(children: [Icon(Icons.key_off_rounded, size: 46, color: Theme.of(context).colorScheme.outline), const SizedBox(height: 12), const Text('No homes or cars yet', style: TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 5), const Text('Visit the shop to rent or buy your first asset.', textAlign: TextAlign.center)]))),
+            child: Card(child: Padding(padding: const EdgeInsets.all(28), child: Column(children: [Icon(Icons.key_off_rounded, size: 46, color: Theme.of(context).colorScheme.outline), const SizedBox(height: 12), const AppText('No homes or cars yet', style: TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 5), const AppText('Visit the shop to rent or buy your first asset.', textAlign: TextAlign.center)]))),
           )
         else
           ...assets.map((asset) => Padding(
@@ -33,9 +34,9 @@ class AssetsScreen extends StatelessWidget {
                         Container(width: 58, height: 58, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(18)), child: Icon(assetIcon(asset.icon), size: 30)),
                         const SizedBox(width: 14),
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(asset.name, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                          AppText(asset.name, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
                           const SizedBox(height: 4),
-                          Text(asset.paymentPlan == PaymentPlan.rent ? '${ringgit(asset.monthlyPayment)}/month tenancy' : asset.remainingBalance > 0 ? '${ringgit(asset.remainingBalance)} remaining' : 'Fully paid'),
+                          AppText(asset.paymentPlan == PaymentPlan.rent ? appStrings(context).monthTenancy(translate(context, (ringgit(asset.monthlyPayment)).toString())) : asset.remainingBalance > 0 ? appStrings(context).remaining(translate(context, (ringgit(asset.remainingBalance)).toString())) : 'Fully paid'),
                         ])),
                         const Icon(Icons.chevron_right_rounded),
                       ]),
@@ -55,22 +56,22 @@ class AssetsScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+            AppText(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
-            Text(asset.paymentPlan == PaymentPlan.rent ? 'Current monthly rent: ${ringgit(asset.monthlyPayment)}' : 'Estimated resale value: ${ringgit(asset.resaleValue)}'),
+            AppText(asset.paymentPlan == PaymentPlan.rent ? appStrings(context).currentMonthlyRent(translate(context, (ringgit(asset.monthlyPayment)).toString())) : appStrings(context).estimatedResaleValue(translate(context, (ringgit(asset.resaleValue)).toString()))),
             const SizedBox(height: 18),
             if (asset.remainingBalance > 0)
               SizedBox(width: double.infinity, child: FilledButton.tonalIcon(onPressed: () {
                 final error = controller.payAssetInFull(asset.id);
                 Navigator.pop(sheetContext);
-                showMessage(context, error ?? '${asset.name} is now paid in full.');
-              }, icon: const Icon(Icons.account_balance_rounded), label: const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Text('Pay remaining balance in full')))),
+                showMessage(context, error ?? appStrings(context).isNowPaidInFull(translate(context, (asset.name).toString())));
+              }, icon: const Icon(Icons.account_balance_rounded), label: const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: AppText('Pay remaining balance in full')))),
             const SizedBox(height: 8),
             SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: () {
               controller.sellAsset(asset.id);
               Navigator.pop(sheetContext);
-              showMessage(context, asset.paymentPlan == PaymentPlan.rent ? 'Tenancy ended.' : '${asset.name} sold; outstanding finance was settled.');
-            }, icon: Icon(asset.paymentPlan == PaymentPlan.rent ? Icons.exit_to_app_rounded : Icons.sell_rounded), label: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(asset.paymentPlan == PaymentPlan.rent ? 'End tenancy' : 'Sell asset')))),
+              showMessage(context, asset.paymentPlan == PaymentPlan.rent ? 'Tenancy ended.' : appStrings(context).soldOutstandingFinanceWasSettled(translate(context, (asset.name).toString())));
+            }, icon: Icon(asset.paymentPlan == PaymentPlan.rent ? Icons.exit_to_app_rounded : Icons.sell_rounded), label: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: AppText(asset.paymentPlan == PaymentPlan.rent ? 'End tenancy' : 'Sell asset')))),
           ]),
         ),
       ),
