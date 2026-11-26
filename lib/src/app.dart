@@ -50,7 +50,7 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
         builder: (context, _) {
           final dark = controller.player?.themeDark ?? false;
           final colorTheme =
-              controller.player?.colorTheme ?? AppColorTheme.blue;
+              controller.player?.colorTheme ?? AppColorTheme.green;
           final yellow = colorTheme == AppColorTheme.yellow;
           const seed = Color(0xFFFFE15A);
           final scheme = yellow

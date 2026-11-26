@@ -291,7 +291,7 @@ enum AppColorTheme {
 
   static AppColorTheme fromJson(Object? value) => values.firstWhere(
         (theme) => theme.name == value,
-        orElse: () => blue,
+        orElse: () => green,
       );
 }
 
@@ -328,7 +328,7 @@ class PlayerState {
     required this.level,
     required this.healthScore,
     required this.themeDark,
-    this.colorTheme = AppColorTheme.blue,
+    this.colorTheme = AppColorTheme.green,
     required this.highScoreStreak,
     required this.lowScoreStreak,
     required this.purchaseSpending,

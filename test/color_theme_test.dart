@@ -7,7 +7,7 @@ import 'package:rumah_ku_game/src/models.dart';
 void main() {
   test('color choice survives saves and independent brightness changes', () {
     final player = GameEngine().createPlayer('Theme test', 30, HouseholdTier.B40);
-    expect(player.colorTheme, AppColorTheme.blue);
+    expect(player.colorTheme, AppColorTheme.green);
     for (final theme in AppColorTheme.values) {
       final selected = player.copyWith(colorTheme: theme, themeDark: true);
       final restored = PlayerState.fromJson(selected.toJson());
@@ -17,9 +17,9 @@ void main() {
       expect(restored.copyWith(bankBalance: 123).colorTheme, theme);
     }
     final legacy = player.toJson()..remove('colorTheme');
-    expect(PlayerState.fromJson(legacy).colorTheme, AppColorTheme.blue);
+    expect(PlayerState.fromJson(legacy).colorTheme, AppColorTheme.green);
     legacy['colorTheme'] = 'unknown';
-    expect(PlayerState.fromJson(legacy).colorTheme, AppColorTheme.blue);
+    expect(PlayerState.fromJson(legacy).colorTheme, AppColorTheme.green);
   });
 
   test('alternate palettes keep readable text in light and dark mode', () {
