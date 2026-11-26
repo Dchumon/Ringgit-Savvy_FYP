@@ -5,7 +5,7 @@ const en = JSON.parse(fs.readFileSync('lib/l10n/app_en.arb', 'utf8'));
 const sourceText = value => value.replace(/''/g, "'").replace(/\{arg(\d+)\}/g, '{$1}');
 const literal = value => JSON.stringify(value).replace(/\$/g, '\\$');
 const cases = Object.entries(en)
-  .filter(([key, value]) => !key.startsWith('@') && !/\{arg\d+\}/.test(value))
+  .filter(([key]) => !key.startsWith('@') && !en['@' + key]?.placeholders)
   .map(([key, value]) => `    ${literal(sourceText(value))} => strings.${key},`);
 fs.mkdirSync('lib/l10n/generated', {recursive: true});
 const output =

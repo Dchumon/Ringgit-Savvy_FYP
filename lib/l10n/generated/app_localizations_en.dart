@@ -2105,4 +2105,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueButton => 'Continue';
+
+  @override
+  String get setupTierHint => 'Pick your starting point. Build your future.';
+
+  @override
+  String get chooseOccupationHint => 'Choose a career to begin your journey.';
+
+  @override
+  String get chooseOccupationToContinue => 'Choose an occupation to continue';
+
+  @override
+  String get averageMonthlyIncome => 'Average monthly household income';
+
+  @override
+  String get monthlyAllowance => 'Monthly allowance';
+
+  @override
+  String get nextCareer => 'Next career';
+
+  @override
+  String get topTierCareer => 'Keep building your financial resilience.';
+
+  @override
+  String get careerJobRanks => 'Career · job ranks';
+
+  @override
+  String get careerPopupHint =>
+      'Choose a role and build your career, one month at a time.';
+
+  @override
+  String get chooseThisOccupation => 'Choose this occupation';
+
+  @override
+  String get juniorRank => 'Junior';
+
+  @override
+  String get seniorRank => 'Senior';
+
+  @override
+  String get currentCareer => 'Current career';
+
+  @override
+  String jobsDone(String count) {
+    return '$count completed jobs';
+  }
+
+  @override
+  String careerEarnings(String amount) {
+    return 'Earned $amount';
+  }
+
+  @override
+  String jobsToSenior(String count) {
+    return '$count more to Senior';
+  }
+
+  @override
+  String get seniorRankReached => 'Senior rank reached';
+
+  @override
+  String get jobsProgressExplanation =>
+      'Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.';
+
+  @override
+  String get closeCareerPopup => 'Close';
+
+  @override
+  String get viewCareerProgress => 'View career progress';
 }

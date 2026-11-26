@@ -3679,6 +3679,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueButton;
+
+  /// No description provided for @setupTierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your starting point. Build your future.'**
+  String get setupTierHint;
+
+  /// No description provided for @chooseOccupationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a career to begin your journey.'**
+  String get chooseOccupationHint;
+
+  /// No description provided for @chooseOccupationToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an occupation to continue'**
+  String get chooseOccupationToContinue;
+
+  /// No description provided for @averageMonthlyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Average monthly household income'**
+  String get averageMonthlyIncome;
+
+  /// No description provided for @monthlyAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly allowance'**
+  String get monthlyAllowance;
+
+  /// No description provided for @nextCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next career'**
+  String get nextCareer;
+
+  /// No description provided for @topTierCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep building your financial resilience.'**
+  String get topTierCareer;
+
+  /// No description provided for @careerJobRanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Career · job ranks'**
+  String get careerJobRanks;
+
+  /// No description provided for @careerPopupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a role and build your career, one month at a time.'**
+  String get careerPopupHint;
+
+  /// No description provided for @chooseThisOccupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this occupation'**
+  String get chooseThisOccupation;
+
+  /// No description provided for @juniorRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Junior'**
+  String get juniorRank;
+
+  /// No description provided for @seniorRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior'**
+  String get seniorRank;
+
+  /// No description provided for @currentCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Current career'**
+  String get currentCareer;
+
+  /// No description provided for @jobsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} completed jobs'**
+  String jobsDone(String count);
+
+  /// No description provided for @careerEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {amount}'**
+  String careerEarnings(String amount);
+
+  /// No description provided for @jobsToSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more to Senior'**
+  String jobsToSenior(String count);
+
+  /// No description provided for @seniorRankReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior rank reached'**
+  String get seniorRankReached;
+
+  /// No description provided for @jobsProgressExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.'**
+  String get jobsProgressExplanation;
+
+  /// No description provided for @closeCareerPopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeCareerPopup;
+
+  /// No description provided for @viewCareerProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'View career progress'**
+  String get viewCareerProgress;
 }
 
 class _AppLocalizationsDelegate

@@ -2128,4 +2128,74 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get continueButton => 'Teruskan';
+
+  @override
+  String get setupTierHint =>
+      'Pilih titik permulaan anda. Bina masa depan anda.';
+
+  @override
+  String get chooseOccupationHint =>
+      'Pilih kerjaya untuk memulakan perjalanan anda.';
+
+  @override
+  String get chooseOccupationToContinue => 'Pilih pekerjaan untuk meneruskan';
+
+  @override
+  String get averageMonthlyIncome => 'Purata pendapatan bulanan isi rumah';
+
+  @override
+  String get monthlyAllowance => 'Elaun bulanan';
+
+  @override
+  String get nextCareer => 'Kerjaya seterusnya';
+
+  @override
+  String get topTierCareer => 'Terus bina daya tahan kewangan anda.';
+
+  @override
+  String get careerJobRanks => 'Kerjaya · pangkat pekerjaan';
+
+  @override
+  String get careerPopupHint =>
+      'Pilih pekerjaan dan bina kerjaya anda, bulan demi bulan.';
+
+  @override
+  String get chooseThisOccupation => 'Pilih pekerjaan ini';
+
+  @override
+  String get juniorRank => 'Junior';
+
+  @override
+  String get seniorRank => 'Senior';
+
+  @override
+  String get currentCareer => 'Kerjaya semasa';
+
+  @override
+  String jobsDone(String count) {
+    return '$count pekerjaan selesai';
+  }
+
+  @override
+  String careerEarnings(String amount) {
+    return 'Pendapatan $amount';
+  }
+
+  @override
+  String jobsToSenior(String count) {
+    return '$count lagi untuk Senior';
+  }
+
+  @override
+  String get seniorRankReached => 'Pangkat Senior dicapai';
+
+  @override
+  String get jobsProgressExplanation =>
+      'Setiap bulan permainan dewasa yang selesai dikira sebagai satu pekerjaan. Pendapatan menjejak gaji yang dikreditkan pada akhir bulan. Senior dibuka selepas 25 pekerjaan; pangkat tidak menambah gaji. Simpanan lama mula menjejak dari kemas kini ini.';
+
+  @override
+  String get closeCareerPopup => 'Tutup';
+
+  @override
+  String get viewCareerProgress => 'Lihat kemajuan kerjaya';
 }

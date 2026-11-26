@@ -64,7 +64,7 @@ if (require.main === module) {
       'Duplicate CPI observation: {0}/{1}', 'Missing CPI base month',
       'No complete CPI month',
     ]);
-    const missing = inventory().filter(s => /^[A-Z]|^\{\d+\}.*[a-z]/.test(s) && !keys.has(s) && !unchanged.has(s));
+    const missing = inventory().filter(s => /^[A-Z]|^\{\d+\}.*[a-z]/.test(s) && !/^RM[\d\s,.]+(?:[–-](?:RM)?[\d\s,.]+)?$/.test(s) && !keys.has(s) && !unchanged.has(s));
     if (missing.length) {
       console.error('Missing Malay translations:\n' + missing.join('\n'));
       process.exitCode = 1;

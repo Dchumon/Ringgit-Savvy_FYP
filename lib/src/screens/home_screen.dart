@@ -1,3 +1,4 @@
+import 'career_picker.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -27,7 +28,8 @@ class HomeScreen extends StatelessWidget {
       children: [
         SectionTitle(appStrings(context).welcome((player.name).toString()),
             subtitle: player.isMinor
-                ? appStrings(context).allowanceMonth(translate(context, (player.month).toString()))
+                ? appStrings(context).allowanceMonth(
+                    translate(context, (player.month).toString()))
                 : 'Your household command centre'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -60,7 +62,13 @@ class HomeScreen extends StatelessWidget {
                                   fontWeight: FontWeight.w900)),
                       const SizedBox(height: 12),
                       AppText(
-                          appStrings(context).month3(translate(context, (player.isMinor ? 'Allowance' : 'Income').toString()), translate(context, (ringgit(player.monthlyIncome)).toString())),
+                          appStrings(context).month3(
+                              translate(
+                                  context,
+                                  (player.isMinor ? 'Allowance' : 'Income')
+                                      .toString()),
+                              translate(context,
+                                  (ringgit(player.monthlyIncome)).toString())),
                           style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme
@@ -92,10 +100,31 @@ class HomeScreen extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(child: ListTile(
+          child: Card(
+              child: ListTile(
+            onTap: player.isMinor
+                ? null
+                : () => showCareerPicker(context,
+                    tier: player.tier,
+                    selected: player.careerPath,
+                    progress: player.careerProgress,
+                    readOnly: true),
             leading: const Icon(Icons.work_outline_rounded),
+            trailing: player.isMinor
+                ? null
+                : IconButton(
+                    tooltip: appStrings(context).viewCareerProgress,
+                    onPressed: () => showCareerPicker(context,
+                        tier: player.tier,
+                        selected: player.careerPath,
+                        progress: player.careerProgress,
+                        readOnly: true),
+                    icon: const Icon(Icons.open_in_new_rounded)),
             title: AppText(player.occupation),
-            subtitle: AppText(player.isMinor ? 'Allowance mode' : appStrings(context).career(translate(context, (player.tier.name).toString()))),
+            subtitle: AppText(player.isMinor
+                ? 'Allowance mode'
+                : appStrings(context)
+                    .career(translate(context, (player.tier.name).toString()))),
           )),
         ),
         Padding(
@@ -139,7 +168,10 @@ class HomeScreen extends StatelessWidget {
                     Row(children: [
                       Expanded(
                           child: AppText(
-                              appStrings(context).level(translate(context, (player.level).toString()), translate(context, (player.avatarName).toString())),
+                              appStrings(context).level(
+                                  translate(context, (player.level).toString()),
+                                  translate(
+                                      context, (player.avatarName).toString())),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
@@ -194,8 +226,8 @@ class HomeScreen extends StatelessWidget {
         if (controller.historyError != null)
           Padding(
               padding: const EdgeInsets.all(12),
-              child:
-                  AppText(controller.historyError!, textAlign: TextAlign.center)),
+              child: AppText(controller.historyError!,
+                  textAlign: TextAlign.center)),
       ],
     );
   }

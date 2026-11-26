@@ -1,0 +1,270 @@
+import 'package:flutter/material.dart';
+
+import '../localization.dart';
+import '../models.dart';
+import '../widgets/common.dart';
+
+Future<CareerPath?> showCareerPicker(
+  BuildContext context, {
+  required HouseholdTier tier,
+  required CareerPath selected,
+  Map<String, CareerProgress> progress = const {},
+  bool readOnly = false,
+}) =>
+    showDialog<CareerPath>(
+      context: context,
+      builder: (_) => _CareerPicker(
+          tier: tier,
+          selected: selected,
+          progress: progress,
+          readOnly: readOnly),
+    );
+
+class _CareerPicker extends StatefulWidget {
+  const _CareerPicker(
+      {required this.tier,
+      required this.selected,
+      required this.progress,
+      required this.readOnly});
+  final HouseholdTier tier;
+  final CareerPath selected;
+  final Map<String, CareerProgress> progress;
+  final bool readOnly;
+
+  @override
+  State<_CareerPicker> createState() => _CareerPickerState();
+}
+
+class _CareerPickerState extends State<_CareerPicker> {
+  late CareerPath selected = widget.selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = appStrings(context);
+    final theme = Theme.of(context);
+    return Dialog(
+      key: const ValueKey('career-picker'),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      clipBehavior: Clip.antiAlias,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  Icon(Icons.work_history_rounded,
+                      color: theme.colorScheme.primary),
+                  const SizedBox(width: 10),
+                  Expanded(
+                      child: Text(strings.careerJobRanks,
+                          style: theme.textTheme.titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w900))),
+                  IconButton(
+                      tooltip: strings.closeCareerPopup,
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close_rounded)),
+                ]),
+                const SizedBox(height: 6),
+                Text(widget.tier.label,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w800)),
+                if (!widget.readOnly) ...[
+                  const SizedBox(height: 8),
+                  Text(strings.careerPopupHint),
+                ],
+                const SizedBox(height: 18),
+                LayoutBuilder(builder: (context, constraints) {
+                  final columns = constraints.maxWidth >= 720
+                      ? 3
+                      : constraints.maxWidth >= 480
+                          ? 2
+                          : 1;
+                  final width =
+                      (constraints.maxWidth - (columns - 1) * 12) / columns;
+                  return Wrap(spacing: 12, runSpacing: 12, children: [
+                    for (final path in CareerPath.values)
+                      SizedBox(
+                          width: width,
+                          child: _JobCard(
+                            path: path,
+                            tier: widget.tier,
+                            selected: selected == path,
+                            progress: widget.progress[path.name] ??
+                                const CareerProgress(),
+                            readOnly: widget.readOnly,
+                            onTap: widget.readOnly
+                                ? null
+                                : () => setState(() => selected = path),
+                          )),
+                  ]);
+                }),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(12)),
+                  child: Text(strings.jobsProgressExplanation,
+                      style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
+                ),
+                const SizedBox(height: 18),
+                Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton.icon(
+                      key: const ValueKey('confirm-career'),
+                      onPressed: () => Navigator.pop(
+                          context, widget.readOnly ? null : selected),
+                      icon: Icon(widget.readOnly
+                          ? Icons.check_rounded
+                          : Icons.arrow_forward_rounded),
+                      label: Text(widget.readOnly
+                          ? strings.closeCareerPopup
+                          : strings.chooseThisOccupation),
+                    )),
+              ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _JobCard extends StatelessWidget {
+  const _JobCard(
+      {required this.path,
+      required this.tier,
+      required this.selected,
+      required this.progress,
+      required this.readOnly,
+      required this.onTap});
+  final CareerPath path;
+  final HouseholdTier tier;
+  final bool selected;
+  final CareerProgress progress;
+  final bool readOnly;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final strings = appStrings(context);
+    final color = switch (path) {
+      CareerPath.service => const Color(0xFF0D7665),
+      CareerPath.technical => const Color(0xFF215DA8),
+      CareerPath.business => const Color(0xFF7441A8),
+    };
+    final accent = theme.brightness == Brightness.dark
+        ? Color.lerp(color, Colors.white, .5)!
+        : color;
+    return Semantics(
+      button: !readOnly,
+      selected: selected,
+      child: AnimatedContainer(
+        key: ValueKey('job-card-${path.name}'),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        decoration: BoxDecoration(
+          color: selected
+              ? accent.withValues(alpha: .10)
+              : theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+              color: selected ? accent : theme.colorScheme.outlineVariant,
+              width: 2),
+          boxShadow: [
+            BoxShadow(
+                color: accent.withValues(alpha: .12),
+                offset: const Offset(0, 4))
+          ],
+        ),
+        child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: onTap,
+              child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(children: [
+                          Icon(
+                              switch (path) {
+                                CareerPath.service => Icons.storefront_rounded,
+                                CareerPath.technical =>
+                                  Icons.local_shipping_outlined,
+                                CareerPath.business =>
+                                  Icons.support_agent_rounded,
+                              },
+                              color: accent,
+                              size: 28),
+                          const Spacer(),
+                          if (selected)
+                            Icon(Icons.check_circle_rounded, color: accent),
+                        ]),
+                        const SizedBox(height: 12),
+                        ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            child: AppText(path.occupationFor(tier),
+                                style: theme.textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w800))),
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 9, vertical: 4),
+                          decoration: BoxDecoration(
+                              color: accent.withValues(alpha: .12),
+                              borderRadius: BorderRadius.circular(20)),
+                          child: Text(
+                              progress.isSenior
+                                  ? strings.seniorRank
+                                  : strings.juniorRank,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                  color: accent, fontWeight: FontWeight.w800)),
+                        ),
+                        if (readOnly)
+                          Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: selected
+                                  ? Text(strings.currentCareer,
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(color: accent))
+                                  : const SizedBox(height: 16)),
+                        const SizedBox(height: 12),
+                        Text(
+                            strings.jobsDone(progress.completedJobs.toString()),
+                            style: theme.textTheme.bodySmall),
+                        const SizedBox(height: 4),
+                        Text(
+                            strings.careerEarnings(
+                                ringgit(progress.totalEarnings)),
+                            style: theme.textTheme.bodySmall),
+                        const SizedBox(height: 12),
+                        Text(
+                            progress.isSenior
+                                ? strings.seniorRankReached
+                                : strings.jobsToSenior(
+                                    progress.jobsUntilSenior.toString()),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant)),
+                        const SizedBox(height: 8),
+                        LinearProgressIndicator(
+                            value: progress.rankProgress,
+                            color: accent,
+                            backgroundColor: accent.withValues(alpha: .12),
+                            borderRadius: BorderRadius.circular(8),
+                            minHeight: 6),
+                        const SizedBox(height: 6),
+                        Text('${(progress.rankProgress * 100).round()}%',
+                            style: theme.textTheme.labelLarge?.copyWith(
+                                color: accent, fontWeight: FontWeight.w900)),
+                      ])),
+            )),
+      ),
+    );
+  }
+}

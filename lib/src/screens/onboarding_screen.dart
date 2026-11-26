@@ -1,3 +1,4 @@
+import 'career_picker.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -32,14 +33,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
+                constraints: const BoxConstraints(maxWidth: 700),
                 child: Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(28),
+                    padding: EdgeInsets.all(
+                        MediaQuery.sizeOf(context).width < 480 ? 18 : 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Align(alignment: Alignment.centerRight, child: LanguageButton(onSelected: widget.controller.setLanguage)),
+                        Align(
+                            alignment: Alignment.centerRight,
+                            child: LanguageButton(
+                                onSelected: widget.controller.setLanguage)),
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
@@ -122,67 +127,123 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ]),
                         ),
                         const SizedBox(height: 22),
-                        AppText('Choose a household class',
+                        _sectionHeading(Icons.tune_rounded,
+                            appStrings(context).chooseAHouseholdClass),
+                        const SizedBox(height: 6),
+                        Text(appStrings(context).setupTierHint,
                             style: Theme.of(context)
                                 .textTheme
-                                .titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w800)),
-                        const SizedBox(height: 10),
-                        SegmentedButton<HouseholdTier>(
-                          segments: HouseholdTier.values
-                              .map((item) => ButtonSegment(
-                                  value: item, label: AppText(item.label)))
-                              .toList(),
-                          selected: {tier},
-                          onSelectionChanged: (value) => setState(() {
-                            tier = value.first;
-                            careerPath = null;
-                          }),
-                          showSelectedIcon: false,
-                        ),
-                        const SizedBox(height: 8),
-                        AppText(age < 18
-                            ? 'Your monthly allowance is randomized between RM150 and RM600.'
-                            : incomeSourceText(context, widget.controller.engine.incomeData?.surveyYear)),
-                        if (age >= 18 &&
-                            widget.controller.engine.incomeData != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: AppText(
-                                appStrings(context).averageForPerMonth(translate(context, (tier.label).toString()), translate(context, (ringgit(widget.controller.engine.incomeData!.averageFor(tier))).toString()))),
-                          ),
+                                .bodyMedium
+                                ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant)),
+                        const SizedBox(height: 14),
+                        Row(children: [
+                          for (final option in HouseholdTier.values) ...[
+                            if (option.index > 0) const SizedBox(width: 10),
+                            Expanded(
+                                child: _TierOption(
+                              tier: option,
+                              selected: tier == option,
+                              onTap: () => setState(() {
+                                if (tier != option) careerPath = null;
+                                tier = option;
+                              }),
+                            )),
+                          ],
+                        ]),
+                        const SizedBox(height: 16),
+                        _incomeHighlight(),
                         if (age >= 18) ...[
-                          const SizedBox(height: 20),
-                          AppText('Choose one of three occupations',
-                              style: Theme.of(context).textTheme.titleMedium),
+                          const SizedBox(height: 28),
+                          _sectionHeading(Icons.work_outline_rounded,
+                              appStrings(context).chooseOneOfThreeOccupations),
+                          const SizedBox(height: 6),
+                          Text(appStrings(context).chooseOccupationHint,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant)),
+                          const SizedBox(height: 14),
                           for (final path in CareerPath.values)
-                            ListTile(
-                              selected: careerPath == path,
-                              leading: Icon(careerPath == path
-                                  ? Icons.check_circle
-                                  : Icons.work_outline),
-                              title: AppText(path.occupationFor(tier)),
-                              onTap: () => setState(() => careerPath = path),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: _CareerOption(
+                                path: path,
+                                tier: tier,
+                                selected: careerPath == path,
+                                onTap: () => _pickCareer(path),
+                              ),
                             ),
-                          const AppText(
-                              'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.'),
+                          const SizedBox(height: 2),
+                          Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(Icons.info_outline_rounded,
+                                    size: 17,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                    child: AppText(
+                                        'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                                height: 1.5))),
+                              ]),
                         ],
                         const SizedBox(height: 26),
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _tierColor(tier),
+                              foregroundColor: Colors.white,
+                              elevation:
+                                  careerPath == null && age >= 18 ? 0 : 3,
+                              shadowColor:
+                                  _tierColor(tier).withValues(alpha: .25),
+                            ),
                             onPressed: age >= 18 && careerPath == null
                                 ? null
                                 : () => widget.controller.createPlayer(
                                     nameController.text, age, tier,
                                     careerPath:
                                         careerPath ?? CareerPath.service),
-                            icon: const Icon(Icons.arrow_forward_rounded),
+                            icon: Icon(careerPath != null || age < 18
+                                ? Icons.rocket_launch_rounded
+                                : Icons.arrow_forward_rounded),
                             label: const Padding(
                                 padding: EdgeInsets.symmetric(vertical: 14),
                                 child: AppText('Start household')),
                           ),
                         ),
+                        if (age >= 18 && careerPath == null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Center(
+                                child: Text(
+                                    appStrings(context)
+                                        .chooseOccupationToContinue,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurfaceVariant))),
+                          ),
                       ],
                     ),
                   ),
@@ -192,4 +253,314 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
       );
+  Future<void> _pickCareer(CareerPath initial) async {
+    final choice =
+        await showCareerPicker(context, tier: tier, selected: initial);
+    if (choice != null && mounted) setState(() => careerPath = choice);
+  }
+
+  Widget _sectionHeading(IconData icon, String title) => Row(children: [
+        Icon(icon, color: _tierColor(tier), size: 22),
+        const SizedBox(width: 9),
+        Expanded(
+            child: Text(title,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800))),
+      ]);
+
+  Widget _incomeHighlight() {
+    final theme = Theme.of(context);
+    final data = widget.controller.engine.incomeData;
+    final accent = _readableAccent(context, tier);
+    final amount = age < 18
+        ? 'RM150–RM600'
+        : data == null
+            ? tier.label
+            : ringgit(data.averageFor(tier));
+    return AnimatedContainer(
+      duration: _motionDuration(context),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: .08),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: accent.withValues(alpha: .25)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+                color: accent.withValues(alpha: .12),
+                borderRadius: BorderRadius.circular(12)),
+            child: Icon(Icons.account_balance_wallet_rounded, color: accent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                Text(
+                    age < 18
+                        ? appStrings(context).monthlyAllowance
+                        : data == null
+                            ? appStrings(context).householdClass
+                            : appStrings(context).averageMonthlyIncome,
+                    style: theme.textTheme.labelLarge
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                ...[
+                  const SizedBox(height: 4),
+                  AnimatedSwitcher(
+                    duration: _motionDuration(context),
+                    child: Text(amount,
+                        key: ValueKey(amount),
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w900, color: accent)),
+                  ),
+                ],
+              ])),
+        ]),
+        const SizedBox(height: 12),
+        AppText(
+            age < 18
+                ? 'Your monthly allowance is randomized between RM150 and RM600.'
+                : incomeSourceText(context, data?.surveyYear),
+            style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant, height: 1.5)),
+      ]),
+    );
+  }
+}
+
+Color _tierColor(HouseholdTier tier) => switch (tier) {
+      HouseholdTier.B40 => const Color(0xFF0D7665),
+      HouseholdTier.M40 => const Color(0xFF215DA8),
+      HouseholdTier.T20 => const Color(0xFF7441A8),
+    };
+
+Color _readableAccent(BuildContext context, HouseholdTier tier) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? Color.lerp(_tierColor(tier), Colors.white, .50)!
+        : _tierColor(tier);
+
+Duration _motionDuration(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 180);
+
+class _TierOption extends StatelessWidget {
+  const _TierOption(
+      {required this.tier, required this.selected, required this.onTap});
+  final HouseholdTier tier;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = selected ? Colors.white : _readableAccent(context, tier);
+    return _ChoiceSurface(
+      key: ValueKey('tier-${tier.name}'),
+      tier: tier,
+      selected: selected,
+      solid: true,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(
+              switch (tier) {
+                HouseholdTier.B40 => Icons.savings_outlined,
+                HouseholdTier.M40 => Icons.insights_rounded,
+                HouseholdTier.T20 => Icons.auto_awesome_rounded,
+              },
+              color: foreground,
+              size: 25),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(
+                child: FittedBox(
+                    alignment: Alignment.centerLeft,
+                    fit: BoxFit.scaleDown,
+                    child: Text(tier.label,
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                            color: foreground)))),
+            if (selected) ...[
+              const SizedBox(width: 4),
+              const Icon(Icons.check_circle_rounded,
+                  color: Colors.white, size: 17),
+            ],
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+class _CareerOption extends StatelessWidget {
+  const _CareerOption(
+      {required this.path,
+      required this.tier,
+      required this.selected,
+      required this.onTap});
+  final CareerPath path;
+  final HouseholdTier tier;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = _readableAccent(context, tier);
+    final nextTier =
+        tier == HouseholdTier.T20 ? null : HouseholdTier.values[tier.index + 1];
+    return _ChoiceSurface(
+      key: ValueKey('occupation-${path.name}'),
+      tier: tier,
+      selected: selected,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          AnimatedContainer(
+            duration: _motionDuration(context),
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(
+              color:
+                  selected ? _tierColor(tier) : accent.withValues(alpha: .10),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(
+                switch (path) {
+                  CareerPath.service => Icons.storefront_rounded,
+                  CareerPath.technical => Icons.local_shipping_outlined,
+                  CareerPath.business => Icons.support_agent_rounded,
+                },
+                color: selected ? Colors.white : accent,
+                size: 23),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                AppText(path.occupationFor(tier),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: theme.colorScheme.onSurface,
+                        height: 1.35)),
+                const SizedBox(height: 8),
+                if (nextTier != null) ...[
+                  Text(appStrings(context).nextCareer,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant)),
+                  const SizedBox(height: 2),
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Icon(Icons.trending_up_rounded, color: accent, size: 16),
+                    const SizedBox(width: 5),
+                    Expanded(
+                        child: AppText(path.occupationFor(nextTier),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                                color: accent,
+                                fontWeight: FontWeight.w600,
+                                height: 1.4))),
+                  ]),
+                ] else
+                  Text(appStrings(context).topTierCareer,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          height: 1.4)),
+              ])),
+          const SizedBox(width: 8),
+          AnimatedSwitcher(
+            duration: _motionDuration(context),
+            child: Icon(
+                selected
+                    ? Icons.check_circle_rounded
+                    : Icons.radio_button_unchecked_rounded,
+                key: ValueKey(selected),
+                color: selected ? accent : theme.colorScheme.outline,
+                size: 23),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Shared hover, focus and selection feedback, with no continuous animations.
+class _ChoiceSurface extends StatefulWidget {
+  const _ChoiceSurface(
+      {super.key,
+      required this.tier,
+      required this.selected,
+      required this.onTap,
+      required this.child,
+      this.solid = false});
+  final HouseholdTier tier;
+  final bool selected;
+  final bool solid;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_ChoiceSurface> createState() => _ChoiceSurfaceState();
+}
+
+class _ChoiceSurfaceState extends State<_ChoiceSurface> {
+  bool hovered = false;
+  bool focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final accent = _readableAccent(context, widget.tier);
+    final emphasized = hovered || focused || widget.selected;
+    final solid = widget.solid && widget.selected;
+    return Semantics(
+      button: true,
+      selected: widget.selected,
+      child: AnimatedContainer(
+        duration: _motionDuration(context),
+        decoration: BoxDecoration(
+          color:
+              widget.selected ? accent.withValues(alpha: .09) : scheme.surface,
+          gradient: solid
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                      _tierColor(widget.tier),
+                      Color.lerp(_tierColor(widget.tier), Colors.black, .18)!
+                    ])
+              : null,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+              color: emphasized ? accent : scheme.outlineVariant, width: 2),
+          boxShadow: emphasized
+              ? [
+                  BoxShadow(
+                      color: accent.withValues(alpha: .12),
+                      blurRadius: 16,
+                      offset: const Offset(0, 5))
+                ]
+              : [],
+        ),
+        child: Material(
+          color: solid ? _tierColor(widget.tier) : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: widget.onTap,
+            onHover: (value) => setState(() => hovered = value),
+            onFocusChange: (value) => setState(() => focused = value),
+            mouseCursor: SystemMouseCursors.click,
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
 }

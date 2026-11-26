@@ -371,7 +371,8 @@ class GameEngine {
       low = 0;
     }
     if (tierMessage != null && !player.isMinor) {
-      tierMessage = '$tierMessage Career updated: ${player.careerPath.occupationFor(tier)}.';
+      tierMessage =
+          '$tierMessage Career updated: ${player.careerPath.occupationFor(tier)}.';
     }
     final paidAssets = player.assets.map((asset) {
       if (asset.remainingBalance <= 0) return asset;
@@ -380,6 +381,14 @@ class GameEngine {
       );
     }).toList();
     final updated = player.copyWith(
+      careerProgress: player.isMinor
+          ? player.careerProgress
+          : {
+              ...player.careerProgress,
+              player.careerPath.name: player
+                  .progressFor(player.careerPath)
+                  .recordSalary(player.monthlyIncome),
+            },
       tier: tier,
       monthlyIncome: player.isMinor ? incomeForMinor() : incomeFor(tier),
       bankBalance: player.bankBalance + closeoutChange,

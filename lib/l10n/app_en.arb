@@ -1102,5 +1102,46 @@
       }
     }
   },
-  "continueButton": "Continue"
+  "continueButton": "Continue",
+  "setupTierHint": "Pick your starting point. Build your future.",
+  "chooseOccupationHint": "Choose a career to begin your journey.",
+  "chooseOccupationToContinue": "Choose an occupation to continue",
+  "averageMonthlyIncome": "Average monthly household income",
+  "monthlyAllowance": "Monthly allowance",
+  "nextCareer": "Next career",
+  "topTierCareer": "Keep building your financial resilience.",
+  "careerJobRanks": "Career · job ranks",
+  "careerPopupHint": "Choose a role and build your career, one month at a time.",
+  "chooseThisOccupation": "Choose this occupation",
+  "juniorRank": "Junior",
+  "seniorRank": "Senior",
+  "currentCareer": "Current career",
+  "jobsDone": "{count} completed jobs",
+  "@jobsDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "careerEarnings": "Earned {amount}",
+  "@careerEarnings": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsToSenior": "{count} more to Senior",
+  "@jobsToSenior": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "seniorRankReached": "Senior rank reached",
+  "jobsProgressExplanation": "Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.",
+  "closeCareerPopup": "Close",
+  "viewCareerProgress": "View career progress"
 }

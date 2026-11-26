@@ -295,12 +295,32 @@ enum AppColorTheme {
       );
 }
 
+/// Career history starts when recorded; older saves receive empty statistics.
+class CareerProgress {
+  const CareerProgress({this.completedJobs = 0, this.totalEarnings = 0});
+  static const seniorThreshold = 25;
+  final int completedJobs;
+  final double totalEarnings;
+  bool get isSenior => completedJobs >= seniorThreshold;
+  double get rankProgress => (completedJobs / seniorThreshold).clamp(0.0, 1.0);
+  int get jobsUntilSenior =>
+      (seniorThreshold - completedJobs).clamp(0, seniorThreshold);
+  CareerProgress recordSalary(double salary) => CareerProgress(
+      completedJobs: completedJobs + 1, totalEarnings: totalEarnings + salary);
+  Map<String, dynamic> toJson() =>
+      {'completedJobs': completedJobs, 'totalEarnings': totalEarnings};
+  factory CareerProgress.fromJson(Map<String, dynamic> json) => CareerProgress(
+      completedJobs: (json['completedJobs'] as num?)?.toInt() ?? 0,
+      totalEarnings: (json['totalEarnings'] as num?)?.toDouble() ?? 0);
+}
+
 class PlayerState {
   const PlayerState({
     required this.name,
     required this.age,
     required this.tier,
     this.careerPath = CareerPath.service,
+    this.careerProgress = const {},
     required this.monthlyIncome,
     required this.bankBalance,
     required this.month,
@@ -325,6 +345,9 @@ class PlayerState {
   final int age;
   final HouseholdTier tier;
   final CareerPath careerPath;
+  final Map<String, CareerProgress> careerProgress;
+  CareerProgress progressFor(CareerPath path) =>
+      careerProgress[path.name] ?? const CareerProgress();
   String get occupation =>
       isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
   final double monthlyIncome;
@@ -411,6 +434,7 @@ class PlayerState {
   PlayerState copyWith({
     HouseholdTier? tier,
     CareerPath? careerPath,
+    Map<String, CareerProgress>? careerProgress,
     double? monthlyIncome,
     double? bankBalance,
     int? month,
@@ -435,6 +459,7 @@ class PlayerState {
         age: age,
         tier: tier ?? this.tier,
         careerPath: careerPath ?? this.careerPath,
+        careerProgress: careerProgress ?? this.careerProgress,
         monthlyIncome: monthlyIncome ?? this.monthlyIncome,
         bankBalance: bankBalance ?? this.bankBalance,
         month: month ?? this.month,
@@ -460,6 +485,8 @@ class PlayerState {
         'age': age,
         'tier': tier.name,
         'careerPath': careerPath.name,
+        'careerProgress':
+            careerProgress.map((key, value) => MapEntry(key, value.toJson())),
         'monthlyIncome': monthlyIncome,
         'bankBalance': bankBalance,
         'month': month,
@@ -481,6 +508,10 @@ class PlayerState {
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
         careerPath: CareerPath.fromJson(json['careerPath']),
+        careerProgress: (json['careerProgress'] as Map<String, dynamic>? ??
+                const {})
+            .map((key, value) => MapEntry(
+                key, CareerProgress.fromJson(value as Map<String, dynamic>))),
         cpiMonth: json['cpiMonth'] as String?,
         utilityReceiptLines:
             (json['utilityReceiptLines'] as Map<String, dynamic>? ?? const {})
