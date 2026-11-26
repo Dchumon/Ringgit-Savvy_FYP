@@ -14,6 +14,7 @@ import 'models.dart';
 import 'color_theme.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/cloud_restore_screen.dart';
 import 'screens/reset_password_screen.dart';
 import 'screens/shell_screen.dart';
 import 'services/repository.dart';
@@ -118,6 +119,8 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                 ? ResetPasswordScreen(controller: controller)
                 : controller.loading
                     ? const _LoadingScreen()
+                    : controller.restoreError != null
+                        ? CloudRestoreScreen(controller: controller)
                     : !controller.sessionSelected
                         ? AuthScreen(controller: controller)
                         : controller.player == null
@@ -212,6 +215,23 @@ class GameController extends ChangeNotifier {
   int selectedTab = 0;
   bool loanSaving = false;
   String? loanSaveError;
+  String? restoreError;
+  String? saveError;
+  bool saving = false;
+  int _saveRequests = 0;
+  Future<void>? _accountLoad;
+
+  String get cloudSaveStatus => guestMode
+      ? 'Guest session · progress resets when you reload'
+      : !repository.supabaseEnabled
+          ? 'Cloud saves are not configured'
+          : saveError != null
+              ? saveError!
+              : saving
+                  ? 'Saving progress…'
+                  : cloudConnected
+                      ? 'Cloud save connected'
+                      : 'Cloud save unavailable · log in or retry';
 
   bool get cloudConnected => repository.cloudConnected;
 
@@ -242,23 +262,17 @@ class GameController extends ChangeNotifier {
       return;
     }
     if (repository.currentUser != null && repository.currentUser!.isAnonymous == false) {
-      sessionSelected = true;
-      player = await repository.initialize();
-      await _loadHistory();
-    }
-    if (player != null && player!.quests.any((quest) => !GameEngine.autoQuestIds.contains(quest.id))) {
-      player = player!.copyWith(
-        quests: engine.generateQuests(player!.tier, player!.age),
-      );
-      await repository.save(player!);
+      await useAccount();
+      return;
     }
     _ensurePricingSnapshot();
-    if (player != null && !guestMode) await repository.save(player!);
     loading = false;
     notifyListeners();
   }
 
   void playAsGuest() {
+    restoreError = null;
+    saveError = null;
     guestMode = true;
     sessionSelected = true;
     player = null;
@@ -267,20 +281,35 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> useAccount() async {
+  Future<void> useAccount() => _accountLoad ??= _useAccount()
+      .whenComplete(() => _accountLoad = null);
+
+  Future<void> _useAccount() async {
     if (passwordRecovery) return;
     if (repository.currentUser == null || repository.currentUser!.isAnonymous) return;
     loading = true;
+    restoreError = null;
     notifyListeners();
     await _loadIncomeData();
     if (_disposed) return;
-    player = await repository.initialize();
+    final restored = await repository.initialize();
+    if (_disposed) return;
+    if (repository.loadError != null) {
+      restoreError = repository.loadError;
+      loading = false;
+      notifyListeners();
+      return;
+    }
+    player = restored;
     await _loadCpiData();
     if (_disposed) return;
     _ensurePricingSnapshot();
-    if (player != null) await repository.save(player!);
+    if (player != null && player!.quests.any((quest) => !GameEngine.autoQuestIds.contains(quest.id))) {
+      player = player!.copyWith(quests: engine.generateQuests(player!.tier, player!.age));
+    }
     await _loadHistory();
     guestMode = false;
+    saveError = null;
     sessionSelected = true;
     loading = false;
     notifyListeners();
@@ -327,6 +356,8 @@ class GameController extends ChangeNotifier {
     player = null;
     spendingHistory = [];
     historyError = null;
+    restoreError = null;
+    saveError = null;
     selectedTab = 0;
     guestMode = false;
     sessionSelected = false;
@@ -350,7 +381,7 @@ class GameController extends ChangeNotifier {
     loanSaveError = null;
     notifyListeners();
     try {
-      await _save();
+      await _save(rethrowFailure: true);
     } catch (_) {
       loanSaveError = 'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
     } finally {
@@ -360,12 +391,13 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier) async {
+    if (restoreError != null) throw StateError('Restore your saved game before starting a new one.');
     await Future.wait([_loadIncomeData(), _loadCpiData()]);
     if (_disposed) return;
     player = engine.createPlayer(name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier);
     player = cpiData!.snapshot(player!);
     notifyListeners();
-    if (!guestMode) await repository.save(player!);
+    await _save();
   }
 
   void setTab(int value) {
@@ -525,14 +557,31 @@ class GameController extends ChangeNotifier {
     _viewedCatalogItems.clear();
     player = cpiData?.snapshot(outcome.player) ?? outcome.player;
     notifyListeners();
-    await Future.wait([
-      if (!guestMode) ...[
-        repository.save(player!),
-        repository.recordMonth(historyEntry, before.tier, outcome.result.xpGained),
-      ],
-      _audio.play(AssetSource(outcome.result.positive ? 'audio/happy.wav' : 'audio/sad.wav')),
-    ]);
+    // Results must not depend on the network or the browser's audio support.
+    if (!guestMode) {
+      unawaited(_save());
+      unawaited(_recordMonthHistory(historyEntry, before.tier, outcome.result.xpGained));
+    }
+    unawaited(_playMonthSound(outcome.result.positive));
     return outcome.result;
+  }
+
+  Future<void> _recordMonthHistory(SpendingMonth entry, HouseholdTier tier, int xp) async {
+    try {
+      await repository.recordMonth(entry, tier, xp);
+      historyError = null;
+    } catch (_) {
+      historyError = 'Your monthly result is available in this session, but spending history could not sync to the cloud.';
+    }
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<void> _playMonthSound(bool positive) async {
+    try {
+      await _audio.play(AssetSource(positive ? 'audio/happy.wav' : 'audio/sad.wav'));
+    } catch (_) {
+      // A blocked or unavailable sound must not hide the month's result.
+    }
   }
 
   Future<void> restart() async {
@@ -543,8 +592,26 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _save() async {
-    if (player != null && !guestMode) await repository.save(player!);
+  Future<void> retryCloudSave() => _save();
+
+  Future<void> _save({bool rethrowFailure = false}) async {
+    if (player == null || guestMode) return;
+    final state = player!;
+    final request = ++_saveRequests;
+    saving = true;
+    saveError = null;
+    notifyListeners();
+    try {
+      await repository.save(state);
+    } catch (_) {
+      if (identical(player, state) || request == _saveRequests) {
+        saveError = 'Cloud save failed · retry before reloading';
+      }
+      if (rethrowFailure) rethrow;
+    } finally {
+      if (request == _saveRequests) saving = false;
+      if (!_disposed) notifyListeners();
+    }
   }
 
   Future<void> _loadHistory() async {

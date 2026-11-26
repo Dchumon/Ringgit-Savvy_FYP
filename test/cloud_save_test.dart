@@ -1,0 +1,188 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rumah_ku_game/src/app.dart';
+import 'package:rumah_ku_game/src/game_engine.dart';
+import 'package:rumah_ku_game/src/models.dart';
+import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/screens/cloud_restore_screen.dart';
+import 'package:rumah_ku_game/src/screens/shell_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class SaveRepository extends GameRepository {
+  SaveRepository() : super(supabaseEnabled: false);
+  PlayerState? stored;
+  bool failLoad = false;
+  bool failSave = false;
+  int loads = 0;
+  int saves = 0;
+  Completer<void>? loadBarrier;
+  Completer<void>? historyBarrier;
+  bool failHistory = false;
+
+  @override
+  User get currentUser => User(id: 'test-account', appMetadata: const {},
+      userMetadata: const {}, aud: 'authenticated', createdAt: '');
+
+  @override
+  Future<PlayerState?> initialize() async {
+    loads++;
+    await loadBarrier?.future;
+    loadError = failLoad ? 'Could not load your saved game. Retry loading.' : null;
+    cloudConnected = !failLoad;
+    return failLoad || stored == null ? null : PlayerState.fromJson(stored!.toJson());
+  }
+
+  @override
+  Future<void> save(PlayerState state) async {
+    if (failSave) throw StateError('Offline');
+    saves++;
+    stored = PlayerState.fromJson(state.toJson());
+  }
+
+  @override
+  Future<List<SpendingMonth>> loadHistory() async => [];
+
+  @override
+  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained) async {
+    await historyBarrier?.future;
+    if (failHistory) throw StateError('History unavailable');
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final name in ['xyz.luan/audioplayers.global', 'xyz.luan/audioplayers.global/events']) {
+      messenger.setMockMethodCallHandler(MethodChannel(name), (_) async => null);
+    }
+    messenger.setMockMethodCallHandler(const MethodChannel('xyz.luan/audioplayers'), (call) async {
+      if (call.method == 'create') {
+        final id = (call.arguments as Map)['playerId'];
+        messenger.setMockMethodCallHandler(MethodChannel('xyz.luan/audioplayers/events/$id'), (_) async => null);
+      }
+      return null;
+    });
+  });
+
+  SaveRepository savedRepository() => SaveRepository()
+    ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
+        .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('older lowercase household tiers restore without losing progress', () {
+    for (final tier in HouseholdTier.values) {
+      final state = GameEngine().createPlayer('Legacy', 30, tier).copyWith(month: 6);
+      final json = state.toJson()..['tier'] = tier.name.toLowerCase();
+      final restored = PlayerState.fromJson(json);
+      expect(restored.tier, tier);
+      expect(restored.month, 6);
+    }
+  });
+
+  test('reload restores account progress without writing a fresh save', () async {
+    final repository = savedRepository();
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await controller.initialize();
+    expect(controller.player!.month, 6);
+    expect(controller.player!.bankBalance, 2345);
+    expect(controller.player!.purchaseSpending['Groceries'], 50);
+    expect(repository.saves, 0);
+    expect(controller.sessionSelected, isTrue);
+  });
+
+  testWidgets('failed restore displays retry instead of new-game setup', (tester) async {
+    final repository = savedRepository()..failLoad = true;
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await tester.runAsync(controller.initialize);
+    await tester.pumpWidget(MaterialApp(home: CloudRestoreScreen(controller: controller)));
+    await tester.pumpAndSettle();
+    expect(find.text('Could not restore your game'), findsOneWidget);
+    expect(find.text('Retry loading'), findsOneWidget);
+    expect(find.text('Household name'), findsNothing);
+    expect(repository.saves, 0);
+    expect(repository.stored!.month, 6);
+    expect(repository.saves, 0);
+  });
+
+  test('failed load prevents replacement and retry restores existing progress', () async {
+    final repository = savedRepository()..failLoad = true;
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await controller.initialize();
+    expect(controller.restoreError, isNotNull);
+    await expectLater(controller.createPlayer('Replacement', 30, HouseholdTier.B40), throwsStateError);
+    expect(repository.saves, 0);
+    repository.failLoad = false;
+    await controller.useAccount();
+    expect(controller.restoreError, isNull);
+    expect(controller.player!.month, 6);
+  });
+
+  test('save failure is visible and retry preserves the latest changes', () async {
+    final repository = savedRepository()..failSave = true;
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await controller.initialize();
+    controller.setTheme(true);
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.saveError, isNotNull);
+    expect(repository.stored!.themeDark, isFalse);
+    repository.failSave = false;
+    await controller.retryCloudSave();
+    expect(controller.saveError, isNull);
+    expect(repository.stored!.themeDark, isTrue);
+    expect(repository.stored!.month, 6);
+  });
+
+  test('overlapping authentication loads share one request', () async {
+    final repository = savedRepository()..loadBarrier = Completer<void>();
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    final first = controller.useAccount();
+    final second = controller.useAccount();
+    await Future<void>.delayed(Duration.zero);
+    expect(repository.loads, 1);
+    repository.loadBarrier!.complete();
+    await Future.wait([first, second]);
+    expect(controller.player!.month, 6);
+  });
+
+  testWidgets('end-month results appear while history and sound are pending', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final repository = savedRepository()
+      ..historyBarrier = Completer<void>()
+      ..failHistory = true;
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    controller.player = repository.stored!;
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    final button = find.text('End month & calculate results');
+    await tester.scrollUntilVisible(button, 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(controller.player!.month, 7);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text('Health score')), findsOneWidget);
+    expect(find.text('XP gained'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+    repository.historyBarrier!.complete();
+    await tester.pump();
+    await tester.pump();
+    expect(controller.historyError, contains('could not sync'));
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

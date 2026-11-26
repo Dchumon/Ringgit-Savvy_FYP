@@ -11,7 +11,7 @@ create table if not exists public.month_history (
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users(id) on delete cascade,
   month_number integer not null check (month_number > 0),
-  tier text not null check (tier in ('b40', 'm40', 't20')),
+  tier text not null check (tier in ('B40', 'M40', 'T20')),
   income numeric(12,2) not null,
   balance_change numeric(12,2) not null,
   health_score integer not null check (health_score between 0 and 100),

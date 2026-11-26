@@ -443,7 +443,7 @@ class PlayerState {
         cpiFactors: (json['cpiFactors'] as Map<String, dynamic>? ?? const {}).map((key, value) => MapEntry(key, (value as num).toDouble())),
         name: json['name'] as String,
         age: json['age'] as int,
-        tier: HouseholdTier.values.byName(json['tier'] as String),
+        tier: HouseholdTier.values.byName((json['tier'] as String).toUpperCase()),
         monthlyIncome: (json['monthlyIncome'] as num).toDouble(),
         bankBalance: (json['bankBalance'] as num).toDouble(),
         month: json['month'] as int,

@@ -8,6 +8,7 @@ class GameRepository {
   GameRepository({required this.supabaseEnabled});
   final bool supabaseEnabled;
   bool cloudConnected = false;
+  String? loadError;
   Future<void> _pendingSave = Future.value();
 
   SupabaseClient? get _client => supabaseEnabled ? Supabase.instance.client : null;
@@ -42,6 +43,8 @@ class GameRepository {
   }
 
   Future<PlayerState?> initialize() async {
+    loadError = null;
+    cloudConnected = false;
     if (!supabaseEnabled) return null;
     try {
       final client = _client!;
@@ -53,6 +56,7 @@ class GameRepository {
       return PlayerState.fromJson(row['state'] as Map<String, dynamic>);
     } catch (_) {
       cloudConnected = false;
+      loadError = 'Could not load your saved game. Check your connection and the game_saves table permissions, then retry. Your cloud save has not been replaced.';
       return null;
     }
   }
@@ -94,16 +98,21 @@ class GameRepository {
   }
 
   Future<void> save(PlayerState state) async {
-    if (!cloudConnected) return;
+    if (!supabaseEnabled) return;
+    if (!cloudConnected || loadError != null) {
+      throw StateError('Cloud save is unavailable. Retry loading your account first.');
+    }
     final user = _client!.auth.currentUser;
-    if (user == null) return;
+    if (user == null || user.isAnonymous) {
+      throw StateError('Log in again to save your progress.');
+    }
     final data = {
       'user_id': user.id,
       'state': state.toJson(),
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     };
     final save = _pendingSave.then((_) async {
-      if (currentUser?.id != user.id) return;
+      if (currentUser?.id != user.id) throw StateError('Account changed before saving.');
       await _client!.from('game_saves').upsert(data);
     });
     _pendingSave = save.then<void>((_) {}, onError: (Object _, StackTrace __) {});

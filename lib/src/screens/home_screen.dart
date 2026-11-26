@@ -170,13 +170,17 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(22, 10, 22, 0),
           child: Text(
-              controller.cloudConnected
-                  ? 'Cloud save connected'
-                  : 'Local demo mode · add Supabase keys for cloud saves',
+              controller.cloudSaveStatus,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ),
+        if (controller.saveError != null)
+          TextButton(onPressed: controller.saving ? null : controller.retryCloudSave,
+              child: const Text('Retry cloud save')),
+        if (controller.historyError != null)
+          Padding(padding: const EdgeInsets.all(12),
+              child: Text(controller.historyError!, textAlign: TextAlign.center)),
       ],
     );
   }

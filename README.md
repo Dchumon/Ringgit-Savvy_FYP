@@ -102,6 +102,8 @@ After ending a month, open **View spending history** on the home screen or the h
 
 The opening screen now offers **Play as guest**, **Register**, **Log in**, and **Continue with Google**. Guest progress is kept in memory for the current app session and is lost when the app closes or the guest exits. Signed-in players have a separate Supabase save for each account. The account menu in the top bar lets players log out or exit a guest game.
 
+Signed-in restore failures show **Could not restore your game** with **Retry loading**, rather than opening new-game setup. Only a successful load that finds no save opens setup. Loading an existing save does not immediately write it back. Overlapping authentication callbacks share one account-load request. Failed saves show **Cloud save failed · retry before reloading** with **Retry cloud save** on Home. Wait for saving to finish before refreshing; guest sessions still reset on reload. Monthly history stores uppercase tier names to match the existing SQL constraint. Player saves accept both older lowercase and current uppercase tier names.
+
 Email registration may require the player to confirm a link sent to their inbox before logging in, depending on the Supabase email confirmation setting. Google sign-in opens the provider flow in a browser and returns to the app after authentication. The account buttons appear only when Supabase is configured; guest play remains available without Supabase.
 
 ### Password recovery
