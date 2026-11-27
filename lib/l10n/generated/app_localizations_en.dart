@@ -912,7 +912,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourMonthlyAllowanceIsRandomizedBetweenRM150 =>
-      'Your monthly allowance is randomized between RM150 and RM600.';
+      'Your monthly allowance varies by age and household tier. Each month the game picks an amount within the displayed range.';
 
   @override
   String averageForPerMonth(String arg0, String arg1) {
@@ -2058,8 +2058,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get message3CompleteQuests => '3. Complete quests';
 
   @override
-  String get questsUpdateAutomaticallyWhenYouCompareOr =>
-      'Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.';
+  String get questHelpByAge =>
+      'Under-18 players get allowance and price-check quests. Adults get a rotating set of household quests based on their B40, M40 or T20 tier.';
 
   @override
   String get message4EndTheMonth => '4. End the month';
@@ -2173,4 +2173,209 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewCareerProgress => 'View career progress';
+
+  @override
+  String get questYouthShoppingCap =>
+      'Keep shop spending at or below 70% of your monthly allowance.';
+
+  @override
+  String get questYouthAllowanceSaved =>
+      'Finish the month with at least 20% of your allowance left after shopping and surprise expenses.';
+
+  @override
+  String get questYouthCheckPrices =>
+      'Open 2 different shop items to check their prices.';
+
+  @override
+  String get questAdultCheckPrices =>
+      'Open 3 different shop items to check their prices.';
+
+  @override
+  String get questAdultBudget =>
+      'Cover your monthly essentials and finish within your income.';
+
+  @override
+  String get questGroceryTarget => 'Meet your monthly grocery spending target.';
+
+  @override
+  String get questHealthcareTarget =>
+      'Meet your monthly healthcare spending target.';
+
+  @override
+  String get questProgressSubtitle =>
+      'Progress updates as you browse, shop, and finish a month.';
+
+  @override
+  String get questCheckedAtMonthEnd => 'Checked at month-end';
+
+  @override
+  String get monthlyPurchasesTitle => 'This month\'s purchases';
+
+  @override
+  String get emptyPurchaseList => 'No itemized purchases this month.';
+
+  @override
+  String get purchaseQuantityLabel => 'Quantity';
+
+  @override
+  String get increasePurchaseQuantity => 'Increase quantity';
+
+  @override
+  String get decreasePurchaseQuantity => 'Decrease quantity';
+
+  @override
+  String get removePurchaseQuantity => 'Quantity to remove';
+
+  @override
+  String get confirmPurchaseRemoval => 'Remove and refund';
+
+  @override
+  String get assetPurchaseDetails => 'Manage in Assets';
+
+  @override
+  String get invalidPurchaseQuantity => 'Invalid purchase quantity.';
+
+  @override
+  String get purchaseUpdateFailed => 'This purchase could not be updated.';
+
+  @override
+  String purchaseLineDetails(String arg0, String arg1, String arg2) {
+    return '$arg0 × $arg1 · Total $arg2';
+  }
+
+  @override
+  String purchaseRefundAmount(String arg0) {
+    return 'Refund $arg0 to your game balance.';
+  }
+
+  @override
+  String get eduAnnualTuitionCoveredByFamily =>
+      'Annual tuition covered by family';
+
+  @override
+  String get eduAnnualTuitionEstimate => 'Annual tuition estimate';
+
+  @override
+  String get eduApplyForAScholarship => 'Apply for a scholarship';
+
+  @override
+  String get eduApplyForSimulatedPTPTN => 'Apply for simulated PTPTN';
+
+  @override
+  String get eduApproved => 'Approved';
+
+  @override
+  String get eduChooseAnOccupation => 'Choose an occupation';
+
+  @override
+  String get eduChooseYourNextStepFirst => 'Choose your next step first.';
+
+  @override
+  String get eduCollegeDiploma => 'College diploma';
+
+  @override
+  String get eduDeclined => 'Declined';
+
+  @override
+  String get eduEducationProfile => 'Education profile';
+
+  @override
+  String get eduEnrolAndSeeFundingDecisions =>
+      'Enrol and see funding decisions';
+
+  @override
+  String get eduFindAJob => 'Find a job';
+
+  @override
+  String get eduGameFundingDecisionsAreDrawnOnceAtEnrolment =>
+      'Game funding decisions are drawn once at enrolment. Fees and approval odds are simulation settings.';
+
+  @override
+  String get eduGraduation => 'Graduation';
+
+  @override
+  String get eduKindergarten => 'Kindergarten';
+
+  @override
+  String get eduMonthlyPTPTNDraw => 'Monthly PTPTN draw';
+
+  @override
+  String get eduMonthlyFamilyPayment => 'Monthly family payment';
+
+  @override
+  String get eduMonthlyScholarship => 'Monthly scholarship';
+
+  @override
+  String get eduMonthlyTuitionBeforeFunding => 'Monthly tuition before funding';
+
+  @override
+  String get eduMonthlyTuitionYouPay => 'Monthly tuition you pay';
+
+  @override
+  String get eduPTPTNBalance => 'PTPTN balance';
+
+  @override
+  String get eduPTPTNRepayment => 'PTPTN repayment';
+
+  @override
+  String get eduPlayerProfile => 'Player profile';
+
+  @override
+  String get eduPrimarySchool => 'Primary school';
+
+  @override
+  String get eduPrivateInstitution => 'Private institution';
+
+  @override
+  String get eduPrivateSchool => 'Private school';
+
+  @override
+  String get eduProgrammeLengthInMonths => 'Programme length in months';
+
+  @override
+  String get eduPublicInstitution => 'Public institution';
+
+  @override
+  String get eduRequestFamilySupport => 'Request family support';
+
+  @override
+  String get eduScholarship => 'Scholarship';
+
+  @override
+  String get eduSecondarySchool => 'Secondary school';
+
+  @override
+  String get eduStudentLivingAllowanceIsRM900PerMonthTuition =>
+      'Student living allowance is RM900 per month. Tuition is settled monthly.';
+
+  @override
+  String get eduStudyMonthsCompleted => 'Study months completed';
+
+  @override
+  String get eduTuition => 'Tuition';
+
+  @override
+  String get eduUniversityDegree => 'University degree';
+
+  @override
+  String get eduYourNextStepAt18 => 'Your next step at 18';
+
+  @override
+  String get eduYourProgrammeIsCompleteChooseAnOccupationTo =>
+      'Your programme is complete. Choose an occupation to start earning.';
+
+  @override
+  String get edu60ChanceCoversTuitionLeftAfterAScholarship =>
+      '60% chance. Covers tuition left after a scholarship.';
+
+  @override
+  String get edu40ChanceCoversHalfOfTuitionThroughoutThe =>
+      '40% chance. Covers half of tuition throughout the programme.';
+
+  @override
+  String get edu75ChanceBorrowsOnlyUncoveredTuitionUpTo =>
+      '75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.';
+
+  @override
+  String get eduMonthsUntilBirthday => 'months until birthday';
 }

@@ -8,6 +8,12 @@ class QuietGameEngine extends GameEngine {
   LifeEvent rollEvent(PlayerState player) => const LifeEvent('Quiet month', 'No surprise expenses.', 0, 'sparkles');
 }
 
+class RepairGameEngine extends GameEngine {
+  @override
+  LifeEvent rollEvent(PlayerState player) =>
+      LifeEvent('Cracked screen', 'Phone repair', player.monthlyIncome * .25, 'phone');
+}
+
 void main() {
   final engine = QuietGameEngine();
 
@@ -185,5 +191,49 @@ void main() {
         .toJson());
     expect(saved.purchaseTotal, 365);
     expect(engine.endMonth(saved).result.score, 85);
+  });
+
+  test('youth quest set is separate and checks shopping and savings independently', () {
+    const ids = {'minor_budget', 'minor_save', 'minor_compare'};
+    for (final tier in HouseholdTier.values) {
+      expect(engine.generateQuests(tier, 17).map((quest) => quest.id).toSet(), ids);
+      final adultIds =
+          engine.generateQuests(tier, 18).map((quest) => quest.id).toSet();
+      expect(adultIds.intersection(ids), isEmpty);
+    }
+    final player = engine.createPlayer('Student', 17, HouseholdTier.B40)
+        .copyWith(monthlyIncome: 100);
+    expect(engine.endMonth(player).result.questsCompleted, 2);
+    final atCap = player.copyWith(purchaseSpending: const {'Food & Snacks': 70});
+    expect(engine.endMonth(atCap).result.questsCompleted, 2);
+    expect(RepairGameEngine().endMonth(atCap).result.questsCompleted, 1);
+    final aboveCap = player.copyWith(purchaseSpending: const {'Food & Snacks': 80});
+    expect(engine.endMonth(aboveCap).result.questsCompleted, 1);
+  });
+
+  test('older saves replace retired quests and retain completed debt quests', () {
+    const debt = Quest(
+      id: 'debt_free', title: 'Clear the title', description: '',
+      target: 1, rewardXp: 110,
+    );
+    final adult = household(tier: HouseholdTier.T20);
+    expect(engine.restoreQuests(adult.copyWith(quests: [debt]))
+        .map((quest) => quest.id), isNot(contains(debt.id)));
+    final completed = debt.copyWith(progress: 1);
+    expect(engine.restoreQuests(adult.copyWith(quests: [completed])),
+        contains(completed));
+  });
+
+  test('adult grocery and healthcare quests use spending targets', () {
+    final player = household(tier: HouseholdTier.M40).copyWith(quests: const [
+      Quest(id: 'groceries', title: '', description: '', target: 1, rewardXp: 60),
+      Quest(id: 'health_ready', title: '', description: '', target: 1, rewardXp: 75),
+    ]);
+    expect(engine.endMonth(player.copyWith(
+      purchaseSpending: const {'Groceries': 129, 'Healthcare': 84},
+    )).result.questsCompleted, 0);
+    expect(engine.endMonth(player.copyWith(
+      purchaseSpending: const {'Groceries': 130, 'Healthcare': 85},
+    )).result.questsCompleted, 2);
   });
 }

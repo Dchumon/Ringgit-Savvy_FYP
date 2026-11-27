@@ -133,3 +133,34 @@ void showMessage(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: AppText(message), behavior: SnackBarBehavior.floating));
 }
+
+class QuantityStepper extends StatelessWidget {
+  const QuantityStepper({
+    super.key,
+    required this.quantity,
+    this.onDecrease,
+    this.onIncrease,
+  });
+
+  final int quantity;
+  final VoidCallback? onDecrease;
+  final VoidCallback? onIncrease;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: appStrings(context).decreasePurchaseQuantity,
+            onPressed: onDecrease,
+            icon: const Icon(Icons.remove_rounded),
+          ),
+          Text(quantity.toString()),
+          IconButton(
+            tooltip: appStrings(context).increasePurchaseQuantity,
+            onPressed: onIncrease,
+            icon: const Icon(Icons.add_rounded),
+          ),
+        ],
+      );
+}

@@ -70,7 +70,10 @@ void main() {
           home: Scaffold(body: BudgetScreen(controller: SpendingController(player))),
         ));
 
-        expect(find.text('Groceries'), findsOneWidget);
+        final groceries = find.text('Groceries');
+        await tester.scrollUntilVisible(groceries, 200,
+            scrollable: find.byType(Scrollable));
+        expect(groceries, findsOneWidget);
         expect(find.byIcon(ProductType.groceries.categoryIcon), findsOneWidget);
         expect(find.textContaining('Essential covered'), findsWidgets);
         expect(ProductType.values.map((type) => type.categoryColor).toSet().length, ProductType.values.length);

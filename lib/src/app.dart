@@ -228,7 +228,6 @@ class GameController extends ChangeNotifier {
   final GameRepository repository;
   final GameEngine engine = GameEngine();
   final AudioPlayer _audio = AudioPlayer();
-  final Set<String> _viewedCatalogItems = {};
   StreamSubscription<AuthState>? _authSubscription;
   Future<void>? _incomeLoad;
   Future<void>? _cpiLoad;
@@ -372,11 +371,9 @@ class GameController extends ChangeNotifier {
     await _loadCpiData();
     if (_disposed) return;
     _ensurePricingSnapshot();
-    if (player != null &&
-        player!.quests
-            .any((quest) => !GameEngine.autoQuestIds.contains(quest.id))) {
-      player = player!
-          .copyWith(quests: engine.generateQuests(player!.tier, player!.age));
+    if (player case final restoredPlayer?) {
+      player =
+          restoredPlayer.copyWith(quests: engine.restoreQuests(restoredPlayer));
     }
     await _loadHistory();
     guestMode = false;
@@ -425,7 +422,6 @@ class GameController extends ChangeNotifier {
   Future<void> leaveSession() async {
     if (passwordRecovery || !guestMode) await repository.signOut();
     if (passwordRecovery) await repository.clearPasswordRecoveryRedirect();
-    _viewedCatalogItems.clear();
     player = null;
     spendingHistory = [];
     historyError = null;
@@ -465,7 +461,8 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
-      {CareerPath careerPath = CareerPath.service}) async {
+      {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
+      bool chooseAt18 = false}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
@@ -474,10 +471,35 @@ class GameController extends ChangeNotifier {
     player = engine
         .createPlayer(
             name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier)
-        .copyWith(careerPath: careerPath);
+        .copyWith(careerPath: careerPath, education: Education(privateInstitution: privateSchool));
+    if (age == 18 && chooseAt18) {
+      player = player!.copyWith(
+        education: const Education(path: LifePath.deciding),
+        monthlyIncome: 0,
+        bankBalance: engine.incomeForMinor(17, tier) * 2,
+      );
+    }
     player = cpiData!.snapshot(player!);
     notifyListeners();
     await _save();
+  }
+
+  void setPrivateSchool(bool value) {
+    final state = player!;
+    if (!state.isMinor) return;
+    player = state.copyWith(education: state.education.copyWith(privateInstitution: value));
+    notifyListeners();
+    _save();
+  }
+
+  void choosePath(LifePath path, {CareerPath? career, bool privateInstitution = false,
+      bool parents = false, bool scholarship = false, bool ptptn = false}) {
+    final updated = engine.choosePath(player!, path, career: career, privateInstitution: privateInstitution,
+        parents: parents, scholarship: scholarship, ptptn: ptptn);
+    if (identical(updated, player)) return;
+    player = updated;
+    notifyListeners();
+    _save();
   }
 
   void setTab(int value) {
@@ -498,13 +520,22 @@ class GameController extends ChangeNotifier {
   }
 
   void recordCatalogView(ShopItem item) {
-    if (!_viewedCatalogItems.add(item.id)) return;
-    player = _incrementQuests(player!, {'compare', 'minor_compare'});
+    final state = player!;
+    if (!state.quests.any((quest) =>
+            (quest.id == 'compare' || quest.id == 'minor_compare') &&
+            !quest.complete) ||
+        state.viewedCatalogItems.contains(item.id)) {
+      return;
+    }
+    player = _incrementQuests(
+      state.copyWith(viewedCatalogItems: {...state.viewedCatalogItems, item.id}),
+      {'compare', 'minor_compare'},
+    );
     notifyListeners();
     _save();
   }
 
-  String? buy(ShopItem item, PaymentPlan plan) {
+  String? buy(ShopItem item, PaymentPlan plan, {int quantity = 1}) {
     item = pricedItem(item);
     final p = player!;
     if (item.type == ProductType.utilities &&
@@ -519,11 +550,22 @@ class GameController extends ChangeNotifier {
       return 'Instalment financing is available from age 18.';
     }
     if (!item.allowedPlans.contains(plan)) return 'Payment plan unavailable.';
-    final upfront = switch (plan) {
-      PaymentPlan.full || PaymentPlan.once => item.price,
-      PaymentPlan.instalment => item.price * .10,
-      PaymentPlan.rent => item.monthlyPayment,
-    };
+    final purchase = PurchaseLine(
+      itemId: item.id,
+      name: item.name,
+      type: item.type,
+      plan: plan,
+      unitPaid: switch (plan) {
+        PaymentPlan.full || PaymentPlan.once => item.price,
+        PaymentPlan.instalment => item.price * .10,
+        PaymentPlan.rent => item.monthlyPayment,
+      },
+      quantity: quantity,
+    );
+    if (quantity < 1 || (quantity != 1 && !purchase.canRemove)) {
+      return 'Invalid purchase quantity.';
+    }
+    final upfront = purchase.total;
     if (p.bankBalance < upfront) {
       return 'Not enough bank balance for this payment.';
     }
@@ -549,24 +591,80 @@ class GameController extends ChangeNotifier {
         icon: item.icon,
       ));
     }
-    var updated = p.copyWith(
+    final purchases = List<PurchaseLine>.of(p.purchases);
+    final matchingIndex = purchase.canRemove
+        ? purchases.indexWhere((line) =>
+            line.itemId == purchase.itemId &&
+            line.type == purchase.type &&
+            line.plan == purchase.plan &&
+            line.unitPaid == purchase.unitPaid)
+        : -1;
+    if (matchingIndex < 0) {
+      purchases.add(purchase);
+    } else {
+      purchases[matchingIndex] =
+          purchase.withQuantity(purchases[matchingIndex].quantity + quantity);
+    }
+    final updated = p.copyWith(
       bankBalance: p.bankBalance - upfront,
       assets: assets,
       purchaseSpending: p.recordSpending(item.type, upfront),
+      purchases: purchases,
     );
-    final questIds = switch (item.type) {
-      ProductType.groceries => {'groceries', 'minor_grocery'},
-      ProductType.transport => {'transit_plan', 'minor_transport'},
-      ProductType.healthcare => {'health_ready'},
-      ProductType.service when item.id == 'donation' => {'give'},
-      _ => <String>{},
-    };
-    updated = _incrementQuests(updated, questIds);
-    player = updated;
+    final questId = _purchaseQuestId(purchase);
+    player = questId == null ? updated : _incrementQuests(updated, {questId});
     notifyListeners();
     _save();
     return null;
   }
+
+  String? removePurchase(PurchaseLine purchase, int quantity) {
+    final state = player;
+    if (state == null) return 'This purchase could not be updated.';
+    final index = state.purchases.indexOf(purchase);
+    if (index < 0 ||
+        !purchase.canRemove ||
+        quantity < 1 ||
+        quantity > purchase.quantity) {
+      return 'This purchase could not be updated.';
+    }
+
+    final purchases = List<PurchaseLine>.of(state.purchases);
+    if (quantity == purchase.quantity) {
+      purchases.removeAt(index);
+    } else {
+      purchases[index] = purchase.withQuantity(purchase.quantity - quantity);
+    }
+    final refund = purchase.unitPaid * quantity;
+    final spending = state.recordSpending(purchase.type, -refund);
+    if (spending[purchase.type.label]! < .00000001) {
+      spending.remove(purchase.type.label);
+    }
+
+    final questId = _purchaseQuestId(purchase);
+    final revokeQuest = questId != null &&
+        !purchases.any((line) => _purchaseQuestId(line) == questId);
+    player = state.copyWith(
+      bankBalance: state.bankBalance + refund,
+      purchaseSpending: spending,
+      purchases: purchases,
+      quests: revokeQuest
+          ? [
+              for (final quest in state.quests)
+                quest.id == questId ? quest.copyWith(progress: 0) : quest,
+            ]
+          : state.quests,
+    );
+    notifyListeners();
+    _save();
+    return null;
+  }
+
+  String? _purchaseQuestId(PurchaseLine purchase) => switch (purchase.type) {
+        ProductType.transport => 'transit_plan',
+        ProductType.service when purchase.itemId == 'donation' => 'give',
+        _ => null,
+      };
 
   String? payAssetInFull(String assetId) {
     final asset = player!.assets.firstWhere((item) => item.id == assetId);
@@ -578,14 +676,12 @@ class GameController extends ChangeNotifier {
         .map((item) =>
             item.id == assetId ? item.copyWith(remainingBalance: 0) : item)
         .toList();
-    var next = player!.copyWith(
+    player = player!.copyWith(
       bankBalance: player!.bankBalance - asset.remainingBalance,
       purchaseSpending:
           player!.recordSpending(asset.type, asset.remainingBalance),
       assets: updated,
     );
-    next = _completeQuests(next, {'debt_free'});
-    player = next;
     notifyListeners();
     _save();
     return null;
@@ -631,7 +727,6 @@ class GameController extends ChangeNotifier {
     final outcome = engine.endMonth(before);
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
     spendingHistory = [historyEntry, ...spendingHistory];
-    _viewedCatalogItems.clear();
     player = cpiData?.snapshot(outcome.player) ?? outcome.player;
     notifyListeners();
     // Results must not depend on the network or the browser's audio support.
@@ -666,7 +761,6 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> restart() async {
-    _viewedCatalogItems.clear();
     player = null;
     spendingHistory = [];
     selectedTab = 0;
@@ -714,16 +808,6 @@ class GameController extends ChangeNotifier {
       }).toList(),
     );
   }
-
-  PlayerState _completeQuests(PlayerState state, Set<String> ids) =>
-      state.copyWith(
-        quests: state.quests
-            .map((quest) => ids.contains(quest.id)
-                ? quest.copyWith(progress: quest.target)
-                : quest)
-            .toList(),
-      );
-
   @override
   void dispose() {
     _disposed = true;

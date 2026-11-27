@@ -7,6 +7,7 @@ import '../widgets/common.dart';
 import '../widgets/spending_pie.dart';
 import 'inflation_screen.dart';
 import 'loans_screen.dart';
+import 'purchases_screen.dart';
 
 class BudgetScreen extends StatelessWidget {
   const BudgetScreen({super.key, required this.controller});
@@ -40,6 +41,17 @@ class BudgetScreen extends StatelessWidget {
                 trailing:
                     AppText(ringgit(player.monthlyIncome - player.purchaseTotal)),
               ),
+              if (player.education.studying)
+                ListTile(title: const AppText('Monthly tuition you pay'),
+                    trailing: Text(ringgit(player.education.payable(player.age)))),
+              ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text(appStrings(context).monthlyPurchasesTitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => PurchasesScreen(controller: controller),
+                )),
+              ),
             ],
           ),
         ),
@@ -66,10 +78,10 @@ class BudgetScreen extends StatelessWidget {
                 AppText('Loans', style: TextStyle(fontWeight: FontWeight.w800))
               ]),
               const SizedBox(height: 12),
-              AppText(appStrings(context).dueAtMonthEnd(translate(context, (ringgit(player.loanPaymentDue)).toString())),
+              AppText(appStrings(context).dueAtMonthEnd(translate(context, (ringgit(player.loanPaymentDue + player.education.repayment)).toString())),
                   style: Theme.of(context).textTheme.titleMedium),
               AppText(
-                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue)).toString()))),
+                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment)).toString()))),
               const SizedBox(height: 8),
               if (player.isMinor)
                 const AppText('Loans are unavailable to players under 18.')

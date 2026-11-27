@@ -16,7 +16,7 @@ class QuestsScreen extends StatelessWidget {
       children: [
         SectionTitle(appStrings(context).quests2(translate(context, (player.isMinor ? 'Youth' : player.tier.name).toString())),
             subtitle:
-                'Progress updates automatically from your purchases and month-end result.'),
+                'Progress updates as you browse, shop, and finish a month.'),
         ...player.quests.map((quest) => Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Card(
@@ -74,7 +74,12 @@ class QuestsScreen extends StatelessWidget {
                                 child: AppText(
                                     quest.complete
                                         ? 'Completed automatically'
-                                        : appStrings(context).waitingForMatchingAction(translate(context, (quest.progress).toString()), translate(context, (quest.target).toString())),
+                                        : quest.checkedAtMonthEnd
+                                            ? 'Checked at month-end'
+                                            : appStrings(context)
+                                                .waitingForMatchingAction(
+                                                    quest.progress.toString(),
+                                                    quest.target.toString()),
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelMedium)),

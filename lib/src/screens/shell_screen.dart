@@ -6,6 +6,7 @@ import '../models.dart';
 import '../color_theme.dart';
 import '../widgets/common.dart';
 import 'assets_screen.dart';
+import 'education_screen.dart';
 import 'budget_screen.dart';
 import 'help_screen.dart';
 import 'home_screen.dart';
@@ -20,6 +21,7 @@ class ShellScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    if (player.education.needsChoice) return EducationChoiceScreen(controller: controller);
     final pages = [
       HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
       BudgetScreen(controller: controller),
@@ -178,6 +180,8 @@ class ShellScreen extends StatelessWidget {
           _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
           _ResultRow('XP gained', '+${result.xpGained} XP'),
           _ResultRow('Net for the month', ringgit(result.balanceChange)),
+          for (final label in ['Tuition', 'PTPTN repayment'])
+            if (result.actualExpenses.containsKey(label)) _ResultRow(label, ringgit(result.actualExpenses[label]!)),
           if (result.loanPayments > 0)
             _ResultRow('Loan repayments', ringgit(result.loanPayments)),
           if (result.unmetEssentials.isNotEmpty) ...[

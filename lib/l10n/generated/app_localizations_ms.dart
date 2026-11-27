@@ -927,7 +927,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get yourMonthlyAllowanceIsRandomizedBetweenRM150 =>
-      'Elaun bulanan anda dipilih secara rawak antara RM150 hingga RM600.';
+      'Elaun bulanan berubah mengikut umur dan kumpulan isi rumah. Amaun baharu dipilih setiap bulan dalam julat yang dipaparkan.';
 
   @override
   String averageForPerMonth(String arg0, String arg1) {
@@ -2081,8 +2081,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get message3CompleteQuests => '3. Selesaikan misi';
 
   @override
-  String get questsUpdateAutomaticallyWhenYouCompareOr =>
-      'Misi dikemas kini secara automatik apabila anda membandingkan atau membeli barangan, mengurus aset dan menamatkan bulan. Isi rumah B40, M40, T20 dan pemain bawah 18 tahun menerima cabaran berbeza.';
+  String get questHelpByAge =>
+      'Pemain bawah 18 tahun menerima misi wang saku dan semakan harga. Pemain dewasa menerima misi isi rumah yang berubah mengikut kumpulan B40, M40 atau T20.';
 
   @override
   String get message4EndTheMonth => '4. Tamatkan bulan';
@@ -2198,4 +2198,210 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get viewCareerProgress => 'Lihat kemajuan kerjaya';
+
+  @override
+  String get questYouthShoppingCap =>
+      'Pastikan perbelanjaan di kedai tidak melebihi 70% daripada wang saku bulanan anda.';
+
+  @override
+  String get questYouthAllowanceSaved =>
+      'Akhiri bulan dengan baki sekurang-kurangnya 20% daripada wang saku selepas membeli-belah dan membayar perbelanjaan mengejut.';
+
+  @override
+  String get questYouthCheckPrices =>
+      'Buka 2 barangan berbeza di kedai untuk menyemak harga.';
+
+  @override
+  String get questAdultCheckPrices =>
+      'Buka 3 barangan berbeza di kedai untuk menyemak harga.';
+
+  @override
+  String get questAdultBudget =>
+      'Penuhi keperluan bulanan dan pastikan perbelanjaan tidak melebihi pendapatan.';
+
+  @override
+  String get questGroceryTarget =>
+      'Capai sasaran perbelanjaan bulanan barangan dapur.';
+
+  @override
+  String get questHealthcareTarget =>
+      'Capai sasaran perbelanjaan bulanan penjagaan kesihatan.';
+
+  @override
+  String get questProgressSubtitle =>
+      'Kemajuan dikemas kini apabila anda melihat barangan, membeli-belah dan menamatkan bulan.';
+
+  @override
+  String get questCheckedAtMonthEnd => 'Disemak pada akhir bulan';
+
+  @override
+  String get monthlyPurchasesTitle => 'Pembelian bulan ini';
+
+  @override
+  String get emptyPurchaseList => 'Tiada butiran pembelian bulan ini.';
+
+  @override
+  String get purchaseQuantityLabel => 'Kuantiti';
+
+  @override
+  String get increasePurchaseQuantity => 'Tambah kuantiti';
+
+  @override
+  String get decreasePurchaseQuantity => 'Kurangkan kuantiti';
+
+  @override
+  String get removePurchaseQuantity => 'Kuantiti untuk dibuang';
+
+  @override
+  String get confirmPurchaseRemoval => 'Buang dan pulangkan wang';
+
+  @override
+  String get assetPurchaseDetails => 'Urus dalam Aset';
+
+  @override
+  String get invalidPurchaseQuantity => 'Kuantiti pembelian tidak sah.';
+
+  @override
+  String get purchaseUpdateFailed => 'Pembelian ini tidak dapat dikemas kini.';
+
+  @override
+  String purchaseLineDetails(String arg0, String arg1, String arg2) {
+    return '$arg0 × $arg1 · Jumlah $arg2';
+  }
+
+  @override
+  String purchaseRefundAmount(String arg0) {
+    return 'Pulangkan $arg0 ke baki permainan anda.';
+  }
+
+  @override
+  String get eduAnnualTuitionCoveredByFamily =>
+      'Yuran tahunan ditanggung keluarga';
+
+  @override
+  String get eduAnnualTuitionEstimate => 'Anggaran yuran tahunan';
+
+  @override
+  String get eduApplyForAScholarship => 'Mohon biasiswa';
+
+  @override
+  String get eduApplyForSimulatedPTPTN => 'Mohon PTPTN dalam permainan';
+
+  @override
+  String get eduApproved => 'Diluluskan';
+
+  @override
+  String get eduChooseAnOccupation => 'Pilih pekerjaan';
+
+  @override
+  String get eduChooseYourNextStepFirst => 'Pilih langkah seterusnya dahulu.';
+
+  @override
+  String get eduCollegeDiploma => 'Diploma kolej';
+
+  @override
+  String get eduDeclined => 'Ditolak';
+
+  @override
+  String get eduEducationProfile => 'Profil pendidikan';
+
+  @override
+  String get eduEnrolAndSeeFundingDecisions =>
+      'Daftar dan lihat keputusan pembiayaan';
+
+  @override
+  String get eduFindAJob => 'Cari kerja';
+
+  @override
+  String get eduGameFundingDecisionsAreDrawnOnceAtEnrolment =>
+      'Keputusan pembiayaan dibuat sekali semasa pendaftaran. Yuran dan peluang kelulusan ialah tetapan permainan.';
+
+  @override
+  String get eduGraduation => 'Tamat pengajian';
+
+  @override
+  String get eduKindergarten => 'Tadika';
+
+  @override
+  String get eduMonthlyPTPTNDraw => 'Pinjaman PTPTN bulan ini';
+
+  @override
+  String get eduMonthlyFamilyPayment => 'Bayaran keluarga bulan ini';
+
+  @override
+  String get eduMonthlyScholarship => 'Biasiswa bulanan';
+
+  @override
+  String get eduMonthlyTuitionBeforeFunding => 'Yuran bulanan sebelum bantuan';
+
+  @override
+  String get eduMonthlyTuitionYouPay => 'Yuran bulanan yang anda bayar';
+
+  @override
+  String get eduPTPTNBalance => 'Baki hutang PTPTN';
+
+  @override
+  String get eduPTPTNRepayment => 'Bayaran balik PTPTN';
+
+  @override
+  String get eduPlayerProfile => 'Profil pemain';
+
+  @override
+  String get eduPrimarySchool => 'Sekolah rendah';
+
+  @override
+  String get eduPrivateInstitution => 'Institusi swasta';
+
+  @override
+  String get eduPrivateSchool => 'Sekolah swasta';
+
+  @override
+  String get eduProgrammeLengthInMonths => 'Tempoh program dalam bulan';
+
+  @override
+  String get eduPublicInstitution => 'Institusi awam';
+
+  @override
+  String get eduRequestFamilySupport => 'Mohon bantuan keluarga';
+
+  @override
+  String get eduScholarship => 'Biasiswa';
+
+  @override
+  String get eduSecondarySchool => 'Sekolah menengah';
+
+  @override
+  String get eduStudentLivingAllowanceIsRM900PerMonthTuition =>
+      'Elaun sara hidup pelajar ialah RM900 sebulan. Yuran dibayar setiap bulan.';
+
+  @override
+  String get eduStudyMonthsCompleted => 'Bulan pengajian selesai';
+
+  @override
+  String get eduTuition => 'Yuran pengajian';
+
+  @override
+  String get eduUniversityDegree => 'Ijazah universiti';
+
+  @override
+  String get eduYourNextStepAt18 => 'Pilihan anda pada umur 18 tahun';
+
+  @override
+  String get eduYourProgrammeIsCompleteChooseAnOccupationTo =>
+      'Pengajian anda selesai. Pilih pekerjaan untuk mula menerima gaji.';
+
+  @override
+  String get edu60ChanceCoversTuitionLeftAfterAScholarship =>
+      'Peluang 60%. Menanggung baki yuran selepas biasiswa.';
+
+  @override
+  String get edu40ChanceCoversHalfOfTuitionThroughoutThe =>
+      'Peluang 40%. Menanggung separuh yuran sepanjang pengajian.';
+
+  @override
+  String get edu75ChanceBorrowsOnlyUncoveredTuitionUpTo =>
+      'Peluang 75%. Pinjaman menampung baki yuran sehingga had program. Bayar balik sehingga RM150 sebulan selepas mula bekerja, tanpa faedah dalam permainan.';
+
+  @override
+  String get eduMonthsUntilBirthday => 'bulan sebelum hari lahir';
 }

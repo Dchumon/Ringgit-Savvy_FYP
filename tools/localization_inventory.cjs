@@ -59,7 +59,7 @@ if (require.main === module) {
     const unchanged = new Set([
       'Bakul Dapur', 'Banglo Mewah', 'Condo Sewa', 'EV Bandar', 'Flat Bandar',
       'Keluarga Saya', 'Kereta Kompak', 'Kuih', 'Nasi Lemak', 'Ringgit Savvy',
-      'RinggitSavvy', 'Rumah Kampung', 'Rumah Papan', 'Rumah Teres',
+      'RinggitSavvy', 'Rumah Kampung', 'Rumah Papan', 'Rumah Teres', 'PTPTN',
       'Sedan Keluarga', 'Semi-D Harmoni', 'SUPABASE_ANON_KEY', 'SUPABASE_URL',
       'Duplicate CPI observation: {0}/{1}', 'Missing CPI base month',
       'No complete CPI month',

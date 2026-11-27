@@ -13,7 +13,7 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 ## Included features
 
 - B40, M40 and T20 incomes sampled from DOSM percentile data in Supabase, with DOSM 2022 ranges as a fallback
-- Under-18 allowance mode with youth expenses and quests
+- Age progression, school profiles, youth allowances and a study or work choice at 18
 - Automatic monthly spending totals by category
 - Spending pie chart with category amounts and percentage shares
 - Category inflation page with year-on-year DOSM CPI rates
@@ -46,6 +46,44 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - **English/Malay localization.** The language selector is available before sign-in, during setup and in the top bar. Its choice is remembered on the device. All bundled messages are maintained in English and Malay `.arb` files, with Flutter-generated accessors for dynamic UI text and an exact compatibility lookup for existing screen labels and saved English content. The custom runtime sentence matcher has been removed. `tools/update_localizations.ps1` regenerates localization code and checks translation coverage; no translation API or recurring translation charge is required.
 - **Reset progress shortcut.** The top bar has a reset icon and confirmation dialog. Confirming returns to household setup. For signed-in users, creating a new household replaces the saved game while retaining the account and past spending history.
 - **Validation.** All 109 tests passed after these changes. Career progression and popup tests cover salary accounting without duplicate credit, the 25-job Senior threshold, save/restore compatibility, history retention on promotion, under-18 exclusions, confirmation and tier selection, English/Malay layouts, and light/dark popup rendering. Translation coverage passed for all 617 bundled entries. Static analysis reported only the three existing uppercase B40/M40/T20 naming notices. Generated UI previews are kept in ignored `output/ui/` files.
+
+## Update — 28 November 2026
+
+- **Monthly allowances.** Setup supports starting ages 4–80. Under-18 players receive a simulated allowance based on their age and household tier. A new amount is selected each game month.
+
+| Household tier | Ages 4–6 | Ages 7–12 | Ages 13–17 |
+| --- | --- | --- | --- |
+| B40 | RM12–24 | RM40–80 | RM80–160 |
+| M40 | RM24–48 | RM60–120 | RM150–300 |
+| T20 | RM36–72 | RM100–200 | RM250–500 |
+
+Grocery and healthcare minimums remain RM0 for under-18 players because parents or guardians cover those needs.
+
+### Birthdays, education and work
+
+Players age one year after every 12 completed game months. Home shows the player's age, months until their birthday and current school stage. Families cover school tuition through age 17. Players can select a public or private school in setup and change it from Home.
+
+| Stage | Age or study duration | Public tuition per game year | Private tuition per game year |
+| --- | --- | ---: | ---: |
+| Kindergarten | Ages 4–6 | RM0 | RM6,000 |
+| Primary school | Ages 7–12 | RM0 | RM12,000–13,500 |
+| Secondary school | Ages 13–17 | RM0 | RM18,000–20,400 |
+| College diploma | 24 game months | RM1,200 | RM9,600 |
+| University degree | 36 game months | RM3,000 | RM13,200 |
+
+On turning 18, players choose an occupation or enrol in a diploma or degree. Start a new profile at age 18 to try this choice immediately. Students receive a RM900 monthly living allowance. At graduation they choose an occupation and begin earning a salary.
+
+**Education funding.** At enrolment, players can request any combination of the following. The game draws each requested decision once and saves it for the programme. Tuition, approval odds and repayments are simulation settings.
+
+| Funding request | Approval chance | Effect on monthly tuition |
+| --- | ---: | --- |
+| Scholarship | 40% | Covers half the tuition. |
+| Family support | 60% | Covers the remaining tuition after any scholarship. |
+| Simulated PTPTN | 75% | Finances the uncovered amount up to the programme limit. The player pays any shortfall. |
+
+For example, a private diploma costs RM800 per month. With an approved scholarship and PTPTN loan and no family contribution, the scholarship pays RM400 and RM400 is added to the player's loan balance. Once working, the player repays up to RM150 each month until the balance reaches zero. The simulation charges no interest. [PTPTN programme limits](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
+
+Run `flutter test test/education_test.dart` to check birthdays, enrolment, funding combinations, graduation and repayment.
 
 ## Update — 25 November 2026
 

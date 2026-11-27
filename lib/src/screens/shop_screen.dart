@@ -271,50 +271,90 @@ class _ShopScreenState extends State<ShopScreen> {
     final item = widget.controller.pricedItem(originalItem);
     widget.controller.recordCatalogView(item);
     var submitted = false;
+    var quantity = 1;
+    final canChooseQuantity = item.allowedPlans.length == 1 &&
+        item.allowedPlans.single == PaymentPlan.once &&
+        item.type != ProductType.home &&
+        item.type != ProductType.car &&
+        item.type != ProductType.utilities;
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(height: 150, width: double.infinity, child: _itemImage(item)),
-            const SizedBox(height: 14),
-            AppText(item.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-            const SizedBox(height: 6),
-            AppText(item.description),
-            const SizedBox(height: 18),
-            ...item.allowedPlans.map((plan) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.tonal(
-                      onPressed: () {
-                        if (submitted) return;
-                        submitted = true;
-                        final error = widget.controller.buy(originalItem, plan);
-                        Navigator.pop(context);
-                        showMessage(this.context, error ?? appStrings(context).addedSuccessfully(translate(context, (item.name).toString())));
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 13),
-                        child: AppText(_planLabel(item, plan)),
+      builder: (_) => StatefulBuilder(
+        builder: (context, setState) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: 150,
+                  width: double.infinity,
+                  child: _itemImage(item),
+                ),
+                const SizedBox(height: 14),
+                AppText(item.name,
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w900)),
+                const SizedBox(height: 6),
+                AppText(item.description),
+                const SizedBox(height: 18),
+                if (canChooseQuantity)
+                  Row(children: [
+                    Expanded(
+                      child: Text(appStrings(context).purchaseQuantityLabel),
+                    ),
+                    QuantityStepper(
+                      quantity: quantity,
+                      onDecrease:
+                          quantity > 1 ? () => setState(() => quantity--) : null,
+                      onIncrease: (quantity + 1) * item.price <=
+                              widget.controller.player!.bankBalance
+                          ? () => setState(() => quantity++)
+                          : null,
+                    ),
+                  ]),
+                for (final plan in item.allowedPlans)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.tonal(
+                        onPressed: () {
+                          if (submitted) return;
+                          submitted = true;
+                          final error = widget.controller
+                              .buy(originalItem, plan, quantity: quantity);
+                          final message = error ??
+                              appStrings(context).addedSuccessfully(
+                                  translate(context, item.name));
+                          Navigator.pop(context);
+                          showMessage(this.context, message);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          child: AppText(_planLabel(item, plan, quantity)),
+                        ),
                       ),
                     ),
                   ),
-                )),
-          ]),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
-  String _planLabel(ShopItem item, PaymentPlan plan) => switch (plan) {
+  String _planLabel(ShopItem item, PaymentPlan plan, int quantity) => switch (plan) {
         PaymentPlan.full => appStrings(context).payInFull(translate(context, (ringgit(item.price)).toString())),
         PaymentPlan.instalment => appStrings(context).message10DepositMo(translate(context, (ringgit(item.price * .1)).toString()), translate(context, (ringgit(item.monthlyPayment)).toString())),
         PaymentPlan.rent => appStrings(context).rentMo(translate(context, (ringgit(item.monthlyPayment)).toString())),
-        PaymentPlan.once => appStrings(context).buy(translate(context, (ringgit(item.price)).toString())),
+        PaymentPlan.once => appStrings(context).buy(ringgit(item.price * quantity)),
       };
 
   Widget _itemImage(ShopItem item) => ClipRRect(

@@ -1,4 +1,6 @@
 import 'loans.dart';
+import 'education.dart';
+export 'education.dart';
 
 enum HouseholdTier { B40, M40, T20 }
 
@@ -76,6 +78,18 @@ class Quest {
   final int progress;
 
   bool get complete => progress >= target;
+  bool get checkedAtMonthEnd => switch (id) {
+        'minor_budget' ||
+        'minor_save' ||
+        'budget_all' ||
+        'groceries' ||
+        'health_ready' ||
+        'save5' ||
+        'save15' ||
+        'save25' => true,
+        _ => false,
+      };
+
   Quest copyWith({int? progress}) => Quest(
         id: id,
         title: title,
@@ -194,6 +208,55 @@ class ShopItem {
   final String description;
   final String icon;
   final List<PaymentPlan> allowedPlans;
+}
+
+class PurchaseLine {
+  const PurchaseLine({
+    required this.itemId,
+    required this.name,
+    required this.type,
+    required this.plan,
+    required this.unitPaid,
+    required this.quantity,
+  });
+
+  final String itemId;
+  final String name;
+  final ProductType type;
+  final PaymentPlan plan;
+  final double unitPaid;
+  final int quantity;
+
+  double get total => unitPaid * quantity;
+  bool get canRemove => plan == PaymentPlan.once &&
+      type != ProductType.home && type != ProductType.car;
+
+  PurchaseLine withQuantity(int quantity) => PurchaseLine(
+        itemId: itemId,
+        name: name,
+        type: type,
+        plan: plan,
+        unitPaid: unitPaid,
+        quantity: quantity,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'itemId': itemId,
+        'name': name,
+        'type': type.name,
+        'plan': plan.name,
+        'unitPaid': unitPaid,
+        'quantity': quantity,
+      };
+
+  factory PurchaseLine.fromJson(Map<String, dynamic> json) => PurchaseLine(
+        itemId: json['itemId'] as String,
+        name: json['name'] as String,
+        type: ProductType.values.byName(json['type'] as String),
+        plan: PaymentPlan.values.byName(json['plan'] as String),
+        unitPaid: (json['unitPaid'] as num).toDouble(),
+        quantity: json['quantity'] as int,
+      );
 }
 
 class LifeEvent {
@@ -318,6 +381,7 @@ class PlayerState {
   const PlayerState({
     required this.name,
     required this.age,
+    this.education = const Education(),
     required this.tier,
     this.careerPath = CareerPath.service,
     this.careerProgress = const {},
@@ -332,8 +396,10 @@ class PlayerState {
     required this.highScoreStreak,
     required this.lowScoreStreak,
     required this.purchaseSpending,
+    this.purchases = const [],
     required this.assets,
     required this.quests,
+    this.viewedCatalogItems = const {},
     this.lastEvent,
     this.loans = const [],
     this.cpiMonth,
@@ -343,13 +409,14 @@ class PlayerState {
 
   final String name;
   final int age;
+  final Education education;
   final HouseholdTier tier;
   final CareerPath careerPath;
   final Map<String, CareerProgress> careerProgress;
   CareerProgress progressFor(CareerPath path) =>
       careerProgress[path.name] ?? const CareerProgress();
   String get occupation =>
-      isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
+      education.studying ? education.stage(age) : isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
   final double monthlyIncome;
   final double bankBalance;
   final int month;
@@ -361,8 +428,10 @@ class PlayerState {
   final int highScoreStreak;
   final int lowScoreStreak;
   final Map<String, double> purchaseSpending;
+  final List<PurchaseLine> purchases;
   final List<OwnedAsset> assets;
   final List<Quest> quests;
+  final Set<String> viewedCatalogItems;
   final LifeEvent? lastEvent;
   final List<PersonalLoan> loans;
   final String? cpiMonth;
@@ -432,6 +501,8 @@ class PlayerState {
   }
 
   PlayerState copyWith({
+    int? age,
+    Education? education,
     HouseholdTier? tier,
     CareerPath? careerPath,
     Map<String, CareerProgress>? careerProgress,
@@ -446,8 +517,10 @@ class PlayerState {
     int? highScoreStreak,
     int? lowScoreStreak,
     Map<String, double>? purchaseSpending,
+    List<PurchaseLine>? purchases,
     List<OwnedAsset>? assets,
     List<Quest>? quests,
+    Set<String>? viewedCatalogItems,
     LifeEvent? lastEvent,
     List<PersonalLoan>? loans,
     String? cpiMonth,
@@ -456,7 +529,8 @@ class PlayerState {
   }) =>
       PlayerState(
         name: name,
-        age: age,
+        age: age ?? this.age,
+        education: education ?? this.education,
         tier: tier ?? this.tier,
         careerPath: careerPath ?? this.careerPath,
         careerProgress: careerProgress ?? this.careerProgress,
@@ -471,8 +545,10 @@ class PlayerState {
         highScoreStreak: highScoreStreak ?? this.highScoreStreak,
         lowScoreStreak: lowScoreStreak ?? this.lowScoreStreak,
         purchaseSpending: purchaseSpending ?? this.purchaseSpending,
+        purchases: purchases ?? this.purchases,
         assets: assets ?? this.assets,
         quests: quests ?? this.quests,
+        viewedCatalogItems: viewedCatalogItems ?? this.viewedCatalogItems,
         lastEvent: lastEvent ?? this.lastEvent,
         loans: loans ?? this.loans,
         cpiMonth: cpiMonth ?? this.cpiMonth,
@@ -483,6 +559,7 @@ class PlayerState {
   Map<String, dynamic> toJson() => {
         'name': name,
         'age': age,
+        'education': education.toJson(),
         'tier': tier.name,
         'careerPath': careerPath.name,
         'careerProgress':
@@ -498,8 +575,10 @@ class PlayerState {
         'highScoreStreak': highScoreStreak,
         'lowScoreStreak': lowScoreStreak,
         'purchaseSpending': purchaseSpending,
+        'purchases': purchases.map((purchase) => purchase.toJson()).toList(),
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
+        'viewedCatalogItems': viewedCatalogItems.toList(),
         'loans': loans.map((loan) => loan.toJson()).toList(),
         'cpiMonth': cpiMonth,
         'cpiFactors': cpiFactors,
@@ -520,6 +599,7 @@ class PlayerState {
             .map((key, value) => MapEntry(key, (value as num).toDouble())),
         name: json['name'] as String,
         age: json['age'] as int,
+        education: Education.fromJson(json['education'] as Map<String, dynamic>? ?? {}),
         tier:
             HouseholdTier.values.byName((json['tier'] as String).toUpperCase()),
         monthlyIncome: (json['monthlyIncome'] as num).toDouble(),
@@ -535,6 +615,9 @@ class PlayerState {
         purchaseSpending:
             (json['purchaseSpending'] as Map<String, dynamic>? ?? const {})
                 .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        purchases: (json['purchases'] as List<dynamic>? ?? [])
+            .map((item) => PurchaseLine.fromJson(item as Map<String, dynamic>))
+            .toList(),
         assets: (json['assets'] as List<dynamic>? ?? [])
             .map((item) => OwnedAsset.fromJson(
                   item as Map<String, dynamic>,
@@ -544,6 +627,9 @@ class PlayerState {
         quests: (json['quests'] as List<dynamic>? ?? [])
             .map((item) => Quest.fromJson(item as Map<String, dynamic>))
             .toList(),
+        viewedCatalogItems: (json['viewedCatalogItems'] as List<dynamic>? ?? [])
+            .cast<String>()
+            .toSet(),
         loans: (json['loans'] as List<dynamic>? ?? [])
             .map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>))
             .toList(),

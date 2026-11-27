@@ -290,7 +290,7 @@
   "under18YouReceiveAParentalAllowance": "Under 18: you receive a parental allowance and age-appropriate expenses and quests.",
   "message18YouIndependentlyManageHouseholdIncomeBills": "18+: you independently manage household income, bills, assets and debt.",
   "chooseAHouseholdClass": "Choose a household class",
-  "yourMonthlyAllowanceIsRandomizedBetweenRM150": "Your monthly allowance is randomized between RM150 and RM600.",
+  "yourMonthlyAllowanceIsRandomizedBetweenRM150": "Your monthly allowance varies by age and household tier. Each month the game picks an amount within the displayed range.",
   "averageForPerMonth": "Average for {arg0} · {arg1} per month",
   "@averageForPerMonth": {
     "placeholders": {
@@ -1076,7 +1076,7 @@
   "borrowAndRepay": "Borrow and repay",
   "openSpendingViewLoansToCompareMeibank": "Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.",
   "message3CompleteQuests": "3. Complete quests",
-  "questsUpdateAutomaticallyWhenYouCompareOr": "Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.",
+  "questHelpByAge": "Under-18 players get allowance and price-check quests. Adults get a rotating set of household quests based on their B40, M40 or T20 tier.",
   "message4EndTheMonth": "4. End the month",
   "incomeAnyRentAndInstalmentsDueAnd": "Income, any rent and instalments due, and one random life event are applied. Positive months play a happy sound; difficult months play a sad sound.",
   "message5ReadYourScore": "5. Read your score",
@@ -1143,5 +1143,87 @@
   "seniorRankReached": "Senior rank reached",
   "jobsProgressExplanation": "Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.",
   "closeCareerPopup": "Close",
-  "viewCareerProgress": "View career progress"
+  "viewCareerProgress": "View career progress",
+  "questYouthShoppingCap": "Keep shop spending at or below 70% of your monthly allowance.",
+  "questYouthAllowanceSaved": "Finish the month with at least 20% of your allowance left after shopping and surprise expenses.",
+  "questYouthCheckPrices": "Open 2 different shop items to check their prices.",
+  "questAdultCheckPrices": "Open 3 different shop items to check their prices.",
+  "questAdultBudget": "Cover your monthly essentials and finish within your income.",
+  "questGroceryTarget": "Meet your monthly grocery spending target.",
+  "questHealthcareTarget": "Meet your monthly healthcare spending target.",
+  "questProgressSubtitle": "Progress updates as you browse, shop, and finish a month.",
+  "questCheckedAtMonthEnd": "Checked at month-end",
+  "monthlyPurchasesTitle": "This month''s purchases",
+  "emptyPurchaseList": "No itemized purchases this month.",
+  "purchaseQuantityLabel": "Quantity",
+  "increasePurchaseQuantity": "Increase quantity",
+  "decreasePurchaseQuantity": "Decrease quantity",
+  "removePurchaseQuantity": "Quantity to remove",
+  "confirmPurchaseRemoval": "Remove and refund",
+  "assetPurchaseDetails": "Manage in Assets",
+  "invalidPurchaseQuantity": "Invalid purchase quantity.",
+  "purchaseUpdateFailed": "This purchase could not be updated.",
+  "purchaseLineDetails": "{arg0} × {arg1} · Total {arg2}",
+  "@purchaseLineDetails": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      },
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseRefundAmount": "Refund {arg0} to your game balance.",
+  "@purchaseRefundAmount": {
+    "placeholders": {
+      "arg0": {
+        "type": "String"
+      }
+    }
+  },
+  "eduAnnualTuitionCoveredByFamily": "Annual tuition covered by family",
+  "eduAnnualTuitionEstimate": "Annual tuition estimate",
+  "eduApplyForAScholarship": "Apply for a scholarship",
+  "eduApplyForSimulatedPTPTN": "Apply for simulated PTPTN",
+  "eduApproved": "Approved",
+  "eduChooseAnOccupation": "Choose an occupation",
+  "eduChooseYourNextStepFirst": "Choose your next step first.",
+  "eduCollegeDiploma": "College diploma",
+  "eduDeclined": "Declined",
+  "eduEducationProfile": "Education profile",
+  "eduEnrolAndSeeFundingDecisions": "Enrol and see funding decisions",
+  "eduFindAJob": "Find a job",
+  "eduGameFundingDecisionsAreDrawnOnceAtEnrolment": "Game funding decisions are drawn once at enrolment. Fees and approval odds are simulation settings.",
+  "eduGraduation": "Graduation",
+  "eduKindergarten": "Kindergarten",
+  "eduMonthlyPTPTNDraw": "Monthly PTPTN draw",
+  "eduMonthlyFamilyPayment": "Monthly family payment",
+  "eduMonthlyScholarship": "Monthly scholarship",
+  "eduMonthlyTuitionBeforeFunding": "Monthly tuition before funding",
+  "eduMonthlyTuitionYouPay": "Monthly tuition you pay",
+  "eduPTPTNBalance": "PTPTN balance",
+  "eduPTPTNRepayment": "PTPTN repayment",
+  "eduPlayerProfile": "Player profile",
+  "eduPrimarySchool": "Primary school",
+  "eduPrivateInstitution": "Private institution",
+  "eduPrivateSchool": "Private school",
+  "eduProgrammeLengthInMonths": "Programme length in months",
+  "eduPublicInstitution": "Public institution",
+  "eduRequestFamilySupport": "Request family support",
+  "eduScholarship": "Scholarship",
+  "eduSecondarySchool": "Secondary school",
+  "eduStudentLivingAllowanceIsRM900PerMonthTuition": "Student living allowance is RM900 per month. Tuition is settled monthly.",
+  "eduStudyMonthsCompleted": "Study months completed",
+  "eduTuition": "Tuition",
+  "eduUniversityDegree": "University degree",
+  "eduYourNextStepAt18": "Your next step at 18",
+  "eduYourProgrammeIsCompleteChooseAnOccupationTo": "Your programme is complete. Choose an occupation to start earning.",
+  "edu60ChanceCoversTuitionLeftAfterAScholarship": "60% chance. Covers tuition left after a scholarship.",
+  "edu40ChanceCoversHalfOfTuitionThroughoutThe": "40% chance. Covers half of tuition throughout the programme.",
+  "edu75ChanceBorrowsOnlyUncoveredTuitionUpTo": "75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.",
+  "eduMonthsUntilBirthday": "months until birthday"
 }

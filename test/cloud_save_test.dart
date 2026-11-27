@@ -9,6 +9,7 @@ import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/screens/cloud_restore_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
+import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SaveRepository extends GameRepository {
@@ -71,6 +72,76 @@ void main() {
   SaveRepository savedRepository() => SaveRepository()
     ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
         .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('youth price checks count different items across account reloads', () async {
+    final repository = SaveRepository()
+      ..stored = GameEngine().createPlayer('Student', 16, HouseholdTier.B40);
+    final controller = GameController(repository);
+    final reloaded = GameController(repository);
+    addTearDown(controller.dispose);
+    addTearDown(reloaded.dispose);
+    final items = ShopScreen.catalogForAge(16).take(2).toList();
+
+    await controller.initialize();
+    controller.recordCatalogView(items.first);
+    await controller.retryCloudSave();
+
+    await reloaded.initialize();
+    reloaded.recordCatalogView(items.first);
+    Quest comparison() => reloaded.player!.quests
+        .singleWhere((quest) => quest.id == 'minor_compare');
+    expect(comparison().progress, 1);
+    reloaded.recordCatalogView(items.last);
+    expect(comparison().complete, isTrue);
+    expect(reloaded.player!.purchaseTotal, 0);
+    await reloaded.endMonth();
+    expect(comparison().progress, 0);
+    reloaded.recordCatalogView(items.first);
+    expect(comparison().progress, 1);
+  });
+
+  test('itemized purchases reload and refund the selected quantity once',
+      () async {
+    final repository = savedRepository();
+    final controller = GameController(repository);
+    final reloaded = GameController(repository);
+    addTearDown(controller.dispose);
+    addTearDown(reloaded.dispose);
+    const item = ShopItem(
+      id: 'rice',
+      name: 'Rice',
+      type: ProductType.groceries,
+      price: 10,
+      description: '',
+      icon: '',
+    );
+
+    await controller.initialize();
+    expect(controller.buy(item, PaymentPlan.once, quantity: 2), isNull);
+    expect(controller.buy(item, PaymentPlan.once), isNull);
+    expect(controller.buy(item, PaymentPlan.once, quantity: 0), isNotNull);
+    await controller.retryCloudSave();
+
+    await reloaded.initialize();
+    final line = reloaded.player!.purchases.single;
+    expect(line.quantity, 3);
+    expect(line.unitPaid, 10);
+    expect(reloaded.player!.bankBalance, 2315);
+    expect(reloaded.removePurchase(line, 4), isNotNull);
+    expect(reloaded.removePurchase(line, 2), isNull);
+    expect(reloaded.removePurchase(line, 1), isNotNull);
+    expect(reloaded.player!.purchases.single.quantity, 1);
+    expect(reloaded.player!.purchaseTotal, 60);
+    expect(reloaded.player!.bankBalance, 2335);
+    expect(reloaded.removePurchase(reloaded.player!.purchases.single, 1), isNull);
+    expect(reloaded.player!.purchases, isEmpty);
+    expect(reloaded.player!.purchaseTotal, 50);
+    expect(reloaded.player!.bankBalance, 2345);
+
+    expect(reloaded.buy(item, PaymentPlan.once), isNull);
+    await reloaded.endMonth();
+    expect(reloaded.player!.purchases, isEmpty);
+  });
 
   test('older lowercase household tiers restore without losing progress', () {
     for (final tier in HouseholdTier.values) {
@@ -168,7 +239,7 @@ void main() {
       builder: (_, __) => ShellScreen(controller: controller),
     )));
     final button = find.text('End month & calculate results');
-    await tester.scrollUntilVisible(button, 300,
+    await tester.scrollUntilVisible(button.hitTestable(), 300,
         scrollable: find.byType(Scrollable).first);
     await tester.tap(button);
     await tester.pump();

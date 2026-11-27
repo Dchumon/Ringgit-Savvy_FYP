@@ -3,6 +3,7 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../game_engine.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 
@@ -17,6 +18,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final nameController = TextEditingController();
   int age = 25;
+  bool privateSchool = false;
   HouseholdTier tier = HouseholdTier.B40;
   CareerPath? careerPath;
 
@@ -100,9 +102,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ]),
                         Slider(
                             value: age.toDouble(),
-                            min: 10,
+                            min: 4,
                             max: 80,
-                            divisions: 70,
+                            divisions: 76,
                             label: '$age',
                             onChanged: (value) =>
                                 setState(() => age = value.round())),
@@ -154,8 +156,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ],
                         ]),
                         const SizedBox(height: 16),
-                        _incomeHighlight(),
-                        if (age >= 18) ...[
+                        if (age != 18) _incomeHighlight(),
+                        if (age == 18)
+                          const ListTile(
+                            leading: Icon(Icons.school_outlined),
+                            title: AppText('Your next step at 18'),
+                          ),
+                        if (age < 18) ...[
+                          SwitchListTile(
+                            title: const AppText('Private school'),
+                            subtitle: AppText(const Education().stage(age)),
+                            value: privateSchool,
+                            onChanged: (value) => setState(() => privateSchool = value),
+                          ),
+                          Text('${translate(context, privateSchool ? 'Private institution' : 'Public institution')} · ${translate(context, 'Annual tuition covered by family')} · ${ringgit(Education(privateInstitution: privateSchool).monthlyFee(age) * 12)}'),
+                        ],
+                        if (age > 18) ...[
                           const SizedBox(height: 28),
                           _sectionHeading(Icons.work_outline_rounded,
                               appStrings(context).chooseOneOfThreeOccupations),
@@ -210,17 +226,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               backgroundColor: _tierColor(tier),
                               foregroundColor: Colors.white,
                               elevation:
-                                  careerPath == null && age >= 18 ? 0 : 3,
+                                  careerPath == null && age > 18 ? 0 : 3,
                               shadowColor:
                                   _tierColor(tier).withValues(alpha: .25),
                             ),
-                            onPressed: age >= 18 && careerPath == null
+                            onPressed: age > 18 && careerPath == null
                                 ? null
                                 : () => widget.controller.createPlayer(
-                                    nameController.text, age, tier,
+                                    nameController.text, age, tier, privateSchool: privateSchool, chooseAt18: age == 18,
                                     careerPath:
                                         careerPath ?? CareerPath.service),
-                            icon: Icon(careerPath != null || age < 18
+                            icon: Icon(careerPath != null || age <= 18
                                 ? Icons.rocket_launch_rounded
                                 : Icons.arrow_forward_rounded),
                             label: const Padding(
@@ -228,7 +244,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 child: AppText('Start household')),
                           ),
                         ),
-                        if (age >= 18 && careerPath == null)
+                        if (age > 18 && careerPath == null)
                           Padding(
                             padding: const EdgeInsets.only(top: 10),
                             child: Center(
@@ -274,8 +290,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final theme = Theme.of(context);
     final data = widget.controller.engine.incomeData;
     final accent = _readableAccent(context, tier);
+    final allowance = GameEngine.allowanceRange(age, tier);
     final amount = age < 18
-        ? 'RM150–RM600'
+        ? '${ringgit(allowance.min)}–${ringgit(allowance.max)}'
         : data == null
             ? tier.label
             : ringgit(data.averageFor(tier));
@@ -324,7 +341,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         AppText(
             age < 18
-                ? 'Your monthly allowance is randomized between RM150 and RM600.'
+                ? appStrings(context).yourMonthlyAllowanceIsRandomizedBetweenRM150
                 : incomeSourceText(context, data?.surveyYear),
             style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant, height: 1.5)),

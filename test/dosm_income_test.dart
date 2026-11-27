@@ -113,12 +113,30 @@ void main() {
     expect(next.monthlyIncome, data.incomesFor(HouseholdTier.M40).first);
   });
 
-  test('under-18 allowance stays in its original range with DOSM data loaded', () {
+  test('under-18 allowance uses age and tier with DOSM data loaded', () {
     final engine = QuietIncomeEngine(data);
     final player = engine.createPlayer('Teen', 17, HouseholdTier.T20);
-    expect(player.monthlyIncome, inInclusiveRange(150, 600));
-    expect(engine.endMonth(player).player.monthlyIncome, inInclusiveRange(150, 600));
+    expect(player.monthlyIncome, inInclusiveRange(250, 500));
+    expect(engine.endMonth(player).player.monthlyIncome, inInclusiveRange(250, 500));
   });
+
+  for (final entry in {
+    HouseholdTier.B40: [40.0, 80.0, 80.0, 160.0],
+    HouseholdTier.M40: [60.0, 120.0, 150.0, 300.0],
+    HouseholdTier.T20: [100.0, 200.0, 250.0, 500.0],
+  }.entries) {
+    for (final age in [7, 12, 13, 17]) {
+      test('${entry.key.label} age $age allowance at creation and rollover', () {
+        final engine = QuietIncomeEngine(data);
+        final range = entry.value.sublist(age <= 12 ? 0 : 2);
+        final player = engine.createPlayer('Student', age, entry.key);
+        expect(player.monthlyIncome, inInclusiveRange(range[0], range[1]));
+        expect(player.bankBalance, player.monthlyIncome * 2);
+        final next = engine.endMonth(player).player;
+        expect(next.monthlyIncome, inInclusiveRange(range[0], range[1]));
+      });
+    }
+  }
 
   test('fallback ranges remain available when a snapshot is absent', () {
     final engine = GameEngine(random: Random(4));

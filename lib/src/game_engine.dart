@@ -13,28 +13,8 @@ class GameEngine {
       ? 'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.'
       : 'Income is sampled from DOSM ${incomeData!.surveyYear} gross monthly household income percentile means.';
 
-  static const autoQuestIds = <String>{
-    'minor_budget',
-    'minor_save',
-    'minor_compare',
-    'minor_grocery',
-    'minor_transport',
-    'budget_all',
-    'compare',
-    'groceries',
-    'save5',
-    'utility_budget',
-    'transit_plan',
-    'save15',
-    'emergency',
-    'health_ready',
-    'save25',
-    'debt_free',
-    'give',
-  };
-
   PlayerState createPlayer(String name, int age, HouseholdTier tier) {
-    final income = age < 18 ? _between(150, 600) : incomeFor(tier);
+    final income = age < 18 ? incomeForMinor(age, tier) : incomeFor(tier);
     final initialBalance = age < 18 ? income * 2 : income * _between(1.2, 4.2);
     return PlayerState(
       name: name,
@@ -53,6 +33,41 @@ class GameEngine {
       assets: const [],
       quests: generateQuests(tier, age),
     );
+  }
+
+  PlayerState choosePath(PlayerState state, LifePath path,
+      {CareerPath? career,
+      bool privateInstitution = false,
+      bool parents = false,
+      bool scholarship = false,
+      bool ptptn = false}) {
+    final current = state.education;
+    if (!current.needsChoice) return state;
+    if (path == LifePath.working && career != null) {
+      return state.copyWith(
+          careerPath: career,
+          monthlyIncome: incomeFor(state.tier),
+          education: current.copyWith(path: path));
+    }
+    if (current.path != LifePath.deciding ||
+        (path != LifePath.diploma && path != LifePath.degree)) {
+      return state;
+    }
+    return state.copyWith(
+        monthlyIncome: 900,
+        education: current.copyWith(
+          path: path,
+          privateInstitution: privateInstitution,
+          monthsStudied: 0,
+          applications: [
+            if (parents) 'parents',
+            if (scholarship) 'scholarship',
+            if (ptptn) 'ptptn'
+          ],
+          parentsPay: parents && _random.nextDouble() < .60,
+          scholarship: scholarship && _random.nextDouble() < .40,
+          ptptn: ptptn && _random.nextDouble() < .75,
+        ));
   }
 
   double incomeFor(HouseholdTier tier) {
@@ -127,61 +142,81 @@ class GameEngine {
   }
 
   List<Quest> generateQuests(HouseholdTier tier, int age) {
+    final pool = _questPool(tier, age);
+    return age < 18 ? pool : _pick(pool, 3);
+  }
+
+  List<Quest> restoreQuests(PlayerState player) {
+    final pool = _questPool(player.tier, player.age);
+    final templates = {for (final quest in pool) quest.id: quest};
+    final restored = <Quest>[];
+    for (final saved in player.quests) {
+      if (!player.isMinor && saved.id == 'debt_free' && saved.complete) {
+        restored.add(saved);
+        continue;
+      }
+      final template = templates.remove(saved.id);
+      if (template == null) continue;
+      final isComparison = saved.id == 'compare' || saved.id == 'minor_compare';
+      // Older saves did not keep the item IDs behind partial comparisons.
+      final progress = isComparison && !saved.complete
+          ? player.viewedCatalogItems.length
+          : saved.progress;
+      final isSpendingGoal =
+          saved.id == 'groceries' || saved.id == 'health_ready';
+      if (isSpendingGoal && saved.complete) {
+        restored.add(saved);
+      } else {
+        restored
+            .add(template.copyWith(progress: min(template.target, progress)));
+      }
+    }
+    return [...restored, ...templates.values].take(3).toList();
+  }
+
+  List<Quest> _questPool(HouseholdTier tier, int age) {
     if (age < 18) {
-      final pool = <Quest>[
+      return [
         const Quest(
             id: 'minor_budget',
             title: 'Plan your allowance',
             description:
-                'Shop in three categories and finish within your allowance.',
+                'Keep shop spending at or below 70% of your monthly allowance.',
             target: 1,
             rewardXp: 70),
         const Quest(
             id: 'minor_save',
             title: 'Allowance keeper',
             description:
-                'Cover essentials and end the month with at least 20% of your allowance unspent.',
+                'Finish the month with at least 20% of your allowance left after shopping and surprise expenses.',
             target: 1,
             rewardXp: 90),
         const Quest(
             id: 'minor_compare',
             title: 'Compare before buying',
-            description: 'Open and compare 2 catalog items.',
+            description: 'Open 2 different shop items to check their prices.',
             target: 2,
             rewardXp: 50),
-        const Quest(
-            id: 'minor_grocery',
-            title: 'Choose essentials',
-            description: 'Buy one grocery item from the shop.',
-            target: 1,
-            rewardXp: 60),
-        const Quest(
-            id: 'minor_transport',
-            title: 'Plan the journey',
-            description: 'Buy one transport item or service.',
-            target: 1,
-            rewardXp: 60),
       ];
-      return _pick(pool, 3);
     }
     final common = <Quest>[
       const Quest(
           id: 'budget_all',
           title: 'Every ringgit has a job',
           description:
-              'Shop in three categories and finish within your income.',
+              'Cover your monthly essentials and finish within your income.',
           target: 1,
           rewardXp: 80),
       const Quest(
           id: 'compare',
           title: 'Smart shopper',
-          description: 'Open and compare 3 goods or services.',
+          description: 'Open 3 different shop items to check their prices.',
           target: 3,
           rewardXp: 60),
       const Quest(
           id: 'groceries',
           title: 'Stock the dapur',
-          description: 'Buy one grocery item from the shop.',
+          description: 'Meet your monthly grocery spending target.',
           target: 1,
           rewardXp: 60),
     ];
@@ -194,13 +229,6 @@ class GameEngine {
                   'Cover essentials and finish the month saving at least 5%.',
               target: 1,
               rewardXp: 100),
-          const Quest(
-              id: 'utility_budget',
-              title: 'Utility essentials',
-              description:
-                  'Cover your monthly utility target and finish within your income.',
-              target: 1,
-              rewardXp: 80),
           const Quest(
               id: 'transit_plan',
               title: 'Move affordably',
@@ -217,16 +245,9 @@ class GameEngine {
               target: 1,
               rewardXp: 120),
           const Quest(
-              id: 'emergency',
-              title: 'Emergency builder',
-              description:
-                  'Cover essentials, shop in three categories and save at least 15% of your income.',
-              target: 1,
-              rewardXp: 90),
-          const Quest(
               id: 'health_ready',
               title: 'Health ready',
-              description: 'Buy one healthcare good or service.',
+              description: 'Meet your monthly healthcare spending target.',
               target: 1,
               rewardXp: 75),
         ],
@@ -239,13 +260,6 @@ class GameEngine {
               target: 1,
               rewardXp: 140),
           const Quest(
-              id: 'debt_free',
-              title: 'Clear the title',
-              description:
-                  'Pay the remaining balance of a home or car in full.',
-              target: 1,
-              rewardXp: 110),
-          const Quest(
               id: 'give',
               title: 'Community fund',
               description: 'Buy the Community Contribution service.',
@@ -253,12 +267,12 @@ class GameEngine {
               rewardXp: 80),
         ],
     };
-    return _pick([...common, ...tierPool], 3);
+    return [...common, ...tierPool];
   }
 
   LifeEvent rollEvent(PlayerState player) {
     final income = player.monthlyIncome;
-    final events = player.isMinor
+    final events = player.isMinor || player.education.studying
         ? <LifeEvent>[
             LifeEvent('School project', 'Materials are due this week.',
                 income * .12, 'book'),
@@ -290,6 +304,8 @@ class GameEngine {
   }
 
   ({PlayerState player, MonthResult result}) endMonth(PlayerState player) {
+    final education = player.education;
+    if (education.needsChoice) throw StateError('Choose your next step first.');
     final event = rollEvent(player);
     final actual = player.purchaseSpending;
     double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent
@@ -301,11 +317,14 @@ class GameEngine {
     );
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
-    final closeoutChange =
-        player.monthlyIncome - event.cost - debtPayments - loanPayments;
+    final closeoutChange = player.monthlyIncome -
+        event.cost -
+        debtPayments -
+        loanPayments -
+        education.payable(player.age) -
+        education.repayment;
     final change = closeoutChange - player.purchaseTotal;
     final savingsRate = change / player.monthlyIncome;
-    final categoriesUsed = actual.values.where((amount) => amount > 0).length;
     final essentialTargets = essentialTargetsFor(player);
     final unmetEssentials = essentialTargets.entries
         .where((entry) => (actual[entry.key.label] ?? 0) < entry.value)
@@ -324,18 +343,19 @@ class GameEngine {
         essentialTargets.length;
     final evaluatedQuests = player.quests.map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
-        'minor_save' => essentialsMet && savingsRate >= .20,
+        'minor_save' => savingsRate >= .20,
+        'minor_budget' => player.purchaseTotal <= player.monthlyIncome * .70,
+        'budget_all' => essentialsMet && change >= 0,
+        'groceries' => (actual[ProductType.groceries.label] ?? 0) >=
+            essentialTargets[ProductType.groceries]!,
+        'health_ready' => (actual[ProductType.healthcare.label] ?? 0) >=
+            essentialTargets[ProductType.healthcare]!,
         'save5' => essentialsMet && savingsRate >= .05,
         'save15' => essentialsMet && savingsRate >= .15,
         'save25' => essentialsMet && savingsRate >= .25,
         'utility_budget' => player.utilityTotal > 0 &&
             (actual[ProductType.utilities.label] ?? 0) >= player.utilityTotal &&
             change >= 0,
-        'minor_budget' ||
-        'budget_all' =>
-          essentialsMet && categoriesUsed >= 3 && change >= 0,
-        'emergency' =>
-          essentialsMet && categoriesUsed >= 3 && savingsRate >= .15,
         _ => false,
       };
       return completedAtMonthEnd
@@ -370,7 +390,7 @@ class GameEngine {
       tierMessage = 'Moved to ${tier.label}. Rebuild your safety buffer.';
       low = 0;
     }
-    if (tierMessage != null && !player.isMinor) {
+    if (tierMessage != null && !player.isMinor && !education.studying) {
       tierMessage =
           '$tierMessage Career updated: ${player.careerPath.occupationFor(tier)}.';
     }
@@ -380,8 +400,29 @@ class GameEngine {
         remainingBalance: asset.remainingBalance - paymentDue(asset),
       );
     }).toList();
+    final birthdayMonths = education.birthdayMonths + 1;
+    final nextAge = player.age + (birthdayMonths == 12 ? 1 : 0);
+    final studied = education.monthsStudied + (education.studying ? 1 : 0);
+    final path = player.isMinor && nextAge == 18
+        ? LifePath.deciding
+        : education.studying && studied == education.duration
+            ? LifePath.graduated
+            : education.path;
+    final nextEducation = education.copyWith(
+      path: path,
+      monthsStudied: studied,
+      birthdayMonths: birthdayMonths % 12,
+      debt: ((education.debt +
+                      education.borrowing(player.age) -
+                      education.repayment) *
+                  100)
+              .round() /
+          100,
+    );
     final updated = player.copyWith(
-      careerProgress: player.isMinor
+      age: nextAge,
+      education: nextEducation,
+      careerProgress: player.isMinor || education.studying
           ? player.careerProgress
           : {
               ...player.careerProgress,
@@ -390,9 +431,16 @@ class GameEngine {
                   .recordSalary(player.monthlyIncome),
             },
       tier: tier,
-      monthlyIncome: player.isMinor ? incomeForMinor() : incomeFor(tier),
+      monthlyIncome: nextEducation.needsChoice
+          ? 0
+          : nextAge < 18
+              ? incomeForMinor(nextAge, tier)
+              : education.studying
+                  ? player.monthlyIncome
+                  : incomeFor(tier),
       bankBalance: player.bankBalance + closeoutChange,
       purchaseSpending: const {},
+      purchases: const [],
       month: player.month + 1,
       xp: newXp,
       level: newLevel,
@@ -401,7 +449,8 @@ class GameEngine {
       lowScoreStreak: low,
       assets: paidAssets,
       loans: player.loans.map((loan) => loan.afterMonth(player.month)).toList(),
-      quests: generateQuests(tier, player.age),
+      quests: generateQuests(tier, nextAge),
+      viewedCatalogItems: const {},
       lastEvent: event,
     );
     return (
@@ -411,7 +460,12 @@ class GameEngine {
         xpGained: xpGained,
         questsCompleted: completed,
         event: event,
-        actualExpenses: actual,
+        actualExpenses: {
+          ...actual,
+          if (education.payable(player.age) > 0)
+            'Tuition': education.payable(player.age),
+          if (education.repayment > 0) 'PTPTN repayment': education.repayment,
+        },
         balanceChange: change,
         assetPayments: debtPayments,
         tierMessage: tierMessage,
@@ -421,7 +475,28 @@ class GameEngine {
     );
   }
 
-  double incomeForMinor() => _between(150, 600);
+  static ({double min, double max}) allowanceRange(
+      int age, HouseholdTier tier) {
+    if (age < 7) {
+      return switch (tier) {
+        HouseholdTier.B40 => (min: 12, max: 24),
+        HouseholdTier.M40 => (min: 24, max: 48),
+        HouseholdTier.T20 => (min: 36, max: 72),
+      };
+    }
+    return switch (tier) {
+      HouseholdTier.B40 => age <= 12 ? (min: 40, max: 80) : (min: 80, max: 160),
+      HouseholdTier.M40 =>
+        age <= 12 ? (min: 60, max: 120) : (min: 150, max: 300),
+      HouseholdTier.T20 =>
+        age <= 12 ? (min: 100, max: 200) : (min: 250, max: 500),
+    };
+  }
+
+  double incomeForMinor(int age, HouseholdTier tier) {
+    final range = allowanceRange(age, tier);
+    return _between(range.min, range.max);
+  }
 
   List<T> _pick<T>(List<T> values, int count) {
     values.shuffle(_random);

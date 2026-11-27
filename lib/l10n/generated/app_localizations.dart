@@ -1715,7 +1715,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourMonthlyAllowanceIsRandomizedBetweenRM150.
   ///
   /// In en, this message translates to:
-  /// **'Your monthly allowance is randomized between RM150 and RM600.'**
+  /// **'Your monthly allowance varies by age and household tier. Each month the game picks an amount within the displayed range.'**
   String get yourMonthlyAllowanceIsRandomizedBetweenRM150;
 
   /// No description provided for @averageForPerMonth.
@@ -3602,11 +3602,11 @@ abstract class AppLocalizations {
   /// **'3. Complete quests'**
   String get message3CompleteQuests;
 
-  /// No description provided for @questsUpdateAutomaticallyWhenYouCompareOr.
+  /// No description provided for @questHelpByAge.
   ///
   /// In en, this message translates to:
-  /// **'Quests update automatically when you compare or buy items, manage assets, and finish a month. B40, M40, T20 and under-18 households receive different challenges.'**
-  String get questsUpdateAutomaticallyWhenYouCompareOr;
+  /// **'Under-18 players get allowance and price-check quests. Adults get a rotating set of household quests based on their B40, M40 or T20 tier.'**
+  String get questHelpByAge;
 
   /// No description provided for @message4EndTheMonth.
   ///
@@ -3799,6 +3799,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View career progress'**
   String get viewCareerProgress;
+
+  /// No description provided for @questYouthShoppingCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep shop spending at or below 70% of your monthly allowance.'**
+  String get questYouthShoppingCap;
+
+  /// No description provided for @questYouthAllowanceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the month with at least 20% of your allowance left after shopping and surprise expenses.'**
+  String get questYouthAllowanceSaved;
+
+  /// No description provided for @questYouthCheckPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 2 different shop items to check their prices.'**
+  String get questYouthCheckPrices;
+
+  /// No description provided for @questAdultCheckPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 3 different shop items to check their prices.'**
+  String get questAdultCheckPrices;
+
+  /// No description provided for @questAdultBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover your monthly essentials and finish within your income.'**
+  String get questAdultBudget;
+
+  /// No description provided for @questGroceryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your monthly grocery spending target.'**
+  String get questGroceryTarget;
+
+  /// No description provided for @questHealthcareTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your monthly healthcare spending target.'**
+  String get questHealthcareTarget;
+
+  /// No description provided for @questProgressSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress updates as you browse, shop, and finish a month.'**
+  String get questProgressSubtitle;
+
+  /// No description provided for @questCheckedAtMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked at month-end'**
+  String get questCheckedAtMonthEnd;
+
+  /// No description provided for @monthlyPurchasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'\'s purchases'**
+  String get monthlyPurchasesTitle;
+
+  /// No description provided for @emptyPurchaseList.
+  ///
+  /// In en, this message translates to:
+  /// **'No itemized purchases this month.'**
+  String get emptyPurchaseList;
+
+  /// No description provided for @purchaseQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get purchaseQuantityLabel;
+
+  /// No description provided for @increasePurchaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increasePurchaseQuantity;
+
+  /// No description provided for @decreasePurchaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreasePurchaseQuantity;
+
+  /// No description provided for @removePurchaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to remove'**
+  String get removePurchaseQuantity;
+
+  /// No description provided for @confirmPurchaseRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and refund'**
+  String get confirmPurchaseRemoval;
+
+  /// No description provided for @assetPurchaseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in Assets'**
+  String get assetPurchaseDetails;
+
+  /// No description provided for @invalidPurchaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid purchase quantity.'**
+  String get invalidPurchaseQuantity;
+
+  /// No description provided for @purchaseUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase could not be updated.'**
+  String get purchaseUpdateFailed;
+
+  /// No description provided for @purchaseLineDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg0} × {arg1} · Total {arg2}'**
+  String purchaseLineDetails(String arg0, String arg1, String arg2);
+
+  /// No description provided for @purchaseRefundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund {arg0} to your game balance.'**
+  String purchaseRefundAmount(String arg0);
+
+  /// No description provided for @eduAnnualTuitionCoveredByFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual tuition covered by family'**
+  String get eduAnnualTuitionCoveredByFamily;
+
+  /// No description provided for @eduAnnualTuitionEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual tuition estimate'**
+  String get eduAnnualTuitionEstimate;
+
+  /// No description provided for @eduApplyForAScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for a scholarship'**
+  String get eduApplyForAScholarship;
+
+  /// No description provided for @eduApplyForSimulatedPTPTN.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for simulated PTPTN'**
+  String get eduApplyForSimulatedPTPTN;
+
+  /// No description provided for @eduApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get eduApproved;
+
+  /// No description provided for @eduChooseAnOccupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an occupation'**
+  String get eduChooseAnOccupation;
+
+  /// No description provided for @eduChooseYourNextStepFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your next step first.'**
+  String get eduChooseYourNextStepFirst;
+
+  /// No description provided for @eduCollegeDiploma.
+  ///
+  /// In en, this message translates to:
+  /// **'College diploma'**
+  String get eduCollegeDiploma;
+
+  /// No description provided for @eduDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get eduDeclined;
+
+  /// No description provided for @eduEducationProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Education profile'**
+  String get eduEducationProfile;
+
+  /// No description provided for @eduEnrolAndSeeFundingDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol and see funding decisions'**
+  String get eduEnrolAndSeeFundingDecisions;
+
+  /// No description provided for @eduFindAJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a job'**
+  String get eduFindAJob;
+
+  /// No description provided for @eduGameFundingDecisionsAreDrawnOnceAtEnrolment.
+  ///
+  /// In en, this message translates to:
+  /// **'Game funding decisions are drawn once at enrolment. Fees and approval odds are simulation settings.'**
+  String get eduGameFundingDecisionsAreDrawnOnceAtEnrolment;
+
+  /// No description provided for @eduGraduation.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation'**
+  String get eduGraduation;
+
+  /// No description provided for @eduKindergarten.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindergarten'**
+  String get eduKindergarten;
+
+  /// No description provided for @eduMonthlyPTPTNDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly PTPTN draw'**
+  String get eduMonthlyPTPTNDraw;
+
+  /// No description provided for @eduMonthlyFamilyPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly family payment'**
+  String get eduMonthlyFamilyPayment;
+
+  /// No description provided for @eduMonthlyScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly scholarship'**
+  String get eduMonthlyScholarship;
+
+  /// No description provided for @eduMonthlyTuitionBeforeFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly tuition before funding'**
+  String get eduMonthlyTuitionBeforeFunding;
+
+  /// No description provided for @eduMonthlyTuitionYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly tuition you pay'**
+  String get eduMonthlyTuitionYouPay;
+
+  /// No description provided for @eduPTPTNBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN balance'**
+  String get eduPTPTNBalance;
+
+  /// No description provided for @eduPTPTNRepayment.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN repayment'**
+  String get eduPTPTNRepayment;
+
+  /// No description provided for @eduPlayerProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Player profile'**
+  String get eduPlayerProfile;
+
+  /// No description provided for @eduPrimarySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary school'**
+  String get eduPrimarySchool;
+
+  /// No description provided for @eduPrivateInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Private institution'**
+  String get eduPrivateInstitution;
+
+  /// No description provided for @eduPrivateSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Private school'**
+  String get eduPrivateSchool;
+
+  /// No description provided for @eduProgrammeLengthInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme length in months'**
+  String get eduProgrammeLengthInMonths;
+
+  /// No description provided for @eduPublicInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Public institution'**
+  String get eduPublicInstitution;
+
+  /// No description provided for @eduRequestFamilySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Request family support'**
+  String get eduRequestFamilySupport;
+
+  /// No description provided for @eduScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholarship'**
+  String get eduScholarship;
+
+  /// No description provided for @eduSecondarySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary school'**
+  String get eduSecondarySchool;
+
+  /// No description provided for @eduStudentLivingAllowanceIsRM900PerMonthTuition.
+  ///
+  /// In en, this message translates to:
+  /// **'Student living allowance is RM900 per month. Tuition is settled monthly.'**
+  String get eduStudentLivingAllowanceIsRM900PerMonthTuition;
+
+  /// No description provided for @eduStudyMonthsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Study months completed'**
+  String get eduStudyMonthsCompleted;
+
+  /// No description provided for @eduTuition.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition'**
+  String get eduTuition;
+
+  /// No description provided for @eduUniversityDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'University degree'**
+  String get eduUniversityDegree;
+
+  /// No description provided for @eduYourNextStepAt18.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next step at 18'**
+  String get eduYourNextStepAt18;
+
+  /// No description provided for @eduYourProgrammeIsCompleteChooseAnOccupationTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your programme is complete. Choose an occupation to start earning.'**
+  String get eduYourProgrammeIsCompleteChooseAnOccupationTo;
+
+  /// No description provided for @edu60ChanceCoversTuitionLeftAfterAScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'60% chance. Covers tuition left after a scholarship.'**
+  String get edu60ChanceCoversTuitionLeftAfterAScholarship;
+
+  /// No description provided for @edu40ChanceCoversHalfOfTuitionThroughoutThe.
+  ///
+  /// In en, this message translates to:
+  /// **'40% chance. Covers half of tuition throughout the programme.'**
+  String get edu40ChanceCoversHalfOfTuitionThroughoutThe;
+
+  /// No description provided for @edu75ChanceBorrowsOnlyUncoveredTuitionUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.'**
+  String get edu75ChanceBorrowsOnlyUncoveredTuitionUpTo;
+
+  /// No description provided for @eduMonthsUntilBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'months until birthday'**
+  String get eduMonthsUntilBirthday;
 }
 
 class _AppLocalizationsDelegate

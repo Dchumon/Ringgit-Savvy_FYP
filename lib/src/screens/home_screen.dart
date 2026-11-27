@@ -1,4 +1,5 @@
 import 'career_picker.dart';
+import 'education_screen.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -98,7 +99,8 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
+        EducationProfile(player: player, onSchoolChanged: controller.setPrivateSchool),
+        if (!player.education.studying) Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
               child: ListTile(
