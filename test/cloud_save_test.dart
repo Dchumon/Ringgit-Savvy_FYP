@@ -256,6 +256,77 @@ void main() {
     expect(controller.player!.education.studying, isTrue);
     expect(controller.player!.education.employer, plan.employer);
     expect(controller.player!.education.ptptn, plan.ptptn);
+
+    final beforeWithdrawal = controller.player!;
+    controller.player = beforeWithdrawal.copyWith(
+      education: beforeWithdrawal.education.copyWith(
+        monthsStudied: 5, debt: 300, refundDue: 100,
+      ),
+    );
+    controller.setStudyPaused(true);
+    await tester.pumpAndSettle();
+    await tapLabel('Withdraw from programme');
+    await tapLabel('Cancel');
+    expect(controller.player!.education.monthsStudied, 5);
+    await tapLabel('Withdraw from programme');
+    final confirm = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text('Withdraw from programme'),
+    );
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    final withdrawn = controller.player!;
+    expect(withdrawn.education.path, LifePath.working);
+    expect(withdrawn.education.monthsStudied, 0);
+    expect(withdrawn.education.credential, LifePath.degree);
+    expect(withdrawn.education.debt, 300);
+    expect(withdrawn.education.refundDue, 100);
+    expect(withdrawn.education.repayment, 150);
+    expect(withdrawn.education.payable(withdrawn.age), 0);
+    expect(withdrawn.monthlyIncome, beforeWithdrawal.monthlyIncome);
+    expect(find.text('Start adult education'), findsOneWidget);
+  });
+
+  testWidgets('manager warning leads to the job application picker after dismissal',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final repository = savedRepository();
+    final controller = GameController(repository)
+      ..player = repository.stored!.copyWith(
+        bankBalance: 10000,
+        employment: const Employment(poorMonthStreak: 2),
+      );
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    Future<void> endMonth() async {
+      final end = find.text('End month & calculate results');
+      await tester.scrollUntilVisible(end.hitTestable(), 300,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(end);
+      await tester.pumpAndSettle();
+    }
+    Future<void> closeResults() async {
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+    }
+    await endMonth();
+    expect(find.textContaining('Three poor months in a row'), findsWidgets);
+    await closeResults();
+    expect(controller.player!.employment.warned, isTrue);
+    await endMonth();
+    expect(find.textContaining('Your manager ended your employment'), findsOneWidget);
+    await closeResults();
+    final apply = find.text('Apply for a job');
+    await tester.ensureVisible(apply);
+    await tester.tap(apply);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('career-picker')), findsOneWidget);
   });
 
   testWidgets('end-month results appear while history and sound are pending', (tester) async {

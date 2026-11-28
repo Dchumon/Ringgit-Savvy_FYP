@@ -5,6 +5,7 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../models.dart' show CareerPath, PlayerState;
 import '../widgets/common.dart';
 import 'history_screen.dart';
 import '../widgets/utility_receipt.dart';
@@ -15,9 +16,60 @@ class HomeScreen extends StatelessWidget {
   final GameController controller;
   final Future<void> Function() onEndMonth;
 
+  Future<void> _applyForJob(BuildContext context, PlayerState player) async {
+    final career = await showCareerPicker(
+      context,
+      tier: player.tier,
+      selected: player.careerPath,
+      progress: player.careerProgress,
+    );
+    if (career == null || !context.mounted) return;
+    final hired = controller.applyForJob(career);
+    if (hired == null) return;
+    showMessage(context, hired
+        ? 'You got the job. Your salary starts this month.'
+        : 'This application was unsuccessful. You can apply again next month.');
+  }
+
+  Future<void> _confirmWithdrawal(BuildContext context, PlayerState player) async {
+    final plan = player.education;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const AppText('Withdraw from programme?'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const AppText('Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.'),
+              if (plan.debt > 0)
+                Text('${translate(context, 'PTPTN balance')} · ${ringgit(plan.debt)}'),
+              if (plan.refundDue > 0)
+                Text('${translate(context, 'Employer reimbursement due this month')} · ${ringgit(plan.refundDue)}'),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const AppText('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const AppText('Withdraw from programme')),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    CareerPath? career;
+    if (plan.fullTimeStudent) {
+      career = await showCareerPicker(context, tier: player.tier, selected: player.careerPath);
+      if (career == null || !context.mounted) return;
+    }
+    controller.withdrawStudies(plan, career: career);
+  }
+
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    final employment = player.employment;
+    final monthsUntilBirthday = 12 - player.education.birthdayMonths;
     final completed =
         controller.engine.currentQuests(player).where((quest) => quest.complete).length;
     final spent = player.purchaseTotal;
@@ -101,8 +153,30 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ),
+        Card(
+          margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: ListTile(
+            leading: const Icon(Icons.cake_outlined),
+            title: Text('${translate(context, 'Age')} ${player.age}'),
+            subtitle: Text(
+              '$monthsUntilBirthday '
+              '${translate(context, monthsUntilBirthday == 1
+                  ? 'month until birthday' : 'months until birthday')}',
+            ),
+          ),
+        ),
         EducationProfile(player: player, onSchoolChanged: controller.setPrivateSchool),
-        if (!player.isMinor && (player.education.path == LifePath.working || player.education.workStudy))
+        if (!player.isMinor && (player.education.studying || player.education.paused))
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.exit_to_app_rounded),
+              label: const AppText('Withdraw from programme'),
+              onPressed: () => _confirmWithdrawal(context, player),
+            ),
+          ),
+        if (!player.isMinor && !employment.seekingWork &&
+            (player.education.path == LifePath.working || player.education.workStudy))
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: OutlinedButton.icon(
             icon: const Icon(Icons.school_outlined),
             label: AppText(player.education.workStudy
@@ -119,7 +193,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
               child: ListTile(
-            onTap: player.isMinor
+            onTap: player.isMinor || employment.seekingWork
                 ? null
                 : () => showCareerPicker(context,
                     tier: player.tier,
@@ -127,7 +201,7 @@ class HomeScreen extends StatelessWidget {
                     progress: player.careerProgress,
                     readOnly: true),
             leading: const Icon(Icons.work_outline_rounded),
-            trailing: player.isMinor
+            trailing: player.isMinor || employment.seekingWork
                 ? null
                 : IconButton(
                     tooltip: appStrings(context).viewCareerProgress,
@@ -138,12 +212,52 @@ class HomeScreen extends StatelessWidget {
                         readOnly: true),
                     icon: const Icon(Icons.open_in_new_rounded)),
             title: AppText(player.occupation),
-            subtitle: AppText(player.isMinor
+            subtitle: AppText(employment.seekingWork
+                ? 'Salary paused while you look for work.'
+                : player.isMinor
                 ? 'Allowance mode'
                 : appStrings(context)
                     .career(translate(context, (player.tier.name).toString()))),
           )),
         ),
+        if (employment.warned || employment.seekingWork)
+          Card(
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            color: employment.warned
+                ? Theme.of(context).colorScheme.errorContainer
+                : null,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    employment.warned ? 'Manager warning' : 'Job applications',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 6),
+                  if (employment.warned)
+                    const AppText('Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
+                  else ...[
+                    Text('${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
+                    const AppText('Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
+                    if (player.education.paused)
+                      const AppText('You can resume work-study after you find a job.'),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      onPressed: employment.lastApplicationMonth == player.month
+                          ? null
+                          : () => _applyForJob(context, player),
+                      icon: const Icon(Icons.work_outline_rounded),
+                      label: AppText(employment.lastApplicationMonth == player.month
+                          ? 'Apply again next month'
+                          : 'Apply for a job'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.all(16),
           child: GridView.count(

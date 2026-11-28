@@ -502,9 +502,41 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
+  void withdrawStudies(Education expected, {CareerPath? career}) {
+    final state = player;
+    if (state == null || state.isMinor || !identical(state.education, expected)) {
+      return;
+    }
+    if ((!expected.studying && !expected.paused) ||
+        (expected.fullTimeStudent && career == null)) {
+      return;
+    }
+    player = state.copyWith(
+      education: expected.withdraw(),
+      careerPath: career,
+      monthlyIncome: expected.fullTimeStudent
+          ? engine.incomeFor(state.tier)
+          : state.monthlyIncome,
+    );
+    notifyListeners();
+    _save();
+  }
+
+  bool? applyForJob(CareerPath career) {
+    final state = player;
+    if (state == null) return null;
+    final outcome = engine.applyForJob(state, career);
+    if (outcome.hired == null) return null;
+    player = outcome.player;
+    notifyListeners();
+    _save();
+    return outcome.hired;
+  }
+
   void setStudyPaused(bool paused) {
     final state = player!;
     if (!state.education.workStudy || state.education.paused == paused) return;
+    if (!paused && state.employment.seekingWork) return;
     player = state.copyWith(education: state.education.copyWith(paused: paused));
     notifyListeners();
     _save();

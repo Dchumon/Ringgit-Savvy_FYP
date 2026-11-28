@@ -175,6 +175,7 @@ class ShellScreen extends StatelessWidget {
       builder: (context) => AlertDialog(
         icon: Icon(result.positive ? Icons.celebration_rounded : Icons.monitor_heart_outlined, size: 44),
         title: AppText(result.positive ? 'Month complete!' : 'A difficult month'),
+        scrollable: true,
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           _ResultRow('Health score', '${result.score}/100'),
           _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
@@ -193,6 +194,15 @@ class ShellScreen extends StatelessWidget {
           if (result.tierMessage != null) ...[
             const SizedBox(height: 10),
             AppText(tierChangeText(context, previousTier, controller.player!), style: const TextStyle(fontWeight: FontWeight.w800))
+          ],
+          if (result.employmentNotice != null) ...[
+            const SizedBox(height: 12),
+            AppText(
+              result.employmentNotice == EmploymentNotice.warning
+                  ? 'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.'
+                  : 'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.',
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
           ],
         ]),
         actions: [

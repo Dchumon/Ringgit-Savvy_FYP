@@ -78,6 +78,7 @@ class GameEngine {
       required bool requestLoan}) {
     final previous = player.education;
     if (player.isMinor ||
+        player.employment.seekingWork ||
         previous.path != LifePath.working ||
         (course != LifePath.degree && course != LifePath.masters)) {
       return player;
@@ -130,6 +131,28 @@ class GameEngine {
       HouseholdTier.M40 => _between(5250, 11819),
       HouseholdTier.T20 => _between(11820, 30000),
     };
+  }
+
+  ({PlayerState player, bool? hired}) applyForJob(
+      PlayerState player, CareerPath career) {
+    final employment = player.employment;
+    if (!employment.seekingWork ||
+        employment.lastApplicationMonth == player.month) {
+      return (player: player, hired: null);
+    }
+    final hired = _random.nextInt(100) < employment.hiringChance;
+    return (
+      player: player.copyWith(
+        careerPath: hired ? career : player.careerPath,
+        monthlyIncome: hired ? incomeFor(player.tier) : 0,
+        employment: Employment(
+          seekingWork: !hired,
+          lastApplicationMonth: player.month,
+          recentMonths: employment.recentMonths,
+        ),
+      ),
+      hired: hired,
+    );
   }
 
   Map<ProductType, double> essentialTargetsFor(PlayerState player) =>
@@ -380,7 +403,9 @@ class GameEngine {
         education.payable(player.age) -
         education.repayment;
     final change = closeoutChange - player.purchaseTotal;
-    final savingsRate = change / player.monthlyIncome;
+    final savingsRate = player.monthlyIncome > 0
+        ? change / player.monthlyIncome
+        : (change < 0 ? -.30 : 0.0);
     final essentialTargets = essentialTargetsFor(player);
     final unmetEssentials = essentialTargets.entries
         .where((entry) => (actual[entry.key.label] ?? 0) < entry.value)
@@ -422,6 +447,30 @@ class GameEngine {
     score += savingsRate.clamp(-.30, .30) * 50;
     score += min(completed * 5, 15);
     final healthScore = (score * essentialCoverage).round().clamp(0, 100);
+    final employment = player.employment;
+    final earnsSalary = !player.isMinor &&
+        !education.fullTimeStudent &&
+        !employment.seekingWork;
+    final poor = healthScore < 35 || change < 0;
+    final poorMonths = earnsSalary && poor ? employment.poorMonthStreak + 1 : 0;
+    final dismissed = poorMonths >= 4;
+    final seekingWork = employment.seekingWork || dismissed;
+    final employmentNotice = dismissed
+        ? EmploymentNotice.dismissed
+        : poorMonths == 3
+            ? EmploymentNotice.warning
+            : null;
+    // During job search, essentials may come out of savings.
+    final controlledSpending = employment.seekingWork
+        ? actual.entries.every((entry) =>
+            entry.value <= 0 ||
+            essentialTargets.keys.any((type) => type.label == entry.key))
+        : change >= 0;
+    final recentMonths = [
+      if (earnsSalary || employment.seekingWork)
+        HiringMonth(healthScore, controlledSpending: controlledSpending),
+      ...employment.recentMonths,
+    ].take(3).toList();
 
     final questXp = evaluatedQuests
         .where((quest) => quest.complete)
@@ -442,7 +491,7 @@ class GameEngine {
       tierMessage = 'Moved to ${tier.label}. Rebuild your safety buffer.';
       low = 0;
     }
-    if (tierMessage != null && !player.isMinor && !education.fullTimeStudent) {
+    if (tierMessage != null && earnsSalary && !dismissed) {
       tierMessage =
           '$tierMessage Career updated: ${player.careerPath.occupationFor(tier)}.';
     }
@@ -456,7 +505,6 @@ class GameEngine {
     final nextAge = player.age + (birthdayMonths == 12 ? 1 : 0);
     final studied = education.monthsStudied + (education.studying ? 1 : 0);
     final finished = education.studying && studied == education.duration;
-    final earnsSalary = !player.isMinor && !education.fullTimeStudent;
     final path = player.isMinor && nextAge == 18
         ? LifePath.deciding
         : finished
@@ -466,6 +514,15 @@ class GameEngine {
       path: path,
       monthsStudied: studied,
       workStudy: education.workStudy && !finished,
+      paused:
+          education.paused || (dismissed && education.workStudy && !finished),
+      employer: dismissed ? EmployerAid.none : education.employer,
+      applications: dismissed
+          ? education.applications
+              .where((request) =>
+                  request != 'sponsorship' && request != 'reimbursement')
+              .toList()
+          : education.applications,
       credential: finished && education.credential != LifePath.masters
           ? education.path
           : education.credential,
@@ -489,6 +546,12 @@ class GameEngine {
     final updated = player.copyWith(
       age: nextAge,
       education: nextEducation,
+      employment: Employment(
+        seekingWork: seekingWork,
+        poorMonthStreak: dismissed ? 0 : poorMonths,
+        lastApplicationMonth: employment.lastApplicationMonth,
+        recentMonths: recentMonths,
+      ),
       careerProgress: !earnsSalary
           ? player.careerProgress
           : {
@@ -498,7 +561,7 @@ class GameEngine {
                   .recordSalary(player.monthlyIncome),
             },
       tier: tier,
-      monthlyIncome: nextEducation.needsChoice
+      monthlyIncome: nextEducation.needsChoice || seekingWork
           ? 0
           : nextAge < 18
               ? incomeForMinor(nextAge, tier)
@@ -538,6 +601,7 @@ class GameEngine {
         tierMessage: tierMessage,
         unmetEssentials: unmetEssentials,
         loanPayments: loanPayments,
+        employmentNotice: employmentNotice,
       ),
     );
   }

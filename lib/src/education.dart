@@ -107,6 +107,19 @@ class Education {
   double get repayment =>
       (path == LifePath.working || paused) ? math.min(150, debt) : 0;
 
+  Education withdraw() => copyWith(
+        path: LifePath.working,
+        workStudy: false,
+        paused: false,
+        monthsStudied: 0,
+        parentsPay: false,
+        scholarship: false,
+        ptptn: false,
+        epfApproved: false,
+        employer: EmployerAid.none,
+        applications: const [],
+      );
+
   Education copyWith(
           {LifePath? path,
           LifePath? credential,

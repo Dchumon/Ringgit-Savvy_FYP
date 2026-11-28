@@ -265,6 +265,8 @@ class LifeEvent {
   final String icon;
 }
 
+enum EmploymentNotice { warning, dismissed }
+
 class MonthResult {
   const MonthResult({
     required this.score,
@@ -277,6 +279,7 @@ class MonthResult {
     required this.tierMessage,
     this.unmetEssentials = const [],
     this.loanPayments = 0,
+    this.employmentNotice,
   });
 
   final int score;
@@ -289,6 +292,7 @@ class MonthResult {
   final String? tierMessage;
   final List<String> unmetEssentials;
   final double loanPayments;
+  final EmploymentNotice? employmentNotice;
   bool get positive => score >= 55 && balanceChange >= 0;
 }
 
@@ -375,6 +379,61 @@ class CareerProgress {
       totalEarnings: (json['totalEarnings'] as num?)?.toDouble() ?? 0);
 }
 
+class HiringMonth {
+  const HiringMonth(this.healthScore, {required this.controlledSpending});
+
+  final int healthScore;
+  final bool controlledSpending;
+
+  Map<String, dynamic> toJson() => {
+        'healthScore': healthScore,
+        'controlledSpending': controlledSpending,
+      };
+
+  factory HiringMonth.fromJson(Map<String, dynamic> json) =>
+      HiringMonth(json['healthScore'] as int,
+          controlledSpending: json['controlledSpending'] as bool);
+}
+
+class Employment {
+  const Employment({
+    this.seekingWork = false,
+    this.poorMonthStreak = 0,
+    this.lastApplicationMonth = 0,
+    this.recentMonths = const [],
+  });
+
+  final bool seekingWork;
+  final int poorMonthStreak;
+  final int lastApplicationMonth;
+  final List<HiringMonth> recentMonths;
+
+  bool get warned => !seekingWork && poorMonthStreak >= 3;
+
+  int get hiringChance {
+    if (recentMonths.isEmpty) return 20;
+    final health = recentMonths.fold<int>(0, (sum, month) => sum + month.healthScore);
+    final controlled = recentMonths.where((month) => month.controlledSpending).length;
+    return (20 + (health * .45 + controlled * 25) / recentMonths.length).round();
+  }
+
+  Map<String, dynamic> toJson() => {
+        'seekingWork': seekingWork,
+        'poorMonthStreak': poorMonthStreak,
+        'lastApplicationMonth': lastApplicationMonth,
+        'recentMonths': recentMonths.map((month) => month.toJson()).toList(),
+      };
+
+  factory Employment.fromJson(Map<String, dynamic> json) => Employment(
+        seekingWork: json['seekingWork'] as bool? ?? false,
+        poorMonthStreak: json['poorMonthStreak'] as int? ?? 0,
+        lastApplicationMonth: json['lastApplicationMonth'] as int? ?? 0,
+        recentMonths: (json['recentMonths'] as List<dynamic>? ?? const [])
+            .map((month) => HiringMonth.fromJson(month as Map<String, dynamic>))
+            .toList(),
+      );
+}
+
 class PlayerState {
   const PlayerState({
     required this.name,
@@ -383,6 +442,7 @@ class PlayerState {
     required this.tier,
     this.careerPath = CareerPath.service,
     this.careerProgress = const {},
+    this.employment = const Employment(),
     required this.monthlyIncome,
     required this.bankBalance,
     required this.month,
@@ -410,11 +470,12 @@ class PlayerState {
   final Education education;
   final HouseholdTier tier;
   final CareerPath careerPath;
+  final Employment employment;
   final Map<String, CareerProgress> careerProgress;
   CareerProgress progressFor(CareerPath path) =>
       careerProgress[path.name] ?? const CareerProgress();
   String get occupation =>
-      education.fullTimeStudent ? education.stage(age) : isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
+      education.fullTimeStudent ? education.stage(age) : isMinor ? 'Student (parental allowance)' : employment.seekingWork ? 'Looking for work' : careerPath.occupationFor(tier);
   final double monthlyIncome;
   final double bankBalance;
   final int month;
@@ -504,6 +565,7 @@ class PlayerState {
     HouseholdTier? tier,
     CareerPath? careerPath,
     Map<String, CareerProgress>? careerProgress,
+    Employment? employment,
     double? monthlyIncome,
     double? bankBalance,
     int? month,
@@ -532,6 +594,7 @@ class PlayerState {
         tier: tier ?? this.tier,
         careerPath: careerPath ?? this.careerPath,
         careerProgress: careerProgress ?? this.careerProgress,
+        employment: employment ?? this.employment,
         monthlyIncome: monthlyIncome ?? this.monthlyIncome,
         bankBalance: bankBalance ?? this.bankBalance,
         month: month ?? this.month,
@@ -560,6 +623,7 @@ class PlayerState {
         'education': education.toJson(),
         'tier': tier.name,
         'careerPath': careerPath.name,
+        'employment': employment.toJson(),
         'careerProgress':
             careerProgress.map((key, value) => MapEntry(key, value.toJson())),
         'monthlyIncome': monthlyIncome,
@@ -585,6 +649,7 @@ class PlayerState {
 
   factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
         careerPath: CareerPath.fromJson(json['careerPath']),
+        employment: Employment.fromJson(json['employment'] as Map<String, dynamic>? ?? const {}),
         careerProgress: (json['careerProgress'] as Map<String, dynamic>? ??
                 const {})
             .map((key, value) => MapEntry(

@@ -2436,4 +2436,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adult75ApprovalThroughAge45CoversRemainingFees =>
       '75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.';
+
+  @override
+  String get withdrawFromProgramme => 'Withdraw from programme';
+
+  @override
+  String get confirmProgrammeWithdrawal => 'Withdraw from programme?';
+
+  @override
+  String get programmeWithdrawalDetails =>
+      'Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.';
+
+  @override
+  String get monthUntilBirthday => 'month until birthday';
+
+  @override
+  String get lookingForWork => "Looking for work";
+
+  @override
+  String get jobHired => "You got the job. Your salary starts this month.";
+
+  @override
+  String get jobRejected =>
+      "This application was unsuccessful. You can apply again next month.";
+
+  @override
+  String get jobSalaryPaused => "Salary paused while you look for work.";
+
+  @override
+  String get managerWarning => "Manager warning";
+
+  @override
+  String get jobApplications => "Job applications";
+
+  @override
+  String get jobWarningDetails =>
+      "Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.";
+
+  @override
+  String get hiringChance => "Hiring chance";
+
+  @override
+  String get hiringReviewDetails =>
+      "Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.";
+
+  @override
+  String get jobResumeStudy =>
+      "You can resume work-study after you find a job.";
+
+  @override
+  String get applyAgainNextMonth => "Apply again next month";
+
+  @override
+  String get applyForJob => "Apply for a job";
+
+  @override
+  String get jobDismissalDetails =>
+      "Your manager ended your employment after four poor months in a row. Apply for a new job from Home.";
 }

@@ -35,7 +35,15 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - Three tier-specific career choices, career upgrades with tier changes, and saved Junior/Senior job history
 - Colorful household setup cards and a career popup with job counts, salary earned and rank progress
 
-## Updates — 27 November 2026
+## Update - 29 November 2026
+
+### Manager warnings, dismissal and job applications
+
+- **Warning.** For employed adults, a poor month means a Health Score below 35 or a negative monthly balance after expenses. Three poor months in a row trigger a warning on Home and in the month-end results. Finishing the next month with a score of at least 35 and a monthly balance of RM0 or more clears the warning.
+- **Dismissal.** A fourth consecutive poor month ends the job after the player receives that month's salary. Salary resumes once the player is hired again. Dismissal pauses work-study and ends future employer education support. Any reimbursement already due is still paid.
+- **Applying again.** Open **Home → Apply for a job** to see the hiring chance and choose an occupation. Players can apply once per game month. The chance reflects the Health Scores and spending habits from the last three completed months. While looking for work, players can improve their chances by covering essentials and avoiding optional purchases.
+
+## Updates - 27 November 2026
 
 - **Green default theme.** Startup, sign-in, household setup and new households now use green by default. Saves with no valid theme setting also fall back to green. Existing saved color selections remain intact, and players can still change their palette from the top bar.
 - **Household setup refresh.** B40, M40 and T20 now use distinct teal, blue and purple cards. Income information has a tinted highlight panel; when DOSM data is available it shows the tier's average monthly household income. Each occupation has its own icon, visible selection state, and a preview of its next-tier role. Cards provide hover, keyboard-focus and selection feedback, with motion disabled when requested by the device. Layouts support English, Malay and narrow screens without adding image assets or packages.

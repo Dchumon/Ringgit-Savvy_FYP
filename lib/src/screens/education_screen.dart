@@ -14,74 +14,229 @@ class EducationProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final plan = player.education;
+    final age = player.age;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final hasProgramme = player.isMinor || plan.studying || plan.paused;
+    final stage = plan.stage(age);
+    final institution =
+        plan.privateInstitution ? 'Private institution' : 'Public institution';
     String tr(String value) => translate(context, value);
-    String amount(String label, double value) =>
-        '${tr(label)} · ${ringgit(value)}';
-    String status(bool approved) => tr(approved ? 'Approved' : 'Declined');
-    final lines = [
-      '${tr('Age')} ${player.age} · ${12 - plan.birthdayMonths} ${tr('months until birthday')}',
-      if (player.isMinor || plan.studying) ...[
-        '${tr(plan.stage(player.age))} · ${tr(plan.privateInstitution ? 'Private institution' : 'Public institution')}',
-        amount('Annual tuition estimate', plan.monthlyFee(player.age) * 12),
-        if (player.isMinor)
-          amount('Annual tuition covered by family',
-              plan.monthlyFee(player.age) * 12),
-      ],
-      if (plan.credential != null)
-        '${tr('Graduation')} · ${tr(Education.programmeName(plan.credential!))}',
+
+    final profile = <Widget>[
+      if (hasProgramme && !plan.paused)
+        _EducationDetail(
+            'Annual tuition estimate', ringgit(plan.monthlyFee(age) * 12)),
+      if (player.isMinor)
+        _EducationDetail(
+            'Annual tuition covered by family', ringgit(plan.family(age) * 12)),
+      if (plan.credential case final credential?)
+        _EducationDetail('Graduation', tr(Education.programmeName(credential))),
       if (!player.isMinor && !plan.fullTimeStudent)
-        amount('KWSP education savings', plan.epfBalance),
+        _EducationDetail('KWSP education savings', ringgit(plan.epfBalance)),
+      if (plan.debt > 0) _EducationDetail('PTPTN balance', ringgit(plan.debt)),
+      if (plan.repayment > 0)
+        _EducationDetail('PTPTN repayment', ringgit(plan.repayment)),
       if (plan.refundDue > 0)
-        amount('Employer reimbursement due this month', plan.refundDue),
-      if (plan.paused)
-        '${tr('Studies paused')} · ${tr(plan.stage(player.age))} · ${plan.monthsStudied}/${plan.duration}',
-      if (plan.studying) ...[
-        '${tr('Study months completed')} · ${plan.monthsStudied}/${plan.duration}',
-        for (final request in plan.applications)
-          switch (request) {
-            'parents' => '${tr('Family support')} · ${status(plan.parentsPay)}',
-            'scholarship' =>
-              '${tr('Scholarship')} · ${status(plan.scholarship)}',
-            'epf' =>
-              '${tr('KWSP education withdrawal')} · ${status(plan.epfApproved)}',
-            'sponsorship' ||
-            'reimbursement' =>
-              '${tr(request == 'sponsorship' ? 'Employer sponsorship' : 'Employer reimbursement')} · ${status(plan.employer != EmployerAid.none)}',
-            _ => ['PTPTN', status(plan.ptptn)].join(' · '),
-          },
-        if (!plan.workStudy) ...[
-          amount('Monthly scholarship', plan.award(player.age)),
-          amount('Monthly family payment', plan.family(player.age)),
-        ] else ...[
-          amount('KWSP education withdrawal', plan.withdrawal(player.age)),
-          if (plan.employer != EmployerAid.none)
-            amount(
-                plan.employer == EmployerAid.sponsorship
-                    ? 'Employer sponsorship'
-                    : 'Employer reimbursement next month',
-                plan.employerShare(player.age)),
-        ],
-        amount('Monthly PTPTN draw', plan.borrowing(player.age)),
-        amount('Monthly tuition you pay', plan.payable(player.age)),
-      ],
-      if (plan.debt > 0) amount('PTPTN balance', plan.debt),
-      if (plan.repayment > 0) amount('PTPTN repayment', plan.repayment),
+        _EducationDetail(
+            'Employer reimbursement due this month', ringgit(plan.refundDue)),
     ];
+
+    final funding = <Widget>[];
+    if (plan.studying) {
+      for (final request in plan.applications) {
+        final (label, approved, amount) = switch (request) {
+          'parents' => ('Family support', plan.parentsPay, plan.family(age)),
+          'scholarship' => ('Scholarship', plan.scholarship, plan.award(age)),
+          'epf' => (
+              'KWSP education withdrawal',
+              plan.epfApproved,
+              plan.withdrawal(age)
+            ),
+          'sponsorship' => (
+              'Employer sponsorship',
+              plan.employer != EmployerAid.none,
+              plan.employerShare(age)
+            ),
+          'reimbursement' => (
+              'Employer reimbursement next month',
+              plan.employer != EmployerAid.none,
+              plan.employerShare(age)
+            ),
+          _ => ('Monthly PTPTN draw', plan.ptptn, plan.borrowing(age)),
+        };
+        funding
+            .add(_EducationDetail(label, ringgit(amount), approved: approved));
+      }
+    }
+
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      child: ListTile(
-          leading: const Icon(Icons.school_outlined),
-          title: AppText(player.isMinor || plan.studying
-              ? 'Education profile'
-              : 'Player profile'),
-          subtitle: Text(lines.join('\n')),
-          trailing: player.isMinor
-              ? Tooltip(
-                  message: tr('Private school'),
-                  child: Switch(
-                      value: plan.privateInstitution,
-                      onChanged: onSchoolChanged))
-              : null),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ColoredBox(
+            color: colors.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: BorderRadius.circular(16)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Icon(Icons.school_outlined, color: colors.primary),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (hasProgramme)
+                          AppText('Education profile',
+                              style: theme.textTheme.labelLarge
+                                  ?.copyWith(color: colors.onPrimaryContainer)),
+                        AppText(hasProgramme ? stage : 'Player profile',
+                            style: theme.textTheme.titleLarge?.copyWith(
+                                color: colors.onPrimaryContainer,
+                                fontWeight: FontWeight.w800)),
+                        if (hasProgramme)
+                          AppText(institution,
+                              style:
+                                  TextStyle(color: colors.onPrimaryContainer)),
+                      ],
+                    ),
+                  ),
+                  if (player.isMinor)
+                    Tooltip(
+                      message: tr('Private school'),
+                      child: Switch(
+                          value: plan.privateInstitution,
+                          onChanged: onSchoolChanged),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (plan.studying || plan.paused) ...[
+                  _EducationDetail(
+                      plan.paused ? 'Studies paused' : 'Study months completed',
+                      '${plan.monthsStudied} / ${plan.duration}'),
+                  const SizedBox(height: 6),
+                  LinearProgressIndicator(
+                    value: (plan.monthsStudied / plan.duration).clamp(0.0, 1.0),
+                    minHeight: 8,
+                    borderRadius: BorderRadius.circular(8),
+                    semanticsLabel: tr('Study months completed'),
+                  ),
+                ],
+                if (profile.isNotEmpty || plan.studying) ...[
+                  const SizedBox(height: 14),
+                  LayoutBuilder(builder: (context, constraints) {
+                    final summary = Column(children: profile);
+                    if (!plan.studying) return summary;
+                    final payment = Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                              color: colors.secondaryContainer,
+                              borderRadius: BorderRadius.circular(14)),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: _EducationDetail('Monthly tuition you pay',
+                                ringgit(plan.payable(age)),
+                                emphasized: true),
+                          ),
+                        ),
+                        if (funding.isNotEmpty) const SizedBox(height: 8),
+                        ...funding,
+                      ],
+                    );
+                    if (profile.isEmpty) return payment;
+                    if (constraints.maxWidth < 640) {
+                      return Column(children: [
+                        payment,
+                        const Divider(height: 24),
+                        summary
+                      ]);
+                    }
+                    return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: summary),
+                          const SizedBox(width: 24),
+                          Expanded(child: payment),
+                        ]);
+                  }),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EducationDetail extends StatelessWidget {
+  const _EducationDetail(this.label, this.value,
+      {this.approved, this.emphasized = false});
+
+  final String label;
+  final String value;
+  final bool? approved;
+  final bool emphasized;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(label,
+                    style: emphasized
+                        ? TextStyle(color: colors.onSecondaryContainer)
+                        : null),
+                if (approved case final accepted?)
+                  AppText(accepted ? 'Approved' : 'Declined',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                          color: accepted ? colors.primary : colors.error)),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(value,
+                textAlign: TextAlign.end,
+                style: (emphasized
+                        ? theme.textTheme.titleMedium
+                        : theme.textTheme.bodyMedium)
+                    ?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: emphasized
+                      ? colors.onSecondaryContainer
+                      : colors.onSurface,
+                )),
+          ),
+        ],
+      ),
     );
   }
 }

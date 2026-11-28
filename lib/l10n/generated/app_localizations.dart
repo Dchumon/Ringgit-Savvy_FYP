@@ -4273,6 +4273,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.'**
   String get adult75ApprovalThroughAge45CoversRemainingFees;
+
+  /// No description provided for @withdrawFromProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from programme'**
+  String get withdrawFromProgramme;
+
+  /// No description provided for @confirmProgrammeWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from programme?'**
+  String get confirmProgrammeWithdrawal;
+
+  /// No description provided for @programmeWithdrawalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.'**
+  String get programmeWithdrawalDetails;
+
+  /// No description provided for @monthUntilBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'month until birthday'**
+  String get monthUntilBirthday;
+
+  /// No description provided for @lookingForWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for work'**
+  String get lookingForWork;
+
+  /// No description provided for @jobHired.
+  ///
+  /// In en, this message translates to:
+  /// **'You got the job. Your salary starts this month.'**
+  String get jobHired;
+
+  /// No description provided for @jobRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This application was unsuccessful. You can apply again next month.'**
+  String get jobRejected;
+
+  /// No description provided for @jobSalaryPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary paused while you look for work.'**
+  String get jobSalaryPaused;
+
+  /// No description provided for @managerWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager warning'**
+  String get managerWarning;
+
+  /// No description provided for @jobApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Job applications'**
+  String get jobApplications;
+
+  /// No description provided for @jobWarningDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.'**
+  String get jobWarningDetails;
+
+  /// No description provided for @hiringChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiring chance'**
+  String get hiringChance;
+
+  /// No description provided for @hiringReviewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'**
+  String get hiringReviewDetails;
+
+  /// No description provided for @jobResumeStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can resume work-study after you find a job.'**
+  String get jobResumeStudy;
+
+  /// No description provided for @applyAgainNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply again next month'**
+  String get applyAgainNextMonth;
+
+  /// No description provided for @applyForJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for a job'**
+  String get applyForJob;
+
+  /// No description provided for @jobDismissalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.'**
+  String get jobDismissalDetails;
 }
 
 class _AppLocalizationsDelegate

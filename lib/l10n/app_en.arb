@@ -1242,5 +1242,22 @@
   "adultStudiesPaused": "Studies paused",
   "adultStudyAlongsideYourJobAndKeepYourSalary": "Study alongside your job and keep your salary. Pausing keeps your completed months and funding decisions.",
   "adult85ApprovalBeforeAge55UsesYourAvailable": "85% approval before age 55. Uses your available KWSP savings after employer support.",
-  "adult75ApprovalThroughAge45CoversRemainingFees": "75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university."
+  "adult75ApprovalThroughAge45CoversRemainingFees": "75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.",
+  "withdrawFromProgramme": "Withdraw from programme",
+  "confirmProgrammeWithdrawal": "Withdraw from programme?",
+  "programmeWithdrawalDetails": "Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.",
+  "monthUntilBirthday": "month until birthday",
+  "lookingForWork": "Looking for work",
+  "jobHired": "You got the job. Your salary starts this month.",
+  "jobRejected": "This application was unsuccessful. You can apply again next month.",
+  "jobSalaryPaused": "Salary paused while you look for work.",
+  "managerWarning": "Manager warning",
+  "jobApplications": "Job applications",
+  "jobWarningDetails": "Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.",
+  "hiringChance": "Hiring chance",
+  "hiringReviewDetails": "Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.",
+  "jobResumeStudy": "You can resume work-study after you find a job.",
+  "applyAgainNextMonth": "Apply again next month",
+  "applyForJob": "Apply for a job",
+  "jobDismissalDetails": "Your manager ended your employment after four poor months in a row. Apply for a new job from Home."
 }
