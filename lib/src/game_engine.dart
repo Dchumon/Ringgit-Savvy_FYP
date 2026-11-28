@@ -70,6 +70,53 @@ class GameEngine {
         ));
   }
 
+  PlayerState startAdultStudy(PlayerState player, LifePath course,
+      {required bool privateInstitution,
+      required bool priorDegree,
+      required bool requestEpf,
+      required EmployerAid employer,
+      required bool requestLoan}) {
+    final previous = player.education;
+    if (player.isMinor ||
+        previous.path != LifePath.working ||
+        (course != LifePath.degree && course != LifePath.masters)) {
+      return player;
+    }
+    final qualified = previous.credential == LifePath.degree ||
+        previous.credential == LifePath.masters ||
+        priorDegree;
+    if (course == LifePath.masters && !qualified) return player;
+    final epf = requestEpf && player.age < 55 && previous.epfBalance > 0;
+    final loan = requestLoan &&
+        player.age <= 45 &&
+        !(course == LifePath.masters && privateInstitution);
+    return player.copyWith(
+        education: previous.copyWith(
+      path: course,
+      workStudy: true,
+      paused: false,
+      monthsStudied: 0,
+      credential: previous.credential == LifePath.masters
+          ? LifePath.masters
+          : qualified
+              ? LifePath.degree
+              : previous.credential,
+      privateInstitution: privateInstitution,
+      parentsPay: false,
+      scholarship: false,
+      applications: [
+        if (epf) 'epf',
+        if (employer != EmployerAid.none) employer.name,
+        if (loan) 'ptptn'
+      ],
+      epfApproved: epf && _random.nextDouble() < .85,
+      employer: employer != EmployerAid.none && _random.nextDouble() < .60
+          ? employer
+          : EmployerAid.none,
+      ptptn: loan && _random.nextDouble() < .75,
+    ));
+  }
+
   double incomeFor(HouseholdTier tier) {
     final data = incomeData;
     if (data != null) {
@@ -146,6 +193,21 @@ class GameEngine {
     return age < 18 ? pool : _pick(pool, 3);
   }
 
+  List<Quest> currentQuests(PlayerState player) {
+    final targets = essentialTargetsFor(player);
+    return player.quests.map((quest) {
+      final category = switch (quest.id) {
+        'groceries' => ProductType.groceries,
+        'health_ready' => ProductType.healthcare,
+        _ => null,
+      };
+      if (category == null) return quest;
+      final spent = player.purchaseSpending[category.label] ?? 0;
+      final target = targets[category]!;
+      return quest.copyWith(progress: spent >= target ? quest.target : 0);
+    }).toList();
+  }
+
   List<Quest> restoreQuests(PlayerState player) {
     final pool = _questPool(player.tier, player.age);
     final templates = {for (final quest in pool) quest.id: quest};
@@ -162,14 +224,7 @@ class GameEngine {
       final progress = isComparison && !saved.complete
           ? player.viewedCatalogItems.length
           : saved.progress;
-      final isSpendingGoal =
-          saved.id == 'groceries' || saved.id == 'health_ready';
-      if (isSpendingGoal && saved.complete) {
-        restored.add(saved);
-      } else {
-        restored
-            .add(template.copyWith(progress: min(template.target, progress)));
-      }
+      restored.add(template.copyWith(progress: min(template.target, progress)));
     }
     return [...restored, ...templates.values].take(3).toList();
   }
@@ -272,7 +327,7 @@ class GameEngine {
 
   LifeEvent rollEvent(PlayerState player) {
     final income = player.monthlyIncome;
-    final events = player.isMinor || player.education.studying
+    final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
             LifeEvent('School project', 'Materials are due this week.',
                 income * .12, 'book'),
@@ -317,7 +372,8 @@ class GameEngine {
     );
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
-    final closeoutChange = player.monthlyIncome -
+    final closeoutChange = player.monthlyIncome +
+        education.refundDue -
         event.cost -
         debtPayments -
         loanPayments -
@@ -341,15 +397,11 @@ class GameEngine {
                       .clamp(0.0, 1.0)),
         ) /
         essentialTargets.length;
-    final evaluatedQuests = player.quests.map((quest) {
+    final evaluatedQuests = currentQuests(player).map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
         'minor_save' => savingsRate >= .20,
         'minor_budget' => player.purchaseTotal <= player.monthlyIncome * .70,
         'budget_all' => essentialsMet && change >= 0,
-        'groceries' => (actual[ProductType.groceries.label] ?? 0) >=
-            essentialTargets[ProductType.groceries]!,
-        'health_ready' => (actual[ProductType.healthcare.label] ?? 0) >=
-            essentialTargets[ProductType.healthcare]!,
         'save5' => essentialsMet && savingsRate >= .05,
         'save15' => essentialsMet && savingsRate >= .15,
         'save25' => essentialsMet && savingsRate >= .25,
@@ -390,7 +442,7 @@ class GameEngine {
       tierMessage = 'Moved to ${tier.label}. Rebuild your safety buffer.';
       low = 0;
     }
-    if (tierMessage != null && !player.isMinor && !education.studying) {
+    if (tierMessage != null && !player.isMinor && !education.fullTimeStudent) {
       tierMessage =
           '$tierMessage Career updated: ${player.careerPath.occupationFor(tier)}.';
     }
@@ -403,14 +455,29 @@ class GameEngine {
     final birthdayMonths = education.birthdayMonths + 1;
     final nextAge = player.age + (birthdayMonths == 12 ? 1 : 0);
     final studied = education.monthsStudied + (education.studying ? 1 : 0);
+    final finished = education.studying && studied == education.duration;
+    final earnsSalary = !player.isMinor && !education.fullTimeStudent;
     final path = player.isMinor && nextAge == 18
         ? LifePath.deciding
-        : education.studying && studied == education.duration
-            ? LifePath.graduated
+        : finished
+            ? (education.workStudy ? LifePath.working : LifePath.graduated)
             : education.path;
     final nextEducation = education.copyWith(
       path: path,
       monthsStudied: studied,
+      workStudy: education.workStudy && !finished,
+      credential: finished && education.credential != LifePath.masters
+          ? education.path
+          : education.credential,
+      refundDue: education.employer == EmployerAid.reimbursement
+          ? education.employerShare(player.age)
+          : 0,
+      epfBalance: ((education.epfBalance -
+                      education.withdrawal(player.age) +
+                      (earnsSalary ? player.monthlyIncome * .03 : 0)) *
+                  100)
+              .round() /
+          100,
       birthdayMonths: birthdayMonths % 12,
       debt: ((education.debt +
                       education.borrowing(player.age) -
@@ -422,7 +489,7 @@ class GameEngine {
     final updated = player.copyWith(
       age: nextAge,
       education: nextEducation,
-      careerProgress: player.isMinor || education.studying
+      careerProgress: !earnsSalary
           ? player.careerProgress
           : {
               ...player.careerProgress,
@@ -435,7 +502,7 @@ class GameEngine {
           ? 0
           : nextAge < 18
               ? incomeForMinor(nextAge, tier)
-              : education.studying
+              : education.fullTimeStudent
                   ? player.monthlyIncome
                   : incomeFor(tier),
       bankBalance: player.bankBalance + closeoutChange,

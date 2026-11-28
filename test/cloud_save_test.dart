@@ -223,6 +223,41 @@ void main() {
     expect(controller.player!.month, 6);
   });
 
+  testWidgets('working adult enrols from Home and can pause and resume', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final repository = savedRepository();
+    final controller = GameController(repository)..player = repository.stored;
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    Future<void> tapLabel(String label) async {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+    await tapLabel('Start adult education');
+    await tapLabel('Master’s degree');
+    await tapLabel('I already hold a bachelor’s degree');
+    await tapLabel('Employer sponsorship');
+    await tapLabel('Apply for simulated PTPTN');
+    await tapLabel('Enrol and see funding decisions');
+    final plan = controller.player!.education;
+    expect(plan.path, LifePath.masters);
+    expect(plan.applications, containsAll(['sponsorship', 'ptptn']));
+    await tapLabel('Pause studies');
+    expect(controller.player!.education.paused, isTrue);
+    await tapLabel('Resume studies');
+    expect(controller.player!.education.studying, isTrue);
+    expect(controller.player!.education.employer, plan.employer);
+    expect(controller.player!.education.ptptn, plan.ptptn);
+  });
+
   testWidgets('end-month results appear while history and sound are pending', (tester) async {
     tester.view.physicalSize = const Size(1000, 1400);
     tester.view.devicePixelRatio = 1;

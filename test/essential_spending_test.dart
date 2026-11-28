@@ -229,11 +229,18 @@ void main() {
       Quest(id: 'groceries', title: '', description: '', target: 1, rewardXp: 60),
       Quest(id: 'health_ready', title: '', description: '', target: 1, rewardXp: 75),
     ]);
-    expect(engine.endMonth(player.copyWith(
-      purchaseSpending: const {'Groceries': 129, 'Healthcare': 84},
-    )).result.questsCompleted, 0);
-    expect(engine.endMonth(player.copyWith(
+    final covered = player.copyWith(
       purchaseSpending: const {'Groceries': 130, 'Healthcare': 85},
-    )).result.questsCompleted, 2);
+    );
+    final liveQuests = engine.currentQuests(covered);
+    expect(liveQuests.every((quest) => quest.complete), isTrue);
+    expect(engine.endMonth(covered).result.questsCompleted, 2);
+
+    final refunded = covered.copyWith(
+      quests: liveQuests,
+      purchaseSpending: const {'Groceries': 129, 'Healthcare': 84},
+    );
+    expect(engine.currentQuests(refunded).any((quest) => quest.complete), isFalse);
+    expect(engine.endMonth(refunded).result.questsCompleted, 0);
   });
 }

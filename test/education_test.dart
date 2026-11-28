@@ -46,6 +46,81 @@ void main() {
       .createPlayer('Student', 17, HouseholdTier.M40)
       .copyWith(age: 18, education: const Education(path: LifePath.deciding));
 
+  test(
+      'working student pays once, draws savings and receives reimbursement after pausing',
+      () {
+    final worker = engine
+        .createPlayer('Worker', 30, HouseholdTier.M40)
+        .copyWith(
+            monthlyIncome: 4000, education: const Education(epfBalance: 100));
+    final enrolled = GameEngine(random: FundingRandom([0, 0, 0]))
+        .startAdultStudy(worker, LifePath.degree,
+            privateInstitution: true,
+            priorDegree: false,
+            requestEpf: true,
+            employer: EmployerAid.reimbursement,
+            requestLoan: true);
+    final plan = enrolled.education;
+    expect(enrolled.monthlyIncome, 4000);
+    expect(plan.employerShare(30), 550);
+    expect(plan.withdrawal(30), 100);
+    expect(plan.borrowing(30), 450);
+    expect(plan.payable(30), 550);
+    final first = engine.endMonth(enrolled);
+    expect(first.result.actualExpenses['Tuition'], 550);
+    expect(first.player.education.epfBalance, 120);
+    expect(first.player.education.debt, 450);
+    expect(first.player.education.refundDue, 550);
+    final restored = PlayerState.fromJson(first.player.toJson());
+    final paused =
+        restored.copyWith(education: restored.education.copyWith(paused: true));
+    final next = engine.endMonth(paused);
+    expect(next.player.education.refundDue, 0);
+    expect(next.player.education.monthsStudied, 1);
+    expect(next.player.education.debt, 300);
+    expect(next.result.actualExpenses.containsKey('Tuition'), isFalse);
+    expect(
+        next.result.balanceChange,
+        closeTo(
+            paused.monthlyIncome + 550 - next.result.event.cost - 150, .001));
+    final resumed = next.player
+        .copyWith(education: next.player.education.copyWith(paused: false));
+    expect(engine.endMonth(resumed).player.education.monthsStudied, 2);
+    expect(resumed.education.employer, EmployerAid.reimbursement);
+    expect(
+        engine.startAdultStudy(resumed, LifePath.degree,
+            privateInstitution: false,
+            priorDegree: true,
+            requestEpf: false,
+            employer: EmployerAid.none,
+            requestLoan: false),
+        same(resumed));
+  });
+
+  test(
+      'masters requires a degree, excludes private PTPTN, and preserves employment at graduation',
+      () {
+    final worker = engine.createPlayer('Worker', 30, HouseholdTier.B40);
+    PlayerState apply(bool qualified) => GameEngine(random: FundingRandom([0]))
+        .startAdultStudy(worker, LifePath.masters,
+            privateInstitution: true,
+            priorDegree: qualified,
+            requestEpf: true,
+            employer: EmployerAid.sponsorship,
+            requestLoan: true);
+    expect(apply(false), same(worker));
+    final enrolled = apply(true);
+    expect(enrolled.education.ptptn, isFalse);
+    expect(enrolled.education.epfApproved, isFalse);
+    expect(enrolled.education.payable(30), 750);
+    final outcome = engine.endMonth(enrolled.copyWith(
+        education: enrolled.education.copyWith(monthsStudied: 23)));
+    expect(outcome.player.education.path, LifePath.working);
+    expect(outcome.player.education.credential, LifePath.masters);
+    expect(outcome.player.careerPath, worker.careerPath);
+    expect(outcome.player.careerProgress, isNotEmpty);
+  });
+
   testWidgets('enrolment allows scholarship and PTPTN together',
       (tester) async {
     final controller = EducationController(decision());
@@ -131,7 +206,8 @@ void main() {
       () {
     for (final approve in [true, false]) {
       final rng = GameEngine(
-          random: FundingRandom(List.filled(3, approve ? 0.0 : .99, growable: true)));
+          random: FundingRandom(
+              List.filled(3, approve ? 0.0 : .99, growable: true)));
       final p = rng.choosePath(decision(), LifePath.degree,
           privateInstitution: true,
           parents: true,

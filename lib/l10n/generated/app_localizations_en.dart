@@ -2378,4 +2378,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eduMonthsUntilBirthday => 'months until birthday';
+
+  @override
+  String get adultEmployerReimbursement => 'Employer reimbursement';
+
+  @override
+  String get adultEmployerReimbursementDueThisMonth =>
+      'Employer reimbursement due this month';
+
+  @override
+  String get adultEmployerReimbursementNextMonth =>
+      'Employer reimbursement next month';
+
+  @override
+  String get adultEmployerSponsorship => 'Employer sponsorship';
+
+  @override
+  String get adultEmployerSupportHasA60ApprovalChanceAnd =>
+      'Employer support has a 60% approval chance and covers half the fee. Sponsorship pays immediately. Reimbursement returns your advance the following month.';
+
+  @override
+  String get adultIAlreadyHoldABachelorsDegree =>
+      'I already hold a bachelor’s degree';
+
+  @override
+  String get adultKWSPEducationSavings => 'KWSP education savings';
+
+  @override
+  String get adultKWSPEducationWithdrawal => 'KWSP education withdrawal';
+
+  @override
+  String get adultMastersDegree => 'Master’s degree';
+
+  @override
+  String get adultNoEmployerSupport => 'No employer support';
+
+  @override
+  String get adultPauseStudies => 'Pause studies';
+
+  @override
+  String get adultResumeStudies => 'Resume studies';
+
+  @override
+  String get adultStartAdultEducation => 'Start adult education';
+
+  @override
+  String get adultStudiesPaused => 'Studies paused';
+
+  @override
+  String get adultStudyAlongsideYourJobAndKeepYourSalary =>
+      'Study alongside your job and keep your salary. Pausing keeps your completed months and funding decisions.';
+
+  @override
+  String get adult85ApprovalBeforeAge55UsesYourAvailable =>
+      '85% approval before age 55. Uses your available KWSP savings after employer support.';
+
+  @override
+  String get adult75ApprovalThroughAge45CoversRemainingFees =>
+      '75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.';
 }

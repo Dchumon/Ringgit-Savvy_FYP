@@ -1225,5 +1225,22 @@
   "edu60ChanceCoversTuitionLeftAfterAScholarship": "60% chance. Covers tuition left after a scholarship.",
   "edu40ChanceCoversHalfOfTuitionThroughoutThe": "40% chance. Covers half of tuition throughout the programme.",
   "edu75ChanceBorrowsOnlyUncoveredTuitionUpTo": "75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.",
-  "eduMonthsUntilBirthday": "months until birthday"
+  "eduMonthsUntilBirthday": "months until birthday",
+  "adultEmployerReimbursement": "Employer reimbursement",
+  "adultEmployerReimbursementDueThisMonth": "Employer reimbursement due this month",
+  "adultEmployerReimbursementNextMonth": "Employer reimbursement next month",
+  "adultEmployerSponsorship": "Employer sponsorship",
+  "adultEmployerSupportHasA60ApprovalChanceAnd": "Employer support has a 60% approval chance and covers half the fee. Sponsorship pays immediately. Reimbursement returns your advance the following month.",
+  "adultIAlreadyHoldABachelorsDegree": "I already hold a bachelor’s degree",
+  "adultKWSPEducationSavings": "KWSP education savings",
+  "adultKWSPEducationWithdrawal": "KWSP education withdrawal",
+  "adultMastersDegree": "Master’s degree",
+  "adultNoEmployerSupport": "No employer support",
+  "adultPauseStudies": "Pause studies",
+  "adultResumeStudies": "Resume studies",
+  "adultStartAdultEducation": "Start adult education",
+  "adultStudiesPaused": "Studies paused",
+  "adultStudyAlongsideYourJobAndKeepYourSalary": "Study alongside your job and keep your salary. Pausing keeps your completed months and funding decisions.",
+  "adult85ApprovalBeforeAge55UsesYourAvailable": "85% approval before age 55. Uses your available KWSP savings after employer support.",
+  "adult75ApprovalThroughAge45CoversRemainingFees": "75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university."
 }

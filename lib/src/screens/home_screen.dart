@@ -1,4 +1,5 @@
 import 'career_picker.dart';
+import '../education.dart';
 import 'education_screen.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
-    final completed = player.quests.where((quest) => quest.complete).length;
+    final completed =
+        controller.engine.currentQuests(player).where((quest) => quest.complete).length;
     final spent = player.purchaseTotal;
     final scoreColor = player.healthScore >= 70
         ? const Color(0xFF178657)
@@ -100,7 +102,20 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         EducationProfile(player: player, onSchoolChanged: controller.setPrivateSchool),
-        if (!player.education.studying) Padding(
+        if (!player.isMinor && (player.education.path == LifePath.working || player.education.workStudy))
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: OutlinedButton.icon(
+            icon: const Icon(Icons.school_outlined),
+            label: AppText(player.education.workStudy
+                ? (player.education.paused ? 'Resume studies' : 'Pause studies') : 'Start adult education'),
+            onPressed: () {
+              if (player.education.workStudy) {
+                controller.setStudyPaused(!player.education.paused);
+              } else {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => AdultStudyScreen(controller: controller)));
+              }
+            },
+          )),
+        if (!player.education.fullTimeStudent) Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
               child: ListTile(

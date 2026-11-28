@@ -2404,4 +2404,62 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get eduMonthsUntilBirthday => 'bulan sebelum hari lahir';
+
+  @override
+  String get adultEmployerReimbursement => 'Bayaran balik majikan';
+
+  @override
+  String get adultEmployerReimbursementDueThisMonth =>
+      'Bayaran balik majikan bulan ini';
+
+  @override
+  String get adultEmployerReimbursementNextMonth =>
+      'Bayaran balik majikan bulan depan';
+
+  @override
+  String get adultEmployerSponsorship => 'Tajaan majikan';
+
+  @override
+  String get adultEmployerSupportHasA60ApprovalChanceAnd =>
+      'Peluang kelulusan bantuan majikan ialah 60% untuk separuh yuran. Tajaan dibayar terus. Jika anda mendahulukan bayaran, majikan membayarnya semula bulan depan.';
+
+  @override
+  String get adultIAlreadyHoldABachelorsDegree =>
+      'Saya sudah memiliki ijazah sarjana muda';
+
+  @override
+  String get adultKWSPEducationSavings => 'Simpanan pendidikan KWSP';
+
+  @override
+  String get adultKWSPEducationWithdrawal => 'Pengeluaran pendidikan KWSP';
+
+  @override
+  String get adultMastersDegree => 'Ijazah sarjana';
+
+  @override
+  String get adultNoEmployerSupport => 'Tanpa bantuan majikan';
+
+  @override
+  String get adultPauseStudies => 'Tangguhkan pengajian';
+
+  @override
+  String get adultResumeStudies => 'Sambung pengajian';
+
+  @override
+  String get adultStartAdultEducation => 'Mulakan pengajian dewasa';
+
+  @override
+  String get adultStudiesPaused => 'Pengajian ditangguhkan';
+
+  @override
+  String get adultStudyAlongsideYourJobAndKeepYourSalary =>
+      'Belajar sambil bekerja dan terus terima gaji. Jika pengajian ditangguhkan, tempoh yang sudah selesai dan keputusan pembiayaan disimpan.';
+
+  @override
+  String get adult85ApprovalBeforeAge55UsesYourAvailable =>
+      'Peluang kelulusan 85% sebelum umur 55 tahun. Baki yuran selepas bantuan majikan menggunakan simpanan KWSP yang tersedia.';
+
+  @override
+  String get adult75ApprovalThroughAge45CoversRemainingFees =>
+      'Peluang kelulusan 75% sehingga umur 45 tahun. Pinjaman menampung baki yuran sehingga had pinjaman. Pembiayaan sarjana memerlukan universiti awam.';
 }

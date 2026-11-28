@@ -17,7 +17,7 @@ class QuestsScreen extends StatelessWidget {
         SectionTitle(appStrings(context).quests2(translate(context, (player.isMinor ? 'Youth' : player.tier.name).toString())),
             subtitle:
                 'Progress updates as you browse, shop, and finish a month.'),
-        ...player.quests.map((quest) => Padding(
+        ...controller.engine.currentQuests(player).map((quest) => Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Card(
                 child: Padding(

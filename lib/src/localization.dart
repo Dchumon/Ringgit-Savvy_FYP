@@ -31,7 +31,7 @@ String tierChangeText(
   final change = player.tier.rank > previousTier.rank
       ? strings.promotedToAfter3StrongMonths(player.tier.label)
       : strings.movedToRebuildYourSafetyBuffer(player.tier.label);
-  return player.isMinor || player.education.studying || player.education.needsChoice
+  return player.isMinor || player.education.fullTimeStudent || player.education.needsChoice
       ? change
       : strings.careerUpdated(change, translate(context, player.occupation));
 }

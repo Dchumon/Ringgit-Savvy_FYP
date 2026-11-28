@@ -678,5 +678,22 @@
   "edu60ChanceCoversTuitionLeftAfterAScholarship": "Peluang 60%. Menanggung baki yuran selepas biasiswa.",
   "edu40ChanceCoversHalfOfTuitionThroughoutThe": "Peluang 40%. Menanggung separuh yuran sepanjang pengajian.",
   "edu75ChanceBorrowsOnlyUncoveredTuitionUpTo": "Peluang 75%. Pinjaman menampung baki yuran sehingga had program. Bayar balik sehingga RM150 sebulan selepas mula bekerja, tanpa faedah dalam permainan.",
-  "eduMonthsUntilBirthday": "bulan sebelum hari lahir"
+  "eduMonthsUntilBirthday": "bulan sebelum hari lahir",
+  "adultEmployerReimbursement": "Bayaran balik majikan",
+  "adultEmployerReimbursementDueThisMonth": "Bayaran balik majikan bulan ini",
+  "adultEmployerReimbursementNextMonth": "Bayaran balik majikan bulan depan",
+  "adultEmployerSponsorship": "Tajaan majikan",
+  "adultEmployerSupportHasA60ApprovalChanceAnd": "Peluang kelulusan bantuan majikan ialah 60% untuk separuh yuran. Tajaan dibayar terus. Jika anda mendahulukan bayaran, majikan membayarnya semula bulan depan.",
+  "adultIAlreadyHoldABachelorsDegree": "Saya sudah memiliki ijazah sarjana muda",
+  "adultKWSPEducationSavings": "Simpanan pendidikan KWSP",
+  "adultKWSPEducationWithdrawal": "Pengeluaran pendidikan KWSP",
+  "adultMastersDegree": "Ijazah sarjana",
+  "adultNoEmployerSupport": "Tanpa bantuan majikan",
+  "adultPauseStudies": "Tangguhkan pengajian",
+  "adultResumeStudies": "Sambung pengajian",
+  "adultStartAdultEducation": "Mulakan pengajian dewasa",
+  "adultStudiesPaused": "Pengajian ditangguhkan",
+  "adultStudyAlongsideYourJobAndKeepYourSalary": "Belajar sambil bekerja dan terus terima gaji. Jika pengajian ditangguhkan, tempoh yang sudah selesai dan keputusan pembiayaan disimpan.",
+  "adult85ApprovalBeforeAge55UsesYourAvailable": "Peluang kelulusan 85% sebelum umur 55 tahun. Baki yuran selepas bantuan majikan menggunakan simpanan KWSP yang tersedia.",
+  "adult75ApprovalThroughAge45CoversRemainingFees": "Peluang kelulusan 75% sehingga umur 45 tahun. Pinjaman menampung baki yuran sehingga had pinjaman. Pembiayaan sarjana memerlukan universiti awam."
 }

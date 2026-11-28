@@ -85,6 +85,18 @@ For example, a private diploma costs RM800 per month. With an approved scholarsh
 
 Run `flutter test test/education_test.dart` to check birthdays, enrolment, funding combinations, graduation and repayment.
 
+### Study while working
+
+From **Home → Start adult education**, working adults can enrol in a 36-month degree (RM250 public or RM1,100 private per month) or a 24-month master’s (RM550 public or RM1,500 private per month). A master’s requires a completed degree or confirmation of a prior bachelor’s degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
+
+| Simulated application | Approval chance | How it affects the monthly budget |
+| --- | ---: | --- |
+| Employer sponsorship or reimbursement | 60% | Choose one. Sponsorship pays half the tuition directly. With reimbursement, the player advances that half and receives it the following month, including after pausing or graduating. |
+| EPF (KWSP) Education Withdrawal | 85% | Before age 55, players with a positive education savings balance can request a withdrawal. It uses their own savings toward fees outside the employer’s share. The simulation credits a separate KWSP balance with 3% of salary each working month, starting from zero. |
+| PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
+
+The game settles any uncovered tuition from the player’s bank balance. Loan draws increase debt. Repayments of up to RM150 per month resume when study pauses or ends. Game fees, approval probabilities and the savings credit are illustrative. [KWSP Education Withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal) · [PTPTN Education Loan](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
+
 ## Update — 25 November 2026
 
 - **Guardian-covered essentials.** Under-18 grocery and healthcare minimums are now RM0. These needs count as covered for health scores and savings quests without purchases. The Spending tab explains that parents or guardians cover these expenses. Adult targets remain unchanged.

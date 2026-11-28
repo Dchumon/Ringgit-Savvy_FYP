@@ -82,8 +82,6 @@ class Quest {
         'minor_budget' ||
         'minor_save' ||
         'budget_all' ||
-        'groceries' ||
-        'health_ready' ||
         'save5' ||
         'save15' ||
         'save25' => true,
@@ -319,7 +317,7 @@ class SpendingMonth {
   factory SpendingMonth.fromResult(PlayerState before, MonthResult result) =>
       SpendingMonth(
         month: before.month,
-        income: before.monthlyIncome,
+        income: before.monthlyIncome + before.education.refundDue,
         score: result.score,
         balanceChange: result.balanceChange,
         eventTitle: result.event.title,
@@ -416,7 +414,7 @@ class PlayerState {
   CareerProgress progressFor(CareerPath path) =>
       careerProgress[path.name] ?? const CareerProgress();
   String get occupation =>
-      education.studying ? education.stage(age) : isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
+      education.fullTimeStudent ? education.stage(age) : isMinor ? 'Student (parental allowance)' : careerPath.occupationFor(tier);
   final double monthlyIncome;
   final double bankBalance;
   final int month;

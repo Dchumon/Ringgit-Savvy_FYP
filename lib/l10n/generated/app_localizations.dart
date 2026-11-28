@@ -4171,6 +4171,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'months until birthday'**
   String get eduMonthsUntilBirthday;
+
+  /// No description provided for @adultEmployerReimbursement.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer reimbursement'**
+  String get adultEmployerReimbursement;
+
+  /// No description provided for @adultEmployerReimbursementDueThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer reimbursement due this month'**
+  String get adultEmployerReimbursementDueThisMonth;
+
+  /// No description provided for @adultEmployerReimbursementNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer reimbursement next month'**
+  String get adultEmployerReimbursementNextMonth;
+
+  /// No description provided for @adultEmployerSponsorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer sponsorship'**
+  String get adultEmployerSponsorship;
+
+  /// No description provided for @adultEmployerSupportHasA60ApprovalChanceAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer support has a 60% approval chance and covers half the fee. Sponsorship pays immediately. Reimbursement returns your advance the following month.'**
+  String get adultEmployerSupportHasA60ApprovalChanceAnd;
+
+  /// No description provided for @adultIAlreadyHoldABachelorsDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'I already hold a bachelor’s degree'**
+  String get adultIAlreadyHoldABachelorsDegree;
+
+  /// No description provided for @adultKWSPEducationSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'KWSP education savings'**
+  String get adultKWSPEducationSavings;
+
+  /// No description provided for @adultKWSPEducationWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'KWSP education withdrawal'**
+  String get adultKWSPEducationWithdrawal;
+
+  /// No description provided for @adultMastersDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Master’s degree'**
+  String get adultMastersDegree;
+
+  /// No description provided for @adultNoEmployerSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'No employer support'**
+  String get adultNoEmployerSupport;
+
+  /// No description provided for @adultPauseStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause studies'**
+  String get adultPauseStudies;
+
+  /// No description provided for @adultResumeStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume studies'**
+  String get adultResumeStudies;
+
+  /// No description provided for @adultStartAdultEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start adult education'**
+  String get adultStartAdultEducation;
+
+  /// No description provided for @adultStudiesPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Studies paused'**
+  String get adultStudiesPaused;
+
+  /// No description provided for @adultStudyAlongsideYourJobAndKeepYourSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Study alongside your job and keep your salary. Pausing keeps your completed months and funding decisions.'**
+  String get adultStudyAlongsideYourJobAndKeepYourSalary;
+
+  /// No description provided for @adult85ApprovalBeforeAge55UsesYourAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'85% approval before age 55. Uses your available KWSP savings after employer support.'**
+  String get adult85ApprovalBeforeAge55UsesYourAvailable;
+
+  /// No description provided for @adult75ApprovalThroughAge45CoversRemainingFees.
+  ///
+  /// In en, this message translates to:
+  /// **'75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.'**
+  String get adult75ApprovalThroughAge45CoversRemainingFees;
 }
 
 class _AppLocalizationsDelegate
