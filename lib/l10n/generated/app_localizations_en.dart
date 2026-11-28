@@ -2451,46 +2451,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthUntilBirthday => 'month until birthday';
 
   @override
-  String get lookingForWork => "Looking for work";
+  String get lookingForWork => 'Looking for work';
 
   @override
-  String get jobHired => "You got the job. Your salary starts this month.";
+  String get jobHired => 'You got the job. Your salary starts this month.';
 
   @override
   String get jobRejected =>
-      "This application was unsuccessful. You can apply again next month.";
+      'This application was unsuccessful. You can apply again next month.';
 
   @override
-  String get jobSalaryPaused => "Salary paused while you look for work.";
+  String get jobSalaryPaused => 'Salary paused while you look for work.';
 
   @override
-  String get managerWarning => "Manager warning";
+  String get managerWarning => 'Manager warning';
 
   @override
-  String get jobApplications => "Job applications";
+  String get jobApplications => 'Job applications';
 
   @override
   String get jobWarningDetails =>
-      "Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.";
+      'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.';
 
   @override
-  String get hiringChance => "Hiring chance";
+  String get hiringChance => 'Hiring chance';
 
   @override
   String get hiringReviewDetails =>
-      "Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.";
+      'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.';
 
   @override
   String get jobResumeStudy =>
-      "You can resume work-study after you find a job.";
+      'You can resume work-study after you find a job.';
 
   @override
-  String get applyAgainNextMonth => "Apply again next month";
+  String get applyAgainNextMonth => 'Apply again next month';
 
   @override
-  String get applyForJob => "Apply for a job";
+  String get applyForJob => 'Apply for a job';
 
   @override
   String get jobDismissalDetails =>
-      "Your manager ended your employment after four poor months in a row. Apply for a new job from Home.";
+      'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.';
 }

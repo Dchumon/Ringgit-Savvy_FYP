@@ -2477,47 +2477,47 @@ class AppLocalizationsMs extends AppLocalizations {
   String get monthUntilBirthday => 'bulan sebelum hari lahir';
 
   @override
-  String get lookingForWork => "Sedang mencari kerja";
+  String get lookingForWork => 'Sedang mencari kerja';
 
   @override
   String get jobHired =>
-      "Anda mendapat pekerjaan itu. Gaji anda bermula bulan ini.";
+      'Anda mendapat pekerjaan itu. Gaji anda bermula bulan ini.';
 
   @override
   String get jobRejected =>
-      "Permohonan ini tidak berjaya. Anda boleh memohon lagi bulan depan.";
+      'Permohonan ini tidak berjaya. Anda boleh memohon lagi bulan depan.';
 
   @override
-  String get jobSalaryPaused => "Gaji dihentikan sementara anda mencari kerja.";
+  String get jobSalaryPaused => 'Gaji dihentikan sementara anda mencari kerja.';
 
   @override
-  String get managerWarning => "Amaran daripada pengurus";
+  String get managerWarning => 'Amaran daripada pengurus';
 
   @override
-  String get jobApplications => "Permohonan kerja";
+  String get jobApplications => 'Permohonan kerja';
 
   @override
   String get jobWarningDetails =>
-      "Prestasi kewangan rendah selama tiga bulan berturut-turut. Ikut bajet dan capai skor sekurang-kurangnya 35 bulan depan untuk kekal bekerja.";
+      'Prestasi kewangan rendah selama tiga bulan berturut-turut. Ikut bajet dan capai skor sekurang-kurangnya 35 bulan depan untuk kekal bekerja.';
 
   @override
-  String get hiringChance => "Peluang mendapat kerja";
+  String get hiringChance => 'Peluang mendapat kerja';
 
   @override
   String get hiringReviewDetails =>
-      "Prestasi tiga bulan terakhir diambil kira. Utamakan keperluan asas dan elakkan pembelian pilihan semasa mencari kerja.";
+      'Prestasi tiga bulan terakhir diambil kira. Utamakan keperluan asas dan elakkan pembelian pilihan semasa mencari kerja.';
 
   @override
   String get jobResumeStudy =>
-      "Anda boleh sambung pengajian sambil bekerja selepas mendapat kerja.";
+      'Anda boleh sambung pengajian sambil bekerja selepas mendapat kerja.';
 
   @override
-  String get applyAgainNextMonth => "Mohon lagi bulan depan";
+  String get applyAgainNextMonth => 'Mohon lagi bulan depan';
 
   @override
-  String get applyForJob => "Mohon kerja";
+  String get applyForJob => 'Mohon kerja';
 
   @override
   String get jobDismissalDetails =>
-      "Pengurus menamatkan pekerjaan anda selepas empat bulan berturut-turut dengan prestasi kewangan rendah. Mohon kerja baharu dari laman Utama.";
+      'Pengurus menamatkan pekerjaan anda selepas empat bulan berturut-turut dengan prestasi kewangan rendah. Mohon kerja baharu dari laman Utama.';
 }

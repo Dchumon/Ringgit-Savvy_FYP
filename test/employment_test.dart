@@ -31,6 +31,29 @@ class _ApplicationRandom implements Random {
 }
 
 void main() {
+  test('unexpected expenses still cost money after job loss', () {
+    final engine = GameEngine(random: Random(42));
+    final player =
+        engine.createPlayer('Worker', 30, HouseholdTier.B40).copyWith(
+      monthlyIncome: 0,
+      employment: const Employment(seekingWork: true),
+      purchaseSpending: const {},
+      assets: const [],
+    );
+    final costs = <String, double>{};
+    for (var i = 0; i < 100; i++) {
+      final outcome = engine.endMonth(player);
+      final event = outcome.result.event;
+      costs[event.title] = event.cost;
+      expect(outcome.player.bankBalance, player.bankBalance - event.cost);
+    }
+    expect(costs, hasLength(6));
+    expect(costs['Festive season'], 150);
+    expect(costs['Quiet month'], 0);
+    expect(costs.entries.where((event) => event.value == 0).map((e) => e.key),
+        ['Quiet month']);
+  });
+
   test(
       'three poor months warn, a recovery clears the warning, and four dismiss',
       () {

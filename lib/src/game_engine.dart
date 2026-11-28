@@ -349,32 +349,35 @@ class GameEngine {
   }
 
   LifeEvent rollEvent(PlayerState player) {
-    final income = player.monthlyIncome;
+    // Job loss stops salary, but surprise expenses can still draw on savings.
+    const noIncomeCostBase = 1000.0;
+    final costBase =
+        player.monthlyIncome > 0 ? player.monthlyIncome : noIncomeCostBase;
     final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
             LifeEvent('School project', 'Materials are due this week.',
-                income * .12, 'book'),
+                costBase * .12, 'book'),
             LifeEvent('Birthday gift', 'A friend invited you to a party.',
-                income * .08, 'gift'),
+                costBase * .08, 'gift'),
             LifeEvent('Cracked screen', 'A basic phone repair is needed.',
-                income * .25, 'phone'),
+                costBase * .25, 'phone'),
             const LifeEvent('Quiet month', 'No surprise spending this month.',
                 0, 'sparkles'),
           ]
         : <LifeEvent>[
             LifeEvent('Clinic visit', 'An unexpected household medical bill.',
-                income * .12, 'medical'),
+                costBase * .12, 'medical'),
             LifeEvent('Car breakdown', 'A worn component needs replacement.',
-                income * .18, 'car'),
+                costBase * .18, 'car'),
             LifeEvent(
                 'Festive season',
                 'Celebrations increase household spending.',
-                income * .15,
+                costBase * .15,
                 'festival'),
             LifeEvent('Appliance repair', 'The refrigerator needs attention.',
-                income * .10, 'tools'),
+                costBase * .10, 'tools'),
             LifeEvent('Family support', 'A relative needs temporary help.',
-                income * .08, 'family'),
+                costBase * .08, 'family'),
             const LifeEvent('Quiet month', 'No major surprise expense arrived.',
                 0, 'sparkles'),
           ];
