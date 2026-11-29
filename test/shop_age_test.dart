@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:rumah_ku_game/src/app.dart';
@@ -41,6 +42,36 @@ void main() {
     final items = ShopScreen.catalogForAge(18);
     expect(items.any((item) => item.type == ProductType.home), isTrue);
     expect(items.any((item) => item.type == ProductType.car), isTrue);
+  });
+
+  testWidgets('shop categories expose a draggable horizontal scrollbar',
+      (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false));
+    addTearDown(controller.dispose);
+    controller.player =
+        controller.engine.createPlayer('Player', 18, HouseholdTier.B40);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(
+      body: ShopScreen(controller: controller),
+    )));
+    await tester.pumpAndSettle();
+
+    final bar = find.byWidgetPredicate((widget) =>
+        widget is Scrollbar &&
+        widget.scrollbarOrientation == ScrollbarOrientation.bottom);
+    final scroll = tester.widget<Scrollbar>(bar).controller!;
+    expect(scroll.position.maxScrollExtent, greaterThan(0));
+    final bounds = tester.getRect(bar);
+    await tester.dragFrom(
+        Offset(bounds.left + 35, bounds.bottom - 3), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(scroll.offset, greaterThan(0));
+
+    scroll.jumpTo(scroll.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    final healthcare = find.widgetWithText(ChoiceChip, 'Healthcare');
+    await tester.tap(healthcare);
+    await tester.pumpAndSettle();
+    expect(tester.widget<ChoiceChip>(healthcare).selected, isTrue);
   });
 
   test('minor cannot purchase or rent assets through the controller', () {

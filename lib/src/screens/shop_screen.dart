@@ -37,9 +37,16 @@ class ShopScreen extends StatefulWidget {
 }
 
 class _ShopScreenState extends State<ShopScreen> {
+  final _categoryScrollController = ScrollController();
   ProductType? filter;
   int page = 0;
   static const pageSize = 9;
+
+  @override
+  void dispose() {
+    _categoryScrollController.dispose();
+    super.dispose();
+  }
 
   static const catalog = <ShopItem>[
     // Illustrative base prices for game budgeting; CPI adjustments apply at checkout.
@@ -191,28 +198,39 @@ class _ShopScreenState extends State<ShopScreen> {
       slivers: [
         SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: '${translate(context, isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.')}\n${pricingText(context, widget.controller.player?.cpiMonth)}')),
         SliverToBoxAdapter(
-          child: SingleChildScrollView(
+          child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            scrollDirection: Axis.horizontal,
-            child: Row(children: [
-              ChoiceChip(
-                  label: const AppText('All'),
-                  selected: activeFilter == null,
-                  onSelected: (_) => setState(() {
-                        filter = null;
-                        page = 0;
-                      })),
-              ...categories.map((type) => Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: ChoiceChip(
-                        label: AppText(type.label),
-                        selected: activeFilter == type,
-                        onSelected: (_) => setState(() {
-                              filter = type;
-                              page = 0;
-                            })),
-                  )),
-            ]),
+            child: Scrollbar(
+              controller: _categoryScrollController,
+              thumbVisibility: true,
+              trackVisibility: true,
+              interactive: true,
+              scrollbarOrientation: ScrollbarOrientation.bottom,
+              child: SingleChildScrollView(
+                controller: _categoryScrollController,
+                padding: const EdgeInsets.only(bottom: 14),
+                scrollDirection: Axis.horizontal,
+                child: Row(children: [
+                  ChoiceChip(
+                      label: const AppText('All'),
+                      selected: activeFilter == null,
+                      onSelected: (_) => setState(() {
+                            filter = null;
+                            page = 0;
+                          })),
+                  ...categories.map((type) => Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: ChoiceChip(
+                            label: AppText(type.label),
+                            selected: activeFilter == type,
+                            onSelected: (_) => setState(() {
+                                  filter = type;
+                                  page = 0;
+                                })),
+                      )),
+                ]),
+              ),
+            ),
           ),
         ),
         SliverPadding(
