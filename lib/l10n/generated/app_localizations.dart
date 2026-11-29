@@ -1733,7 +1733,7 @@ abstract class AppLocalizations {
   /// No description provided for @illustrativeGameRolesIncomeFollowsYourHousehold.
   ///
   /// In en, this message translates to:
-  /// **'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.'**
+  /// **'Salary is based on your occupation. Your household class sets your starting household scenario.'**
   String get illustrativeGameRolesIncomeFollowsYourHousehold;
 
   /// No description provided for @startHousehold.
@@ -1789,12 +1789,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business & finance executive'**
   String get businessFinanceExecutive;
-
-  /// No description provided for @businessOwnerDirector.
-  ///
-  /// In en, this message translates to:
-  /// **'Business owner / director'**
-  String get businessOwnerDirector;
 
   /// No description provided for @studentParentalAllowance.
   ///
@@ -3659,13 +3653,13 @@ abstract class AppLocalizations {
   /// No description provided for @incomeUsesDOSM2022ClassRangesAs.
   ///
   /// In en, this message translates to:
-  /// **'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.'**
+  /// **'Starting adult savings use DOSM 2022 household income ranges when survey data is unavailable. T20 uses a RM30,000 game cap.'**
   String get incomeUsesDOSM2022ClassRangesAs;
 
   /// No description provided for @incomeIsSampledFromDOSMGrossMonthly.
   ///
   /// In en, this message translates to:
-  /// **'Income is sampled from DOSM {arg0} gross monthly household income percentile means.'**
+  /// **'Starting adult savings use a sample from DOSM {arg0} gross monthly household income.'**
   String incomeIsSampledFromDOSMGrossMonthly(String arg0);
 
   /// No description provided for @b40SamplesPercentiles140M4041.
@@ -3785,7 +3779,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobsProgressExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.'**
+  /// **'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Salaried roles advance after 12 months in the role.'**
   String get jobsProgressExplanation;
 
   /// No description provided for @closeCareerPopup.
@@ -4375,6 +4369,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.'**
   String get jobDismissalDetails;
+
+  /// No description provided for @startingCareerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting career level'**
+  String get startingCareerLevel;
+
+  /// No description provided for @careerEntryLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry-level career'**
+  String get careerEntryLevel;
+
+  /// No description provided for @careerExperiencedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Experienced career'**
+  String get careerExperiencedLevel;
+
+  /// No description provided for @careerAdvancedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced career'**
+  String get careerAdvancedLevel;
+
+  /// No description provided for @companyDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Company director'**
+  String get companyDirector;
+
+  /// No description provided for @fixedSalaryOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed monthly salary offer'**
+  String get fixedSalaryOffer;
+
+  /// No description provided for @changeOccupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Change occupation'**
+  String get changeOccupation;
+
+  /// No description provided for @careerPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Career promotion'**
+  String get careerPromotion;
+
+  /// No description provided for @newMonthlySalary.
+  ///
+  /// In en, this message translates to:
+  /// **'New monthly salary'**
+  String get newMonthlySalary;
+
+  /// No description provided for @householdIncomeBenchmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Average household income benchmark'**
+  String get householdIncomeBenchmark;
+
+  /// No description provided for @salaryBudgetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A salary offer stays fixed until a promotion or job change. Youth allowances can vary each month. Open Spending to see purchases by category.'**
+  String get salaryBudgetHelp;
+
+  /// No description provided for @businessStartupExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Business startup capital'**
+  String get businessStartupExpense;
+
+  /// No description provided for @unfinishedQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished quests'**
+  String get unfinishedQuests;
+
+  /// No description provided for @playTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Play tutorial'**
+  String get playTutorial;
+
+  /// No description provided for @replayTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay tutorial'**
+  String get replayTutorial;
+
+  /// No description provided for @exitTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit tutorial'**
+  String get exitTutorial;
+
+  /// No description provided for @finishTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish tutorial'**
+  String get finishTutorial;
+
+  /// No description provided for @nextTutorialStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next tutorial step'**
+  String get nextTutorialStep;
+
+  /// No description provided for @practiceHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice household'**
+  String get practiceHousehold;
+
+  /// No description provided for @practiceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice month'**
+  String get practiceMonth;
+
+  /// No description provided for @startPracticeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Start practice month'**
+  String get startPracticeMonth;
+
+  /// No description provided for @tutorialOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a practice month before starting your household.'**
+  String get tutorialOffer;
+
+  /// No description provided for @tutorialSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.'**
+  String get tutorialSetup;
+
+  /// No description provided for @tutorialHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your bank balance and monthly income or allowance.'**
+  String get tutorialHome;
+
+  /// No description provided for @tutorialShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Groceries, open an item and buy it with practice money.'**
+  String get tutorialShop;
+
+  /// No description provided for @tutorialSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'In Spending, open your purchase list, remove one grocery unit and check the refund.'**
+  String get tutorialSpending;
+
+  /// No description provided for @tutorialQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a quest marked Checked at month-end. The results will name any unfinished quests.'**
+  String get tutorialQuests;
+
+  /// No description provided for @tutorialYouthAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sample household car to see what it is worth.'**
+  String get tutorialYouthAssets;
+
+  /// No description provided for @tutorialAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sample car to see its monthly instalment and resale value.'**
+  String get tutorialAssets;
+
+  /// No description provided for @tutorialCloseMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down on Home to end the month. Review your net savings and unfinished quests.'**
+  String get tutorialCloseMonth;
+
+  /// No description provided for @tutorialStepsBeforeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the tutorial steps before ending the month.'**
+  String get tutorialStepsBeforeClose;
 }
 
 class _AppLocalizationsDelegate

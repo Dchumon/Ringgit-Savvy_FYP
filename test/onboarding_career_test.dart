@@ -9,7 +9,10 @@ import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/career_picker.dart';
+import 'package:rumah_ku_game/src/screens/help_screen.dart';
+import 'package:rumah_ku_game/src/screens/home_screen.dart';
 import 'package:rumah_ku_game/src/screens/onboarding_screen.dart';
+import 'package:rumah_ku_game/src/screens/shell_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 
 const _writePreviews = bool.fromEnvironment('WRITE_SETUP_PREVIEWS');
@@ -89,9 +92,124 @@ void main() {
     });
   }
 
+  testWidgets('exiting the optional tutorial returns to new household setup',
+      (tester) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    final name = find.byType(TextField);
+    await tester.enterText(name, 'Practice setup');
+    await tester.ensureVisible(find.text('Play tutorial'));
+    await tester.tap(find.text('Play tutorial'));
+    await tester.pumpAndSettle();
+    final career = find.byKey(const ValueKey('occupation-service'));
+    await tester.ensureVisible(career);
+    await tester.tap(career);
+    await tester.pumpAndSettle();
+    final confirm = find.byKey(const ValueKey('confirm-career'));
+    await tester.ensureVisible(confirm);
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    final start = find.text('Start practice month');
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(find.text('Practice month · 1/6'), findsOneWidget);
+    expect(controller.player, isNull);
+
+    await tester.tap(find.text('Exit tutorial'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(name).controller!.text, 'Practice setup');
+    expect(controller.player, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the replay walks through real actions without changing the save',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final saved = controller.engine
+        .createPlayer('Saved household', 25, HouseholdTier.B40);
+    controller.player = saved;
+    await tester.pumpWidget(app(child: HelpScreen(controller: controller)));
+    await tester.tap(find.text('Replay tutorial'));
+    await tester.pumpAndSettle();
+
+    final next = find.widgetWithText(TextButton, 'Next tutorial step');
+    Future<void> advance() async {
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+    }
+
+    await advance();
+    expect(find.text('Practice month · 2/6'), findsOneWidget);
+    expect(tester.widget<TextButton>(next).onPressed, isNull);
+    final groceries = find.widgetWithText(ChoiceChip, 'Groceries');
+    await tester.ensureVisible(groceries);
+    await tester.pumpAndSettle();
+    await tester.tap(groceries);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rice'));
+    await tester.pumpAndSettle();
+    final shopStrings = appStrings(tester.element(find.text('Rice').last));
+    await tester.tap(find.text(shopStrings.buy('RM 28.00')));
+    await tester.pumpAndSettle();
+
+    await advance();
+    expect(find.text('Practice month · 3/6'), findsOneWidget);
+    expect(tester.widget<TextButton>(next).onPressed, isNull);
+    final purchases = find.text("This month's purchases");
+    await tester.ensureVisible(purchases);
+    await tester.tap(purchases);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rice'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove and refund'));
+    await tester.pumpAndSettle();
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+
+    await advance();
+    expect(find.text('Practice month · 4/6'), findsOneWidget);
+    await advance();
+    expect(find.text('Practice month · 5/6'), findsOneWidget);
+    await tester.tap(find.text('Used Compact Car'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('RM 350.00'), findsWidgets);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+
+    await advance();
+    expect(find.text('Practice month · 6/6'), findsOneWidget);
+    final practice =
+        tester.widget<ShellScreen>(find.byType(ShellScreen)).controller;
+    expect(practice.player!.purchases, isEmpty);
+    final endMonth = find.text('End month & calculate results');
+    await tester.scrollUntilVisible(
+      endMonth,
+      280,
+      scrollable: find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(endMonth);
+    await tester.pumpAndSettle();
+    expect(find.text('Unfinished quests'), findsOneWidget);
+    await tester.tap(find.text('Finish tutorial'));
+    await tester.pumpAndSettle();
+    expect(find.text('Replay tutorial'), findsOneWidget);
+    expect(controller.player, same(saved));
+    expect(controller.spendingHistory, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final locale in ['en', 'ms']) {
     testWidgets(
-        '$locale occupation popup confirms choices and changing tier clears selection',
+        '$locale occupation popup confirms choices and changing tier preserves selection',
         (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -114,7 +232,7 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('tier-M40')));
       await tester.tap(find.byKey(const ValueKey('tier-M40')));
       await tester.pumpAndSettle();
-      expect(tester.widget<FilledButton>(startButton).onPressed, isNull);
+      expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
       await capture(tester, 'setup-$locale');
       expect(tester.takeException(), isNull);
     });
@@ -134,7 +252,7 @@ void main() {
                       body: Center(
                           child: FilledButton(
                     onPressed: () => showCareerPicker(context,
-                        tier: HouseholdTier.B40,
+                        level: CareerLevel.entry,
                         selected: CareerPath.technical,
                         progress: const {
                           'technical': CareerProgress(

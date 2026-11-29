@@ -95,13 +95,14 @@ void main() {
     expect(rounded.averageFor(HouseholdTier.B40), 3050.48);
   });
 
-  test('new households and next-month incomes both use DOSM rows', () {
+  test('DOSM household income scales starting savings while the salary is fixed', () {
     final engine = QuietIncomeEngine(data);
     for (final tier in HouseholdTier.values) {
       final player = engine.createPlayer('Household', 25, tier);
-      expect(player.monthlyIncome, data.incomesFor(tier).first);
+      expect(player.monthlyIncome, 2200);
+      expect(player.bankBalance, closeTo(data.incomesFor(tier).first * 2.7, .001));
       final next = engine.endMonth(player.copyWith(highScoreStreak: 0)).player;
-      expect(next.monthlyIncome, data.incomesFor(next.tier).first);
+      expect(next.monthlyIncome, player.monthlyIncome);
     }
     final promoted = engine.createPlayer('Household', 25, HouseholdTier.B40).copyWith(highScoreStreak: 2, quests: const [], purchaseSpending: const {
       'Groceries': 130,
@@ -110,7 +111,7 @@ void main() {
     });
     final next = engine.endMonth(promoted).player;
     expect(next.tier, HouseholdTier.M40);
-    expect(next.monthlyIncome, data.incomesFor(HouseholdTier.M40).first);
+    expect(next.monthlyIncome, promoted.monthlyIncome);
   });
 
   test('under-18 allowance uses age and tier with DOSM data loaded', () {
@@ -230,20 +231,20 @@ void main() {
         initialization,
         creation
       ]);
-      expect(controller.player!.monthlyIncome, isIn(data.incomesFor(HouseholdTier.T20)));
+      expect(controller.player!.monthlyIncome, inInclusiveRange(1980, 2420));
       expect(controller.engine.incomeData!.surveyYear, 2024);
       expect(controller.guestMode, isTrue);
       expect(repository.incomeLoads, 1);
     });
 
-    test('saved household income is preserved until the next game month', () async {
+    test('saved salaries are preserved after reload and month-end', () async {
       repository.user = User(id: 'user', appMetadata: const {}, userMetadata: const {}, aud: 'authenticated', createdAt: '');
       repository.saved = controller.engine.createPlayer('Saved household', 25, HouseholdTier.B40).copyWith(monthlyIncome: 7777);
       await controller.initialize();
       expect(controller.player!.monthlyIncome, 7777);
       expect(controller.engine.incomeData!.surveyYear, 2024);
       final next = controller.engine.endMonth(controller.player!).player;
-      expect(next.monthlyIncome, isIn(data.incomesFor(next.tier)));
+      expect(next.monthlyIncome, 7777);
     });
 
     test('failed requests allow guest creation with fallback income', () async {
@@ -253,7 +254,7 @@ void main() {
       await controller.createPlayer('Guest', 25, HouseholdTier.B40);
       expect(controller.loading, isFalse);
       expect(controller.engine.incomeData, isNull);
-      expect(controller.player!.monthlyIncome, inInclusiveRange(1800, 5249));
+      expect(controller.player!.monthlyIncome, inInclusiveRange(1980, 2420));
     });
 
     test('empty or incomplete tables use fallback income', () async {

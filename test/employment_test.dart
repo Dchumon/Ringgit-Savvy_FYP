@@ -8,7 +8,7 @@ class _EmploymentEngine extends GameEngine {
   _EmploymentEngine(int roll) : super(random: _ApplicationRandom(roll));
 
   @override
-  double incomeFor(HouseholdTier tier) => 3000;
+  double incomeForRole(CareerPath career, CareerLevel level) => 3000;
 
   @override
   LifeEvent rollEvent(PlayerState player) =>

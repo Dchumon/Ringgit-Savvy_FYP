@@ -6,8 +6,9 @@ import '../models.dart';
 import '../widgets/common.dart';
 
 class AssetsScreen extends StatelessWidget {
-  const AssetsScreen({super.key, required this.controller});
+  const AssetsScreen({super.key, required this.controller, this.onAssetOpened});
   final GameController controller;
+  final VoidCallback? onAssetOpened;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +50,7 @@ class AssetsScreen extends StatelessWidget {
   }
 
   Future<void> _manage(BuildContext context, OwnedAsset asset) async {
+    onAssetOpened?.call();
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -59,6 +61,8 @@ class AssetsScreen extends StatelessWidget {
             AppText(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
             AppText(asset.paymentPlan == PaymentPlan.rent ? appStrings(context).currentMonthlyRent(translate(context, (ringgit(asset.monthlyPayment)).toString())) : appStrings(context).estimatedResaleValue(translate(context, (ringgit(asset.resaleValue)).toString()))),
+            if (asset.remainingBalance > 0)
+              Text(appStrings(context).monthlyInstalment(ringgit(asset.monthlyPayment))),
             const SizedBox(height: 18),
             if (asset.remainingBalance > 0)
               SizedBox(width: double.infinity, child: FilledButton.tonalIcon(onPressed: () {

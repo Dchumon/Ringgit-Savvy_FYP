@@ -327,7 +327,7 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
             onPressed: () async {
               if (working) {
                 final career = await showCareerPicker(context,
-                    tier: player.tier, selected: player.careerPath);
+                    level: player.careerLevel, selected: player.careerPath);
                 if (career != null && mounted) {
                   widget.controller
                       .choosePath(LifePath.working, career: career);

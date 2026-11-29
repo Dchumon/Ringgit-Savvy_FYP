@@ -462,7 +462,7 @@ class GameController extends ChangeNotifier {
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
       {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
-      bool chooseAt18 = false}) async {
+      bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
@@ -470,8 +470,9 @@ class GameController extends ChangeNotifier {
     if (_disposed) return;
     player = engine
         .createPlayer(
-            name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier)
-        .copyWith(careerPath: careerPath, education: Education(privateInstitution: privateSchool));
+            name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier,
+            careerPath: careerPath, careerLevel: careerLevel)
+        .copyWith(education: Education(privateInstitution: privateSchool));
     if (age == 18 && chooseAt18) {
       player = player!.copyWith(
         education: const Education(path: LifePath.deciding),
@@ -515,7 +516,7 @@ class GameController extends ChangeNotifier {
       education: expected.withdraw(),
       careerPath: career,
       monthlyIncome: expected.fullTimeStudent
-          ? engine.incomeFor(state.tier)
+          ? engine.incomeForRole(career!, state.careerLevel)
           : state.monthlyIncome,
     );
     notifyListeners();

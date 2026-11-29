@@ -19,19 +19,22 @@ class HomeScreen extends StatelessWidget {
   Future<void> _applyForJob(BuildContext context, PlayerState player) async {
     final career = await showCareerPicker(
       context,
-      tier: player.tier,
+      level: player.careerLevel,
       selected: player.careerPath,
       progress: player.careerProgress,
     );
     if (career == null || !context.mounted) return;
     final hired = controller.applyForJob(career);
     if (hired == null) return;
-    showMessage(context, hired
-        ? 'You got the job. Your salary starts this month.'
-        : 'This application was unsuccessful. You can apply again next month.');
+    showMessage(
+        context,
+        hired
+            ? 'You got the job. Your salary starts this month.'
+            : 'This application was unsuccessful. You can apply again next month.');
   }
 
-  Future<void> _confirmWithdrawal(BuildContext context, PlayerState player) async {
+  Future<void> _confirmWithdrawal(
+      BuildContext context, PlayerState player) async {
     final plan = player.education;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -42,24 +45,32 @@ class HomeScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AppText('Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.'),
+              const AppText(
+                  'Your current programme ends and its progress is cleared. Future tuition and funding stop, and any PTPTN debt remains repayable.'),
               if (plan.debt > 0)
-                Text('${translate(context, 'PTPTN balance')} · ${ringgit(plan.debt)}'),
+                Text(
+                    '${translate(context, 'PTPTN balance')} · ${ringgit(plan.debt)}'),
               if (plan.refundDue > 0)
-                Text('${translate(context, 'Employer reimbursement due this month')} · ${ringgit(plan.refundDue)}'),
+                Text(
+                    '${translate(context, 'Employer reimbursement due this month')} · ${ringgit(plan.refundDue)}'),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const AppText('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const AppText('Withdraw from programme')),
+          TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const AppText('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const AppText('Withdraw from programme')),
         ],
       ),
     );
     if (confirmed != true || !context.mounted) return;
     CareerPath? career;
     if (plan.fullTimeStudent) {
-      career = await showCareerPicker(context, tier: player.tier, selected: player.careerPath);
+      career = await showCareerPicker(context,
+          level: player.careerLevel, selected: player.careerPath);
       if (career == null || !context.mounted) return;
     }
     controller.withdrawStudies(plan, career: career);
@@ -70,8 +81,10 @@ class HomeScreen extends StatelessWidget {
     final player = controller.player!;
     final employment = player.employment;
     final monthsUntilBirthday = 12 - player.education.birthdayMonths;
-    final completed =
-        controller.engine.currentQuests(player).where((quest) => quest.complete).length;
+    final completed = controller.engine
+        .currentQuests(player)
+        .where((quest) => quest.complete)
+        .length;
     final spent = player.purchaseTotal;
     final scoreColor = player.healthScore >= 70
         ? const Color(0xFF178657)
@@ -120,7 +133,10 @@ class HomeScreen extends StatelessWidget {
                           appStrings(context).month3(
                               translate(
                                   context,
-                                  (player.isMinor ? 'Allowance' : 'Income')
+                                  (player.isMinor ||
+                                              player.education.fullTimeStudent
+                                          ? 'Allowance'
+                                          : 'Income')
                                       .toString()),
                               translate(context,
                                   (ringgit(player.monthlyIncome)).toString())),
@@ -160,13 +176,14 @@ class HomeScreen extends StatelessWidget {
             title: Text('${translate(context, 'Age')} ${player.age}'),
             subtitle: Text(
               '$monthsUntilBirthday '
-              '${translate(context, monthsUntilBirthday == 1
-                  ? 'month until birthday' : 'months until birthday')}',
+              '${translate(context, monthsUntilBirthday == 1 ? 'month until birthday' : 'months until birthday')}',
             ),
           ),
         ),
-        EducationProfile(player: player, onSchoolChanged: controller.setPrivateSchool),
-        if (!player.isMinor && (player.education.studying || player.education.paused))
+        EducationProfile(
+            player: player, onSchoolChanged: controller.setPrivateSchool),
+        if (!player.isMinor &&
+            (player.education.studying || player.education.paused))
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: OutlinedButton.icon(
@@ -175,51 +192,75 @@ class HomeScreen extends StatelessWidget {
               onPressed: () => _confirmWithdrawal(context, player),
             ),
           ),
-        if (!player.isMinor && !employment.seekingWork &&
-            (player.education.path == LifePath.working || player.education.workStudy))
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: OutlinedButton.icon(
-            icon: const Icon(Icons.school_outlined),
-            label: AppText(player.education.workStudy
-                ? (player.education.paused ? 'Resume studies' : 'Pause studies') : 'Start adult education'),
-            onPressed: () {
-              if (player.education.workStudy) {
-                controller.setStudyPaused(!player.education.paused);
-              } else {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => AdultStudyScreen(controller: controller)));
-              }
-            },
-          )),
-        if (!player.education.fullTimeStudent) Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-              child: ListTile(
-            onTap: player.isMinor || employment.seekingWork
-                ? null
-                : () => showCareerPicker(context,
-                    tier: player.tier,
-                    selected: player.careerPath,
-                    progress: player.careerProgress,
-                    readOnly: true),
-            leading: const Icon(Icons.work_outline_rounded),
-            trailing: player.isMinor || employment.seekingWork
-                ? null
-                : IconButton(
-                    tooltip: appStrings(context).viewCareerProgress,
-                    onPressed: () => showCareerPicker(context,
-                        tier: player.tier,
-                        selected: player.careerPath,
-                        progress: player.careerProgress,
-                        readOnly: true),
-                    icon: const Icon(Icons.open_in_new_rounded)),
-            title: AppText(player.occupation),
-            subtitle: AppText(employment.seekingWork
-                ? 'Salary paused while you look for work.'
-                : player.isMinor
-                ? 'Allowance mode'
-                : appStrings(context)
-                    .career(translate(context, (player.tier.name).toString()))),
-          )),
-        ),
+        if (!player.isMinor &&
+            !employment.seekingWork &&
+            (player.education.path == LifePath.working ||
+                player.education.workStudy))
+          Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.school_outlined),
+                label: AppText(player.education.workStudy
+                    ? (player.education.paused
+                        ? 'Resume studies'
+                        : 'Pause studies')
+                    : 'Start adult education'),
+                onPressed: () {
+                  if (player.education.workStudy) {
+                    controller.setStudyPaused(!player.education.paused);
+                  } else {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                AdultStudyScreen(controller: controller)));
+                  }
+                },
+              )),
+        if (!player.education.fullTimeStudent)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+                child: ListTile(
+              onTap: player.isMinor || employment.seekingWork
+                  ? null
+                  : () => showCareerPicker(context,
+                      level: player.careerLevel,
+                      selected: player.careerPath,
+                      progress: player.careerProgress,
+                      readOnly: true),
+              leading: const Icon(Icons.work_outline_rounded),
+              trailing: player.isMinor || employment.seekingWork
+                  ? null
+                  : IconButton(
+                      tooltip: appStrings(context).viewCareerProgress,
+                      onPressed: () => showCareerPicker(context,
+                          level: player.careerLevel,
+                          selected: player.careerPath,
+                          progress: player.careerProgress,
+                          readOnly: true),
+                      icon: const Icon(Icons.open_in_new_rounded)),
+              title: AppText(player.occupation),
+              subtitle: AppText(employment.seekingWork
+                  ? 'Salary paused while you look for work.'
+                  : player.isMinor
+                      ? 'Allowance mode'
+                      : player.careerLevel.label),
+            )),
+          ),
+        if (!player.isMinor &&
+            !player.education.fullTimeStudent &&
+            !employment.seekingWork)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OutlinedButton.icon(
+              onPressed: employment.lastApplicationMonth == player.month
+                  ? null
+                  : () => _applyForJob(context, player),
+              icon: const Icon(Icons.swap_horiz_rounded),
+              label: const AppText('Change occupation'),
+            ),
+          ),
         if (employment.warned || employment.seekingWork)
           Card(
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -237,21 +278,26 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   if (employment.warned)
-                    const AppText('Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
+                    const AppText(
+                        'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
                   else ...[
-                    Text('${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
-                    const AppText('Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
+                    Text(
+                        '${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
+                    const AppText(
+                        'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
                     if (player.education.paused)
-                      const AppText('You can resume work-study after you find a job.'),
+                      const AppText(
+                          'You can resume work-study after you find a job.'),
                     const SizedBox(height: 8),
                     FilledButton.icon(
                       onPressed: employment.lastApplicationMonth == player.month
                           ? null
                           : () => _applyForJob(context, player),
                       icon: const Icon(Icons.work_outline_rounded),
-                      label: AppText(employment.lastApplicationMonth == player.month
-                          ? 'Apply again next month'
-                          : 'Apply for a job'),
+                      label: AppText(
+                          employment.lastApplicationMonth == player.month
+                              ? 'Apply again next month'
+                              : 'Apply for a job'),
                     ),
                   ],
                 ],

@@ -940,7 +940,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get illustrativeGameRolesIncomeFollowsYourHousehold =>
-      'Pekerjaan ini ialah contoh dalam permainan. Pendapatan mengikut kumpulan isi rumah anda. Kerjaya anda meningkat apabila kumpulan pendapatan anda meningkat.';
+      'Gaji bergantung pada pekerjaan anda. Kelas isi rumah menentukan keadaan permulaan anda.';
 
   @override
   String get startHousehold => 'Mulakan isi rumah';
@@ -969,9 +969,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get businessFinanceExecutive => 'Eksekutif perniagaan dan kewangan';
-
-  @override
-  String get businessOwnerDirector => 'Pemilik perniagaan / pengarah';
 
   @override
   String get studentParentalAllowance => 'Pelajar (elaun ibu bapa)';
@@ -2114,11 +2111,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get incomeUsesDOSM2022ClassRangesAs =>
-      'Pendapatan menggunakan julat kumpulan DOSM 2022 sebagai sandaran. Had pendapatan T20 dalam permainan ialah RM30,000.';
+      'Simpanan permulaan dewasa menggunakan julat pendapatan isi rumah DOSM 2022 jika data tinjauan tiada. Had permainan T20 ialah RM30,000.';
 
   @override
   String incomeIsSampledFromDOSMGrossMonthly(String arg0) {
-    return 'Pendapatan disampel daripada purata persentil pendapatan kasar bulanan isi rumah DOSM $arg0.';
+    return 'Simpanan permulaan dewasa menggunakan sampel pendapatan kasar bulanan isi rumah DOSM $arg0.';
   }
 
   @override
@@ -2191,7 +2188,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Setiap bulan permainan dewasa yang selesai dikira sebagai satu pekerjaan. Pendapatan menjejak gaji yang dikreditkan pada akhir bulan. Senior dibuka selepas 25 pekerjaan; pangkat tidak menambah gaji. Simpanan lama mula menjejak dari kemas kini ini.';
+      'Setiap bulan bekerja direkodkan dalam sejarah kerjaya. Jumlah pendapatan dikira pada akhir bulan. Status Senior dicapai selepas 25 bulan bekerja. Pekerjaan bergaji naik pangkat selepas 12 bulan dalam jawatan.';
 
   @override
   String get closeCareerPopup => 'Tutup';
@@ -2520,4 +2517,109 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get jobDismissalDetails =>
       'Pengurus menamatkan pekerjaan anda selepas empat bulan berturut-turut dengan prestasi kewangan rendah. Mohon kerja baharu dari laman Utama.';
+
+  @override
+  String get startingCareerLevel => 'Tahap kerjaya permulaan';
+
+  @override
+  String get careerEntryLevel => 'Kerjaya peringkat permulaan';
+
+  @override
+  String get careerExperiencedLevel => 'Kerjaya berpengalaman';
+
+  @override
+  String get careerAdvancedLevel => 'Kerjaya peringkat tinggi';
+
+  @override
+  String get companyDirector => 'Pengarah syarikat';
+
+  @override
+  String get fixedSalaryOffer => 'Tawaran gaji bulanan tetap';
+
+  @override
+  String get changeOccupation => 'Tukar pekerjaan';
+
+  @override
+  String get careerPromotion => 'Kenaikan pangkat';
+
+  @override
+  String get newMonthlySalary => 'Gaji bulanan baharu';
+
+  @override
+  String get householdIncomeBenchmark =>
+      'Purata pendapatan isi rumah sebagai penanda aras';
+
+  @override
+  String get salaryBudgetHelp =>
+      'Gaji kekal tetap sehingga kenaikan pangkat atau pertukaran kerja. Elaun remaja boleh berubah setiap bulan. Buka Perbelanjaan untuk melihat pembelian mengikut kategori.';
+
+  @override
+  String get businessStartupExpense => 'Modal permulaan perniagaan';
+
+  @override
+  String get unfinishedQuests => 'Misi belum selesai';
+
+  @override
+  String get playTutorial => 'Main tutorial';
+
+  @override
+  String get replayTutorial => 'Ulang tutorial';
+
+  @override
+  String get exitTutorial => 'Keluar daripada tutorial';
+
+  @override
+  String get finishTutorial => 'Tamatkan tutorial';
+
+  @override
+  String get nextTutorialStep => 'Langkah tutorial seterusnya';
+
+  @override
+  String get practiceHousehold => 'Isi rumah latihan';
+
+  @override
+  String get practiceMonth => 'Bulan latihan';
+
+  @override
+  String get startPracticeMonth => 'Mulakan bulan latihan';
+
+  @override
+  String get tutorialOffer =>
+      'Cuba satu bulan latihan sebelum memulakan isi rumah anda.';
+
+  @override
+  String get tutorialSetup =>
+      'Pilih umur dan kategori isi rumah. Umur mempengaruhi perbelanjaan dan misi anda. Kategori menentukan kewangan permulaan, manakala kerjaya menentukan gaji.';
+
+  @override
+  String get tutorialHome =>
+      'Cari baki bank dan pendapatan atau elaun bulanan anda.';
+
+  @override
+  String get tutorialShop =>
+      'Pilih Barangan dapur, buka satu barang dan belinya dengan wang latihan.';
+
+  @override
+  String get tutorialSpending =>
+      'Buka Pembelian bulan ini di Perbelanjaan, keluarkan satu unit barangan dapur dan semak bayaran balik.';
+
+  @override
+  String get tutorialQuests =>
+      'Baca misi yang bertanda Disemak pada akhir bulan. Keputusan akan menyenaraikan misi yang belum selesai.';
+
+  @override
+  String get tutorialYouthAssets =>
+      'Buka kereta contoh isi rumah untuk melihat nilainya.';
+
+  @override
+  String get tutorialAssets =>
+      'Buka kereta contoh untuk melihat ansuran bulanan dan nilai jualannya.';
+
+  @override
+  String get tutorialCloseMonth =>
+      'Tatal ke bawah di laman Utama untuk menamatkan bulan. Semak baki bersih dan misi yang belum selesai.';
+
+  @override
+  String get tutorialStepsBeforeClose =>
+      'Ikuti langkah tutorial sebelum menamatkan bulan.';
 }

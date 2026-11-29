@@ -924,7 +924,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get illustrativeGameRolesIncomeFollowsYourHousehold =>
-      'Illustrative game roles. Income follows your household tier. Your career advances when your tier is upgraded.';
+      'Salary is based on your occupation. Your household class sets your starting household scenario.';
 
   @override
   String get startHousehold => 'Start household';
@@ -953,9 +953,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessFinanceExecutive => 'Business & finance executive';
-
-  @override
-  String get businessOwnerDirector => 'Business owner / director';
 
   @override
   String get studentParentalAllowance => 'Student (parental allowance)';
@@ -2091,11 +2088,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get incomeUsesDOSM2022ClassRangesAs =>
-      'Income uses DOSM 2022 class ranges as a fallback. T20 uses a RM30,000 game cap.';
+      'Starting adult savings use DOSM 2022 household income ranges when survey data is unavailable. T20 uses a RM30,000 game cap.';
 
   @override
   String incomeIsSampledFromDOSMGrossMonthly(String arg0) {
-    return 'Income is sampled from DOSM $arg0 gross monthly household income percentile means.';
+    return 'Starting adult savings use a sample from DOSM $arg0 gross monthly household income.';
   }
 
   @override
@@ -2166,7 +2163,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Each completed adult game month counts as one job. Earnings track salary credited at month-end. Senior unlocks after 25 jobs; ranks do not add extra salary. Older saves start tracking from this update.';
+      'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Salaried roles advance after 12 months in the role.';
 
   @override
   String get closeCareerPopup => 'Close';
@@ -2493,4 +2490,108 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get jobDismissalDetails =>
       'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.';
+
+  @override
+  String get startingCareerLevel => 'Starting career level';
+
+  @override
+  String get careerEntryLevel => 'Entry-level career';
+
+  @override
+  String get careerExperiencedLevel => 'Experienced career';
+
+  @override
+  String get careerAdvancedLevel => 'Advanced career';
+
+  @override
+  String get companyDirector => 'Company director';
+
+  @override
+  String get fixedSalaryOffer => 'Fixed monthly salary offer';
+
+  @override
+  String get changeOccupation => 'Change occupation';
+
+  @override
+  String get careerPromotion => 'Career promotion';
+
+  @override
+  String get newMonthlySalary => 'New monthly salary';
+
+  @override
+  String get householdIncomeBenchmark => 'Average household income benchmark';
+
+  @override
+  String get salaryBudgetHelp =>
+      'A salary offer stays fixed until a promotion or job change. Youth allowances can vary each month. Open Spending to see purchases by category.';
+
+  @override
+  String get businessStartupExpense => 'Business startup capital';
+
+  @override
+  String get unfinishedQuests => 'Unfinished quests';
+
+  @override
+  String get playTutorial => 'Play tutorial';
+
+  @override
+  String get replayTutorial => 'Replay tutorial';
+
+  @override
+  String get exitTutorial => 'Exit tutorial';
+
+  @override
+  String get finishTutorial => 'Finish tutorial';
+
+  @override
+  String get nextTutorialStep => 'Next tutorial step';
+
+  @override
+  String get practiceHousehold => 'Practice household';
+
+  @override
+  String get practiceMonth => 'Practice month';
+
+  @override
+  String get startPracticeMonth => 'Start practice month';
+
+  @override
+  String get tutorialOffer =>
+      'Try a practice month before starting your household.';
+
+  @override
+  String get tutorialSetup =>
+      'Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.';
+
+  @override
+  String get tutorialHome =>
+      'Find your bank balance and monthly income or allowance.';
+
+  @override
+  String get tutorialShop =>
+      'Choose Groceries, open an item and buy it with practice money.';
+
+  @override
+  String get tutorialSpending =>
+      'In Spending, open your purchase list, remove one grocery unit and check the refund.';
+
+  @override
+  String get tutorialQuests =>
+      'Read a quest marked Checked at month-end. The results will name any unfinished quests.';
+
+  @override
+  String get tutorialYouthAssets =>
+      'Open the sample household car to see what it is worth.';
+
+  @override
+  String get tutorialAssets =>
+      'Open the sample car to see its monthly instalment and resale value.';
+
+  @override
+  String get tutorialCloseMonth =>
+      'Scroll down on Home to end the month. Review your net savings and unfinished quests.';
+
+  @override
+  String get tutorialStepsBeforeClose =>
+      'Follow the tutorial steps before ending the month.';
 }

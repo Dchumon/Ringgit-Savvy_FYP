@@ -6,7 +6,7 @@ import '../widgets/common.dart';
 
 Future<CareerPath?> showCareerPicker(
   BuildContext context, {
-  required HouseholdTier tier,
+  required CareerLevel level,
   required CareerPath selected,
   Map<String, CareerProgress> progress = const {},
   bool readOnly = false,
@@ -14,7 +14,7 @@ Future<CareerPath?> showCareerPicker(
     showDialog<CareerPath>(
       context: context,
       builder: (_) => _CareerPicker(
-          tier: tier,
+          level: level,
           selected: selected,
           progress: progress,
           readOnly: readOnly),
@@ -22,11 +22,11 @@ Future<CareerPath?> showCareerPicker(
 
 class _CareerPicker extends StatefulWidget {
   const _CareerPicker(
-      {required this.tier,
+      {required this.level,
       required this.selected,
       required this.progress,
       required this.readOnly});
-  final HouseholdTier tier;
+  final CareerLevel level;
   final CareerPath selected;
   final Map<String, CareerProgress> progress;
   final bool readOnly;
@@ -68,7 +68,7 @@ class _CareerPickerState extends State<_CareerPicker> {
                       icon: const Icon(Icons.close_rounded)),
                 ]),
                 const SizedBox(height: 6),
-                Text(widget.tier.label,
+                AppText(widget.level.label,
                     style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.w800)),
@@ -91,7 +91,7 @@ class _CareerPickerState extends State<_CareerPicker> {
                           width: width,
                           child: _JobCard(
                             path: path,
-                            tier: widget.tier,
+                            level: widget.level,
                             selected: selected == path,
                             progress: widget.progress[path.name] ??
                                 const CareerProgress(),
@@ -135,13 +135,13 @@ class _CareerPickerState extends State<_CareerPicker> {
 class _JobCard extends StatelessWidget {
   const _JobCard(
       {required this.path,
-      required this.tier,
+      required this.level,
       required this.selected,
       required this.progress,
       required this.readOnly,
       required this.onTap});
   final CareerPath path;
-  final HouseholdTier tier;
+  final CareerLevel level;
   final bool selected;
   final CareerProgress progress;
   final bool readOnly;
@@ -209,9 +209,11 @@ class _JobCard extends StatelessWidget {
                         const SizedBox(height: 12),
                         ConstrainedBox(
                             constraints: const BoxConstraints(minHeight: 48),
-                            child: AppText(path.occupationFor(tier),
+                            child: AppText(path.occupationForLevel(level),
                                 style: theme.textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w800))),
+                        const SizedBox(height: 8),
+                        CareerPayPreview(path: path, level: level),
                         const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -266,5 +268,22 @@ class _JobCard extends StatelessWidget {
             )),
       ),
     );
+  }
+}
+
+class CareerPayPreview extends StatelessWidget {
+  const CareerPayPreview({super.key, required this.path, required this.level});
+  final CareerPath path;
+  final CareerLevel level;
+
+  @override
+  Widget build(BuildContext context) {
+    final benchmark = path.salaryBenchmark(level);
+    const spread = CareerPath.salaryOfferSpread;
+    final range =
+        '${ringgit(benchmark * (1 - spread))} - ${ringgit(benchmark * (1 + spread))}';
+    const label = 'Fixed monthly salary offer';
+    return Text('${translate(context, label)} · $range',
+        style: Theme.of(context).textTheme.bodySmall);
   }
 }

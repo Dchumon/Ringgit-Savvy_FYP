@@ -28,12 +28,9 @@ String pricingText(BuildContext context, String? month) => appStrings(context)
 String tierChangeText(
     BuildContext context, HouseholdTier previousTier, PlayerState player) {
   final strings = appStrings(context);
-  final change = player.tier.rank > previousTier.rank
+  return player.tier.rank > previousTier.rank
       ? strings.promotedToAfter3StrongMonths(player.tier.label)
       : strings.movedToRebuildYourSafetyBuffer(player.tier.label);
-  return player.isMinor || player.education.fullTimeStudent || player.education.needsChoice || player.employment.seekingWork
-      ? change
-      : strings.careerUpdated(change, translate(context, player.occupation));
 }
 
 /// A const-friendly text widget that also handles saved quest/event/catalogue

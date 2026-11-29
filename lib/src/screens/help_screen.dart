@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../widgets/common.dart';
+import 'tutorial_screen.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key, required this.controller});
@@ -14,9 +15,28 @@ class HelpScreen extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.only(bottom: 30),
           children: [
+            if (controller.player case final player?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push<bool>(
+                    MaterialPageRoute(
+                      builder: (_) => TutorialScreen(
+                        age: player.age,
+                        tier: player.tier,
+                        career: player.careerPath,
+                        careerLevel: player.careerLevel,
+                        privateSchool: player.education.privateInstitution,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.school_outlined),
+                  label: const AppText('Replay tutorial'),
+                ),
+              ),
             ...const [
             SectionTitle('Build financial resilience', subtitle: 'A month-by-month Malaysian household simulation.'),
-            _Rule(icon: Icons.account_balance_wallet_rounded, title: '1. Plan your month', body: 'Your salary or allowance is randomized. Open Spending to see shop purchases grouped by category.'),
+            _Rule(icon: Icons.account_balance_wallet_rounded, title: '1. Plan your month', body: 'A salary offer stays fixed until a promotion or job change. Youth allowances can vary each month. Open Spending to see purchases by category.'),
             _Rule(icon: Icons.storefront_rounded, title: '2. Make choices', body: 'Buy goods and services. Homes and cars can be paid in full or financed; a rental home is also available inside Homes.'),
             _Rule(icon: Icons.account_balance_rounded, title: 'Borrow and repay', body: 'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'),
         _Rule(icon: Icons.flag_rounded, title: '3. Complete quests', body: 'Under-18 players get allowance and price-check quests. Adults get a rotating set of household quests based on their B40, M40 or T20 tier.'),

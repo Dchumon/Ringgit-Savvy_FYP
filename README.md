@@ -12,7 +12,7 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Included features
 
-- B40, M40 and T20 incomes sampled from DOSM percentile data in Supabase, with DOSM 2022 ranges as a fallback
+- B40, M40 and T20 household scenarios with starting savings based on DOSM percentile data
 - Age progression, school profiles, youth allowances and a study or work choice at 18
 - Automatic monthly spending totals by category
 - Spending pie chart with category amounts and percentage shares
@@ -32,10 +32,24 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - DOSM CPI category pricing with a saved monthly snapshot and offline data fallback
 - Mandatory monthly utility receipts with credit for utility purchases already paid
 - English/Bahasa Melayu switching with a saved device preference and generated Flutter localization
-- Three tier-specific career choices, career upgrades with tier changes, and saved Junior/Senior job history
+- Fixed salary offers, independent career promotions, and saved Junior/Senior job history
 - Colorful household setup cards and a career popup with job counts, salary earned and rank progress
 
 ## Update - 29 November 2026
+
+### Salary offers and career progression
+
+Salaried roles draw a monthly offer within 10% of their benchmark when the player starts a job. The offer stays fixed until a promotion or a new job. A salaried player advances to the next role after 12 completed months in the current role, up to the advanced level. B40, M40 and T20 changes affect household progression and leave salary and career level in place. DOSM household income data informs adult starting savings. Older saves keep their current salary and receive a career level based on their previous tier.
+
+| Career | Entry benchmark | Experienced benchmark | Advanced benchmark |
+| --- | ---: | ---: | ---: |
+| Retail and service | RM2,200 | RM4,500 | RM11,000 |
+| Technical and logistics | RM2,400 | RM4,500 | RM6,500 |
+| Business and finance | RM2,700 | RM4,500 | RM12,000 |
+
+The business and finance career leads to **Company director**. Players can change occupations from Home once per game month. Changing employers ends future employer tuition support. Reimbursements already due still arrive. Saves from the former Business owner path open in job-search mode with their existing balance and spending history.
+
+Illustrative salary benchmarks draw on Malaysian pay data. [Jobstreet Sales Director](https://my.jobstreet.com/career-advice/role/sales-director/salary) · [Jobstreet Logistics Specialist](https://my.jobstreet.com/career-advice/role/logistics-specialist/salary) · [Jobstreet Finance Executive](https://my.jobstreet.com/career-advice/role/finance-executive/salary) · [Indeed Senior IT Specialist](https://malaysia.indeed.com/career/senior-it-specialist/salaries)
 
 ### Manager warnings, dismissal and job applications
 

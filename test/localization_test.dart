@@ -109,8 +109,8 @@ void main() {
     }
     for (final tier in HouseholdTier.values) {
       for (final path in CareerPath.values) {
-        expect(translateSavedText(ms, path.occupationFor(tier)),
-            isNot(path.occupationFor(tier)));
+        expect(translateSavedText(ms, path.occupationForLevel(CareerLevel.values[tier.index])),
+            isNot(path.occupationForLevel(CareerLevel.values[tier.index])));
       }
       for (final age in [17, 25]) {
         for (var i = 0; i < 40; i++) {
@@ -202,7 +202,7 @@ void main() {
     await tester.pumpWidget(app(OnboardingScreen(controller: controller)));
     await tester.pumpAndSettle();
     expect(find.text('Nama isi rumah'), findsOneWidget);
-    expect(find.text('Pilih satu daripada tiga pekerjaan'), findsOneWidget);
+    expect(find.text('Pilih pekerjaan'), findsOneWidget);
     await controller.setLanguage('en');
     await tester.pumpAndSettle();
     expect(find.text('Household name'), findsOneWidget);
