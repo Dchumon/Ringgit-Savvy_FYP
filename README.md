@@ -17,12 +17,14 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - Automatic monthly spending totals by category
 - Spending pie chart with category amounts and percentage shares
 - Category inflation page with year-on-year DOSM CPI rates
-- Random life events and scheduled asset payments at month end
-- Household Health Score, XP, levels, class promotion and demotion
+- Interactive life events and scheduled asset payments at month end
+- Budget Score, XP, levels, class promotion and demotion
+- Color-coded Household Wellbeing meters for Health, Stress and Joy
+- Custom or weighted random household setup, with an optional interactive tutorial
 - Compact shop pages with up to nine items in three columns and category filters
 - Illustrated shop items and an age-appropriate student catalogue
 - Interactive home/car assets: settle financing, sell, or end tenancy
-- Custom Ringgit Savvy logo in the game header, browser tab and web app install icons
+- Custom Ringgit Savvy logo on the welcome screen, in the game header, in the browser tab and on web app install icons
 - Selectable yellow, green, blue, red and black themes, compact dashboard tiles and light/dark mode
 - Automatic quest tracking from catalog views, purchases, asset actions and month-end results
 - Positive/negative month sound effects, dark mode and game-over guidance
@@ -34,6 +36,20 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - English/Bahasa Melayu switching with a saved device preference and generated Flutter localization
 - Fixed salary offers, independent career promotions, and saved Junior/Senior job history
 - Colorful household setup cards and a career popup with job counts, salary earned and rank progress
+
+## Update - 1 December 2026
+
+- **Budget Score and Household Wellbeing.** The former Household Health Score is now called Budget Score. Its calculation still drives XP and household progression. Home displays separate 0–100 meters for Health, Stress and Joy. Health responds to essential spending coverage, and Stress rises when the household spends more than it earns or its balance falls below zero. Lower Stress is better.
+- **Scenario trade-offs.** Choices show their cost and any direct wellbeing effects before the player commits. In a quiet month, resting at home lowers Stress, while a free family outing raises Joy. The month-end recap shows the new meter values and how much each changed.
+- **Household setup modes.** **Customise your life** lets players choose their age, tier and applicable career or school settings. **Randomise household** is marked as the recommended way to play. It rolls **B40 at 80%, M40 at 18%, and T20 at 2%**, alongside a starting age of 19–30 and an entry-level career. Players can name their household in either mode. These percentages are gameplay settings.
+- **Save compatibility and validation.** Wellbeing is stored in the existing player JSON, and older saves receive starting meter values while retaining their Budget Score. Dart checks verified all 100 tier rolls, scenario effects, score bounds and save compatibility. English and Bahasa Melayu translation coverage passed. The Flutter widget test runner could not connect locally, so the UI still needs a visual playthrough.
+
+## Update - 30 November 2026
+
+- **Optional interactive tutorial.** Turn on **Play tutorial** during setup for a practice month covering Home, Shop, Spending, Quests, Assets and the month-end recap. Players with an active household can also select **Replay tutorial** from the help screen. Practice uses its own household state.
+- **Quest feedback.** The month-end recap lists unfinished quests. **Every ringgit has a job** requires covering monthly essentials and finishing within income. The B40 **Safety buffer** quest also requires saving at least 5% of monthly income.
+- **Interactive random scenarios.** Players can respond to eligible events before the month closes. They see both costs upfront, and the selected expense appears in the monthly recap and spending history. A car breakdown requires a car. Households without one can encounter a transport disruption instead.
+- **Welcome screen branding.** The Ringgit Savvy logo replaces the house icon above the welcome heading.
 
 ## Update - 29 November 2026
 
@@ -390,7 +406,7 @@ Meibank, Cemerlang Bank and Harmoni Bank are fictional in-game names. The origin
 
 ### Household progression
 
-- Health Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult base targets are RM130 groceries, RM85 healthcare and any current home's utility charges, adjusted using the saved monthly CPI snapshot. Adults without a home have no utility target. Under-18 grocery and healthcare targets are RM0 because these needs are covered by parents or guardians, with no utility target. Zero targets count as covered without spending. Adults with a home must settle their utility receipt before month end. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
+- Budget Score is driven by monthly essential coverage, with bonuses for staying within income, savings and completed quests. Adult base targets are RM130 groceries, RM85 healthcare and any current home's utility charges, adjusted using the saved monthly CPI snapshot. Adults without a home have no utility target. Under-18 grocery and healthcare targets are RM0 because these needs are covered by parents or guardians, with no utility target. Zero targets count as covered without spending. Adults with a home must settle their utility receipt before month end. Spending above an essential target gives no extra coverage, and monthly savings quests require all essential targets to be met.
 - Every 500 XP advances the household avatar one level.
 - Three consecutive scores of 80 or higher can promote the household class.
 - Three consecutive scores below 35 can demote the household class.

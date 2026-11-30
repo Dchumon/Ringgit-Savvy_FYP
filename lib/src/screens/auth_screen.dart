@@ -111,8 +111,14 @@ class _AuthScreenState extends State<AuthScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Align(alignment: Alignment.centerRight, child: LanguageButton(onSelected: widget.controller.setLanguage)),
-                        Icon(Icons.home_rounded, size: 52,
-                            color: Theme.of(context).colorScheme.primary),
+                        Center(
+                          child: Image.asset(
+                            'assets/images/ringgit_savvy_logo.png',
+                            height: 52,
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true,
+                          ),
+                        ),
                         const SizedBox(height: 12),
                         AppText('Welcome to RinggitSavvy',
                             textAlign: TextAlign.center,

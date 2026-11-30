@@ -31,6 +31,47 @@ class _ApplicationRandom implements Random {
 }
 
 void main() {
+  test('random setup assigns exactly 80 B40, 18 M40 and 2 T20 rolls', () {
+    final counts = <HouseholdTier, int>{};
+    for (var roll = 0; roll < 100; roll++) {
+      final setup =
+          GameEngine(random: _ApplicationRandom(roll)).randomHousehold();
+      counts.update(setup.tier, (count) => count + 1, ifAbsent: () => 1);
+    }
+    expect(counts, {HouseholdTier.B40: 80, HouseholdTier.M40: 18, HouseholdTier.T20: 2});
+  });
+
+  test('wellbeing survives saves and legacy saves get starting values', () {
+    final engine = GameEngine(random: _ApplicationRandom(0));
+    final player = engine.createPlayer('Student', 16, HouseholdTier.B40);
+    final event = engine.rollEvent(player);
+    final fast = engine.endMonth(player, resolvedEvent: event.resolve(0)).player;
+    final cheap = engine.endMonth(player, resolvedEvent: event.resolve(1)).player;
+    expect(cheap.wellbeing.stress, fast.wellbeing.stress + 5);
+    expect(cheap.wellbeing.health, greaterThan(player.wellbeing.health));
+    expect(cheap.wellbeing.joy, greaterThan(player.wellbeing.joy));
+    expect(PlayerState.fromJson(cheap.toJson()).wellbeing.toJson(),
+        cheap.wellbeing.toJson());
+    final legacy = PlayerState.fromJson(cheap.toJson()..remove('wellbeing'));
+    expect(legacy.wellbeing.toJson(), const HouseholdWellbeing().toJson());
+    expect(legacy.healthScore, cheap.healthScore);
+  });
+  test('the chosen scenario cost is applied once and recorded in history', () {
+    final engine = GameEngine(random: _ApplicationRandom(0));
+    final player = engine.createPlayer('Student', 16, HouseholdTier.B40);
+    final event = engine.rollEvent(player);
+    final resolved = event.resolve(1);
+    final outcome = engine.endMonth(player, resolvedEvent: resolved);
+    final history = SpendingMonth.fromResult(player, outcome.result);
+
+    expect(event.title, 'School project');
+    expect(resolved.cost, lessThan(event.cost));
+    expect(outcome.result.event, same(resolved));
+    expect(outcome.result.balanceChange,
+        closeTo(player.monthlyIncome - resolved.cost, 0.01));
+    expect(history.expenses['Life event'], resolved.cost);
+  });
+
   test('unexpected expenses still cost money after job loss', () {
     final engine = GameEngine(random: Random(42));
     final player =

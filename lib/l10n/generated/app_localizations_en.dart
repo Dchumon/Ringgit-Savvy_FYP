@@ -1559,7 +1559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String spentScore100(String arg0, String arg1) {
-    return 'Spent $arg0 · Score $arg1/100';
+    return 'Spent $arg0 · Budget Score $arg1/100';
   }
 
   @override
@@ -2070,7 +2070,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coverGroceriesHealthcareAndAnyHomeUtility =>
-      'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.';
+      'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Budget Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.';
 
   @override
   String get message6GrowCarefully => '6. Grow carefully';
@@ -2594,4 +2594,184 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tutorialStepsBeforeClose =>
       'Follow the tutorial steps before ending the month.';
+
+  @override
+  String get scenarioBuySupplies => 'Buy new supplies';
+
+  @override
+  String get scenarioBoughtSupplies => 'You bought a full set of new supplies.';
+
+  @override
+  String get scenarioReuse => 'Reuse materials at home';
+
+  @override
+  String get scenarioReused =>
+      'You reused materials and paid for the missing supplies.';
+
+  @override
+  String get scenarioOwnGift => 'Buy a gift yourself';
+
+  @override
+  String get scenarioOwnGiftResult => 'You covered the full cost of your gift.';
+
+  @override
+  String get scenarioGroupGift => 'Chip in for a group gift';
+
+  @override
+  String get scenarioGroupGiftResult =>
+      'You split the cost of a shared gift with friends.';
+
+  @override
+  String get scenarioSameDay => 'Get a same-day repair';
+
+  @override
+  String get scenarioSameDayResult =>
+      'You paid for a same-day repair and got your phone back immediately.';
+
+  @override
+  String get scenarioBorrowPhone => 'Borrow a spare phone while you wait';
+
+  @override
+  String get scenarioBorrowPhoneResult =>
+      'You borrowed a spare phone and booked a cheaper repair slot.';
+
+  @override
+  String get scenarioExpressCar => 'Pay for an express repair';
+
+  @override
+  String get scenarioExpressCarResult =>
+      'You paid for priority service to get the car back sooner.';
+
+  @override
+  String get scenarioTransit => 'Take transit while the garage repairs it';
+
+  @override
+  String get scenarioTransitResult =>
+      'You paid for a standard repair and temporary transit fares.';
+
+  @override
+  String get scenarioDisruption => 'Transport disruption';
+
+  @override
+  String get scenarioDisruptionPrompt =>
+      'Your usual route is unavailable for several days.';
+
+  @override
+  String get scenarioDirectRide => 'Book rides directly';
+
+  @override
+  String get scenarioDirectRideResult =>
+      'You paid for direct rides and kept your usual departure time.';
+
+  @override
+  String get scenarioBus => 'Leave earlier and take a bus detour';
+
+  @override
+  String get scenarioBusResult =>
+      'You paid lower fares and spent more time commuting.';
+
+  @override
+  String get scenarioHost => 'Host the full celebration';
+
+  @override
+  String get scenarioHostResult =>
+      'You covered the food and supplies for the gathering.';
+
+  @override
+  String get scenarioPotluck => 'Organise a potluck';
+
+  @override
+  String get scenarioPotluckResult =>
+      'Guests brought dishes and you covered the basics.';
+
+  @override
+  String get scenarioUrgentFridge => 'Book an urgent callout';
+
+  @override
+  String get scenarioUrgentFridgeResult =>
+      'You paid the urgent callout rate to get the fridge running sooner.';
+
+  @override
+  String get scenarioNeighbour => 'Store groceries with a neighbour and wait';
+
+  @override
+  String get scenarioNeighbourResult =>
+      'A neighbour stored your groceries until your standard repair appointment.';
+
+  @override
+  String get scenarioFullSupport => 'Cover the full amount';
+
+  @override
+  String get scenarioFullSupportResult => 'You covered the shortfall yourself.';
+
+  @override
+  String get scenarioSplitSupport => 'Split the contribution with family';
+
+  @override
+  String get scenarioSplitSupportResult =>
+      'Other family members helped cover the shortfall.';
+
+  @override
+  String get scenarioHelp =>
+      'When a scenario offers choices, compare their costs before deciding. Your choice affects your monthly result.';
+
+  @override
+  String get budgetScore => 'Budget Score';
+
+  @override
+  String get wellbeingHousehold => 'Household Wellbeing';
+
+  @override
+  String get wellbeingStress => 'Stress';
+
+  @override
+  String get wellbeingJoy => 'Joy';
+
+  @override
+  String get wellbeingStressHint => 'Lower stress is better.';
+
+  @override
+  String get householdSetup => 'Household setup';
+
+  @override
+  String get setupRandomise => 'Randomise household';
+
+  @override
+  String get setupCustomise => 'Customise your life';
+
+  @override
+  String get setupRecommended => 'Randomise for the recommended gameplay';
+
+  @override
+  String get setupRandomProfile =>
+      'You’ll start at age 19–30 with a random entry-level career.';
+
+  @override
+  String get setupRandomTutorial =>
+      'Your practice month uses the same household setup as your game.';
+
+  @override
+  String get wellbeingHelp =>
+      'Health reflects how well you cover essentials. Stress rises when you spend more than you earn or your balance turns negative. Scenario choices can also affect Health, Stress and Joy.';
+
+  @override
+  String get wellbeingSpendingHint =>
+      'Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.';
+
+  @override
+  String get setupTierOdds => 'B40 80%  •  M40 18%  •  T20 2%';
+
+  @override
+  String get quietRest => 'Take time to rest at home';
+
+  @override
+  String get quietRestResult =>
+      'Your household took a quiet break and had time to recharge.';
+
+  @override
+  String get quietOuting => 'Plan a free family outing';
+
+  @override
+  String get quietOutingResult =>
+      'Your household spent time together without spending money.';
 }

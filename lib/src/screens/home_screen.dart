@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart' show CareerPath, PlayerState;
 import '../widgets/common.dart';
+import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
 import '../widgets/utility_receipt.dart';
 
@@ -145,29 +146,13 @@ class HomeScreen extends StatelessWidget {
                                   .colorScheme
                                   .onPrimaryContainer)),
                     ])),
-                Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onPrimaryContainer
-                          .withValues(alpha: .12)),
-                  child: Center(
-                      child: AppText('${player.healthScore}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineMedium
-                              ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimaryContainer,
-                                  fontWeight: FontWeight.w900))),
-                ),
               ]),
             ),
           ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: HouseholdWellbeingPanel(wellbeing: player.wellbeing),
         ),
         Card(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -315,9 +300,9 @@ class HomeScreen extends StatelessWidget {
             crossAxisSpacing: 10,
             children: [
               MetricTile(
-                  label: 'Health score',
+                  label: 'Budget Score',
                   value: '${player.healthScore}/100',
-                  icon: Icons.favorite_rounded,
+                  icon: Icons.assessment_rounded,
                   accent: scoreColor),
               MetricTile(
                   label: 'Household class',

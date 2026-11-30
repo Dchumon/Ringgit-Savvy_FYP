@@ -123,6 +123,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('random setup shows the odds and bypasses manual career selection',
+      (tester) async {
+    await tester.pumpWidget(app());
+    final randomMode = find.widgetWithText(ChoiceChip, 'Randomise household');
+    await tester.ensureVisible(randomMode);
+    await tester.tap(randomMode);
+    await tester.pumpAndSettle();
+
+    expect(find.text('B40 80%  •  M40 18%  •  T20 2%'), findsOneWidget);
+    expect(find.byKey(const ValueKey('occupation-service')), findsNothing);
+    final start = find.widgetWithText(FilledButton, 'Start household');
+    expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
+    await tester.ensureVisible(start);
+    await tester.runAsync(() async {
+      await tester.tap(start);
+      for (var i = 0; i < 100 && controller.player == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    await tester.pumpAndSettle();
+    final player = controller.player!;
+    expect(player.age, inInclusiveRange(19, 30));
+    expect(player.careerLevel, CareerLevel.entry);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the replay walks through real actions without changing the save',
       (tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -198,6 +224,14 @@ void main() {
     );
     await tester.tap(endMonth);
     await tester.pumpAndSettle();
+    final scenario = find.byKey(const ValueKey('scenario-choice-0'));
+    if (scenario.evaluate().isNotEmpty) {
+      await tester.ensureVisible(scenario);
+      await tester.tap(scenario);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Budget Score'), findsWidgets);
+    expect(find.text('Household Wellbeing'), findsWidgets);
     expect(find.text('Unfinished quests'), findsOneWidget);
     await tester.tap(find.text('Finish tutorial'));
     await tester.pumpAndSettle();

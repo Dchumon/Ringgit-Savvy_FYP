@@ -310,6 +310,12 @@ void main() {
           scrollable: find.byType(Scrollable).first);
       await tester.tap(end);
       await tester.pumpAndSettle();
+      final scenario = find.byKey(const ValueKey('scenario-choice-0'));
+      if (scenario.evaluate().isNotEmpty) {
+        await tester.ensureVisible(scenario);
+        await tester.tap(scenario);
+        await tester.pumpAndSettle();
+      }
     }
     Future<void> closeResults() async {
       await tester.tap(find.text('Continue'));
@@ -350,9 +356,16 @@ void main() {
     await tester.tap(button);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+    final scenario = find.byKey(const ValueKey('scenario-choice-0'));
+    if (scenario.evaluate().isNotEmpty) {
+      await tester.ensureVisible(scenario);
+      await tester.tap(scenario);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
     expect(controller.player!.month, 7);
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text('Health score')), findsOneWidget);
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text('Budget Score')), findsOneWidget);
     expect(find.text('XP gained'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
     repository.historyBarrier!.complete();

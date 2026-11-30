@@ -15,6 +15,20 @@ class GameEngine {
 
   static const monthsForCareerPromotion = 12;
 
+  ({HouseholdTier tier, int age, CareerPath career}) randomHousehold() {
+    final roll = _random.nextInt(100);
+    final tier = roll < 80
+        ? HouseholdTier.B40
+        : roll < 98
+            ? HouseholdTier.M40
+            : HouseholdTier.T20;
+    return (
+      tier: tier,
+      age: 19 + _random.nextInt(12),
+      career: CareerPath.values[_random.nextInt(CareerPath.values.length)],
+    );
+  }
+
   double incomeForRole(CareerPath career, CareerLevel level) {
     final benchmark = career.salaryBenchmark(level);
     const spread = CareerPath.salaryOfferSpread;
@@ -388,41 +402,194 @@ class GameEngine {
     const noIncomeCostBase = 1000.0;
     final costBase =
         player.monthlyIncome > 0 ? player.monthlyIncome : noIncomeCostBase;
+    const quietMonth = LifeEvent(
+      'Quiet month',
+      'No surprise spending this month.',
+      0,
+      'sparkles',
+      choices: [
+        (
+          label: 'Take time to rest at home',
+          outcome:
+              'Your household took a quiet break and had time to recharge.',
+          cost: 0,
+          wellbeing: (health: 0, stress: -5, joy: 0),
+        ),
+        (
+          label: 'Plan a free family outing',
+          outcome: 'Your household spent time together without spending money.',
+          cost: 0,
+          wellbeing: (health: 0, stress: 0, joy: 5),
+        ),
+      ],
+    );
     final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
             LifeEvent('School project', 'Materials are due this week.',
-                costBase * .12, 'book'),
+                costBase * .12, 'book',
+                choices: [
+                  (
+                    label: 'Buy new supplies',
+                    outcome: 'You bought a full set of new supplies.',
+                    cost: costBase * .12,
+                    wellbeing: (health: 0, stress: -2, joy: 1),
+                  ),
+                  (
+                    label: 'Reuse materials at home',
+                    outcome:
+                        'You reused materials and paid for the missing supplies.',
+                    cost: costBase * .04,
+                    wellbeing: (health: 0, stress: 3, joy: 1),
+                  ),
+                ]),
             LifeEvent('Birthday gift', 'A friend invited you to a party.',
-                costBase * .08, 'gift'),
+                costBase * .08, 'gift',
+                choices: [
+                  (
+                    label: 'Buy a gift yourself',
+                    outcome: 'You covered the full cost of your gift.',
+                    cost: costBase * .08,
+                    wellbeing: (health: 0, stress: 0, joy: 6),
+                  ),
+                  (
+                    label: 'Chip in for a group gift',
+                    outcome:
+                        'You split the cost of a shared gift with friends.',
+                    cost: costBase * .03,
+                    wellbeing: (health: 0, stress: -2, joy: 6),
+                  ),
+                ]),
             LifeEvent('Cracked screen', 'A basic phone repair is needed.',
-                costBase * .25, 'phone'),
-            const LifeEvent('Quiet month', 'No surprise spending this month.',
-                0, 'sparkles'),
+                costBase * .25, 'phone',
+                choices: [
+                  (
+                    label: 'Get a same-day repair',
+                    outcome:
+                        'You paid for a same-day repair and got your phone back immediately.',
+                    cost: costBase * .25,
+                    wellbeing: (health: 0, stress: -3, joy: 1),
+                  ),
+                  (
+                    label: 'Borrow a spare phone while you wait',
+                    outcome:
+                        'You borrowed a spare phone and booked a cheaper repair slot.',
+                    cost: costBase * .15,
+                    wellbeing: (health: 0, stress: 4, joy: 0),
+                  ),
+                ]),
+            quietMonth,
           ]
         : <LifeEvent>[
             LifeEvent('Clinic visit', 'An unexpected household medical bill.',
                 costBase * .12, 'medical'),
-            LifeEvent('Car breakdown', 'A worn component needs replacement.',
-                costBase * .18, 'car'),
+            if (player.assets.any((asset) => asset.type == ProductType.car))
+              LifeEvent('Car breakdown', 'A worn component needs replacement.',
+                  costBase * .18, 'car',
+                  choices: [
+                    (
+                      label: 'Pay for an express repair',
+                      outcome:
+                          'You paid for priority service to get the car back sooner.',
+                      cost: costBase * .18,
+                      wellbeing: (health: 0, stress: -2, joy: 0),
+                    ),
+                    (
+                      label: 'Take transit while the garage repairs it',
+                      outcome:
+                          'You paid for a standard repair and temporary transit fares.',
+                      cost: costBase * .12,
+                      wellbeing: (health: 0, stress: 5, joy: 0),
+                    ),
+                  ])
+            else
+              LifeEvent(
+                  'Transport disruption',
+                  'Your usual route is unavailable for several days.',
+                  costBase * .18,
+                  'car',
+                  choices: [
+                    (
+                      label: 'Book rides directly',
+                      outcome:
+                          'You paid for direct rides and kept your usual departure time.',
+                      cost: costBase * .18,
+                      wellbeing: (health: 0, stress: 0, joy: 0),
+                    ),
+                    (
+                      label: 'Leave earlier and take a bus detour',
+                      outcome:
+                          'You paid lower fares and spent more time commuting.',
+                      cost: costBase * .05,
+                      wellbeing: (health: 0, stress: 6, joy: -1),
+                    ),
+                  ]),
             LifeEvent(
                 'Festive season',
                 'Celebrations increase household spending.',
                 costBase * .15,
-                'festival'),
+                'festival',
+                choices: [
+                  (
+                    label: 'Host the full celebration',
+                    outcome:
+                        'You covered the food and supplies for the gathering.',
+                    cost: costBase * .15,
+                    wellbeing: (health: 0, stress: 2, joy: 10),
+                  ),
+                  (
+                    label: 'Organise a potluck',
+                    outcome:
+                        'Guests brought dishes and you covered the basics.',
+                    cost: costBase * .06,
+                    wellbeing: (health: 0, stress: 0, joy: 6),
+                  ),
+                ]),
             LifeEvent('Appliance repair', 'The refrigerator needs attention.',
-                costBase * .10, 'tools'),
+                costBase * .10, 'tools',
+                choices: [
+                  (
+                    label: 'Book an urgent callout',
+                    outcome:
+                        'You paid the urgent callout rate to get the fridge running sooner.',
+                    cost: costBase * .10,
+                    wellbeing: (health: 2, stress: -3, joy: 0),
+                  ),
+                  (
+                    label: 'Store groceries with a neighbour and wait',
+                    outcome:
+                        'A neighbour stored your groceries until your standard repair appointment.',
+                    cost: costBase * .06,
+                    wellbeing: (health: 0, stress: 3, joy: 1),
+                  ),
+                ]),
             LifeEvent('Family support', 'A relative needs temporary help.',
-                costBase * .08, 'family'),
-            const LifeEvent('Quiet month', 'No major surprise expense arrived.',
-                0, 'sparkles'),
+                costBase * .08, 'family',
+                choices: [
+                  (
+                    label: 'Cover the full amount',
+                    outcome: 'You covered the shortfall yourself.',
+                    cost: costBase * .08,
+                    wellbeing: (health: 0, stress: -1, joy: 5),
+                  ),
+                  (
+                    label: 'Split the contribution with family',
+                    outcome: 'Other family members helped cover the shortfall.',
+                    cost: costBase * .04,
+                    wellbeing: (health: 0, stress: -2, joy: 4),
+                  ),
+                ]),
+            quietMonth,
           ];
     return events[_random.nextInt(events.length)];
   }
 
-  ({PlayerState player, MonthResult result}) endMonth(PlayerState player) {
+  ({PlayerState player, MonthResult result}) endMonth(PlayerState player,
+      {LifeEvent? resolvedEvent}) {
     final education = player.education;
     if (education.needsChoice) throw StateError('Choose your next step first.');
-    final event = rollEvent(player);
+    final rolledEvent = resolvedEvent ?? rollEvent(player);
+    final event =
+        rolledEvent.choices.isEmpty ? rolledEvent : rolledEvent.resolve(0);
     final actual = player.purchaseSpending;
     double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent
         ? (asset.rentPaidThroughMonth < player.month ? asset.monthlyPayment : 0)
@@ -460,6 +627,16 @@ class GameEngine {
                       .clamp(0.0, 1.0)),
         ) /
         essentialTargets.length;
+    final effect = event.wellbeing;
+    final wellbeing = player.wellbeing.adjust(
+      health: (essentialCoverage * 12 - 8).round() + effect.health,
+      stress: (change < 0 ? 7 : -3) +
+          (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
+          effect.stress,
+      joy: (player.wellbeing.joy - 50).abs() < 3
+          ? effect.joy
+          : (player.wellbeing.joy < 50 ? 2 : -2) + effect.joy,
+    );
     final evaluatedQuests = currentQuests(player).map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
         'minor_save' => savingsRate >= .20,
@@ -484,12 +661,12 @@ class GameEngine {
     if (change >= 0) score += 10;
     score += savingsRate.clamp(-.30, .30) * 50;
     score += min(completed * 5, 15);
-    final healthScore = (score * essentialCoverage).round().clamp(0, 100);
+    final budgetScore = (score * essentialCoverage).round().clamp(0, 100);
     final employment = player.employment;
     final working = !player.isMinor &&
         !education.fullTimeStudent &&
         !employment.seekingWork;
-    final poor = healthScore < 35 || change < 0;
+    final poor = budgetScore < 35 || change < 0;
     final poorMonths = working && poor ? employment.poorMonthStreak + 1 : 0;
     final dismissed = poorMonths >= 4;
     final seekingWork = employment.seekingWork || dismissed;
@@ -506,18 +683,18 @@ class GameEngine {
         : change >= 0;
     final recentMonths = [
       if (working || employment.seekingWork)
-        HiringMonth(healthScore, controlledSpending: controlledSpending),
+        HiringMonth(budgetScore, controlledSpending: controlledSpending),
       ...employment.recentMonths,
     ].take(3).toList();
 
     final questXp = evaluatedQuests
         .where((quest) => quest.complete)
         .fold<int>(0, (sum, quest) => sum + quest.rewardXp);
-    final xpGained = healthScore * 2 + questXp;
+    final xpGained = budgetScore * 2 + questXp;
     final newXp = player.xp + xpGained;
     final newLevel = 1 + newXp ~/ 500;
-    var high = healthScore >= 80 ? player.highScoreStreak + 1 : 0;
-    var low = healthScore < 35 ? player.lowScoreStreak + 1 : 0;
+    var high = budgetScore >= 80 ? player.highScoreStreak + 1 : 0;
+    var low = budgetScore < 35 ? player.lowScoreStreak + 1 : 0;
     var tier = player.tier;
     String? tierMessage;
     if (high >= 3 && tier != HouseholdTier.T20) {
@@ -622,7 +799,8 @@ class GameEngine {
       month: player.month + 1,
       xp: newXp,
       level: newLevel,
-      healthScore: healthScore,
+      healthScore: budgetScore,
+      wellbeing: wellbeing,
       highScoreStreak: high,
       lowScoreStreak: low,
       assets: paidAssets,
@@ -634,7 +812,7 @@ class GameEngine {
     return (
       player: updated,
       result: MonthResult(
-        score: healthScore,
+        score: budgetScore,
         xpGained: xpGained,
         questsCompleted: completed,
         unfinishedQuests: [

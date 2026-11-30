@@ -277,12 +277,48 @@ class PurchaseLine {
       );
 }
 
+typedef WellbeingDelta = ({int health, int stress, int joy});
+
+class HouseholdWellbeing {
+  const HouseholdWellbeing({this.health = 70, this.stress = 30, this.joy = 50});
+
+  final int health;
+  final int stress;
+  final int joy;
+
+  HouseholdWellbeing adjust({int health = 0, int stress = 0, int joy = 0}) =>
+      HouseholdWellbeing(
+        health: (this.health + health).clamp(0, 100),
+        stress: (this.stress + stress).clamp(0, 100),
+        joy: (this.joy + joy).clamp(0, 100),
+      );
+
+  Map<String, int> toJson() => {'health': health, 'stress': stress, 'joy': joy};
+
+  factory HouseholdWellbeing.fromJson(Map<String, dynamic>? json) =>
+      HouseholdWellbeing(
+        health: (json?['health'] as int? ?? 70).clamp(0, 100),
+        stress: (json?['stress'] as int? ?? 30).clamp(0, 100),
+        joy: (json?['joy'] as int? ?? 50).clamp(0, 100),
+      );
+}
+
 class LifeEvent {
-  const LifeEvent(this.title, this.description, this.cost, this.icon);
+  const LifeEvent(this.title, this.description, this.cost, this.icon,
+      {this.choices = const [],
+      this.wellbeing = (health: 0, stress: 0, joy: 0)});
   final String title;
   final String description;
   final double cost;
   final String icon;
+  final WellbeingDelta wellbeing;
+  final List<({String label, String outcome, double cost, WellbeingDelta wellbeing})> choices;
+
+  LifeEvent resolve(int choiceIndex) {
+    final choice = choices[choiceIndex];
+    return LifeEvent(title, choice.outcome, choice.cost, icon,
+        wellbeing: choice.wellbeing);
+  }
 }
 
 enum EmploymentNotice { warning, dismissed }
@@ -478,6 +514,7 @@ class PlayerState {
     required this.xp,
     required this.level,
     required this.healthScore,
+    this.wellbeing = const HouseholdWellbeing(),
     required this.themeDark,
     this.colorTheme = AppColorTheme.green,
     required this.highScoreStreak,
@@ -517,7 +554,9 @@ class PlayerState {
   final int month;
   final int xp;
   final int level;
+  // Retains the original field and save key for the Budget Score.
   final int healthScore;
+  final HouseholdWellbeing wellbeing;
   final bool themeDark;
   final AppColorTheme colorTheme;
   final int highScoreStreak;
@@ -610,6 +649,7 @@ class PlayerState {
     int? xp,
     int? level,
     int? healthScore,
+    HouseholdWellbeing? wellbeing,
     bool? themeDark,
     AppColorTheme? colorTheme,
     int? highScoreStreak,
@@ -641,6 +681,7 @@ class PlayerState {
         xp: xp ?? this.xp,
         level: level ?? this.level,
         healthScore: healthScore ?? this.healthScore,
+        wellbeing: wellbeing ?? this.wellbeing,
         themeDark: themeDark ?? this.themeDark,
         colorTheme: colorTheme ?? this.colorTheme,
         highScoreStreak: highScoreStreak ?? this.highScoreStreak,
@@ -674,6 +715,7 @@ class PlayerState {
         'xp': xp,
         'level': level,
         'healthScore': healthScore,
+        'wellbeing': wellbeing.toJson(),
         'themeDark': themeDark,
         'colorTheme': colorTheme.name,
         'highScoreStreak': highScoreStreak,
@@ -734,6 +776,7 @@ class PlayerState {
       xp: json['xp'] as int,
       level: json['level'] as int,
       healthScore: json['healthScore'] as int,
+      wellbeing: HouseholdWellbeing.fromJson(json['wellbeing'] as Map<String, dynamic>?),
       themeDark: json['themeDark'] as bool? ?? false,
       colorTheme: AppColorTheme.fromJson(json['colorTheme']),
       highScoreStreak: json['highScoreStreak'] as int? ?? 0,

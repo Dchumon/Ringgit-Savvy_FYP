@@ -5,6 +5,7 @@ import '../app.dart';
 import '../models.dart';
 import '../color_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/household_wellbeing.dart';
 import 'assets_screen.dart';
 import 'education_screen.dart';
 import 'budget_screen.dart';
@@ -216,6 +217,58 @@ class ShellScreen extends StatelessWidget {
     }
   }
 
+  Future<int?> _chooseScenario(BuildContext context, LifeEvent event) =>
+      showDialog<int>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            icon: const Icon(Icons.casino_rounded),
+            title: AppText(event.title),
+            scrollable: true,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppText(event.description),
+                const SizedBox(height: 16),
+                for (final (index, choice) in event.choices.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: OutlinedButton(
+                      key: ValueKey('scenario-choice-$index'),
+                      onPressed: () => Navigator.of(context).pop(index),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: [
+                            AppText(choice.label, textAlign: TextAlign.center),
+                            Text(ringgit(choice.cost)),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 10,
+                              children: [
+                                for (final (label, delta) in [
+                                  ('Health', choice.wellbeing.health),
+                                  ('Stress', choice.wellbeing.stress),
+                                  ('Joy', choice.wellbeing.joy),
+                                ])
+                                  if (delta != 0)
+                                    Text('${translate(context, label)} ${signedPoints(delta)}'),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+
   Future<void> _endMonth(BuildContext context) async {
     if (onTutorialFinished != null && !canEndPracticeMonth) {
       showMessage(
@@ -227,9 +280,22 @@ class ShellScreen extends StatelessWidget {
           context, 'Pay your utility receipt on Home before ending the month.');
       return;
     }
-    final previousTier = controller.player!.tier;
-    final result = await controller.endMonth();
+    final player = controller.player!;
+    final previousTier = player.tier;
+    final event = controller.engine.rollEvent(player);
+    LifeEvent resolvedEvent = event;
+    if (event.choices.isNotEmpty) {
+      final choice = await _chooseScenario(context, event);
+      if (choice == null ||
+          !context.mounted ||
+          !identical(controller.player, player)) {
+        return;
+      }
+      resolvedEvent = event.resolve(choice);
+    }
+    final result = await controller.endMonth(resolvedEvent: resolvedEvent);
     if (!context.mounted) return;
+    final wellbeing = controller.player!.wellbeing;
     final acknowledged = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -248,10 +314,13 @@ class ShellScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _ResultRow('Health score', '${result.score}/100'),
+                _ResultRow('Budget Score', '${result.score}/100'),
                 _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
                 _ResultRow('XP gained', '+${result.xpGained} XP'),
                 _ResultRow('Net for the month', ringgit(result.balanceChange)),
+                const SizedBox(height: 12),
+                HouseholdWellbeingPanel(
+                    wellbeing: wellbeing, previous: player.wellbeing),
                 if (result.unfinishedQuests.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   AppText(

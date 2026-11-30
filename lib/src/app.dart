@@ -770,12 +770,12 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  Future<MonthResult> endMonth() async {
+  Future<MonthResult> endMonth({LifeEvent? resolvedEvent}) async {
     if (utilityBillOutstanding > 0) {
       throw StateError('Pay your utility receipt before ending the month.');
     }
     final before = player!;
-    final outcome = engine.endMonth(before);
+    final outcome = engine.endMonth(before, resolvedEvent: resolvedEvent);
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
     spendingHistory = [historyEntry, ...spendingHistory];
     player = cpiData?.snapshot(outcome.player) ?? outcome.player;

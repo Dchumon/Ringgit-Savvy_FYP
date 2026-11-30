@@ -1576,7 +1576,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String spentScore100(String arg0, String arg1) {
-    return 'Dibelanjakan $arg0 · Skor $arg1/100';
+    return 'Dibelanjakan $arg0 · Skor Bajet $arg1/100';
   }
 
   @override
@@ -2093,7 +2093,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get coverGroceriesHealthcareAndAnyHomeUtility =>
-      'Penuhi keperluan barangan dapur, penjagaan kesihatan dan caj utiliti kediaman setiap bulan. Utiliti dikenakan hanya apabila anda memiliki atau menyewa kediaman, dan bergantung pada tempat tinggal semasa. Bilik sewa RM450 bermula dengan elektrik RM45, air RM10 dan gas memasak RM5 sebulan, sebelum pelarasan inflasi. Perbelanjaan memaparkan setiap sasaran keperluan asas dan kemajuan anda. Pemenuhan keperluan asas menentukan Skor Kesejahteraan Isi Rumah 0–100; berbelanja dalam had pendapatan, menyimpan dan menyelesaikan misi memberi bonus. Mengabaikan semua keperluan asas menghasilkan skor 0. Pemain bawah 18 tahun mempunyai sasaran barangan dapur dan penjagaan kesihatan RM0 kerana keperluan ini ditanggung ibu bapa atau penjaga, dan tiada sasaran utiliti. Keputusan anda menentukan XP.';
+      'Penuhi keperluan barangan dapur, penjagaan kesihatan dan caj utiliti kediaman setiap bulan. Utiliti dikenakan hanya apabila anda memiliki atau menyewa kediaman, dan bergantung pada tempat tinggal semasa. Bilik sewa RM450 bermula dengan elektrik RM45, air RM10 dan gas memasak RM5 sebulan, sebelum pelarasan inflasi. Perbelanjaan memaparkan setiap sasaran keperluan asas dan kemajuan anda. Pemenuhan keperluan asas menentukan Skor Bajet 0–100; berbelanja dalam had pendapatan, menyimpan dan menyelesaikan misi memberi bonus. Mengabaikan semua keperluan asas menghasilkan skor 0. Pemain bawah 18 tahun mempunyai sasaran barangan dapur dan penjagaan kesihatan RM0 kerana keperluan ini ditanggung ibu bapa atau penjaga, dan tiada sasaran utiliti. Keputusan anda menentukan XP.';
 
   @override
   String get message6GrowCarefully => '6. Maju dengan cermat';
@@ -2622,4 +2622,187 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get tutorialStepsBeforeClose =>
       'Ikuti langkah tutorial sebelum menamatkan bulan.';
+
+  @override
+  String get scenarioBuySupplies => 'Beli bahan baharu';
+
+  @override
+  String get scenarioBoughtSupplies => 'Anda membeli set lengkap bahan baharu.';
+
+  @override
+  String get scenarioReuse => 'Guna semula bahan di rumah';
+
+  @override
+  String get scenarioReused =>
+      'Anda menggunakan semula bahan dan membeli bahan yang masih diperlukan.';
+
+  @override
+  String get scenarioOwnGift => 'Beli hadiah sendiri';
+
+  @override
+  String get scenarioOwnGiftResult => 'Anda membayar kos penuh hadiah.';
+
+  @override
+  String get scenarioGroupGift => 'Kongsi kos hadiah';
+
+  @override
+  String get scenarioGroupGiftResult =>
+      'Anda berkongsi kos hadiah dengan rakan-rakan.';
+
+  @override
+  String get scenarioSameDay => 'Baiki telefon pada hari yang sama';
+
+  @override
+  String get scenarioSameDayResult =>
+      'Anda membayar caj pembaikan segera dan mendapat semula telefon pada hari yang sama.';
+
+  @override
+  String get scenarioBorrowPhone => 'Pinjam telefon sementara menunggu';
+
+  @override
+  String get scenarioBorrowPhoneResult =>
+      'Anda meminjam telefon sementara dan menempah pembaikan yang lebih murah.';
+
+  @override
+  String get scenarioExpressCar => 'Bayar untuk pembaikan segera';
+
+  @override
+  String get scenarioExpressCarResult =>
+      'Anda membayar caj perkhidmatan segera untuk mendapatkan semula kereta lebih awal.';
+
+  @override
+  String get scenarioTransit =>
+      'Naik pengangkutan awam sementara kereta dibaiki';
+
+  @override
+  String get scenarioTransitResult =>
+      'Anda membayar caj pembaikan biasa serta tambang pengangkutan awam.';
+
+  @override
+  String get scenarioDisruption => 'Gangguan pengangkutan';
+
+  @override
+  String get scenarioDisruptionPrompt =>
+      'Laluan biasa anda ditutup selama beberapa hari.';
+
+  @override
+  String get scenarioDirectRide => 'Tempah perjalanan terus';
+
+  @override
+  String get scenarioDirectRideResult =>
+      'Anda membayar tambang perjalanan terus dan bertolak pada waktu biasa.';
+
+  @override
+  String get scenarioBus =>
+      'Bertolak awal dan naik bas melalui laluan alternatif';
+
+  @override
+  String get scenarioBusResult =>
+      'Anda membayar tambang yang lebih rendah tetapi mengambil masa lebih lama untuk sampai.';
+
+  @override
+  String get scenarioHost => 'Anjurkan jamuan sendiri';
+
+  @override
+  String get scenarioHostResult =>
+      'Anda menanggung kos makanan dan keperluan jamuan.';
+
+  @override
+  String get scenarioPotluck => 'Anjurkan jamuan potluck';
+
+  @override
+  String get scenarioPotluckResult =>
+      'Tetamu membawa hidangan dan anda menyediakan keperluan asas.';
+
+  @override
+  String get scenarioUrgentFridge => 'Tempah pembaikan segera di rumah';
+
+  @override
+  String get scenarioUrgentFridgeResult =>
+      'Anda membayar caj pembaikan segera supaya peti sejuk boleh digunakan lebih awal.';
+
+  @override
+  String get scenarioNeighbour =>
+      'Tumpang simpan barang dapur di rumah jiran sementara menunggu';
+
+  @override
+  String get scenarioNeighbourResult =>
+      'Jiran menyimpan barang dapur anda sehingga tiba waktu pembaikan biasa.';
+
+  @override
+  String get scenarioFullSupport => 'Tanggung jumlah penuh';
+
+  @override
+  String get scenarioFullSupportResult =>
+      'Anda menanggung kekurangan itu sendiri.';
+
+  @override
+  String get scenarioSplitSupport => 'Kongsi sumbangan dengan keluarga';
+
+  @override
+  String get scenarioSplitSupportResult =>
+      'Ahli keluarga lain membantu menampung kekurangan itu.';
+
+  @override
+  String get scenarioHelp =>
+      'Apabila senario menawarkan pilihan, bandingkan kos sebelum membuat keputusan. Pilihan anda mempengaruhi keputusan bulanan.';
+
+  @override
+  String get budgetScore => 'Skor Bajet';
+
+  @override
+  String get wellbeingHousehold => 'Kesejahteraan Isi Rumah';
+
+  @override
+  String get wellbeingStress => 'Tekanan';
+
+  @override
+  String get wellbeingJoy => 'Kegembiraan';
+
+  @override
+  String get wellbeingStressHint => 'Tekanan yang lebih rendah lebih baik.';
+
+  @override
+  String get householdSetup => 'Tetapan isi rumah';
+
+  @override
+  String get setupRandomise => 'Pilih isi rumah secara rawak';
+
+  @override
+  String get setupCustomise => 'Sesuaikan kehidupan anda';
+
+  @override
+  String get setupRecommended => 'Mod disyorkan: Pilih secara rawak';
+
+  @override
+  String get setupRandomProfile =>
+      'Anda bermula pada umur 19–30 tahun dengan kerjaya peringkat permulaan yang dipilih secara rawak.';
+
+  @override
+  String get setupRandomTutorial =>
+      'Bulan latihan menggunakan tetapan isi rumah yang sama seperti permainan anda.';
+
+  @override
+  String get wellbeingHelp =>
+      'Kesihatan bergantung pada sejauh mana anda memenuhi keperluan asas. Tekanan meningkat apabila perbelanjaan melebihi pendapatan atau baki menjadi negatif. Pilihan senario juga boleh mempengaruhi Kesihatan, Tekanan dan Kegembiraan.';
+
+  @override
+  String get wellbeingSpendingHint =>
+      'Penuhi keperluan asas bulanan untuk meningkatkan Skor Bajet. Pembelian dipaparkan di sini secara automatik.';
+
+  @override
+  String get setupTierOdds => 'B40 80%  •  M40 18%  •  T20 2%';
+
+  @override
+  String get quietRest => 'Berehat di rumah';
+
+  @override
+  String get quietRestResult => 'Isi rumah anda berehat dan kembali bertenaga.';
+
+  @override
+  String get quietOuting => 'Rancang aktiviti keluarga percuma';
+
+  @override
+  String get quietOutingResult =>
+      'Isi rumah anda meluangkan masa bersama tanpa berbelanja.';
 }

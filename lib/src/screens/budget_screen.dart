@@ -27,7 +27,7 @@ class BudgetScreen extends StatelessWidget {
       children: [
         const SectionTitle('Monthly spending',
             subtitle:
-                'Cover your monthly essentials to build your health score. Purchases appear here automatically.'),
+                'Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.'),
         Card(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(

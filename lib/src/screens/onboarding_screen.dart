@@ -25,6 +25,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   CareerLevel careerLevel = CareerLevel.entry;
   bool playTutorial = false;
   bool starting = false;
+  bool randomise = false;
+  ({HouseholdTier tier, int age, CareerPath career})? _randomSetup;
+
+  bool get needsCareer => !randomise && age > 18 && careerPath == null;
 
   @override
   void dispose() {
@@ -99,8 +103,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               : (value) => setState(() => playTutorial = value),
                         ),
                         if (playTutorial)
-                          const AppText(
-                            'Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.',
+                          AppText(
+                            randomise
+                                ? 'Your practice month uses the same household setup as your game.'
+                                : 'Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.',
                           ),
                         const SizedBox(height: 28),
                         TextField(
@@ -108,98 +114,56 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             decoration: InputDecoration(
                                 labelText: translate(context, 'Household name'),
                                 prefixIcon: Icon(Icons.groups_rounded))),
-                        const SizedBox(height: 15),
-                        Row(children: [
-                          AppText('Age',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w800)),
-                          const Spacer(),
-                          AppText('$age',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.copyWith(fontWeight: FontWeight.w900)),
-                        ]),
-                        Slider(
-                            value: age.toDouble(),
-                            min: 4,
-                            max: 80,
-                            divisions: 76,
-                            label: '$age',
-                            onChanged: (value) =>
-                                setState(() => age = value.round())),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .secondaryContainer
-                                  .withValues(alpha: .55),
-                              borderRadius: BorderRadius.circular(14)),
-                          child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(Icons.info_outline_rounded,
-                                    size: 20),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                    child: AppText(age < 18
-                                        ? 'Under 18: you receive a parental allowance and age-appropriate expenses and quests.'
-                                        : '18+: you independently manage household income, bills, assets and debt.')),
-                              ]),
-                        ),
-                        const SizedBox(height: 22),
-                        _sectionHeading(Icons.tune_rounded,
-                            appStrings(context).chooseAHouseholdClass),
-                        const SizedBox(height: 6),
-                        Text(appStrings(context).setupTierHint,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant)),
-                        const SizedBox(height: 14),
-                        Row(children: [
-                          for (final option in HouseholdTier.values) ...[
-                            if (option.index > 0) const SizedBox(width: 10),
-                            Expanded(
-                                child: _TierOption(
-                              tier: option,
-                              selected: tier == option,
-                              onTap: () => setState(() {
-                                tier = option;
-                              }),
-                            )),
-                          ],
-                        ]),
-                        const SizedBox(height: 16),
-                        if (age != 18) _incomeHighlight(),
-                        if (age == 18)
-                          const ListTile(
-                            leading: Icon(Icons.school_outlined),
-                            title: AppText('Your next step at 18'),
+                        const SizedBox(height: 20),
+                        _setupMode(context),
+                        if (!randomise) ...[
+                          const SizedBox(height: 15),
+                          Row(children: [
+                            AppText('Age',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w800)),
+                            const Spacer(),
+                            AppText('$age',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleLarge
+                                    ?.copyWith(fontWeight: FontWeight.w900)),
+                          ]),
+                          Slider(
+                              value: age.toDouble(),
+                              min: 4,
+                              max: 80,
+                              divisions: 76,
+                              label: '$age',
+                              onChanged: (value) =>
+                                  setState(() => age = value.round())),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .secondaryContainer
+                                    .withValues(alpha: .55),
+                                borderRadius: BorderRadius.circular(14)),
+                            child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(Icons.info_outline_rounded,
+                                      size: 20),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                      child: AppText(age < 18
+                                          ? 'Under 18: you receive a parental allowance and age-appropriate expenses and quests.'
+                                          : '18+: you independently manage household income, bills, assets and debt.')),
+                                ]),
                           ),
-                        if (age < 18) ...[
-                          SwitchListTile(
-                            title: const AppText('Private school'),
-                            subtitle: AppText(const Education().stage(age)),
-                            value: privateSchool,
-                            onChanged: (value) =>
-                                setState(() => privateSchool = value),
-                          ),
-                          Text(
-                              '${translate(context, privateSchool ? 'Private institution' : 'Public institution')} · ${translate(context, 'Annual tuition covered by family')} · ${ringgit(Education(privateInstitution: privateSchool).monthlyFee(age) * 12)}'),
-                        ],
-                        if (age > 18) ...[
-                          const SizedBox(height: 28),
-                          _sectionHeading(Icons.work_outline_rounded,
-                              translate(context, 'Choose an occupation')),
+                          const SizedBox(height: 22),
+                          _sectionHeading(Icons.tune_rounded,
+                              appStrings(context).chooseAHouseholdClass),
                           const SizedBox(height: 6),
-                          Text(appStrings(context).chooseOccupationHint,
+                          Text(appStrings(context).setupTierHint,
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -208,78 +172,119 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                           .colorScheme
                                           .onSurfaceVariant)),
                           const SizedBox(height: 14),
-                          DropdownButtonFormField<CareerLevel>(
-                            initialValue: careerLevel,
-                            isExpanded: true,
-                            decoration: InputDecoration(
-                                labelText: translate(
-                                    context, 'Starting career level')),
-                            items: [
-                              for (final level in CareerLevel.values)
-                                DropdownMenuItem(
-                                    value: level,
-                                    child: AppText(level.label,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis)),
+                          Row(children: [
+                            for (final option in HouseholdTier.values) ...[
+                              if (option.index > 0) const SizedBox(width: 10),
+                              Expanded(
+                                  child: _TierOption(
+                                tier: option,
+                                selected: tier == option,
+                                onTap: () => setState(() {
+                                  tier = option;
+                                }),
+                              )),
                             ],
-                            onChanged: (level) => setState(() {
-                              careerLevel = level!;
-                              careerPath = null;
-                            }),
-                          ),
-                          const SizedBox(height: 12),
-                          for (final path in CareerPath.values)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: _CareerOption(
-                                path: path,
-                                tier: tier,
-                                level: careerLevel,
-                                selected: careerPath == path,
-                                onTap: () => _pickCareer(path),
-                              ),
+                          ]),
+                          const SizedBox(height: 16),
+                          if (age != 18) _incomeHighlight(),
+                          if (age == 18)
+                            const ListTile(
+                              leading: Icon(Icons.school_outlined),
+                              title: AppText('Your next step at 18'),
                             ),
-                          const SizedBox(height: 2),
-                          Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(Icons.info_outline_rounded,
-                                    size: 17,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                    child: AppText(
-                                        'Salary is based on your occupation. Your household class sets your starting household scenario.',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                                height: 1.5))),
-                              ]),
+                          if (age < 18) ...[
+                            SwitchListTile(
+                              title: const AppText('Private school'),
+                              subtitle: AppText(const Education().stage(age)),
+                              value: privateSchool,
+                              onChanged: (value) =>
+                                  setState(() => privateSchool = value),
+                            ),
+                            Text(
+                                '${translate(context, privateSchool ? 'Private institution' : 'Public institution')} · ${translate(context, 'Annual tuition covered by family')} · ${ringgit(Education(privateInstitution: privateSchool).monthlyFee(age) * 12)}'),
+                          ],
+                          if (age > 18) ...[
+                            const SizedBox(height: 28),
+                            _sectionHeading(Icons.work_outline_rounded,
+                                translate(context, 'Choose an occupation')),
+                            const SizedBox(height: 6),
+                            Text(appStrings(context).chooseOccupationHint,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant)),
+                            const SizedBox(height: 14),
+                            DropdownButtonFormField<CareerLevel>(
+                              initialValue: careerLevel,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                  labelText: translate(
+                                      context, 'Starting career level')),
+                              items: [
+                                for (final level in CareerLevel.values)
+                                  DropdownMenuItem(
+                                      value: level,
+                                      child: AppText(level.label,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis)),
+                              ],
+                              onChanged: (level) => setState(() {
+                                careerLevel = level!;
+                                careerPath = null;
+                              }),
+                            ),
+                            const SizedBox(height: 12),
+                            for (final path in CareerPath.values)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: _CareerOption(
+                                  path: path,
+                                  tier: tier,
+                                  level: careerLevel,
+                                  selected: careerPath == path,
+                                  onTap: () => _pickCareer(path),
+                                ),
+                              ),
+                            const SizedBox(height: 2),
+                            Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(Icons.info_outline_rounded,
+                                      size: 17,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                      child: AppText(
+                                          'Salary is based on your occupation. Your household class sets your starting household scenario.',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                  height: 1.5))),
+                                ]),
+                          ],
                         ],
                         const SizedBox(height: 26),
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton.icon(
                             style: FilledButton.styleFrom(
-                              backgroundColor: _tierColor(tier),
-                              foregroundColor: Colors.white,
-                              elevation: careerPath == null && age > 18 ? 0 : 3,
-                              shadowColor:
-                                  _tierColor(tier).withValues(alpha: .25),
+                              backgroundColor:
+                                  randomise ? null : _tierColor(tier),
+                              foregroundColor: randomise ? null : Colors.white,
                             ),
-                            onPressed:
-                                starting || (age > 18 && careerPath == null)
-                                    ? null
-                                    : _start,
-                            icon: Icon(careerPath != null || age <= 18
-                                ? Icons.rocket_launch_rounded
-                                : Icons.arrow_forward_rounded),
+                            onPressed: starting || needsCareer ? null : _start,
+                            icon: Icon(randomise
+                                ? Icons.casino_rounded
+                                : Icons.rocket_launch_rounded),
                             label: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 14),
@@ -288,7 +293,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     : 'Start household')),
                           ),
                         ),
-                        if (age > 18 && careerPath == null)
+                        if (needsCareer)
                           Padding(
                             padding: const EdgeInsets.only(top: 10),
                             child: Center(
@@ -314,12 +319,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       );
   Future<void> _start() async {
+    if (starting || needsCareer) return;
+    final generated = randomise
+        ? (_randomSetup ??= widget.controller.engine.randomHousehold())
+        : null;
     final setupName = nameController.text;
-    final setupAge = age;
-    final setupTier = tier;
-    final setupCareer = careerPath ?? CareerPath.service;
-    final setupLevel = careerLevel;
-    final setupSchool = privateSchool;
+    final setupAge = generated?.age ?? age;
+    final setupTier = generated?.tier ?? tier;
+    final setupCareer = generated?.career ?? careerPath ?? CareerPath.service;
+    final setupLevel = randomise ? CareerLevel.entry : careerLevel;
+    final setupSchool = !randomise && privateSchool;
     setState(() => starting = true);
     try {
       if (playTutorial) {
@@ -348,6 +357,63 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     } finally {
       if (mounted) setState(() => starting = false);
     }
+  }
+
+  Widget _setupMode(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText('Household setup', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            ChoiceChip(
+              avatar: const Icon(Icons.casino_rounded, size: 18),
+              label: const AppText('Randomise household'),
+              selected: randomise,
+              onSelected:
+                  starting ? null : (_) => setState(() => randomise = true),
+            ),
+            ChoiceChip(
+              avatar: const Icon(Icons.tune_rounded, size: 18),
+              label: const AppText('Customise your life'),
+              selected: !randomise,
+              onSelected:
+                  starting ? null : (_) => setState(() => randomise = false),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.tertiaryContainer,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: DefaultTextStyle.merge(
+            style: TextStyle(color: theme.colorScheme.onTertiaryContainer),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AppText('Randomise for the recommended gameplay',
+                    style: TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(appStrings(context).setupTierOdds),
+                if (randomise) ...[
+                  const SizedBox(height: 4),
+                  const AppText(
+                      'You’ll start at age 19–30 with a random entry-level career.'),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Future<void> _pickCareer(CareerPath initial) async {

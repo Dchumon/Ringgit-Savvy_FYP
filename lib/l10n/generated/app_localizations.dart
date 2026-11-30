@@ -2795,7 +2795,7 @@ abstract class AppLocalizations {
   /// No description provided for @spentScore100.
   ///
   /// In en, this message translates to:
-  /// **'Spent {arg0} · Score {arg1}/100'**
+  /// **'Spent {arg0} · Budget Score {arg1}/100'**
   String spentScore100(String arg0, String arg1);
 
   /// No description provided for @netForTheMonth.
@@ -3623,7 +3623,7 @@ abstract class AppLocalizations {
   /// No description provided for @coverGroceriesHealthcareAndAnyHomeUtility.
   ///
   /// In en, this message translates to:
-  /// **'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Household Health Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.'**
+  /// **'Cover groceries, healthcare and any home utility fees each month. Utilities apply only when you own or rent a home, and depend on your current residence. The RM450 rental room starts at RM45 electricity, RM10 water and RM5 cooking gas per month, before inflation adjustments. Spending shows each essential target and your progress. Essential coverage drives your 0–100 Budget Score; staying within income, saving and quests add bonuses. Skipping all essentials gives a score of 0. Under-18 players have RM0 grocery and healthcare targets because parents or guardians cover these needs, and no utility target. Your result determines XP.'**
   String get coverGroceriesHealthcareAndAnyHomeUtility;
 
   /// No description provided for @message6GrowCarefully.
@@ -4555,6 +4555,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow the tutorial steps before ending the month.'**
   String get tutorialStepsBeforeClose;
+
+  /// No description provided for @scenarioBuySupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy new supplies'**
+  String get scenarioBuySupplies;
+
+  /// No description provided for @scenarioBoughtSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'You bought a full set of new supplies.'**
+  String get scenarioBoughtSupplies;
+
+  /// No description provided for @scenarioReuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse materials at home'**
+  String get scenarioReuse;
+
+  /// No description provided for @scenarioReused.
+  ///
+  /// In en, this message translates to:
+  /// **'You reused materials and paid for the missing supplies.'**
+  String get scenarioReused;
+
+  /// No description provided for @scenarioOwnGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a gift yourself'**
+  String get scenarioOwnGift;
+
+  /// No description provided for @scenarioOwnGiftResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You covered the full cost of your gift.'**
+  String get scenarioOwnGiftResult;
+
+  /// No description provided for @scenarioGroupGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip in for a group gift'**
+  String get scenarioGroupGift;
+
+  /// No description provided for @scenarioGroupGiftResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You split the cost of a shared gift with friends.'**
+  String get scenarioGroupGiftResult;
+
+  /// No description provided for @scenarioSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a same-day repair'**
+  String get scenarioSameDay;
+
+  /// No description provided for @scenarioSameDayResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid for a same-day repair and got your phone back immediately.'**
+  String get scenarioSameDayResult;
+
+  /// No description provided for @scenarioBorrowPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow a spare phone while you wait'**
+  String get scenarioBorrowPhone;
+
+  /// No description provided for @scenarioBorrowPhoneResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You borrowed a spare phone and booked a cheaper repair slot.'**
+  String get scenarioBorrowPhoneResult;
+
+  /// No description provided for @scenarioExpressCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay for an express repair'**
+  String get scenarioExpressCar;
+
+  /// No description provided for @scenarioExpressCarResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid for priority service to get the car back sooner.'**
+  String get scenarioExpressCarResult;
+
+  /// No description provided for @scenarioTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'Take transit while the garage repairs it'**
+  String get scenarioTransit;
+
+  /// No description provided for @scenarioTransitResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid for a standard repair and temporary transit fares.'**
+  String get scenarioTransitResult;
+
+  /// No description provided for @scenarioDisruption.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport disruption'**
+  String get scenarioDisruption;
+
+  /// No description provided for @scenarioDisruptionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual route is unavailable for several days.'**
+  String get scenarioDisruptionPrompt;
+
+  /// No description provided for @scenarioDirectRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Book rides directly'**
+  String get scenarioDirectRide;
+
+  /// No description provided for @scenarioDirectRideResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid for direct rides and kept your usual departure time.'**
+  String get scenarioDirectRideResult;
+
+  /// No description provided for @scenarioBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave earlier and take a bus detour'**
+  String get scenarioBus;
+
+  /// No description provided for @scenarioBusResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid lower fares and spent more time commuting.'**
+  String get scenarioBusResult;
+
+  /// No description provided for @scenarioHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Host the full celebration'**
+  String get scenarioHost;
+
+  /// No description provided for @scenarioHostResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You covered the food and supplies for the gathering.'**
+  String get scenarioHostResult;
+
+  /// No description provided for @scenarioPotluck.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise a potluck'**
+  String get scenarioPotluck;
+
+  /// No description provided for @scenarioPotluckResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests brought dishes and you covered the basics.'**
+  String get scenarioPotluckResult;
+
+  /// No description provided for @scenarioUrgentFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an urgent callout'**
+  String get scenarioUrgentFridge;
+
+  /// No description provided for @scenarioUrgentFridgeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid the urgent callout rate to get the fridge running sooner.'**
+  String get scenarioUrgentFridgeResult;
+
+  /// No description provided for @scenarioNeighbour.
+  ///
+  /// In en, this message translates to:
+  /// **'Store groceries with a neighbour and wait'**
+  String get scenarioNeighbour;
+
+  /// No description provided for @scenarioNeighbourResult.
+  ///
+  /// In en, this message translates to:
+  /// **'A neighbour stored your groceries until your standard repair appointment.'**
+  String get scenarioNeighbourResult;
+
+  /// No description provided for @scenarioFullSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover the full amount'**
+  String get scenarioFullSupport;
+
+  /// No description provided for @scenarioFullSupportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You covered the shortfall yourself.'**
+  String get scenarioFullSupportResult;
+
+  /// No description provided for @scenarioSplitSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the contribution with family'**
+  String get scenarioSplitSupport;
+
+  /// No description provided for @scenarioSplitSupportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Other family members helped cover the shortfall.'**
+  String get scenarioSplitSupportResult;
+
+  /// No description provided for @scenarioHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When a scenario offers choices, compare their costs before deciding. Your choice affects your monthly result.'**
+  String get scenarioHelp;
+
+  /// No description provided for @budgetScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Score'**
+  String get budgetScore;
+
+  /// No description provided for @wellbeingHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Wellbeing'**
+  String get wellbeingHousehold;
+
+  /// No description provided for @wellbeingStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get wellbeingStress;
+
+  /// No description provided for @wellbeingJoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Joy'**
+  String get wellbeingJoy;
+
+  /// No description provided for @wellbeingStressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower stress is better.'**
+  String get wellbeingStressHint;
+
+  /// No description provided for @householdSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Household setup'**
+  String get householdSetup;
+
+  /// No description provided for @setupRandomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomise household'**
+  String get setupRandomise;
+
+  /// No description provided for @setupCustomise.
+  ///
+  /// In en, this message translates to:
+  /// **'Customise your life'**
+  String get setupCustomise;
+
+  /// No description provided for @setupRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomise for the recommended gameplay'**
+  String get setupRecommended;
+
+  /// No description provided for @setupRandomProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll start at age 19–30 with a random entry-level career.'**
+  String get setupRandomProfile;
+
+  /// No description provided for @setupRandomTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice month uses the same household setup as your game.'**
+  String get setupRandomTutorial;
+
+  /// No description provided for @wellbeingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Health reflects how well you cover essentials. Stress rises when you spend more than you earn or your balance turns negative. Scenario choices can also affect Health, Stress and Joy.'**
+  String get wellbeingHelp;
+
+  /// No description provided for @wellbeingSpendingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.'**
+  String get wellbeingSpendingHint;
+
+  /// No description provided for @setupTierOdds.
+  ///
+  /// In en, this message translates to:
+  /// **'B40 80%  •  M40 18%  •  T20 2%'**
+  String get setupTierOdds;
+
+  /// No description provided for @quietRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Take time to rest at home'**
+  String get quietRest;
+
+  /// No description provided for @quietRestResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your household took a quiet break and had time to recharge.'**
+  String get quietRestResult;
+
+  /// No description provided for @quietOuting.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a free family outing'**
+  String get quietOuting;
+
+  /// No description provided for @quietOutingResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your household spent time together without spending money.'**
+  String get quietOutingResult;
 }
 
 class _AppLocalizationsDelegate
