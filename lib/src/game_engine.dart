@@ -104,7 +104,6 @@ class GameEngine {
 
   PlayerState startAdultStudy(PlayerState player, LifePath course,
       {required bool privateInstitution,
-      required bool priorDegree,
       required bool requestEpf,
       required EmployerAid employer,
       required bool requestLoan}) {
@@ -115,10 +114,7 @@ class GameEngine {
         (course != LifePath.degree && course != LifePath.masters)) {
       return player;
     }
-    final qualified = previous.credential == LifePath.degree ||
-        previous.credential == LifePath.masters ||
-        priorDegree;
-    if (course == LifePath.masters && !qualified) return player;
+    if (course == LifePath.masters && !previous.canPursueMasters) return player;
     final epf = requestEpf && player.age < 55 && previous.epfBalance > 0;
     final loan = requestLoan &&
         player.age <= 45 &&
@@ -129,11 +125,6 @@ class GameEngine {
       workStudy: true,
       paused: false,
       monthsStudied: 0,
-      credential: previous.credential == LifePath.masters
-          ? LifePath.masters
-          : qualified
-              ? LifePath.degree
-              : previous.credential,
       privateInstitution: privateInstitution,
       parentsPay: false,
       scholarship: false,

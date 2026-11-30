@@ -56,7 +56,6 @@ void main() {
     final enrolled = GameEngine(random: FundingRandom([0, 0, 0]))
         .startAdultStudy(worker, LifePath.degree,
             privateInstitution: true,
-            priorDegree: false,
             requestEpf: true,
             employer: EmployerAid.reimbursement,
             requestLoan: true);
@@ -90,7 +89,6 @@ void main() {
     expect(
         engine.startAdultStudy(resumed, LifePath.degree,
             privateInstitution: false,
-            priorDegree: true,
             requestEpf: false,
             employer: EmployerAid.none,
             requestLoan: false),
@@ -101,15 +99,25 @@ void main() {
       'masters requires a degree, excludes private PTPTN, and preserves employment at graduation',
       () {
     final worker = engine.createPlayer('Worker', 30, HouseholdTier.B40);
-    PlayerState apply(bool qualified) => GameEngine(random: FundingRandom([0]))
-        .startAdultStudy(worker, LifePath.masters,
+    PlayerState apply(PlayerState applicant) =>
+        GameEngine(random: FundingRandom([0])).startAdultStudy(
+            applicant, LifePath.masters,
             privateInstitution: true,
-            priorDegree: qualified,
-            requestEpf: true,
+            requestEpf: false,
             employer: EmployerAid.sponsorship,
             requestLoan: true);
-    expect(apply(false), same(worker));
-    final enrolled = apply(true);
+    expect(apply(worker), same(worker));
+    final undergraduate = engine.startAdultStudy(worker, LifePath.degree,
+        privateInstitution: false,
+        requestEpf: false,
+        employer: EmployerAid.none,
+        requestLoan: false);
+    final finalMonth = undergraduate.copyWith(
+        education: undergraduate.education.copyWith(monthsStudied: 35));
+    expect(apply(finalMonth), same(finalMonth));
+    final graduate = engine.endMonth(finalMonth).player;
+    expect(graduate.education.credential, LifePath.degree);
+    final enrolled = apply(graduate);
     expect(enrolled.education.ptptn, isFalse);
     expect(enrolled.education.epfApproved, isFalse);
     expect(enrolled.education.payable(30), 750);

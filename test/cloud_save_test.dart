@@ -241,14 +241,15 @@ void main() {
       await tester.tap(target);
       await tester.pumpAndSettle();
     }
-    await tapLabel('Start adult education');
-    await tapLabel('Master’s degree');
-    await tapLabel('I already hold a bachelor’s degree');
+    await tapLabel('Pursue tertiary studies');
+    final masters = tester.widget<ChoiceChip>(
+        find.widgetWithText(ChoiceChip, 'Master’s degree'));
+    expect(masters.onSelected, isNull);
     await tapLabel('Employer sponsorship');
     await tapLabel('Apply for simulated PTPTN');
     await tapLabel('Enrol and see funding decisions');
     final plan = controller.player!.education;
-    expect(plan.path, LifePath.masters);
+    expect(plan.path, LifePath.degree);
     expect(plan.applications, containsAll(['sponsorship', 'ptptn']));
     await tapLabel('Pause studies');
     expect(controller.player!.education.paused, isTrue);
@@ -278,13 +279,13 @@ void main() {
     final withdrawn = controller.player!;
     expect(withdrawn.education.path, LifePath.working);
     expect(withdrawn.education.monthsStudied, 0);
-    expect(withdrawn.education.credential, LifePath.degree);
+    expect(withdrawn.education.credential, isNull);
     expect(withdrawn.education.debt, 300);
     expect(withdrawn.education.refundDue, 100);
     expect(withdrawn.education.repayment, 150);
     expect(withdrawn.education.payable(withdrawn.age), 0);
     expect(withdrawn.monthlyIncome, beforeWithdrawal.monthlyIncome);
-    expect(find.text('Start adult education'), findsOneWidget);
+    expect(find.text('Pursue tertiary studies'), findsOneWidget);
   });
 
   testWidgets('manager warning leads to the job application picker after dismissal',

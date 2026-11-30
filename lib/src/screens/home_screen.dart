@@ -166,127 +166,141 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         EducationProfile(
-            player: player, onSchoolChanged: controller.setPrivateSchool),
-        if (!player.isMinor &&
-            (player.education.studying || player.education.paused))
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: OutlinedButton.icon(
-              icon: const Icon(Icons.exit_to_app_rounded),
-              label: const AppText('Withdraw from programme'),
-              onPressed: () => _confirmWithdrawal(context, player),
-            ),
-          ),
-        if (!player.isMinor &&
-            !employment.seekingWork &&
-            (player.education.path == LifePath.working ||
-                player.education.workStudy))
-          Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.school_outlined),
-                label: AppText(player.education.workStudy
-                    ? (player.education.paused
-                        ? 'Resume studies'
-                        : 'Pause studies')
-                    : 'Start adult education'),
-                onPressed: () {
-                  if (player.education.workStudy) {
-                    controller.setStudyPaused(!player.education.paused);
-                  } else {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) =>
-                                AdultStudyScreen(controller: controller)));
-                  }
-                },
-              )),
+            player: player,
+            onSchoolChanged: controller.setPrivateSchool,
+            actions: [
+              if (!player.isMinor &&
+                  (player.education.studying || player.education.paused))
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.exit_to_app_rounded),
+                    label: const AppText('Withdraw from programme'),
+                    onPressed: () => _confirmWithdrawal(context, player),
+                  ),
+                ),
+              if (!player.isMinor &&
+                  !employment.seekingWork &&
+                  (player.education.path == LifePath.working ||
+                      player.education.workStudy))
+                Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: OutlinedButton.icon(
+                      icon: const Icon(Icons.school_outlined),
+                      label: AppText(player.education.workStudy
+                          ? (player.education.paused
+                              ? 'Resume studies'
+                              : 'Pause studies')
+                          : 'Pursue tertiary studies'),
+                      onPressed: () {
+                        if (player.education.workStudy) {
+                          controller.setStudyPaused(!player.education.paused);
+                        } else {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => AdultStudyScreen(
+                                      controller: controller)));
+                        }
+                      },
+                    )),
+            ]),
         if (!player.education.fullTimeStudent)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Card(
-                child: ListTile(
-              onTap: player.isMinor || employment.seekingWork
-                  ? null
-                  : () => showCareerPicker(context,
-                      level: player.careerLevel,
-                      selected: player.careerPath,
-                      progress: player.careerProgress,
-                      readOnly: true),
-              leading: const Icon(Icons.work_outline_rounded),
-              trailing: player.isMinor || employment.seekingWork
-                  ? null
-                  : IconButton(
-                      tooltip: appStrings(context).viewCareerProgress,
-                      onPressed: () => showCareerPicker(context,
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.work_outline_rounded),
+                  title: AppText('Career profile',
+                      style: Theme.of(context).textTheme.titleLarge),
+                ),
+                ListTile(
+                  onTap: player.isMinor || employment.seekingWork
+                      ? null
+                      : () => showCareerPicker(context,
                           level: player.careerLevel,
                           selected: player.careerPath,
                           progress: player.careerProgress,
                           readOnly: true),
-                      icon: const Icon(Icons.open_in_new_rounded)),
-              title: AppText(player.occupation),
-              subtitle: AppText(employment.seekingWork
-                  ? 'Salary paused while you look for work.'
-                  : player.isMinor
-                      ? 'Allowance mode'
-                      : player.careerLevel.label),
-            )),
-          ),
-        if (!player.isMinor &&
-            !player.education.fullTimeStudent &&
-            !employment.seekingWork)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: OutlinedButton.icon(
-              onPressed: employment.lastApplicationMonth == player.month
-                  ? null
-                  : () => _applyForJob(context, player),
-              icon: const Icon(Icons.swap_horiz_rounded),
-              label: const AppText('Change occupation'),
-            ),
-          ),
-        if (employment.warned || employment.seekingWork)
-          Card(
-            margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            color: employment.warned
-                ? Theme.of(context).colorScheme.errorContainer
-                : null,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    employment.warned ? 'Manager warning' : 'Job applications',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 6),
-                  if (employment.warned)
-                    const AppText(
-                        'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
-                  else ...[
-                    Text(
-                        '${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
-                    const AppText(
-                        'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
-                    if (player.education.paused)
-                      const AppText(
-                          'You can resume work-study after you find a job.'),
-                    const SizedBox(height: 8),
-                    FilledButton.icon(
+                  trailing: player.isMinor || employment.seekingWork
+                      ? null
+                      : IconButton(
+                          tooltip: appStrings(context).viewCareerProgress,
+                          onPressed: () => showCareerPicker(context,
+                              level: player.careerLevel,
+                              selected: player.careerPath,
+                              progress: player.careerProgress,
+                              readOnly: true),
+                          icon: const Icon(Icons.open_in_new_rounded)),
+                  title: AppText(player.occupation),
+                  subtitle: AppText(employment.seekingWork
+                      ? 'Salary paused while you look for work.'
+                      : player.isMinor
+                          ? 'Allowance mode'
+                          : player.careerLevel.label),
+                ),
+                if (!player.isMinor &&
+                    !player.education.fullTimeStudent &&
+                    !employment.seekingWork)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: OutlinedButton.icon(
                       onPressed: employment.lastApplicationMonth == player.month
                           ? null
                           : () => _applyForJob(context, player),
-                      icon: const Icon(Icons.work_outline_rounded),
-                      label: AppText(
-                          employment.lastApplicationMonth == player.month
-                              ? 'Apply again next month'
-                              : 'Apply for a job'),
+                      icon: const Icon(Icons.swap_horiz_rounded),
+                      label: const AppText('Change occupation'),
                     ),
-                  ],
-                ],
-              ),
+                  ),
+                if (employment.warned || employment.seekingWork)
+                  Card(
+                    margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                    color: employment.warned
+                        ? Theme.of(context).colorScheme.errorContainer
+                        : null,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            employment.warned
+                                ? 'Manager warning'
+                                : 'Job applications',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          if (employment.warned)
+                            const AppText(
+                                'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
+                          else ...[
+                            Text(
+                                '${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
+                            const AppText(
+                                'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
+                            if (player.education.paused)
+                              const AppText(
+                                  'You can resume work-study after you find a job.'),
+                            const SizedBox(height: 8),
+                            FilledButton.icon(
+                              onPressed: employment.lastApplicationMonth ==
+                                      player.month
+                                  ? null
+                                  : () => _applyForJob(context, player),
+                              icon: const Icon(Icons.work_outline_rounded),
+                              label: AppText(employment.lastApplicationMonth ==
+                                      player.month
+                                  ? 'Apply again next month'
+                                  : 'Apply for a job'),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         Padding(

@@ -493,10 +493,16 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  void startAdultStudy(LifePath course, {required bool privateInstitution, required bool priorDegree,
-      required bool requestEpf, required EmployerAid employer, required bool requestLoan}) {
-    final next = engine.startAdultStudy(player!, course, privateInstitution: privateInstitution,
-      priorDegree: priorDegree, requestEpf: requestEpf, employer: employer, requestLoan: requestLoan);
+  void startAdultStudy(LifePath course,
+      {required bool privateInstitution,
+      required bool requestEpf,
+      required EmployerAid employer,
+      required bool requestLoan}) {
+    final next = engine.startAdultStudy(player!, course,
+        privateInstitution: privateInstitution,
+        requestEpf: requestEpf,
+        employer: employer,
+        requestLoan: requestLoan);
     if (identical(next, player)) return;
     player = next;
     notifyListeners();

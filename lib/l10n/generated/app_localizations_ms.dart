@@ -2421,10 +2421,6 @@ class AppLocalizationsMs extends AppLocalizations {
       'Peluang kelulusan bantuan majikan ialah 60% untuk separuh yuran. Tajaan dibayar terus. Jika anda mendahulukan bayaran, majikan membayarnya semula bulan depan.';
 
   @override
-  String get adultIAlreadyHoldABachelorsDegree =>
-      'Saya sudah memiliki ijazah sarjana muda';
-
-  @override
   String get adultKWSPEducationSavings => 'Simpanan pendidikan KWSP';
 
   @override
@@ -2443,7 +2439,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get adultResumeStudies => 'Sambung pengajian';
 
   @override
-  String get adultStartAdultEducation => 'Mulakan pengajian dewasa';
+  String get pursueTertiaryStudies => 'Sambung pengajian tinggi';
+
+  @override
+  String get careerProfile => 'Profil kerjaya';
+
+  @override
+  String get highestQualification => 'Kelayakan tertinggi';
+
+  @override
+  String get completeDegreeToUnlockMasters =>
+      'Tamatkan ijazah universiti untuk meneruskan pengajian sarjana.';
 
   @override
   String get adultStudiesPaused => 'Pengajian ditangguhkan';

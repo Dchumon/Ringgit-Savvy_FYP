@@ -2395,10 +2395,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Employer support has a 60% approval chance and covers half the fee. Sponsorship pays immediately. Reimbursement returns your advance the following month.';
 
   @override
-  String get adultIAlreadyHoldABachelorsDegree =>
-      'I already hold a bachelor’s degree';
-
-  @override
   String get adultKWSPEducationSavings => 'KWSP education savings';
 
   @override
@@ -2417,7 +2413,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adultResumeStudies => 'Resume studies';
 
   @override
-  String get adultStartAdultEducation => 'Start adult education';
+  String get pursueTertiaryStudies => 'Pursue tertiary studies';
+
+  @override
+  String get careerProfile => 'Career profile';
+
+  @override
+  String get highestQualification => 'Highest qualification';
+
+  @override
+  String get completeDegreeToUnlockMasters =>
+      'Complete a university degree to unlock master’s studies.';
 
   @override
   String get adultStudiesPaused => 'Studies paused';

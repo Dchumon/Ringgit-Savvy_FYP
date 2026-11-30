@@ -4196,12 +4196,6 @@ abstract class AppLocalizations {
   /// **'Employer support has a 60% approval chance and covers half the fee. Sponsorship pays immediately. Reimbursement returns your advance the following month.'**
   String get adultEmployerSupportHasA60ApprovalChanceAnd;
 
-  /// No description provided for @adultIAlreadyHoldABachelorsDegree.
-  ///
-  /// In en, this message translates to:
-  /// **'I already hold a bachelor’s degree'**
-  String get adultIAlreadyHoldABachelorsDegree;
-
   /// No description provided for @adultKWSPEducationSavings.
   ///
   /// In en, this message translates to:
@@ -4238,11 +4232,29 @@ abstract class AppLocalizations {
   /// **'Resume studies'**
   String get adultResumeStudies;
 
-  /// No description provided for @adultStartAdultEducation.
+  /// No description provided for @pursueTertiaryStudies.
   ///
   /// In en, this message translates to:
-  /// **'Start adult education'**
-  String get adultStartAdultEducation;
+  /// **'Pursue tertiary studies'**
+  String get pursueTertiaryStudies;
+
+  /// No description provided for @careerProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Career profile'**
+  String get careerProfile;
+
+  /// No description provided for @highestQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest qualification'**
+  String get highestQualification;
+
+  /// No description provided for @completeDegreeToUnlockMasters.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a university degree to unlock master’s studies.'**
+  String get completeDegreeToUnlockMasters;
 
   /// No description provided for @adultStudiesPaused.
   ///

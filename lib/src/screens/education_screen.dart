@@ -7,7 +7,11 @@ import 'career_picker.dart';
 
 class EducationProfile extends StatelessWidget {
   const EducationProfile(
-      {super.key, required this.player, required this.onSchoolChanged});
+      {super.key,
+      required this.player,
+      required this.onSchoolChanged,
+      this.actions = const []});
+  final List<Widget> actions;
   final ValueChanged<bool> onSchoolChanged;
   final PlayerState player;
 
@@ -24,6 +28,9 @@ class EducationProfile extends StatelessWidget {
     String tr(String value) => translate(context, value);
 
     final profile = <Widget>[
+      if (plan.credential case final credential?)
+        _EducationDetail(
+            'Highest qualification', Education.programmeName(credential)),
       if (hasProgramme && !plan.paused)
         _EducationDetail(
             'Annual tuition estimate', ringgit(plan.monthlyFee(age) * 12)),
@@ -100,7 +107,7 @@ class EducationProfile extends StatelessWidget {
                           AppText('Education profile',
                               style: theme.textTheme.labelLarge
                                   ?.copyWith(color: colors.onPrimaryContainer)),
-                        AppText(hasProgramme ? stage : 'Player profile',
+                        AppText(hasProgramme ? stage : 'Education profile',
                             style: theme.textTheme.titleLarge?.copyWith(
                                 color: colors.onPrimaryContainer,
                                 fontWeight: FontWeight.w800)),
@@ -178,6 +185,10 @@ class EducationProfile extends StatelessWidget {
                           Expanded(child: payment),
                         ]);
                   }),
+                ],
+                if (actions.isNotEmpty) ...[
+                  const Divider(height: 24),
+                  ...actions,
                 ],
               ],
             ),
@@ -359,10 +370,7 @@ class AdultStudyScreen extends StatefulWidget {
 class _AdultStudyScreenState extends State<AdultStudyScreen> {
   LifePath course = LifePath.degree;
   EmployerAid employer = EmployerAid.none;
-  bool privateInstitution = false,
-      priorDegree = false,
-      requestEpf = false,
-      loan = false;
+  bool privateInstitution = false, requestEpf = false, loan = false;
 
   @override
   Widget build(BuildContext context) {
@@ -370,14 +378,13 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
     final education = player.education;
     final preview =
         Education(path: course, privateInstitution: privateInstitution);
-    final degreeRecorded = education.credential == LifePath.degree ||
-        education.credential == LifePath.masters;
+    final canPursueMasters = education.canPursueMasters;
     final masters = course == LifePath.masters;
     final eligibleLoan = player.age <= 45 && !(masters && privateInstitution);
     final eligibleEpf = player.age < 55 && education.epfBalance > 0;
     String tr(String label) => translate(context, label);
     return Scaffold(
-      appBar: AppBar(title: const AppText('Start adult education')),
+      appBar: AppBar(title: const AppText('Pursue tertiary studies')),
       body: SafeArea(
           child: ListView(padding: const EdgeInsets.all(20), children: [
         const AppText(
@@ -387,13 +394,13 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
             ChoiceChip(
                 label: AppText(Education.programmeName(option)),
                 selected: course == option,
-                onSelected: (_) => setState(() => course = option)),
+                onSelected: option == LifePath.masters && !canPursueMasters
+                    ? null
+                    : (_) => setState(() => course = option)),
         ]),
-        if (masters && !degreeRecorded)
-          CheckboxListTile(
-              title: const AppText('I already hold a bachelor’s degree'),
-              value: priorDegree,
-              onChanged: (value) => setState(() => priorDegree = value!)),
+        if (!canPursueMasters)
+          const AppText(
+              'Complete a university degree to unlock master’s studies.'),
         SwitchListTile(
             title: AppText(privateInstitution
                 ? 'Private institution'
@@ -433,12 +440,11 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
             value: eligibleLoan && loan,
             onChanged: eligibleLoan ? (v) => setState(() => loan = v!) : null),
         FilledButton(
-            onPressed: masters && !degreeRecorded && !priorDegree
+            onPressed: masters && !canPursueMasters
                 ? null
                 : () {
                     widget.controller.startAdultStudy(course,
                         privateInstitution: privateInstitution,
-                        priorDegree: masters && priorDegree,
                         requestEpf: eligibleEpf && requestEpf,
                         employer: employer,
                         requestLoan: eligibleLoan && loan);

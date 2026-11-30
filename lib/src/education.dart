@@ -45,6 +45,9 @@ class Education {
         LifePath.masters => 'Master’s degree',
         _ => 'University degree',
       };
+  bool get canPursueMasters =>
+      credential == LifePath.degree || credential == LifePath.masters;
+
   bool get needsChoice =>
       path == LifePath.deciding || path == LifePath.graduated;
   int get duration => path == LifePath.degree ? 36 : 24;
