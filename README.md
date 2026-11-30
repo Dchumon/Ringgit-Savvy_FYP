@@ -43,6 +43,7 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - **Scenario trade-offs.** Choices show their cost and any direct wellbeing effects before the player commits. In a quiet month, resting at home lowers Stress, while a free family outing raises Joy. The month-end recap shows the new meter values and how much each changed.
 - **Household setup modes.** **Customise your life** lets players choose their age, tier and applicable career or school settings. **Randomise household** is marked as the recommended way to play. It rolls **B40 at 80%, M40 at 18%, and T20 at 2%**, alongside a starting age of 19–30 and an entry-level career. Players can name their household in either mode. These percentages are gameplay settings.
 - **Save compatibility and validation.** Wellbeing is stored in the existing player JSON, and older saves receive starting meter values while retaining their Budget Score. Dart checks verified all 100 tier rolls, scenario effects, score bounds and save compatibility. English and Bahasa Melayu translation coverage passed. The Flutter widget test runner could not connect locally, so the UI still needs a visual playthrough.
+- **Tertiary studies screen.** From **Home → Pursue tertiary studies**, choose a programme and a public or private institution. Monthly tuition before funding and programme duration update as you make selections. The funding card shows approval odds and explains why unavailable options are disabled. The info button opens the full rules, and **Enrol** submits your choices. The cards sit side by side on wide screens and stack on phones. Available in English and Bahasa Melayu.
 
 ## Update - 30 November 2026
 
@@ -125,7 +126,7 @@ Run `flutter test test/education_test.dart` to check birthdays, enrolment, fundi
 
 ### Study while working
 
-From **Home → Start adult education**, working adults can enrol in a 36-month degree (RM250 public or RM1,100 private per month) or a 24-month master’s (RM550 public or RM1,500 private per month). A master’s requires a completed degree or confirmation of a prior bachelor’s degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
+From **Home → Pursue tertiary studies**, working adults can enrol in a 36-month degree (RM250 public or RM1,100 private per month) or a 24-month master's (RM550 public or RM1,500 private per month). A master's requires a completed degree or confirmation of a prior bachelor's degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
 
 | Simulated application | Approval chance | How it affects the monthly budget |
 | --- | ---: | --- |

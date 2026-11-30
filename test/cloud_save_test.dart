@@ -245,9 +245,9 @@ void main() {
     final masters = tester.widget<ChoiceChip>(
         find.widgetWithText(ChoiceChip, 'Master’s degree'));
     expect(masters.onSelected, isNull);
-    await tapLabel('Employer sponsorship');
-    await tapLabel('Apply for simulated PTPTN');
-    await tapLabel('Enrol and see funding decisions');
+    await tapLabel('Sponsorship');
+    await tapLabel('PTPTN loan');
+    await tapLabel('Enrol');
     final plan = controller.player!.education;
     expect(plan.path, LifePath.degree);
     expect(plan.applications, containsAll(['sponsorship', 'ptptn']));
@@ -334,6 +334,25 @@ void main() {
     await tester.tap(apply);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('career-picker')), findsOneWidget);
+    final interview = find.byKey(const ValueKey('confirm-career'));
+    await tester.ensureVisible(interview);
+    await tester.tap(interview);
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 2'), findsOneWidget);
+    final correct = find.byKey(const ValueKey('interview-answer-0'));
+    await tester.ensureVisible(correct);
+    await tester.tap(correct);
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2 of 2'), findsOneWidget);
+    final wrong = find.byKey(const ValueKey('interview-answer-1'));
+    await tester.ensureVisible(wrong);
+    await tester.tap(wrong);
+    await tester.pumpAndSettle();
+    expect(find.text('Application rejected'), findsOneWidget);
+    expect(find.textContaining('reduced your hiring chance to 0%'), findsOneWidget);
+    expect(controller.player!.employment.seekingWork, isTrue);
+    expect(controller.player!.employment.reapplyMonths.values.single,
+        controller.player!.month + 4);
   });
 
   testWidgets('end-month results appear while history and sound are pending', (tester) async {

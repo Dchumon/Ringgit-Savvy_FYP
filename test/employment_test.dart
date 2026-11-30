@@ -38,15 +38,18 @@ void main() {
           GameEngine(random: _ApplicationRandom(roll)).randomHousehold();
       counts.update(setup.tier, (count) => count + 1, ifAbsent: () => 1);
     }
-    expect(counts, {HouseholdTier.B40: 80, HouseholdTier.M40: 18, HouseholdTier.T20: 2});
+    expect(counts,
+        {HouseholdTier.B40: 80, HouseholdTier.M40: 18, HouseholdTier.T20: 2});
   });
 
   test('wellbeing survives saves and legacy saves get starting values', () {
     final engine = GameEngine(random: _ApplicationRandom(0));
     final player = engine.createPlayer('Student', 16, HouseholdTier.B40);
     final event = engine.rollEvent(player);
-    final fast = engine.endMonth(player, resolvedEvent: event.resolve(0)).player;
-    final cheap = engine.endMonth(player, resolvedEvent: event.resolve(1)).player;
+    final fast =
+        engine.endMonth(player, resolvedEvent: event.resolve(0)).player;
+    final cheap =
+        engine.endMonth(player, resolvedEvent: event.resolve(1)).player;
     expect(cheap.wellbeing.stress, fast.wellbeing.stress + 5);
     expect(cheap.wellbeing.health, greaterThan(player.wellbeing.health));
     expect(cheap.wellbeing.joy, greaterThan(player.wellbeing.joy));
@@ -143,10 +146,15 @@ void main() {
       player = engine.endMonth(player).player;
     }
     final startChance = player.employment.hiringChance;
-    final rejected = engine.applyForJob(player, CareerPath.technical);
+    final rejected =
+        engine.applyForJob(player, CareerPath.technical, correctAnswers: 1);
     expect(rejected.hired, isFalse);
     final restored = PlayerState.fromJson(rejected.player.toJson());
-    expect(engine.applyForJob(restored, CareerPath.service).hired, isNull);
+    expect(
+        engine
+            .applyForJob(restored, CareerPath.service, correctAnswers: 2)
+            .hired,
+        isNull);
 
     const essentials = {'Groceries': 130.0, 'Healthcare': 85.0};
     final optional = engine
@@ -165,11 +173,62 @@ void main() {
       player =
           engine.endMonth(player.copyWith(purchaseSpending: essentials)).player;
     }
-    final accepted = engine.applyForJob(player, CareerPath.technical);
+    final accepted =
+        engine.applyForJob(player, CareerPath.technical, correctAnswers: 2);
     expect(accepted.hired, isTrue);
     expect(accepted.player.employment.seekingWork, isFalse);
     expect(accepted.player.monthlyIncome, 3000);
     expect(accepted.player.careerPath, CareerPath.technical);
+  });
+
+  test(
+      'interview adds 40 points and records rejection for the next three months',
+      () {
+    final engine = _EmploymentEngine(85);
+    final player =
+        engine.createPlayer('Worker', 28, HouseholdTier.B40).copyWith(
+              monthsInRole: 3,
+              employment: const Employment(
+                  recentMonths: [HiringMonth(0, controlledSpending: true)]),
+            );
+    expect(player.employment.hiringChance, 45);
+    expect(player.employment.chanceWithCorrectAnswers(1), 65);
+    expect(player.employment.chanceWithCorrectAnswers(2), 85);
+    final rejected =
+        engine.applyForJob(player, CareerPath.technical, correctAnswers: 2);
+    expect(rejected.hired, isFalse);
+    expect(rejected.player.monthlyIncome, player.monthlyIncome);
+    expect(rejected.player.monthsInRole, player.monthsInRole);
+    expect(rejected.player.careerPath, player.careerPath);
+    expect(rejected.player.employment.seekingWork, isFalse);
+
+    final passingEngine = _EmploymentEngine(0);
+    var restored = PlayerState.fromJson(rejected.player.toJson());
+    for (var i = 0; i < Employment.rejectionMonths; i++) {
+      restored = engine.endMonth(restored).player;
+      expect(
+          passingEngine
+              .applyForJob(restored, CareerPath.technical, correctAnswers: 2)
+              .hired,
+          isNull);
+      expect(
+          passingEngine
+              .applyForJob(restored, CareerPath.business, correctAnswers: 2)
+              .hired,
+          isTrue);
+    }
+    restored = engine.endMonth(restored).player;
+    expect(restored.employment.reapplyMonths, isEmpty);
+    expect(
+        passingEngine
+            .applyForJob(restored, CareerPath.technical, correctAnswers: 2)
+            .hired,
+        isTrue);
+    expect(
+        passingEngine
+            .applyForJob(player, CareerPath.technical, correctAnswers: 0)
+            .hired,
+        isFalse);
   });
 
   test('full-time students never build up a dismissal streak', () {

@@ -117,13 +117,25 @@ void main() {
   test('switching jobs draws a fixed offer and cannot be repeated that month',
       () {
     final engine = GameEngine();
-    final player = engine.createPlayer('Worker', 25, HouseholdTier.T20);
+    final player = engine
+        .createPlayer('Worker', 25, HouseholdTier.T20)
+        .copyWith(
+            employment: const Employment(
+                recentMonths: [HiringMonth(100, controlledSpending: true)]));
     expect(player.careerLevel, CareerLevel.entry);
-    expect(engine.applyForJob(player, player.careerPath).hired, isNull);
-    final switched = engine.applyForJob(player, CareerPath.technical).player;
+    expect(
+        engine.applyForJob(player, player.careerPath, correctAnswers: 2).hired,
+        isNull);
+    final switched = engine
+        .applyForJob(player, CareerPath.technical, correctAnswers: 2)
+        .player;
     expect(switched.monthlyIncome, inInclusiveRange(2160, 2640));
     expect(switched.monthsInRole, 0);
-    expect(engine.applyForJob(switched, CareerPath.business).hired, isNull);
+    expect(
+        engine
+            .applyForJob(switched, CareerPath.business, correctAnswers: 2)
+            .hired,
+        isNull);
     expect(
         engine.endMonth(switched).player.monthlyIncome, switched.monthlyIncome);
   });
@@ -161,7 +173,8 @@ void main() {
     expect(player.employment.hiringChance, 81);
     expect(player.education.paused, isTrue);
     expect(player.education.monthsStudied, 4);
-    final application = engine.applyForJob(player, CareerPath.technical);
+    final application =
+        engine.applyForJob(player, CareerPath.technical, correctAnswers: 2);
     expect(application.hired, isTrue);
     expect(application.player.monthlyIncome, 2400);
     expect(engine.endMonth(player).player.monthlyIncome, 0);

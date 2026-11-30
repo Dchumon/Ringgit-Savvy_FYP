@@ -10,6 +10,8 @@ Future<CareerPath?> showCareerPicker(
   required CareerPath selected,
   Map<String, CareerProgress> progress = const {},
   bool readOnly = false,
+  Map<CareerPath, String> unavailable = const {},
+  String? confirmLabel,
 }) =>
     showDialog<CareerPath>(
       context: context,
@@ -17,7 +19,9 @@ Future<CareerPath?> showCareerPicker(
           level: level,
           selected: selected,
           progress: progress,
-          readOnly: readOnly),
+          readOnly: readOnly,
+          unavailable: unavailable,
+          confirmLabel: confirmLabel),
     );
 
 class _CareerPicker extends StatefulWidget {
@@ -25,7 +29,11 @@ class _CareerPicker extends StatefulWidget {
       {required this.level,
       required this.selected,
       required this.progress,
-      required this.readOnly});
+      required this.readOnly,
+      required this.unavailable,
+      required this.confirmLabel});
+  final Map<CareerPath, String> unavailable;
+  final String? confirmLabel;
   final CareerLevel level;
   final CareerPath selected;
   final Map<String, CareerProgress> progress;
@@ -36,7 +44,11 @@ class _CareerPicker extends StatefulWidget {
 }
 
 class _CareerPickerState extends State<_CareerPicker> {
-  late CareerPath selected = widget.selected;
+  late CareerPath? selected = !widget.unavailable.containsKey(widget.selected)
+      ? widget.selected
+      : CareerPath.values
+          .where((path) => !widget.unavailable.containsKey(path))
+          .firstOrNull;
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +108,9 @@ class _CareerPickerState extends State<_CareerPicker> {
                             progress: widget.progress[path.name] ??
                                 const CareerProgress(),
                             readOnly: widget.readOnly,
-                            onTap: widget.readOnly
+                            unavailable: widget.unavailable[path],
+                            onTap: widget.readOnly ||
+                                    widget.unavailable.containsKey(path)
                                 ? null
                                 : () => setState(() => selected = path),
                           )),
@@ -116,14 +130,17 @@ class _CareerPickerState extends State<_CareerPicker> {
                     alignment: Alignment.centerRight,
                     child: FilledButton.icon(
                       key: const ValueKey('confirm-career'),
-                      onPressed: () => Navigator.pop(
-                          context, widget.readOnly ? null : selected),
+                      onPressed: widget.readOnly || selected != null
+                          ? () => Navigator.pop(
+                              context, widget.readOnly ? null : selected)
+                          : null,
                       icon: Icon(widget.readOnly
                           ? Icons.check_rounded
                           : Icons.arrow_forward_rounded),
                       label: Text(widget.readOnly
                           ? strings.closeCareerPopup
-                          : strings.chooseThisOccupation),
+                          : widget.confirmLabel ??
+                              strings.chooseThisOccupation),
                     )),
               ]),
         ),
@@ -139,7 +156,9 @@ class _JobCard extends StatelessWidget {
       required this.selected,
       required this.progress,
       required this.readOnly,
-      required this.onTap});
+      required this.onTap,
+      required this.unavailable});
+  final String? unavailable;
   final CareerPath path;
   final CareerLevel level;
   final bool selected;
@@ -161,6 +180,7 @@ class _JobCard extends StatelessWidget {
         : color;
     return Semantics(
       button: !readOnly,
+      enabled: readOnly ? null : onTap != null,
       selected: selected,
       child: AnimatedContainer(
         key: ValueKey('job-card-${path.name}'),
@@ -213,6 +233,13 @@ class _JobCard extends StatelessWidget {
                                 style: theme.textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w800))),
                         const SizedBox(height: 8),
+                        if (unavailable case final reason?)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(reason,
+                                style:
+                                    TextStyle(color: theme.colorScheme.error)),
+                          ),
                         CareerPayPreview(path: path, level: level),
                         const SizedBox(height: 8),
                         Container(

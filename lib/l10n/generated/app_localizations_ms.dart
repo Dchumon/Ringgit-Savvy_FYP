@@ -2467,6 +2467,93 @@ class AppLocalizationsMs extends AppLocalizations {
       'Peluang kelulusan 75% sehingga umur 45 tahun. Pinjaman menampung baki yuran sehingga had pinjaman. Pembiayaan sarjana memerlukan universiti awam.';
 
   @override
+  String get adultStudyProgramme => 'Program pengajian';
+
+  @override
+  String get adultStudySalary => 'Gaji diteruskan semasa belajar.';
+
+  @override
+  String get adultStudyMastersLocked => 'Perlu ijazah sarjana muda.';
+
+  @override
+  String get adultStudyInstitution => 'Institusi';
+
+  @override
+  String get adultStudyPublic => 'Awam';
+
+  @override
+  String get adultStudyPrivate => 'Swasta';
+
+  @override
+  String get adultStudyDuration => 'Tempoh';
+
+  @override
+  String adultStudyMonths(int count) {
+    return '$count bulan';
+  }
+
+  @override
+  String get adultStudyFunding => 'Pembiayaan';
+
+  @override
+  String get adultStudyRulesTitle => 'Peraturan pengajian dan pembiayaan';
+
+  @override
+  String get adultStudyEmployer => 'Bantuan majikan';
+
+  @override
+  String get adultStudyNoAid => 'Tiada';
+
+  @override
+  String get adultStudySponsorship => 'Tajaan';
+
+  @override
+  String get adultStudyReimbursement => 'Bayaran balik';
+
+  @override
+  String get adultStudyEmployerTerms =>
+      '60% peluang lulus · Menampung 50% yuran';
+
+  @override
+  String get adultStudySponsorshipTiming => 'Majikan membayar bulan ini.';
+
+  @override
+  String get adultStudyReimbursementTiming =>
+      'Majikan membayar balik bulan depan.';
+
+  @override
+  String adultStudyEpfSummary(String amount) {
+    return '85% peluang lulus · Baki $amount';
+  }
+
+  @override
+  String get adultStudyEpfAgeLimit => 'Tersedia sebelum umur 55 tahun';
+
+  @override
+  String get adultStudyNoEpfSavings => 'Tiada simpanan pendidikan KWSP';
+
+  @override
+  String get adultStudyPtptn => 'Pinjaman PTPTN';
+
+  @override
+  String get adultStudyLoanSummary =>
+      '75% peluang lulus · Menampung baki yuran hingga had pinjaman';
+
+  @override
+  String get adultStudyLoanAgeLimit => 'Tersedia sehingga umur 45 tahun';
+
+  @override
+  String get adultStudyLoanMastersLimit =>
+      'Pinjaman sarjana memerlukan institusi awam';
+
+  @override
+  String get adultStudyEnrol => 'Daftar';
+
+  @override
+  String get adultStudyFundingAtEnrolment =>
+      'Keputusan pembiayaan dibuat semasa pendaftaran.';
+
+  @override
   String get withdrawFromProgramme => 'Tarik diri daripada program';
 
   @override
@@ -2811,4 +2898,135 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get quietOutingResult =>
       'Isi rumah anda meluangkan masa bersama tanpa berbelanja.';
+
+  @override
+  String get startJobInterview => 'Mulakan temu duga';
+
+  @override
+  String get jobInterview => 'Temu duga kerja';
+
+  @override
+  String interviewQuestionProgress(int number) {
+    return 'Soalan $number daripada 2';
+  }
+
+  @override
+  String interviewHiringChance(int chance) {
+    return 'Peluang diterima: $chance%';
+  }
+
+  @override
+  String get interviewRules =>
+      'Setiap jawapan betul menambah 20 mata peratusan. Jawapan salah menamatkan temu duga.';
+
+  @override
+  String reapplyInMonth(int month) {
+    return 'Anda boleh memohon jawatan ini semula pada bulan $month.';
+  }
+
+  @override
+  String get applicationRejected => 'Permohonan ditolak';
+
+  @override
+  String interviewPassedButRejected(int chance) {
+    return 'Anda menjawab kedua-dua soalan dengan betul. Majikan menolak permohonan anda walaupun peluang diterima ialah $chance%.';
+  }
+
+  @override
+  String get incorrectAnswerRejection =>
+      'Jawapan salah menurunkan peluang anda diterima kepada 0%.';
+
+  @override
+  String get interviewEncouragement =>
+      '“Setiap temu duga ialah latihan untuk peluang seterusnya. Teruskan usaha.”';
+
+  @override
+  String get interviewServiceStock =>
+      'Pelanggan meminta barang yang tiada di rak. Apakah tindakan pertama anda?';
+
+  @override
+  String get interviewCheckStock =>
+      'Semak stok dan tawarkan pilihan lain jika perlu.';
+
+  @override
+  String get interviewPromiseItem => 'Janji barang itu akan tiba hari ini.';
+
+  @override
+  String get interviewEndConversation => 'Suruh pelanggan pergi dengan segera.';
+
+  @override
+  String get interviewServiceAllergy =>
+      'Pelanggan bertanya sama ada hidangan mengandungi bahan yang menyebabkan alahan mereka. Apakah jawapan anda?';
+
+  @override
+  String get interviewVerifyIngredients =>
+      'Semak senarai bahan atau sahkan dengan pihak dapur.';
+
+  @override
+  String get interviewGuessIngredients => 'Teka berdasarkan rupa hidangan.';
+
+  @override
+  String get interviewRecommendPopular =>
+      'Terus cadangkan hidangan paling popular.';
+
+  @override
+  String get interviewTechnicalLabels =>
+      'Label bungkusan dan rekod penghantaran menunjukkan alamat berbeza. Apakah tindakan anda?';
+
+  @override
+  String get interviewCheckShipment =>
+      'Tahan bungkusan dan sahkan alamat penghantaran.';
+
+  @override
+  String get interviewSendShipment => 'Hantar ke alamat pada label.';
+
+  @override
+  String get interviewSwapLabels => 'Tukar labelnya dengan bungkusan lain.';
+
+  @override
+  String get interviewTechnicalTracking =>
+      'Sistem penjejakan menunjukkan penghantaran yang sama sebagai belum selesai dan selesai. Bagaimanakah anda menyiasatnya?';
+
+  @override
+  String get interviewCompareRecords =>
+      'Bandingkan sejarah imbasan dan bukti penghantaran.';
+
+  @override
+  String get interviewClearRecords =>
+      'Padam sejarah penjejakan dan mula semula.';
+
+  @override
+  String get interviewCloseIssue => 'Tandakan selesai dan tutup isu tersebut.';
+
+  @override
+  String get interviewBusinessPrivacy =>
+      'Seseorang menelefon untuk meminta butiran akaun pelanggan. Apakah tindakan pertama anda?';
+
+  @override
+  String get interviewVerifyIdentity =>
+      'Sahkan identiti dan kebenaran mereka untuk mengakses akaun.';
+
+  @override
+  String get interviewShareDetails =>
+      'Kongsi butiran dahulu dan tanya identiti pemanggil selepas itu.';
+
+  @override
+  String get interviewConfirmName =>
+      'Kongsi butiran jika mereka tahu nama pelanggan.';
+
+  @override
+  String get interviewBusinessInvoice =>
+      'Anda menjumpai invois pembekal yang mungkin direkodkan dua kali. Apakah tindakan anda?';
+
+  @override
+  String get interviewCheckInvoice =>
+      'Bandingkan invois dan rekod pembayaran sebelum meluluskannya.';
+
+  @override
+  String get interviewPayInvoice =>
+      'Bayar sekali lagi untuk mengelakkan kelewatan kepada pembekal.';
+
+  @override
+  String get interviewDeleteInvoice =>
+      'Padam kedua-dua catatan daripada rekod.';
 }

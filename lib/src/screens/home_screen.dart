@@ -5,10 +5,11 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
-import '../models.dart' show CareerPath, PlayerState;
+import '../models.dart' show CareerPath, Employment, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
+import 'job_interview.dart';
 import '../widgets/utility_receipt.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -18,20 +19,63 @@ class HomeScreen extends StatelessWidget {
   final Future<void> Function() onEndMonth;
 
   Future<void> _applyForJob(BuildContext context, PlayerState player) async {
+    final strings = appStrings(context);
+    final employment = player.employment;
+    final unavailable = <CareerPath, String>{};
+    for (final path in CareerPath.values) {
+      final reapplyMonth = employment
+          .reapplyMonths[Employment.roleKey(path, player.careerLevel)];
+      if (!employment.seekingWork && path == player.careerPath) {
+        unavailable[path] = strings.currentCareer;
+      } else if (reapplyMonth != null && reapplyMonth > player.month) {
+        unavailable[path] = strings.reapplyInMonth(reapplyMonth);
+      }
+    }
     final career = await showCareerPicker(
       context,
       level: player.careerLevel,
       selected: player.careerPath,
       progress: player.careerProgress,
+      unavailable: unavailable,
+      confirmLabel: strings.startJobInterview,
     );
     if (career == null || !context.mounted) return;
-    final hired = controller.applyForJob(career);
+    final correct = await showJobInterview(context, player, career);
+    if (correct == null ||
+        !context.mounted ||
+        !identical(controller.player, player)) {
+      return;
+    }
+    final hired = controller.applyForJob(career, correctAnswers: correct);
     if (hired == null) return;
-    showMessage(
-        context,
-        hired
-            ? 'You got the job. Your salary starts this month.'
-            : 'This application was unsuccessful. You can apply again next month.');
+    if (hired) {
+      showMessage(context, 'You got the job. Your salary starts this month.');
+      return;
+    }
+
+    final passed = correct == Employment.interviewQuestionCount;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(strings.applicationRejected),
+        scrollable: true,
+        content: Text([
+          if (passed)
+            strings.interviewPassedButRejected(
+                employment.chanceWithCorrectAnswers(correct))
+          else
+            strings.incorrectAnswerRejection,
+          strings.reapplyInMonth(player.month + Employment.rejectionMonths + 1),
+          if (passed) '\n${strings.interviewEncouragement}',
+        ].join('\n')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(strings.continueButton),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmWithdrawal(

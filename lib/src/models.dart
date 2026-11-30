@@ -461,12 +461,23 @@ class Employment {
     this.poorMonthStreak = 0,
     this.lastApplicationMonth = 0,
     this.recentMonths = const [],
+    this.reapplyMonths = const {},
   });
 
   final bool seekingWork;
   final int poorMonthStreak;
   final int lastApplicationMonth;
   final List<HiringMonth> recentMonths;
+  final Map<String, int> reapplyMonths;
+
+  static const interviewQuestionCount = 2;
+  static const rejectionMonths = 3;
+
+  static String roleKey(CareerPath path, CareerLevel level) =>
+      '${path.name}-${level.name}';
+
+  int chanceWithCorrectAnswers(int count) =>
+      (hiringChance + count * 20).clamp(0, 100);
 
   bool get warned => !seekingWork && poorMonthStreak >= 3;
 
@@ -484,6 +495,7 @@ class Employment {
         'seekingWork': seekingWork,
         'poorMonthStreak': poorMonthStreak,
         'lastApplicationMonth': lastApplicationMonth,
+        'reapplyMonths': reapplyMonths,
         'recentMonths': recentMonths.map((month) => month.toJson()).toList(),
       };
 
@@ -491,6 +503,8 @@ class Employment {
         seekingWork: json['seekingWork'] as bool? ?? false,
         poorMonthStreak: json['poorMonthStreak'] as int? ?? 0,
         lastApplicationMonth: json['lastApplicationMonth'] as int? ?? 0,
+        reapplyMonths:
+            Map<String, int>.from(json['reapplyMonths'] as Map? ?? const {}),
         recentMonths: (json['recentMonths'] as List<dynamic>? ?? const [])
             .map((month) => HiringMonth.fromJson(month as Map<String, dynamic>))
             .toList(),

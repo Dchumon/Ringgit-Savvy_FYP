@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rumah_ku_game/src/app.dart';
+import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/screens/education_screen.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
@@ -149,6 +150,60 @@ void main() {
     expect(plan.path, LifePath.degree);
     expect(plan.award(18), 125);
     expect(plan.borrowing(18), 125);
+  });
+
+  testWidgets('adult study options remain usable on a narrow Malay layout',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final controller = EducationController(
+      engine.createPlayer('Worker', 30, HouseholdTier.B40).copyWith(
+            education: const Education(credential: LifePath.degree),
+          ),
+    );
+    final strings = lookupAppLocalizations(const Locale('ms'));
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('ms'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: ThemeData.dark(),
+      builder: (context, child) => MediaQuery(
+        data:
+            MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.3)),
+        child: child!,
+      ),
+      home: AdultStudyScreen(controller: controller),
+    ));
+
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    CheckboxListTile loanTile() => tester.widget<CheckboxListTile>(
+          find.widgetWithText(CheckboxListTile, strings.adultStudyPtptn),
+        );
+
+    await tap(find.text(strings.adultMastersDegree));
+    expect(find.text(strings.adultStudyMonths(24)), findsOneWidget);
+    expect(find.text('RM 550.00'), findsOneWidget);
+    await tap(find.text(strings.adultStudyPtptn));
+    expect(loanTile().value, isTrue);
+
+    await tap(find.text(strings.adultStudyPrivate));
+    expect(find.text('RM 1,500.00'), findsOneWidget);
+    expect(find.text(strings.adultStudyLoanMastersLimit), findsOneWidget);
+    expect(loanTile().onChanged, isNull);
+    expect(loanTile().value, isFalse);
+
+    await tap(find.byTooltip(strings.adultStudyRulesTitle));
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tap(find.text(strings.closeCareerPopup));
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   test('birthday after twelve months survives reload and gates study or work',

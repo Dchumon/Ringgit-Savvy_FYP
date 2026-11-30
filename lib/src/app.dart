@@ -529,10 +529,11 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  bool? applyForJob(CareerPath career) {
+  bool? applyForJob(CareerPath career, {required int correctAnswers}) {
     final state = player;
     if (state == null) return null;
-    final outcome = engine.applyForJob(state, career);
+    final outcome =
+        engine.applyForJob(state, career, correctAnswers: correctAnswers);
     if (outcome.hired == null) return null;
     player = outcome.player;
     notifyListeners();

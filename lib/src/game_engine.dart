@@ -157,17 +157,21 @@ class GameEngine {
   }
 
   ({PlayerState player, bool? hired}) applyForJob(
-      PlayerState player, CareerPath career) {
+      PlayerState player, CareerPath career,
+      {required int correctAnswers}) {
     final employment = player.employment;
+    final role = Employment.roleKey(career, player.careerLevel);
     if (player.isMinor ||
         player.education.fullTimeStudent ||
         player.education.needsChoice ||
         employment.lastApplicationMonth == player.month ||
+        (employment.reapplyMonths[role] ?? 0) > player.month ||
         (!employment.seekingWork && player.careerPath == career)) {
       return (player: player, hired: null);
     }
-    final hired = !employment.seekingWork ||
-        _random.nextInt(100) < employment.hiringChance;
+    final hired = correctAnswers == Employment.interviewQuestionCount &&
+        _random.nextInt(100) <
+            employment.chanceWithCorrectAnswers(correctAnswers);
     final education = player.education;
     final changingEmployer =
         hired && !employment.seekingWork && education.workStudy;
@@ -175,8 +179,10 @@ class GameEngine {
     return (
       player: player.copyWith(
         careerPath: hired ? career : player.careerPath,
-        monthsInRole: 0,
-        monthlyIncome: hired ? incomeForRole(career, player.careerLevel) : 0,
+        monthsInRole: hired ? 0 : player.monthsInRole,
+        monthlyIncome: hired
+            ? incomeForRole(career, player.careerLevel)
+            : player.monthlyIncome,
         education: changingEmployer
             ? education.copyWith(
                 employer: EmployerAid.none,
@@ -186,9 +192,14 @@ class GameEngine {
               )
             : education,
         employment: Employment(
-          seekingWork: !hired,
+          seekingWork: !hired && employment.seekingWork,
+          poorMonthStreak: hired ? 0 : employment.poorMonthStreak,
           lastApplicationMonth: player.month,
           recentMonths: employment.recentMonths,
+          reapplyMonths: {
+            ...employment.reapplyMonths,
+            if (!hired) role: player.month + Employment.rejectionMonths + 1,
+          },
         ),
       ),
       hired: hired,
@@ -764,6 +775,10 @@ class GameEngine {
         poorMonthStreak: dismissed ? 0 : poorMonths,
         lastApplicationMonth: employment.lastApplicationMonth,
         recentMonths: recentMonths,
+        reapplyMonths: {
+          for (final entry in employment.reapplyMonths.entries)
+            if (entry.value > player.month + 1) entry.key: entry.value,
+        },
       ),
       careerProgress: !working
           ? player.careerProgress

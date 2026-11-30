@@ -4280,6 +4280,162 @@ abstract class AppLocalizations {
   /// **'75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.'**
   String get adult75ApprovalThroughAge45CoversRemainingFees;
 
+  /// No description provided for @adultStudyProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme'**
+  String get adultStudyProgramme;
+
+  /// No description provided for @adultStudySalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your salary while you study.'**
+  String get adultStudySalary;
+
+  /// No description provided for @adultStudyMastersLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires a university degree.'**
+  String get adultStudyMastersLocked;
+
+  /// No description provided for @adultStudyInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution'**
+  String get adultStudyInstitution;
+
+  /// No description provided for @adultStudyPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get adultStudyPublic;
+
+  /// No description provided for @adultStudyPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get adultStudyPrivate;
+
+  /// No description provided for @adultStudyDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get adultStudyDuration;
+
+  /// No description provided for @adultStudyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months'**
+  String adultStudyMonths(int count);
+
+  /// No description provided for @adultStudyFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding'**
+  String get adultStudyFunding;
+
+  /// No description provided for @adultStudyRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study and funding rules'**
+  String get adultStudyRulesTitle;
+
+  /// No description provided for @adultStudyEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer support'**
+  String get adultStudyEmployer;
+
+  /// No description provided for @adultStudyNoAid.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get adultStudyNoAid;
+
+  /// No description provided for @adultStudySponsorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsorship'**
+  String get adultStudySponsorship;
+
+  /// No description provided for @adultStudyReimbursement.
+  ///
+  /// In en, this message translates to:
+  /// **'Reimbursement'**
+  String get adultStudyReimbursement;
+
+  /// No description provided for @adultStudyEmployerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'60% approval · Covers 50% of tuition'**
+  String get adultStudyEmployerTerms;
+
+  /// No description provided for @adultStudySponsorshipTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer pays this month.'**
+  String get adultStudySponsorshipTiming;
+
+  /// No description provided for @adultStudyReimbursementTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer reimburses you next month.'**
+  String get adultStudyReimbursementTiming;
+
+  /// No description provided for @adultStudyEpfSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'85% approval · {amount} available'**
+  String adultStudyEpfSummary(String amount);
+
+  /// No description provided for @adultStudyEpfAgeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Available before age 55'**
+  String get adultStudyEpfAgeLimit;
+
+  /// No description provided for @adultStudyNoEpfSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'No KWSP education savings'**
+  String get adultStudyNoEpfSavings;
+
+  /// No description provided for @adultStudyPtptn.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN loan'**
+  String get adultStudyPtptn;
+
+  /// No description provided for @adultStudyLoanSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'75% approval · Covers remaining tuition up to the loan cap'**
+  String get adultStudyLoanSummary;
+
+  /// No description provided for @adultStudyLoanAgeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Available through age 45'**
+  String get adultStudyLoanAgeLimit;
+
+  /// No description provided for @adultStudyLoanMastersLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Master’s loan requires a public institution'**
+  String get adultStudyLoanMastersLimit;
+
+  /// No description provided for @adultStudyEnrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol'**
+  String get adultStudyEnrol;
+
+  /// No description provided for @adultStudyFundingAtEnrolment.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding decisions are made at enrolment.'**
+  String get adultStudyFundingAtEnrolment;
+
   /// No description provided for @withdrawFromProgramme.
   ///
   /// In en, this message translates to:
@@ -4885,6 +5041,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your household spent time together without spending money.'**
   String get quietOutingResult;
+
+  /// No description provided for @startJobInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Start interview'**
+  String get startJobInterview;
+
+  /// No description provided for @jobInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Job interview'**
+  String get jobInterview;
+
+  /// No description provided for @interviewQuestionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of 2'**
+  String interviewQuestionProgress(int number);
+
+  /// No description provided for @interviewHiringChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiring chance: {chance}%'**
+  String interviewHiringChance(int chance);
+
+  /// No description provided for @interviewRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Each correct answer adds 20 percentage points. A wrong answer ends the interview.'**
+  String get interviewRules;
+
+  /// No description provided for @reapplyInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reapply for this role in month {month}.'**
+  String reapplyInMonth(int month);
+
+  /// No description provided for @applicationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Application rejected'**
+  String get applicationRejected;
+
+  /// No description provided for @interviewPassedButRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered both questions correctly. The employer declined your application despite a {chance}% hiring chance.'**
+  String interviewPassedButRejected(int chance);
+
+  /// No description provided for @incorrectAnswerRejection.
+  ///
+  /// In en, this message translates to:
+  /// **'An incorrect answer reduced your hiring chance to 0%.'**
+  String get incorrectAnswerRejection;
+
+  /// No description provided for @interviewEncouragement.
+  ///
+  /// In en, this message translates to:
+  /// **'“Every interview is practice for the next opportunity. Keep going.”'**
+  String get interviewEncouragement;
+
+  /// No description provided for @interviewServiceStock.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer asks for an item that is missing from the shelf. What should you do first?'**
+  String get interviewServiceStock;
+
+  /// No description provided for @interviewCheckStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Check stock and offer an alternative if needed.'**
+  String get interviewCheckStock;
+
+  /// No description provided for @interviewPromiseItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise it will arrive today.'**
+  String get interviewPromiseItem;
+
+  /// No description provided for @interviewEndConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the customer away immediately.'**
+  String get interviewEndConversation;
+
+  /// No description provided for @interviewServiceAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'A customer asks if a dish contains an ingredient they are allergic to. How should you respond?'**
+  String get interviewServiceAllergy;
+
+  /// No description provided for @interviewVerifyIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the ingredient list or verify with the kitchen.'**
+  String get interviewVerifyIngredients;
+
+  /// No description provided for @interviewGuessIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess based on how the dish looks.'**
+  String get interviewGuessIngredients;
+
+  /// No description provided for @interviewRecommendPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommend the most popular dish straight away.'**
+  String get interviewRecommendPopular;
+
+  /// No description provided for @interviewTechnicalLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'A package label and the dispatch record show different addresses. What should you do?'**
+  String get interviewTechnicalLabels;
+
+  /// No description provided for @interviewCheckShipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the package and verify the delivery address.'**
+  String get interviewCheckShipment;
+
+  /// No description provided for @interviewSendShipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to the address on the label.'**
+  String get interviewSendShipment;
+
+  /// No description provided for @interviewSwapLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap its label with another package.'**
+  String get interviewSwapLabels;
+
+  /// No description provided for @interviewTechnicalTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'A tracking system shows the same delivery as pending and completed. How do you investigate?'**
+  String get interviewTechnicalTracking;
+
+  /// No description provided for @interviewCompareRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the scan history and proof of delivery.'**
+  String get interviewCompareRecords;
+
+  /// No description provided for @interviewClearRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the tracking history and start over.'**
+  String get interviewClearRecords;
+
+  /// No description provided for @interviewCloseIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark it completed and close the issue.'**
+  String get interviewCloseIssue;
+
+  /// No description provided for @interviewBusinessPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone calls to ask for details from a customer account. What should you do first?'**
+  String get interviewBusinessPrivacy;
+
+  /// No description provided for @interviewVerifyIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify their identity and permission to access the account.'**
+  String get interviewVerifyIdentity;
+
+  /// No description provided for @interviewShareDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the details and ask who is calling afterward.'**
+  String get interviewShareDetails;
+
+  /// No description provided for @interviewConfirmName.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the details if they know the customer name.'**
+  String get interviewConfirmName;
+
+  /// No description provided for @interviewBusinessInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'You spot a supplier invoice that may have been entered twice. What should you do?'**
+  String get interviewBusinessInvoice;
+
+  /// No description provided for @interviewCheckInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the invoice and payment records before approving it.'**
+  String get interviewCheckInvoice;
+
+  /// No description provided for @interviewPayInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay it again to avoid delaying the supplier.'**
+  String get interviewPayInvoice;
+
+  /// No description provided for @interviewDeleteInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete both entries from the records.'**
+  String get interviewDeleteInvoice;
 }
 
 class _AppLocalizationsDelegate

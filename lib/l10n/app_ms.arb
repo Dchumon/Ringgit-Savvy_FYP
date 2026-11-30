@@ -697,6 +697,46 @@
   "adultStudyAlongsideYourJobAndKeepYourSalary": "Belajar sambil bekerja dan terus terima gaji. Jika pengajian ditangguhkan, tempoh yang sudah selesai dan keputusan pembiayaan disimpan.",
   "adult85ApprovalBeforeAge55UsesYourAvailable": "Peluang kelulusan 85% sebelum umur 55 tahun. Baki yuran selepas bantuan majikan menggunakan simpanan KWSP yang tersedia.",
   "adult75ApprovalThroughAge45CoversRemainingFees": "Peluang kelulusan 75% sehingga umur 45 tahun. Pinjaman menampung baki yuran sehingga had pinjaman. Pembiayaan sarjana memerlukan universiti awam.",
+  "adultStudyProgramme": "Program pengajian",
+  "adultStudySalary": "Gaji diteruskan semasa belajar.",
+  "adultStudyMastersLocked": "Perlu ijazah sarjana muda.",
+  "adultStudyInstitution": "Institusi",
+  "adultStudyPublic": "Awam",
+  "adultStudyPrivate": "Swasta",
+  "adultStudyDuration": "Tempoh",
+  "adultStudyMonths": "{count} bulan",
+  "@adultStudyMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adultStudyFunding": "Pembiayaan",
+  "adultStudyRulesTitle": "Peraturan pengajian dan pembiayaan",
+  "adultStudyEmployer": "Bantuan majikan",
+  "adultStudyNoAid": "Tiada",
+  "adultStudySponsorship": "Tajaan",
+  "adultStudyReimbursement": "Bayaran balik",
+  "adultStudyEmployerTerms": "60% peluang lulus · Menampung 50% yuran",
+  "adultStudySponsorshipTiming": "Majikan membayar bulan ini.",
+  "adultStudyReimbursementTiming": "Majikan membayar balik bulan depan.",
+  "adultStudyEpfSummary": "85% peluang lulus · Baki {amount}",
+  "@adultStudyEpfSummary": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adultStudyEpfAgeLimit": "Tersedia sebelum umur 55 tahun",
+  "adultStudyNoEpfSavings": "Tiada simpanan pendidikan KWSP",
+  "adultStudyPtptn": "Pinjaman PTPTN",
+  "adultStudyLoanSummary": "75% peluang lulus · Menampung baki yuran hingga had pinjaman",
+  "adultStudyLoanAgeLimit": "Tersedia sehingga umur 45 tahun",
+  "adultStudyLoanMastersLimit": "Pinjaman sarjana memerlukan institusi awam",
+  "adultStudyEnrol": "Daftar",
+  "adultStudyFundingAtEnrolment": "Keputusan pembiayaan dibuat semasa pendaftaran.",
   "withdrawFromProgramme": "Tarik diri daripada program",
   "confirmProgrammeWithdrawal": "Tarik diri daripada program?",
   "programmeWithdrawalDetails": "Program semasa tamat dan kemajuan anda dipadam. Yuran dan pembiayaan akan datang dihentikan. Baki hutang PTPTN masih perlu dibayar.",
@@ -797,5 +837,39 @@
   "quietRest": "Berehat di rumah",
   "quietRestResult": "Isi rumah anda berehat dan kembali bertenaga.",
   "quietOuting": "Rancang aktiviti keluarga percuma",
-  "quietOutingResult": "Isi rumah anda meluangkan masa bersama tanpa berbelanja."
+  "quietOutingResult": "Isi rumah anda meluangkan masa bersama tanpa berbelanja.",
+  "startJobInterview": "Mulakan temu duga",
+  "jobInterview": "Temu duga kerja",
+  "interviewQuestionProgress": "Soalan {number} daripada 2",
+  "interviewHiringChance": "Peluang diterima: {chance}%",
+  "interviewRules": "Setiap jawapan betul menambah 20 mata peratusan. Jawapan salah menamatkan temu duga.",
+  "reapplyInMonth": "Anda boleh memohon jawatan ini semula pada bulan {month}.",
+  "applicationRejected": "Permohonan ditolak",
+  "interviewPassedButRejected": "Anda menjawab kedua-dua soalan dengan betul. Majikan menolak permohonan anda walaupun peluang diterima ialah {chance}%.",
+  "incorrectAnswerRejection": "Jawapan salah menurunkan peluang anda diterima kepada 0%.",
+  "interviewEncouragement": "“Setiap temu duga ialah latihan untuk peluang seterusnya. Teruskan usaha.”",
+  "interviewServiceStock": "Pelanggan meminta barang yang tiada di rak. Apakah tindakan pertama anda?",
+  "interviewCheckStock": "Semak stok dan tawarkan pilihan lain jika perlu.",
+  "interviewPromiseItem": "Janji barang itu akan tiba hari ini.",
+  "interviewEndConversation": "Suruh pelanggan pergi dengan segera.",
+  "interviewServiceAllergy": "Pelanggan bertanya sama ada hidangan mengandungi bahan yang menyebabkan alahan mereka. Apakah jawapan anda?",
+  "interviewVerifyIngredients": "Semak senarai bahan atau sahkan dengan pihak dapur.",
+  "interviewGuessIngredients": "Teka berdasarkan rupa hidangan.",
+  "interviewRecommendPopular": "Terus cadangkan hidangan paling popular.",
+  "interviewTechnicalLabels": "Label bungkusan dan rekod penghantaran menunjukkan alamat berbeza. Apakah tindakan anda?",
+  "interviewCheckShipment": "Tahan bungkusan dan sahkan alamat penghantaran.",
+  "interviewSendShipment": "Hantar ke alamat pada label.",
+  "interviewSwapLabels": "Tukar labelnya dengan bungkusan lain.",
+  "interviewTechnicalTracking": "Sistem penjejakan menunjukkan penghantaran yang sama sebagai belum selesai dan selesai. Bagaimanakah anda menyiasatnya?",
+  "interviewCompareRecords": "Bandingkan sejarah imbasan dan bukti penghantaran.",
+  "interviewClearRecords": "Padam sejarah penjejakan dan mula semula.",
+  "interviewCloseIssue": "Tandakan selesai dan tutup isu tersebut.",
+  "interviewBusinessPrivacy": "Seseorang menelefon untuk meminta butiran akaun pelanggan. Apakah tindakan pertama anda?",
+  "interviewVerifyIdentity": "Sahkan identiti dan kebenaran mereka untuk mengakses akaun.",
+  "interviewShareDetails": "Kongsi butiran dahulu dan tanya identiti pemanggil selepas itu.",
+  "interviewConfirmName": "Kongsi butiran jika mereka tahu nama pelanggan.",
+  "interviewBusinessInvoice": "Anda menjumpai invois pembekal yang mungkin direkodkan dua kali. Apakah tindakan anda?",
+  "interviewCheckInvoice": "Bandingkan invois dan rekod pembayaran sebelum meluluskannya.",
+  "interviewPayInvoice": "Bayar sekali lagi untuk mengelakkan kelewatan kepada pembekal.",
+  "interviewDeleteInvoice": "Padam kedua-dua catatan daripada rekod."
 }

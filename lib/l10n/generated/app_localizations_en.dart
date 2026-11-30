@@ -2441,6 +2441,92 @@ class AppLocalizationsEn extends AppLocalizations {
       '75% approval through age 45. Covers remaining fees up to the loan cap. Master’s funding requires a public university.';
 
   @override
+  String get adultStudyProgramme => 'Programme';
+
+  @override
+  String get adultStudySalary => 'Keep your salary while you study.';
+
+  @override
+  String get adultStudyMastersLocked => 'Requires a university degree.';
+
+  @override
+  String get adultStudyInstitution => 'Institution';
+
+  @override
+  String get adultStudyPublic => 'Public';
+
+  @override
+  String get adultStudyPrivate => 'Private';
+
+  @override
+  String get adultStudyDuration => 'Duration';
+
+  @override
+  String adultStudyMonths(int count) {
+    return '$count months';
+  }
+
+  @override
+  String get adultStudyFunding => 'Funding';
+
+  @override
+  String get adultStudyRulesTitle => 'Study and funding rules';
+
+  @override
+  String get adultStudyEmployer => 'Employer support';
+
+  @override
+  String get adultStudyNoAid => 'None';
+
+  @override
+  String get adultStudySponsorship => 'Sponsorship';
+
+  @override
+  String get adultStudyReimbursement => 'Reimbursement';
+
+  @override
+  String get adultStudyEmployerTerms => '60% approval · Covers 50% of tuition';
+
+  @override
+  String get adultStudySponsorshipTiming => 'Employer pays this month.';
+
+  @override
+  String get adultStudyReimbursementTiming =>
+      'Employer reimburses you next month.';
+
+  @override
+  String adultStudyEpfSummary(String amount) {
+    return '85% approval · $amount available';
+  }
+
+  @override
+  String get adultStudyEpfAgeLimit => 'Available before age 55';
+
+  @override
+  String get adultStudyNoEpfSavings => 'No KWSP education savings';
+
+  @override
+  String get adultStudyPtptn => 'PTPTN loan';
+
+  @override
+  String get adultStudyLoanSummary =>
+      '75% approval · Covers remaining tuition up to the loan cap';
+
+  @override
+  String get adultStudyLoanAgeLimit => 'Available through age 45';
+
+  @override
+  String get adultStudyLoanMastersLimit =>
+      'Master’s loan requires a public institution';
+
+  @override
+  String get adultStudyEnrol => 'Enrol';
+
+  @override
+  String get adultStudyFundingAtEnrolment =>
+      'Funding decisions are made at enrolment.';
+
+  @override
   String get withdrawFromProgramme => 'Withdraw from programme';
 
   @override
@@ -2780,4 +2866,134 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quietOutingResult =>
       'Your household spent time together without spending money.';
+
+  @override
+  String get startJobInterview => 'Start interview';
+
+  @override
+  String get jobInterview => 'Job interview';
+
+  @override
+  String interviewQuestionProgress(int number) {
+    return 'Question $number of 2';
+  }
+
+  @override
+  String interviewHiringChance(int chance) {
+    return 'Hiring chance: $chance%';
+  }
+
+  @override
+  String get interviewRules =>
+      'Each correct answer adds 20 percentage points. A wrong answer ends the interview.';
+
+  @override
+  String reapplyInMonth(int month) {
+    return 'You can reapply for this role in month $month.';
+  }
+
+  @override
+  String get applicationRejected => 'Application rejected';
+
+  @override
+  String interviewPassedButRejected(int chance) {
+    return 'You answered both questions correctly. The employer declined your application despite a $chance% hiring chance.';
+  }
+
+  @override
+  String get incorrectAnswerRejection =>
+      'An incorrect answer reduced your hiring chance to 0%.';
+
+  @override
+  String get interviewEncouragement =>
+      '“Every interview is practice for the next opportunity. Keep going.”';
+
+  @override
+  String get interviewServiceStock =>
+      'A customer asks for an item that is missing from the shelf. What should you do first?';
+
+  @override
+  String get interviewCheckStock =>
+      'Check stock and offer an alternative if needed.';
+
+  @override
+  String get interviewPromiseItem => 'Promise it will arrive today.';
+
+  @override
+  String get interviewEndConversation => 'Send the customer away immediately.';
+
+  @override
+  String get interviewServiceAllergy =>
+      'A customer asks if a dish contains an ingredient they are allergic to. How should you respond?';
+
+  @override
+  String get interviewVerifyIngredients =>
+      'Check the ingredient list or verify with the kitchen.';
+
+  @override
+  String get interviewGuessIngredients => 'Guess based on how the dish looks.';
+
+  @override
+  String get interviewRecommendPopular =>
+      'Recommend the most popular dish straight away.';
+
+  @override
+  String get interviewTechnicalLabels =>
+      'A package label and the dispatch record show different addresses. What should you do?';
+
+  @override
+  String get interviewCheckShipment =>
+      'Hold the package and verify the delivery address.';
+
+  @override
+  String get interviewSendShipment => 'Send it to the address on the label.';
+
+  @override
+  String get interviewSwapLabels => 'Swap its label with another package.';
+
+  @override
+  String get interviewTechnicalTracking =>
+      'A tracking system shows the same delivery as pending and completed. How do you investigate?';
+
+  @override
+  String get interviewCompareRecords =>
+      'Compare the scan history and proof of delivery.';
+
+  @override
+  String get interviewClearRecords =>
+      'Clear the tracking history and start over.';
+
+  @override
+  String get interviewCloseIssue => 'Mark it completed and close the issue.';
+
+  @override
+  String get interviewBusinessPrivacy =>
+      'Someone calls to ask for details from a customer account. What should you do first?';
+
+  @override
+  String get interviewVerifyIdentity =>
+      'Verify their identity and permission to access the account.';
+
+  @override
+  String get interviewShareDetails =>
+      'Share the details and ask who is calling afterward.';
+
+  @override
+  String get interviewConfirmName =>
+      'Share the details if they know the customer name.';
+
+  @override
+  String get interviewBusinessInvoice =>
+      'You spot a supplier invoice that may have been entered twice. What should you do?';
+
+  @override
+  String get interviewCheckInvoice =>
+      'Compare the invoice and payment records before approving it.';
+
+  @override
+  String get interviewPayInvoice =>
+      'Pay it again to avoid delaying the supplier.';
+
+  @override
+  String get interviewDeleteInvoice => 'Delete both entries from the records.';
 }
