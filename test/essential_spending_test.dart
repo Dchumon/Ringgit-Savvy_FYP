@@ -209,10 +209,12 @@ void main() {
   test('youth quest set is separate and checks shopping and savings independently', () {
     const ids = {'minor_budget', 'minor_save', 'minor_compare'};
     for (final tier in HouseholdTier.values) {
-      expect(engine.generateQuests(tier, 17).map((quest) => quest.id).toSet(), ids);
+      expect(engine.generateQuests(tier, 17).map((quest) => quest.id).toSet(),
+          {...ids, 'shopping_unit_price'});
       final adultIds =
           engine.generateQuests(tier, 18).map((quest) => quest.id).toSet();
       expect(adultIds.intersection(ids), isEmpty);
+      expect(adultIds, contains('shopping_unit_price'));
     }
     final player = engine.createPlayer('Student', 17, HouseholdTier.B40)
         .copyWith(monthlyIncome: 100);

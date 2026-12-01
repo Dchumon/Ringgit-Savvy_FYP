@@ -17,6 +17,7 @@ import 'package:rumah_ku_game/src/screens/reset_password_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/widgets/household_wellbeing.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -249,6 +250,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tetikus mudah alih untuk belajar dan bekerja.'),
         findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('wellbeing guide highlights the active band and adapts to width',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.physicalSize = const Size(1150, 1000);
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: HouseholdWellbeingPanel(
+            wellbeing: HouseholdWellbeing(stress: 88),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('What affects these scores?'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate((widget) =>
+          widget is Icon &&
+          widget.semanticLabel == 'Applies at your current score'),
+      findsOneWidget,
+    );
+    final health = find.text('Health').last;
+    final stress = find.text('Stress').last;
+    expect(tester.getTopLeft(stress).dx, greaterThan(tester.getTopLeft(health).dx));
+    tester.view.physicalSize = const Size(360, 1000);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(stress).dy, greaterThan(tester.getTopLeft(health).dy));
     expect(tester.takeException(), isNull);
   });
 

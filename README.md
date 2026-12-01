@@ -88,7 +88,7 @@ Illustrative salary benchmarks draw on Malaysian pay data. [Jobstreet Sales Dire
 
 ## Update — 28 November 2026
 
-- **Monthly allowances.** Setup supports starting ages 4–80. Under-18 players receive a simulated allowance based on their age and household tier. A new amount is selected each game month.
+- **Monthly allowances.** New profiles support starting ages 12–80. Under-18 players receive a simulated allowance based on their age and household tier. A new amount is selected each game month.
 
 | Household tier | Ages 4–6 | Ages 7–12 | Ages 13–17 |
 | --- | --- | --- | --- |
@@ -107,8 +107,15 @@ Players age one year after every 12 completed game months. Home shows the player
 | Kindergarten | Ages 4–6 | RM0 | RM6,000 |
 | Primary school | Ages 7–12 | RM0 | RM12,000–13,500 |
 | Secondary school | Ages 13–17 | RM0 | RM18,000–20,400 |
-| College diploma | 24 game months | RM1,200 | RM9,600 |
-| University degree | 36 game months | RM3,000 | RM13,200 |
+
+| Programme | Public fee and duration | Private fee and duration |
+| --- | ---: | ---: |
+| College diploma | RM1,200 over 36 months | RM20,000 over 24 months |
+| University degree | RM9,540 over 36 months | RM38,400 over 36 months |
+| Master’s degree | RM10,660 over 18 months | RM21,000 over 24 months |
+
+Programme fees are fixed at enrolment and exclude living costs. The final instalment absorbs any rounding difference. Existing enrolments retain their original fees and durations.
+The game uses Malaysian-student examples from [Politeknik Kota Bharu](https://pkb.mypolycc.edu.my/index.php/ms/soalan-lazim-faq/faq-umum), [UTM undergraduate admissions](https://admission.utm.my/programme-fees-ug-malaysian/), [UTM postgraduate admissions](https://admission.utm.my/fees-pg-malaysian/), [TAR UMT](https://www.tarc.edu.my/bursary/malaysian-student-fees-guide/) and [Multimedia University](https://www.mmu.edu.my/wp-content/uploads/2025/07/MMU_PostGraduate-update-07-07-2025.pdf#page=10).
 
 On turning 18, players choose an occupation or enrol in a diploma or degree. Start a new profile at age 18 to try this choice immediately. Students receive a RM900 monthly living allowance. At graduation they choose an occupation and begin earning a salary.
 
@@ -120,19 +127,19 @@ On turning 18, players choose an occupation or enrol in a diploma or degree. Sta
 | Family support | 60% | Covers the remaining tuition after any scholarship. |
 | Simulated PTPTN | 75% | Finances the uncovered amount up to the programme limit. The player pays any shortfall. |
 
-For example, a private diploma costs RM800 per month. With an approved scholarship and PTPTN loan and no family contribution, the scholarship pays RM400 and RM400 is added to the player's loan balance. Once working, the player repays up to RM150 each month until the balance reaches zero. The simulation charges no interest. [PTPTN programme limits](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
+For example, a private diploma costs RM833.33 in a typical month. With an approved scholarship and PTPTN loan and no family contribution, the scholarship pays RM416.67 and RM416.66 is added to the player's loan balance. Once working, the player repays up to RM150 each month until the balance reaches zero. The simulation charges no interest. [PTPTN programme limits](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
 
 Run `flutter test test/education_test.dart` to check birthdays, enrolment, funding combinations, graduation and repayment.
 
 ### Study while working
 
-From **Home → Pursue tertiary studies**, working adults can enrol in a 36-month degree (RM250 public or RM1,100 private per month) or a 24-month master's (RM550 public or RM1,500 private per month). A master's requires a completed degree or confirmation of a prior bachelor's degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
+From **Home → Pursue tertiary studies**, working adults can enrol in a public or private diploma, bachelor’s, or master’s programme. A master's requires a completed bachelor’s degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
 
 | Simulated application | Approval chance | How it affects the monthly budget |
 | --- | ---: | --- |
 | Employer sponsorship or reimbursement | 60% | Choose one. Sponsorship pays half the tuition directly. With reimbursement, the player advances that half and receives it the following month, including after pausing or graduating. |
 | EPF (KWSP) Education Withdrawal | 85% | Before age 55, players with a positive education savings balance can request a withdrawal. It uses their own savings toward fees outside the employer’s share. The simulation credits a separate KWSP balance with 3% of salary each working month, starting from zero. |
-| PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
+| PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM4,750 for public diplomas, RM6,800 for private diplomas, RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
 
 The game settles any uncovered tuition from the player’s bank balance. Loan draws increase debt. Repayments of up to RM150 per month resume when study pauses or ends. Game fees, approval probabilities and the savings credit are illustrative. [KWSP Education Withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal) · [PTPTN Education Loan](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
 

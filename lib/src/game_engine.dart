@@ -3,6 +3,7 @@ import 'dart:math';
 import 'models.dart';
 import 'loans.dart';
 import 'income_data.dart';
+import 'shopping_lessons.dart';
 
 class GameEngine {
   GameEngine({Random? random, this.incomeData}) : _random = random ?? Random();
@@ -14,6 +15,13 @@ class GameEngine {
       : 'Starting adult savings use a sample from DOSM ${incomeData!.surveyYear} gross monthly household income.';
 
   static const monthsForCareerPromotion = 12;
+
+  int _qualificationRank(LifePath? path) => switch (path) {
+        LifePath.diploma => 1,
+        LifePath.degree => 2,
+        LifePath.masters => 3,
+        _ => 0,
+      };
 
   ({HouseholdTier tier, int age, CareerPath career}) randomHousehold() {
     final roll = _random.nextInt(100);
@@ -90,6 +98,7 @@ class GameEngine {
         education: current.copyWith(
           path: path,
           privateInstitution: privateInstitution,
+          terms: EducationTerms.forRoute(path, privateInstitution),
           monthsStudied: 0,
           applications: [
             if (parents) 'parents',
@@ -108,10 +117,11 @@ class GameEngine {
       required EmployerAid employer,
       required bool requestLoan}) {
     final previous = player.education;
+    final terms = EducationTerms.forRoute(course, privateInstitution);
     if (player.isMinor ||
         player.employment.seekingWork ||
         previous.path != LifePath.working ||
-        (course != LifePath.degree && course != LifePath.masters)) {
+        terms == null) {
       return player;
     }
     if (course == LifePath.masters && !previous.canPursueMasters) return player;
@@ -122,6 +132,7 @@ class GameEngine {
     return player.copyWith(
         education: previous.copyWith(
       path: course,
+      terms: terms,
       workStudy: true,
       paused: false,
       monthsStudied: 0,
@@ -362,9 +373,12 @@ class GameEngine {
     );
   }
 
-  List<Quest> generateQuests(HouseholdTier tier, int age) {
+  List<Quest> generateQuests(HouseholdTier tier, int age, {int month = 1}) {
     final pool = _questPool(tier, age);
-    return age < 18 ? pool : _pick(pool, 3);
+    return [
+      ...(age < 18 ? pool : _pick(pool, 3)),
+      ShoppingLesson.forMonth(month).quest,
+    ];
   }
 
   List<Quest> currentQuests(PlayerState player) {
@@ -401,7 +415,12 @@ class GameEngine {
           : saved.progress;
       restored.add(template.copyWith(progress: min(template.target, progress)));
     }
-    return [...restored, ...templates.values].take(3).toList();
+    final lesson = ShoppingLesson.forMonth(player.month).quest;
+    final savedLesson = player.quests.where((quest) => quest.id == lesson.id).firstOrNull;
+    return [
+      ...[...restored, ...templates.values].take(3),
+      lesson.copyWith(progress: savedLesson?.complete == true ? 1 : 0),
+    ];
   }
 
   List<Quest> _questPool(HouseholdTier tier, int age) {
@@ -860,6 +879,7 @@ class GameEngine {
             : education.path;
     final nextEducation = education.copyWith(
       path: path,
+      clearTerms: finished,
       monthsStudied: studied,
       workStudy: education.workStudy && !finished,
       paused:
@@ -871,7 +891,9 @@ class GameEngine {
                   request != 'sponsorship' && request != 'reimbursement')
               .toList()
           : education.applications,
-      credential: finished && education.credential != LifePath.masters
+      credential: finished &&
+              _qualificationRank(education.path) >
+                  _qualificationRank(education.credential)
           ? education.path
           : education.credential,
       refundDue: education.employer == EmployerAid.reimbursement
@@ -957,7 +979,7 @@ class GameEngine {
       lowScoreStreak: low,
       assets: paidAssets,
       loans: player.loans.map((loan) => loan.afterMonth(player.month)).toList(),
-      quests: generateQuests(tier, nextAge),
+      quests: generateQuests(tier, nextAge, month: player.month + 1),
       viewedCatalogItems: const {},
       lastEvent: event,
     );

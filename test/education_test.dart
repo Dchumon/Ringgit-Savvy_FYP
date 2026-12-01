@@ -62,27 +62,27 @@ void main() {
             requestLoan: true);
     final plan = enrolled.education;
     expect(enrolled.monthlyIncome, 4000);
-    expect(plan.employerShare(30), 550);
+    expect(plan.employerShare(30), 533.34);
     expect(plan.withdrawal(30), 100);
-    expect(plan.borrowing(30), 450);
-    expect(plan.payable(30), 550);
+    expect(plan.borrowing(30), closeTo(433.33, .001));
+    expect(plan.payable(30), 533.34);
     final first = engine.endMonth(enrolled);
-    expect(first.result.actualExpenses['Tuition'], 550);
+    expect(first.result.actualExpenses['Tuition'], 533.34);
     expect(first.player.education.epfBalance, 120);
-    expect(first.player.education.debt, 450);
-    expect(first.player.education.refundDue, 550);
+    expect(first.player.education.debt, 433.33);
+    expect(first.player.education.refundDue, 533.34);
     final restored = PlayerState.fromJson(first.player.toJson());
     final paused =
         restored.copyWith(education: restored.education.copyWith(paused: true));
     final next = engine.endMonth(paused);
     expect(next.player.education.refundDue, 0);
     expect(next.player.education.monthsStudied, 1);
-    expect(next.player.education.debt, 300);
+    expect(next.player.education.debt, 283.33);
     expect(next.result.actualExpenses.containsKey('Tuition'), isFalse);
     expect(
         next.result.balanceChange,
         closeTo(
-            paused.monthlyIncome + 550 - next.result.event.cost - 150, .001));
+            paused.monthlyIncome + 533.34 - next.result.event.cost - 150, .001));
     final resumed = next.player
         .copyWith(education: next.player.education.copyWith(paused: false));
     expect(engine.endMonth(resumed).player.education.monthsStudied, 2);
@@ -121,7 +121,7 @@ void main() {
     final enrolled = apply(graduate);
     expect(enrolled.education.ptptn, isFalse);
     expect(enrolled.education.epfApproved, isFalse);
-    expect(enrolled.education.payable(30), 750);
+    expect(enrolled.education.payable(30), 437.50);
     final outcome = engine.endMonth(enrolled.copyWith(
         education: enrolled.education.copyWith(monthsStudied: 23)));
     expect(outcome.player.education.path, LifePath.working);
@@ -148,8 +148,8 @@ void main() {
     }
     final plan = controller.player!.education;
     expect(plan.path, LifePath.degree);
-    expect(plan.award(18), 125);
-    expect(plan.borrowing(18), 125);
+    expect(plan.award(18), 132.50);
+    expect(plan.borrowing(18), 132.50);
   });
 
   testWidgets('adult study options remain usable on a narrow Malay layout',
@@ -188,13 +188,13 @@ void main() {
         );
 
     await tap(find.text(strings.adultMastersDegree));
-    expect(find.text(strings.adultStudyMonths(24)), findsOneWidget);
-    expect(find.text('RM 550.00'), findsOneWidget);
+    expect(find.text(strings.adultStudyMonths(18)), findsOneWidget);
+    expect(find.text('RM 592.22'), findsOneWidget);
     await tap(find.text(strings.adultStudyPtptn));
     expect(loanTile().value, isTrue);
 
     await tap(find.text(strings.adultStudyPrivate));
-    expect(find.text('RM 1,500.00'), findsOneWidget);
+    expect(find.text('RM 875.00'), findsOneWidget);
     expect(find.text(strings.adultStudyLoanMastersLimit), findsOneWidget);
     expect(loanTile().onChanged, isNull);
     expect(loanTile().value, isFalse);
@@ -247,21 +247,21 @@ void main() {
         ptptn: true);
     p = PlayerState.fromJson(p.toJson());
     expect(p.education.parentsPay, isFalse);
-    expect(p.education.award(18), 400);
-    expect(p.education.borrowing(18), 400);
+    expect(p.education.award(18), 416.67);
+    expect(p.education.borrowing(18), closeTo(416.66, .001));
     expect(p.education.payable(18), 0);
     expect(chooser.choosePath(p, LifePath.degree), same(p));
     for (var i = 0; i < 24; i++) {
       p = engine.endMonth(p).player;
     }
     expect(p.education.path, LifePath.graduated);
-    expect(p.education.debt, 9600);
+    expect(p.education.debt, 9999.88);
     expect(p.careerProgress, isEmpty);
     final worker =
         engine.choosePath(p, LifePath.working, career: CareerPath.service);
     final month = engine.endMonth(worker);
     expect(month.result.actualExpenses['PTPTN repayment'], 150);
-    expect(month.player.education.debt, 9450);
+    expect(month.player.education.debt, 9849.88);
   });
 
   test(
@@ -277,9 +277,57 @@ void main() {
           scholarship: true,
           ptptn: true);
       expect(p.education.borrowing(18), 0);
-      expect(p.education.payable(18), approve ? 0 : 1100);
+      expect(p.education.payable(18), approve ? 0 : 1066.67);
       final result = engine.endMonth(p).result;
-      expect(result.actualExpenses['Tuition'] ?? 0, approve ? 0 : 1100);
+      expect(result.actualExpenses['Tuition'] ?? 0, approve ? 0 : 1066.67);
     }
+  });
+
+  test('new study fees total exactly and legacy student terms survive reload', () {
+    for (final (course, private, total, months) in [
+      (LifePath.diploma, false, 1200, 36),
+      (LifePath.diploma, true, 20000, 24),
+      (LifePath.degree, false, 9540, 36),
+      (LifePath.degree, true, 38400, 36),
+      (LifePath.masters, false, 10660, 18),
+      (LifePath.masters, true, 21000, 24),
+    ]) {
+      final terms = EducationTerms.forRoute(course, private)!;
+      expect(terms.months, months);
+      expect(terms.total, total);
+      var paidCents = 0;
+      for (var month = 0; month < months; month++) {
+        paidCents += (terms.paymentFor(month) * 100).round();
+      }
+      expect(paidCents, total * 100);
+    }
+    final legacy = Education.fromJson({
+      'path': 'diploma',
+      'private': false,
+      'months': 23,
+    });
+    expect(legacy.duration, 24);
+    expect(legacy.monthlyFee(18), 100);
+    expect(Education.fromJson(legacy.toJson()).monthlyFee(18), 100);
+  });
+
+  test('a work-study diploma preserves a previously earned bachelor’s degree', () {
+    final worker = engine.createPlayer('Worker', 30, HouseholdTier.B40).copyWith(
+      education: const Education(credential: LifePath.degree),
+    );
+    final enrolled = engine.startAdultStudy(worker, LifePath.diploma,
+        privateInstitution: false,
+        requestEpf: false,
+        employer: EmployerAid.none,
+        requestLoan: false);
+    expect(enrolled.education.monthlyFee(30), 33.33);
+    final restored = PlayerState.fromJson(enrolled.copyWith(
+      education: enrolled.education.copyWith(monthsStudied: 35),
+    ).toJson());
+    final result = engine.endMonth(restored);
+    expect(result.result.actualExpenses['Tuition'], 33.45);
+    expect(result.player.education.path, LifePath.working);
+    expect(result.player.education.credential, LifePath.degree);
+    expect(result.player.education.canPursueMasters, isTrue);
   });
 }

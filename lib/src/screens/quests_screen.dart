@@ -2,7 +2,10 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../shopping_lessons.dart';
 import '../widgets/common.dart';
+import 'shop_screen.dart';
+import 'shopping_lesson_dialog.dart';
 
 class QuestsScreen extends StatelessWidget {
   const QuestsScreen({super.key, required this.controller});
@@ -11,6 +14,7 @@ class QuestsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    final lessonId = ShoppingLesson.forMonth(player.month).id;
     return ListView(
       padding: const EdgeInsets.only(bottom: 30),
       children: [
@@ -48,7 +52,7 @@ class QuestsScreen extends StatelessWidget {
                                 child: AppText(quest.title,
                                     style: const TextStyle(
                                         fontWeight: FontWeight.w900))),
-                            Container(
+                            if (quest.id != lessonId) Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 7, vertical: 3),
                                 decoration: BoxDecoration(
@@ -73,7 +77,9 @@ class QuestsScreen extends StatelessWidget {
                             Expanded(
                                 child: AppText(
                                     quest.complete
-                                        ? 'Completed automatically'
+                                        ? quest.id == lessonId
+                                            ? appStrings(context).lessonComplete
+                                            : 'Completed automatically'
                                         : quest.checkedAtMonthEnd
                                             ? 'Checked at month-end'
                                             : appStrings(context)
@@ -89,6 +95,12 @@ class QuestsScreen extends StatelessWidget {
                                         Theme.of(context).colorScheme.primary,
                                     fontWeight: FontWeight.w900))
                           ]),
+                          if (quest.id == lessonId && !quest.complete)
+                            TextButton(
+                              onPressed: () => showShoppingLesson(context,
+                                  controller, ShopScreen.catalogForAge(player.age)),
+                              child: Text(appStrings(context).lessonOpen),
+                            ),
                         ])),
                   ]),
                 ),

@@ -31,9 +31,11 @@ class EducationProfile extends StatelessWidget {
       if (plan.credential case final credential?)
         _EducationDetail(
             'Highest qualification', Education.programmeName(credential)),
-      if (hasProgramme && !plan.paused)
+      if (player.isMinor)
         _EducationDetail(
             'Annual tuition estimate', ringgit(plan.monthlyFee(age) * 12)),
+      if (!player.isMinor && hasProgramme)
+        _EducationDetail('Programme fee before funding', ringgit(plan.programmeTotal)),
       if (player.isMinor)
         _EducationDetail(
             'Annual tuition covered by family', ringgit(plan.family(age) * 12)),
@@ -271,9 +273,15 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
   Widget build(BuildContext context) {
     final player = widget.controller.player!;
     final graduate = player.education.path == LifePath.graduated;
-    final plan = Education(path: path, privateInstitution: privateInstitution);
+    final plan = Education(
+      path: path,
+      privateInstitution: privateInstitution,
+      terms: EducationTerms.forRoute(path, privateInstitution),
+      parentsPay: parents,
+      scholarship: scholarship,
+      ptptn: ptptn,
+    );
     final working = graduate || path == LifePath.working;
-    String tr(String value) => translate(context, value);
     return Scaffold(
       appBar: AppBar(
           title: AppText(graduate ? 'Graduation' : 'Your next step at 18'),
@@ -307,11 +315,7 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
                   ? 'Private institution'
                   : 'Public institution'),
               onChanged: (v) => setState(() => privateInstitution = v)),
-          Text(
-              '${tr('Annual tuition estimate')} · ${ringgit(plan.monthlyFee(18) * 12)}'),
-          Text('${tr('Programme length in months')} · ${plan.duration}'),
-          Text(
-              '${tr('Monthly tuition before funding')} · ${ringgit(plan.monthlyFee(18))}'),
+          _TuitionPreview(plan: plan, age: 18),
           const AppText(
               'Student living allowance is RM900 per month. Tuition is settled monthly.'),
           const Divider(),
@@ -410,12 +414,20 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
   Widget build(BuildContext context) {
     final player = widget.controller.player!;
     final education = player.education;
-    final preview =
-        Education(path: course, privateInstitution: privateInstitution);
     final canPursueMasters = education.canPursueMasters;
     final masters = course == LifePath.masters;
     final eligibleLoan = player.age <= 45 && !(masters && privateInstitution);
     final eligibleEpf = player.age < 55 && education.epfBalance > 0;
+    final preview = Education(
+      path: course,
+      privateInstitution: privateInstitution,
+      terms: EducationTerms.forRoute(course, privateInstitution),
+      workStudy: true,
+      employer: employer,
+      epfBalance: education.epfBalance,
+      epfApproved: eligibleEpf && requestEpf,
+      ptptn: eligibleLoan && loan,
+    );
     final strings = appStrings(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -432,8 +444,13 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
           runSpacing: 4,
           children: [
             ChoiceChip(
+              label: Text(strings.eduCollegeDiploma),
+              selected: course == LifePath.diploma,
+              onSelected: (_) => setState(() => course = LifePath.diploma),
+            ),
+            ChoiceChip(
               label: Text(strings.eduUniversityDegree),
-              selected: !masters,
+              selected: course == LifePath.degree,
               onSelected: (_) => setState(() => course = LifePath.degree),
             ),
             ChoiceChip(
@@ -469,29 +486,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
           ],
         ),
         const SizedBox(height: 16),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Wrap(
-              spacing: 28,
-              runSpacing: 12,
-              children: [
-                _StudyMetric(
-                  label: strings.eduMonthlyTuitionBeforeFunding,
-                  value: ringgit(preview.monthlyFee(player.age)),
-                ),
-                _StudyMetric(
-                  label: strings.adultStudyDuration,
-                  value: strings.adultStudyMonths(preview.duration),
-                ),
-              ],
-            ),
-          ),
-        ),
+        _TuitionPreview(plan: preview, age: player.age),
       ],
     );
     final funding = _StudyPanel(
@@ -672,6 +667,74 @@ class _StudyPanel extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ...children,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TuitionPreview extends StatelessWidget {
+  const _TuitionPreview({required this.plan, required this.age});
+
+  final Education plan;
+  final int age;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = appStrings(context);
+    final theme = Theme.of(context);
+    final supportingStyle = theme.textTheme.bodySmall
+        ?.copyWith(color: theme.colorScheme.onPrimaryContainer);
+    final loan = plan.borrowing(age);
+    final remaining = plan.uncovered(age) - loan;
+    final upfront = plan.payable(age);
+    final aidSelected = plan.parentsPay ||
+        plan.scholarship ||
+        plan.ptptn ||
+        plan.epfApproved ||
+        plan.employer != EmployerAid.none;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 24,
+              runSpacing: 12,
+              children: [
+                _StudyMetric(
+                  label: strings.eduProgrammeTotal,
+                  value: ringgit(plan.programmeTotal),
+                ),
+                _StudyMetric(
+                  label: strings.eduMonthlyTuitionBeforeFunding,
+                  value: ringgit(plan.monthlyFee(age)),
+                ),
+                _StudyMetric(
+                  label: strings.adultStudyDuration,
+                  value: strings.adultStudyMonths(plan.duration),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(strings.eduLivingCostsSeparate, style: supportingStyle),
+            if (aidSelected) ...[
+              const Divider(),
+              Text(strings.eduEstimatedAfterFunding(ringgit(remaining)),
+                  style: supportingStyle),
+              if (upfront - remaining > .005)
+                Text(strings.eduTuitionUpfront(ringgit(upfront)),
+                    style: supportingStyle),
+              if (loan > 0)
+                Text(strings.eduEstimatedLoanDraw(ringgit(loan)),
+                    style: supportingStyle),
+            ],
           ],
         ),
       ),

@@ -98,6 +98,252 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @shopSearchItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search shop items'**
+  String get shopSearchItems;
+
+  /// No description provided for @shopClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get shopClearSearch;
+
+  /// No description provided for @shopSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get shopSortBy;
+
+  /// No description provided for @shopSortFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogue order'**
+  String get shopSortFeatured;
+
+  /// No description provided for @shopSortPriceAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get shopSortPriceAscending;
+
+  /// No description provided for @shopSortPriceDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: high to low'**
+  String get shopSortPriceDescending;
+
+  /// No description provided for @shopSortNameAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: A–Z'**
+  String get shopSortNameAscending;
+
+  /// No description provided for @shopNoMatchingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items. Try another search or category.'**
+  String get shopNoMatchingItems;
+
+  /// No description provided for @eduProgrammeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme fee before funding'**
+  String get eduProgrammeTotal;
+
+  /// No description provided for @eduLivingCostsSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Living costs are separate from these fees.'**
+  String get eduLivingCostsSeparate;
+
+  /// No description provided for @eduEstimatedAfterFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'First month if selected funding is approved: {amount} from your bank balance after any reimbursement'**
+  String eduEstimatedAfterFunding(String amount);
+
+  /// No description provided for @eduTuitionUpfront.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} upfront before reimbursement.'**
+  String eduTuitionUpfront(String amount);
+
+  /// No description provided for @eduEstimatedLoanDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated loan draw this month: {amount}. You’ll repay this later.'**
+  String eduEstimatedLoanDraw(String amount);
+
+  /// No description provided for @lessonTitleUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the unit price'**
+  String get lessonTitleUnit;
+
+  /// No description provided for @lessonTitleDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot the deal trap'**
+  String get lessonTitleDeal;
+
+  /// No description provided for @lessonTitleNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover needs first'**
+  String get lessonTitleNeeds;
+
+  /// No description provided for @lessonDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a smart choice in a Shop practice scenario.'**
+  String get lessonDescription;
+
+  /// No description provided for @lessonOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Try shopping quest'**
+  String get lessonOpen;
+
+  /// No description provided for @lessonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice completed'**
+  String get lessonComplete;
+
+  /// No description provided for @lessonCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answer'**
+  String get lessonCheck;
+
+  /// No description provided for @lessonCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get lessonCorrect;
+
+  /// No description provided for @lessonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get lessonTryAgain;
+
+  /// No description provided for @lessonSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'One pack · {price}'**
+  String lessonSingle(String price);
+
+  /// No description provided for @lessonBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} packs · {price}'**
+  String lessonBundle(String count, String price);
+
+  /// No description provided for @lessonUnitQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re comparing identical packs of {item}. Which option costs less per pack?'**
+  String lessonUnitQuestion(String item);
+
+  /// No description provided for @lessonDealQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You only need one pack of {item}. Which option lets you spend the least?'**
+  String lessonDealQuestion(String item);
+
+  /// No description provided for @lessonUnitFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'The single pack costs {single} per pack. The bundle costs {perPack} per pack. The bundle only gives better value if you use the extra packs.'**
+  String lessonUnitFeedback(String single, String perPack);
+
+  /// No description provided for @lessonDealFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'The bundle has a lower price per pack, but you spend {extra} more than buying the one pack you need.'**
+  String lessonDealFeedback(String extra);
+
+  /// No description provided for @lessonNeedsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice budget is {budget}. Add both essentials and keep at least {reserve} for later.'**
+  String lessonNeedsQuestion(String budget, String reserve);
+
+  /// No description provided for @lessonNeedsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy both essentials. Leave the optional item out to protect your cash buffer.'**
+  String get lessonNeedsFeedback;
+
+  /// No description provided for @lessonEssential.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential · {price}'**
+  String lessonEssential(String price);
+
+  /// No description provided for @lessonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · {price}'**
+  String lessonOptional(String price);
+
+  /// No description provided for @lessonBasketRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left in the practice budget: {amount}'**
+  String lessonBasketRemaining(String amount);
+
+  /// No description provided for @wellbeingHealthTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover your essentials when you’re responsible for them.'**
+  String get wellbeingHealthTip;
+
+  /// No description provided for @wellbeingStressTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your projected monthly balance before paying.'**
+  String get wellbeingStressTip;
+
+  /// No description provided for @wellbeingJoyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a free outing or time with family when it’s offered.'**
+  String get wellbeingJoyTip;
+
+  /// No description provided for @wellbeingLowXpAndRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Less quest bonus XP and a recovery choice'**
+  String get wellbeingLowXpAndRecovery;
+
+  /// No description provided for @wellbeingLowXpEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Less quest bonus XP'**
+  String get wellbeingLowXpEffect;
+
+  /// No description provided for @wellbeingHealthXpEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'+8 XP at month end'**
+  String get wellbeingHealthXpEffect;
+
+  /// No description provided for @wellbeingMaxStressRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'−3 health, −3 joy and a recovery choice'**
+  String get wellbeingMaxStressRecovery;
+
+  /// No description provided for @wellbeingAppliesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies at your current score'**
+  String get wellbeingAppliesNow;
+
   /// No description provided for @gameSettings.
   ///
   /// In en, this message translates to:

@@ -9,6 +9,163 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get shopSearchItems => 'Cari barang di kedai';
+
+  @override
+  String get shopClearSearch => 'Kosongkan carian';
+
+  @override
+  String get shopSortBy => 'Isih mengikut';
+
+  @override
+  String get shopSortFeatured => 'Susunan katalog';
+
+  @override
+  String get shopSortPriceAscending => 'Harga: rendah ke tinggi';
+
+  @override
+  String get shopSortPriceDescending => 'Harga: tinggi ke rendah';
+
+  @override
+  String get shopSortNameAscending => 'Nama: A–Z';
+
+  @override
+  String get shopNoMatchingItems =>
+      'Tiada barang sepadan. Cuba carian atau kategori lain.';
+
+  @override
+  String get eduProgrammeTotal => 'Yuran program sebelum pembiayaan';
+
+  @override
+  String get eduLivingCostsSeparate =>
+      'Kos sara hidup berasingan daripada yuran ini.';
+
+  @override
+  String eduEstimatedAfterFunding(String amount) {
+    return 'Bulan pertama jika pembiayaan yang dipilih diluluskan: $amount daripada baki bank selepas sebarang bayaran balik';
+  }
+
+  @override
+  String eduTuitionUpfront(String amount) {
+    return 'Bayar $amount dahulu sebelum menerima bayaran balik.';
+  }
+
+  @override
+  String eduEstimatedLoanDraw(String amount) {
+    return 'Anggaran pinjaman bulan ini: $amount. Anda perlu membayarnya semula kemudian.';
+  }
+
+  @override
+  String get lessonTitleUnit => 'Bandingkan harga seunit';
+
+  @override
+  String get lessonTitleDeal => 'Kenal pasti perangkap promosi';
+
+  @override
+  String get lessonTitleNeeds => 'Utamakan keperluan';
+
+  @override
+  String get lessonDescription => 'Buat pilihan bijak dalam latihan di Kedai.';
+
+  @override
+  String get lessonOpen => 'Cuba misi membeli-belah';
+
+  @override
+  String get lessonComplete => 'Latihan selesai';
+
+  @override
+  String get lessonCheck => 'Semak jawapan';
+
+  @override
+  String get lessonCorrect => 'Betul';
+
+  @override
+  String get lessonTryAgain => 'Cuba lagi';
+
+  @override
+  String lessonSingle(String price) {
+    return 'Satu pek · $price';
+  }
+
+  @override
+  String lessonBundle(String count, String price) {
+    return '$count pek · $price';
+  }
+
+  @override
+  String lessonUnitQuestion(String item) {
+    return 'Anda membandingkan pek $item yang sama. Pilihan manakah lebih murah bagi setiap pek?';
+  }
+
+  @override
+  String lessonDealQuestion(String item) {
+    return 'Anda hanya perlukan satu pek $item. Pilihan manakah memerlukan perbelanjaan paling rendah?';
+  }
+
+  @override
+  String lessonUnitFeedback(String single, String perPack) {
+    return 'Pek tunggal berharga $single setiap pek. Pakej berharga $perPack setiap pek. Pakej ini lebih berbaloi jika anda menggunakan pek tambahan.';
+  }
+
+  @override
+  String lessonDealFeedback(String extra) {
+    return 'Pakej ini lebih murah bagi setiap pek, tetapi anda membelanjakan $extra lebih daripada membeli satu pek yang diperlukan.';
+  }
+
+  @override
+  String lessonNeedsQuestion(String budget, String reserve) {
+    return 'Bajet latihan anda ialah $budget. Masukkan kedua-dua keperluan dan simpan sekurang-kurangnya $reserve untuk kemudian.';
+  }
+
+  @override
+  String get lessonNeedsFeedback =>
+      'Beli kedua-dua keperluan. Abaikan barang pilihan untuk mengekalkan baki simpanan.';
+
+  @override
+  String lessonEssential(String price) {
+    return 'Keperluan · $price';
+  }
+
+  @override
+  String lessonOptional(String price) {
+    return 'Pilihan · $price';
+  }
+
+  @override
+  String lessonBasketRemaining(String amount) {
+    return 'Baki wang dalam bajet latihan: $amount';
+  }
+
+  @override
+  String get wellbeingHealthTip =>
+      'Penuhi keperluan asas apabila ia menjadi tanggungjawab anda.';
+
+  @override
+  String get wellbeingStressTip =>
+      'Semak anggaran baki bulanan sebelum membuat bayaran.';
+
+  @override
+  String get wellbeingJoyTip =>
+      'Pilih aktiviti percuma atau luangkan masa bersama keluarga apabila ditawarkan.';
+
+  @override
+  String get wellbeingLowXpAndRecovery =>
+      'XP bonus misi berkurang dan pilihan pemulihan';
+
+  @override
+  String get wellbeingLowXpEffect => 'XP bonus misi berkurang';
+
+  @override
+  String get wellbeingHealthXpEffect => '+8 XP pada akhir bulan';
+
+  @override
+  String get wellbeingMaxStressRecovery =>
+      '−3 kesihatan, −3 kegembiraan dan pilihan pemulihan';
+
+  @override
+  String get wellbeingAppliesNow => 'Terpakai pada skor semasa anda';
+
+  @override
   String get gameSettings => 'Tetapan';
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
+import 'package:rumah_ku_game/src/shopping_lessons.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 
 void main() {
@@ -42,6 +43,91 @@ void main() {
     final items = ShopScreen.catalogForAge(18);
     expect(items.any((item) => item.type == ProductType.home), isTrue);
     expect(items.any((item) => item.type == ProductType.car), isTrue);
+  });
+
+  testWidgets('shop search, category and price order work together', (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    controller.player = controller.engine.createPlayer('Shopper', 25, HouseholdTier.B40);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: ShopScreen(controller: controller)),
+    ));
+    final groceries = find.widgetWithText(ChoiceChip, 'Groceries');
+    await tester.ensureVisible(groceries);
+    await tester.pumpAndSettle();
+    await tester.tap(groceries);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catalogue order'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Price: high to low').last);
+    await tester.pumpAndSettle();
+    final grid = find.byType(SliverGrid);
+    final pricedItems = find.descendant(of: grid, matching: find.textContaining('RM '));
+    final prices = tester.widgetList<Text>(pricedItems)
+        .map((text) => double.parse(text.data!.substring(3).replaceAll(',', '')))
+        .toList();
+    expect(prices.length, greaterThan(1));
+    expect(prices, [...prices]..sort((a, b) => b.compareTo(a)));
+    await tester.enterText(find.byType(TextField), '  RICE  ');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: grid, matching: find.text('Rice')), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'museum');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching items. Try another search or category.'), findsOneWidget);
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('No matching items. Try another search or category.'), findsNothing);
+  });
+
+  testWidgets('practice basket protects the reserve and never charges the player',
+      (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    final initial =
+        controller.engine.createPlayer('Student', 12, HouseholdTier.B40);
+    controller.player = initial.copyWith(
+      month: 3,
+      quests: controller.engine.generateQuests(initial.tier, 12, month: 3),
+    );
+    bool completed() => controller.player!.quests
+        .singleWhere((quest) => quest.id == ShoppingLesson.needs.id)
+        .complete;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: ShopScreen(controller: controller)),
+    ));
+    await tester.tap(find.text('Try shopping quest'));
+    await tester.pumpAndSettle();
+    final dialog = find.byType(AlertDialog);
+    Finder item(String name) => find.descendant(
+          of: dialog,
+          matching: find.widgetWithText(CheckboxListTile, name),
+        );
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+    for (final name in [
+      'School Stationery Set',
+      'Packed Lunch Ingredients',
+      'School Snack Pack',
+    ]) {
+      await tap(item(name));
+    }
+    await tap(find.text('Check answer'));
+    expect(completed(), isFalse);
+    await tap(item('School Snack Pack'));
+    await tap(find.text('Check answer'));
+    expect(completed(), isTrue);
+    expect(controller.player!.bankBalance, initial.bankBalance);
+    expect(controller.player!.purchases, isEmpty);
+    final restored = PlayerState.fromJson(controller.player!.toJson());
+    expect(controller.engine.restoreQuests(restored).last.progress, 1);
+    final next = controller.engine.endMonth(restored).player;
+    expect(next.quests.last.id, ShoppingLesson.unitPrice.id);
+    expect(next.quests.last.complete, isFalse);
   });
 
   testWidgets('planning essentials previews spending before checkout',

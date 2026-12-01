@@ -9,6 +9,164 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get shopSearchItems => 'Search shop items';
+
+  @override
+  String get shopClearSearch => 'Clear search';
+
+  @override
+  String get shopSortBy => 'Sort by';
+
+  @override
+  String get shopSortFeatured => 'Catalogue order';
+
+  @override
+  String get shopSortPriceAscending => 'Price: low to high';
+
+  @override
+  String get shopSortPriceDescending => 'Price: high to low';
+
+  @override
+  String get shopSortNameAscending => 'Name: A–Z';
+
+  @override
+  String get shopNoMatchingItems =>
+      'No matching items. Try another search or category.';
+
+  @override
+  String get eduProgrammeTotal => 'Programme fee before funding';
+
+  @override
+  String get eduLivingCostsSeparate =>
+      'Living costs are separate from these fees.';
+
+  @override
+  String eduEstimatedAfterFunding(String amount) {
+    return 'First month if selected funding is approved: $amount from your bank balance after any reimbursement';
+  }
+
+  @override
+  String eduTuitionUpfront(String amount) {
+    return 'Pay $amount upfront before reimbursement.';
+  }
+
+  @override
+  String eduEstimatedLoanDraw(String amount) {
+    return 'Estimated loan draw this month: $amount. You’ll repay this later.';
+  }
+
+  @override
+  String get lessonTitleUnit => 'Compare the unit price';
+
+  @override
+  String get lessonTitleDeal => 'Spot the deal trap';
+
+  @override
+  String get lessonTitleNeeds => 'Cover needs first';
+
+  @override
+  String get lessonDescription =>
+      'Make a smart choice in a Shop practice scenario.';
+
+  @override
+  String get lessonOpen => 'Try shopping quest';
+
+  @override
+  String get lessonComplete => 'Practice completed';
+
+  @override
+  String get lessonCheck => 'Check answer';
+
+  @override
+  String get lessonCorrect => 'Correct';
+
+  @override
+  String get lessonTryAgain => 'Try again';
+
+  @override
+  String lessonSingle(String price) {
+    return 'One pack · $price';
+  }
+
+  @override
+  String lessonBundle(String count, String price) {
+    return '$count packs · $price';
+  }
+
+  @override
+  String lessonUnitQuestion(String item) {
+    return 'You’re comparing identical packs of $item. Which option costs less per pack?';
+  }
+
+  @override
+  String lessonDealQuestion(String item) {
+    return 'You only need one pack of $item. Which option lets you spend the least?';
+  }
+
+  @override
+  String lessonUnitFeedback(String single, String perPack) {
+    return 'The single pack costs $single per pack. The bundle costs $perPack per pack. The bundle only gives better value if you use the extra packs.';
+  }
+
+  @override
+  String lessonDealFeedback(String extra) {
+    return 'The bundle has a lower price per pack, but you spend $extra more than buying the one pack you need.';
+  }
+
+  @override
+  String lessonNeedsQuestion(String budget, String reserve) {
+    return 'Your practice budget is $budget. Add both essentials and keep at least $reserve for later.';
+  }
+
+  @override
+  String get lessonNeedsFeedback =>
+      'Buy both essentials. Leave the optional item out to protect your cash buffer.';
+
+  @override
+  String lessonEssential(String price) {
+    return 'Essential · $price';
+  }
+
+  @override
+  String lessonOptional(String price) {
+    return 'Optional · $price';
+  }
+
+  @override
+  String lessonBasketRemaining(String amount) {
+    return 'Cash left in the practice budget: $amount';
+  }
+
+  @override
+  String get wellbeingHealthTip =>
+      'Cover your essentials when you’re responsible for them.';
+
+  @override
+  String get wellbeingStressTip =>
+      'Check your projected monthly balance before paying.';
+
+  @override
+  String get wellbeingJoyTip =>
+      'Choose a free outing or time with family when it’s offered.';
+
+  @override
+  String get wellbeingLowXpAndRecovery =>
+      'Less quest bonus XP and a recovery choice';
+
+  @override
+  String get wellbeingLowXpEffect => 'Less quest bonus XP';
+
+  @override
+  String get wellbeingHealthXpEffect => '+8 XP at month end';
+
+  @override
+  String get wellbeingMaxStressRecovery =>
+      '−3 health, −3 joy and a recovery choice';
+
+  @override
+  String get wellbeingAppliesNow => 'Applies at your current score';
+
+  @override
   String get gameSettings => 'Settings';
 
   @override

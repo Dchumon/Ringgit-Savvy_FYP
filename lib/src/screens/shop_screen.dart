@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../models.dart';
+import '../shopping_lessons.dart';
 import '../widgets/common.dart';
+import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
+
+enum _ShopSort { featured, priceAscending, priceDescending, nameAscending }
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key, required this.controller});
@@ -39,7 +43,9 @@ class ShopScreen extends StatefulWidget {
 
 class _ShopScreenState extends State<ShopScreen> {
   final _categoryScrollController = ScrollController();
+  final _search = TextEditingController();
   final _basket = <ShopItem, int>{};
+  _ShopSort _sort = _ShopSort.featured;
   ProductType? filter;
   int page = 0;
   static const pageSize = 9;
@@ -47,6 +53,7 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   void dispose() {
     _categoryScrollController.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -208,9 +215,31 @@ class _ShopScreenState extends State<ShopScreen> {
         .where((type) => ageCatalog.any((item) => item.type == type))
         .toList();
     final activeFilter = categories.contains(filter) ? filter : null;
-    final items = ageCatalog
-        .where((item) => activeFilter == null || item.type == activeFilter)
-        .toList();
+    final query = _search.text.trim().toLowerCase();
+    final items = [
+      for (final item in ageCatalog)
+        if ((activeFilter == null || item.type == activeFilter) &&
+            (query.isEmpty ||
+                [item.name, translate(context, item.name),
+                  translate(context, item.description),
+                  translate(context, item.type.label)]
+                    .any((text) => text.toLowerCase().contains(query))))
+          (original: item, priced: controller.pricedItem(item),
+            name: translate(context, item.name).toLowerCase()),
+    ];
+    if (_sort != _ShopSort.featured) {
+      double listedPrice(ShopItem item) =>
+          item.price == 0 ? item.monthlyPayment : item.price;
+      items.sort((a, b) {
+        final priceOrder = listedPrice(a.priced).compareTo(listedPrice(b.priced));
+        final order = switch (_sort) {
+          _ShopSort.priceAscending => priceOrder,
+          _ShopSort.priceDescending => -priceOrder,
+          _ => 0,
+        };
+        return order == 0 ? a.name.compareTo(b.name) : order;
+      });
+    }
     final pageCount = (items.length + pageSize - 1) ~/ pageSize;
     if (page >= pageCount) page = pageCount > 0 ? pageCount - 1 : 0;
     final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
@@ -245,6 +274,14 @@ class _ShopScreenState extends State<ShopScreen> {
                           icon: const Icon(Icons.compare_arrows_rounded),
                           label: Text(strings.shopCompareChoices),
                         ),
+                        if (player.quests.any((quest) =>
+                            quest.id == ShoppingLesson.forMonth(player.month).id))
+                          TextButton.icon(
+                            onPressed: () =>
+                                showShoppingLesson(context, controller, ageCatalog),
+                            icon: const Icon(Icons.school_outlined),
+                            label: Text(strings.lessonOpen),
+                          ),
                         if (essentials.isNotEmpty)
                           TextButton.icon(
                             onPressed: () => setState(() {
@@ -261,6 +298,65 @@ class _ShopScreenState extends State<ShopScreen> {
                   ),
                 ),
               ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: LayoutBuilder(builder: (context, constraints) {
+                final search = TextField(
+                  controller: _search,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    labelText: strings.shopSearchItems,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _search.text.isEmpty ? null : IconButton(
+                      tooltip: strings.shopClearSearch,
+                      onPressed: () => setState(() {
+                        _search.clear();
+                        page = 0;
+                      }),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ),
+                  onChanged: (_) => setState(() => page = 0),
+                );
+                final sort = InputDecorator(
+                  decoration: InputDecoration(
+                    labelText: strings.shopSortBy,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<_ShopSort>(
+                      isExpanded: true,
+                      value: _sort,
+                      items: [
+                        for (final option in _ShopSort.values)
+                          DropdownMenuItem(
+                            value: option,
+                            child: Text(switch (option) {
+                              _ShopSort.featured => strings.shopSortFeatured,
+                              _ShopSort.priceAscending => strings.shopSortPriceAscending,
+                              _ShopSort.priceDescending => strings.shopSortPriceDescending,
+                              _ShopSort.nameAscending => strings.shopSortNameAscending,
+                            }),
+                          ),
+                      ],
+                      onChanged: (value) {
+                        if (value == null) return;
+                        setState(() {
+                          _sort = value;
+                          page = 0;
+                        });
+                      },
+                    ),
+                  ),
+                );
+                return constraints.maxWidth >= 560
+                    ? Row(children: [Expanded(child: search), const SizedBox(width: 12),
+                        SizedBox(width: 220, child: sort)])
+                    : Column(children: [search, const SizedBox(height: 8), sort]);
+              }),
             ),
           ),
           SliverToBoxAdapter(
@@ -299,6 +395,13 @@ class _ShopScreenState extends State<ShopScreen> {
               ),
             ),
           ),
+          if (visibleItems.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(strings.shopNoMatchingItems, textAlign: TextAlign.center),
+              ),
+            ),
           SliverPadding(
             padding: const EdgeInsets.all(16),
             sliver: SliverGrid.builder(
@@ -310,12 +413,12 @@ class _ShopScreenState extends State<ShopScreen> {
               ),
               itemCount: visibleItems.length,
               itemBuilder: (context, index) {
-                final originalItem = visibleItems[index];
-                final item = widget.controller.pricedItem(originalItem);
+                final entry = visibleItems[index];
+                final item = entry.priced;
                 return Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    onTap: () => _openItem(originalItem),
+                    onTap: () => _openItem(entry.original),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Column(

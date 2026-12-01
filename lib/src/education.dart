@@ -4,6 +4,46 @@ enum LifePath { working, deciding, diploma, degree, masters, graduated }
 
 enum EmployerAid { none, sponsorship, reimbursement }
 
+/// Fixed programme terms saved at enrolment so later changes do not reprice it.
+class EducationTerms {
+  const EducationTerms(this.totalCents, this.months);
+
+  final int totalCents;
+  final int months;
+
+  double get total => totalCents / 100;
+
+  static EducationTerms? forRoute(LifePath course, bool privateInstitution) =>
+      switch ((course, privateInstitution)) {
+        (LifePath.diploma, false) => const EducationTerms(120000, 36),
+        (LifePath.diploma, true) => const EducationTerms(2000000, 24),
+        (LifePath.degree, false) => const EducationTerms(954000, 36),
+        (LifePath.degree, true) => const EducationTerms(3840000, 36),
+        (LifePath.masters, false) => const EducationTerms(1066000, 18),
+        (LifePath.masters, true) => const EducationTerms(2100000, 24),
+        _ => null,
+      };
+
+  double paymentFor(int monthsStudied) {
+    if (monthsStudied >= months) return 0;
+    final instalment = (totalCents / months).round();
+    return (monthsStudied == months - 1
+            ? totalCents - instalment * (months - 1)
+            : instalment) /
+        100;
+  }
+
+  Map<String, int> toJson() => {'totalCents': totalCents, 'months': months};
+
+  static EducationTerms? fromJson(Object? data) {
+    if (data case {'totalCents': final int total, 'months': final int months}
+        when total > 0 && months > 0) {
+      return EducationTerms(total, months);
+    }
+    return null;
+  }
+}
+
 class Education {
   const Education({
     this.workStudy = false,
@@ -22,6 +62,7 @@ class Education {
     this.monthsStudied = 0,
     this.debt = 0,
     this.birthdayMonths = 0,
+    this.terms,
   });
 
   final bool workStudy, paused, epfApproved;
@@ -33,6 +74,7 @@ class Education {
   final int monthsStudied, birthdayMonths;
   final double debt;
   final List<String> applications;
+  final EducationTerms? terms;
 
   bool get studying =>
       !paused &&
@@ -50,7 +92,15 @@ class Education {
 
   bool get needsChoice =>
       path == LifePath.deciding || path == LifePath.graduated;
-  int get duration => path == LifePath.degree ? 36 : 24;
+  int get duration => terms?.months ?? (path == LifePath.degree ? 36 : 24);
+  double get programmeTotal => terms?.total ?? _legacyMonthlyFee * duration;
+
+  double get _legacyMonthlyFee => switch (path) {
+        LifePath.masters => privateInstitution ? 1500 : 550,
+        LifePath.diploma => privateInstitution ? 800 : 100,
+        LifePath.degree => privateInstitution ? 1100 : 250,
+        _ => 0,
+      };
 
   String stage(int age) {
     if (age < 7) return 'Kindergarten';
@@ -67,16 +117,16 @@ class Education {
       return 1500 + (age - 13) * 50;
     }
     if (!studying) return 0;
-    if (path == LifePath.masters) return privateInstitution ? 1500 : 550;
-    if (path == LifePath.diploma) return privateInstitution ? 800 : 100;
-    return privateInstitution ? 1100 : 250;
+    return terms?.paymentFor(monthsStudied) ?? _legacyMonthlyFee;
   }
 
-  double award(int age) => studying && scholarship ? monthlyFee(age) / 2 : 0;
+  double _halfFee(int age) => (monthlyFee(age) * 50).round() / 100;
+
+  double award(int age) => studying && scholarship ? _halfFee(age) : 0;
   double family(int age) =>
       age < 18 || parentsPay ? monthlyFee(age) - award(age) : 0;
   double employerShare(int age) =>
-      workStudy && employer != EmployerAid.none ? monthlyFee(age) / 2 : 0;
+      workStudy && employer != EmployerAid.none ? _halfFee(age) : 0;
 
   double withdrawal(int age) => workStudy && epfApproved && age < 55
       ? math.min(epfBalance, monthlyFee(age) - employerShare(age))
@@ -91,14 +141,14 @@ class Education {
 
   double borrowing(int age) {
     if (!studying || !ptptn) return 0;
-    final annualCap = workStudy
-        ? (path == LifePath.masters
-            ? 9500
-            : privateInstitution
-                ? 5470
-                : 6180)
-        : path == LifePath.diploma
-            ? (privateInstitution ? 6800 : 4750)
+    final annualCap = path == LifePath.diploma
+        ? (privateInstitution ? 6800 : 4750)
+        : workStudy
+            ? (path == LifePath.masters
+                ? 9500
+                : privateInstitution
+                    ? 5470
+                    : 6180)
             : (privateInstitution ? 13600 : 6180);
     return math.min(uncovered(age), (annualCap * 100 ~/ 12) / 100);
   }
@@ -121,6 +171,7 @@ class Education {
         epfApproved: false,
         employer: EmployerAid.none,
         applications: const [],
+        clearTerms: true,
       );
 
   Education copyWith(
@@ -139,7 +190,9 @@ class Education {
           int? monthsStudied,
           double? debt,
           int? birthdayMonths,
-          List<String>? applications}) =>
+          List<String>? applications,
+          EducationTerms? terms,
+          bool clearTerms = false}) =>
       Education(
           credential: credential ?? this.credential,
           workStudy: workStudy ?? this.workStudy,
@@ -156,7 +209,8 @@ class Education {
           ptptn: ptptn ?? this.ptptn,
           monthsStudied: monthsStudied ?? this.monthsStudied,
           debt: debt ?? this.debt,
-          birthdayMonths: birthdayMonths ?? this.birthdayMonths);
+          birthdayMonths: birthdayMonths ?? this.birthdayMonths,
+          terms: clearTerms ? null : terms ?? this.terms);
 
   Map<String, dynamic> toJson() => {
         'credential': credential?.name,
@@ -175,6 +229,7 @@ class Education {
         'months': monthsStudied,
         'debt': debt,
         'birthdayMonths': birthdayMonths,
+        if (terms case final enrolled?) 'terms': enrolled.toJson(),
       };
 
   factory Education.fromJson(Map<String, dynamic> data) => Education(
@@ -202,5 +257,6 @@ class Education {
       ptptn: data['ptptn'] as bool? ?? false,
       monthsStudied: data['months'] as int? ?? 0,
       debt: (data['debt'] as num? ?? 0).toDouble(),
-      birthdayMonths: data['birthdayMonths'] as int? ?? 0);
+      birthdayMonths: data['birthdayMonths'] as int? ?? 0,
+      terms: EducationTerms.fromJson(data['terms']));
 }

@@ -14,6 +14,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'income_data.dart';
 import 'models.dart';
 import 'color_theme.dart';
+import 'shopping_lessons.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/cloud_restore_screen.dart';
@@ -656,6 +657,18 @@ class GameController extends ChangeNotifier {
     );
     notifyListeners();
     _save();
+  }
+
+  void completeShoppingLesson(PlayerState expected, ShoppingLesson lesson) {
+    final state = player;
+    if (!identical(state, expected) ||
+        lesson != ShoppingLesson.forMonth(expected.month) ||
+        !expected.quests.any((quest) => quest.id == lesson.id && !quest.complete)) {
+      return;
+    }
+    player = _incrementQuests(expected, {lesson.id});
+    notifyListeners();
+    unawaited(_save());
   }
 
   String? buy(ShopItem item, PaymentPlan plan, {int quantity = 1}) {

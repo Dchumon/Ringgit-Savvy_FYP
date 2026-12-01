@@ -17,6 +17,7 @@ class HouseholdWellbeingPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = appStrings(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
     final scores = [
@@ -31,6 +32,13 @@ class HouseholdWellbeingPanel extends StatelessWidget {
           >= 80 => 'Good health · +8 XP at month end',
           _ => null,
         },
+        tip: strings.wellbeingHealthTip,
+        rules: [
+          (min: 0, max: 0, effect: strings.wellbeingLowXpAndRecovery),
+          (min: 1, max: 20, effect: strings.wellbeingLowXpEffect),
+          (min: 80, max: 99, effect: strings.wellbeingHealthXpEffect),
+          (min: 100, max: 100, effect: strings.wellbeingHealthMax),
+        ],
         icon: Icons.favorite_rounded,
         color: dark ? const Color(0xFF6DD9AE) : const Color(0xFF087D59),
       ),
@@ -45,6 +53,13 @@ class HouseholdWellbeingPanel extends StatelessWidget {
           >= 80 => 'High stress · −3 health and −3 joy',
           _ => null,
         },
+        tip: strings.wellbeingStressTip,
+        rules: [
+          (min: 0, max: 0, effect: strings.wellbeingStressMin),
+          (min: 1, max: 20, effect: strings.wellbeingStressLow),
+          (min: 80, max: 99, effect: strings.wellbeingStressHigh),
+          (min: 100, max: 100, effect: strings.wellbeingMaxStressRecovery),
+        ],
         icon: Icons.bolt_rounded,
         color: dark ? const Color(0xFFFFBD86) : const Color(0xFF9D4A13),
       ),
@@ -59,6 +74,13 @@ class HouseholdWellbeingPanel extends StatelessWidget {
           >= 80 => 'High joy · −3 stress',
           _ => null,
         },
+        tip: strings.wellbeingJoyTip,
+        rules: [
+          (min: 0, max: 0, effect: strings.wellbeingLowXpAndRecovery),
+          (min: 1, max: 20, effect: strings.wellbeingLowXpEffect),
+          (min: 80, max: 99, effect: strings.wellbeingJoyHigh),
+          (min: 100, max: 100, effect: strings.wellbeingJoyMax),
+        ],
         icon: Icons.wb_sunny_rounded,
         color: dark ? const Color(0xFFE0B2FF) : const Color(0xFF7942AD),
       ),
@@ -135,17 +157,118 @@ class HouseholdWellbeingPanel extends StatelessWidget {
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: const EdgeInsets.only(bottom: 8),
-                expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                title: Text(appStrings(context).wellbeingScoreGuide),
+                expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                title: Text(strings.wellbeingScoreGuide),
                 children: [
-                  Text(appStrings(context).wellbeingHealthRules),
-                  const SizedBox(height: 8),
-                  Text(appStrings(context).wellbeingStressRules),
-                  const SizedBox(height: 8),
-                  Text(appStrings(context).wellbeingJoyRules),
-                  const SizedBox(height: 8),
-                  Text(appStrings(context).wellbeingTiming),
+                  LayoutBuilder(builder: (context, constraints) {
+                    final columns = constraints.maxWidth >= 840 ? 3 : 1;
+                    final width =
+                        (constraints.maxWidth - (columns - 1) * 12) / columns;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 10,
+                      children: [
+                        for (final score in scores)
+                          SizedBox(
+                            width: width,
+                            child: _WellbeingGuideCard(
+                              label: score.label,
+                              value: score.value,
+                              icon: score.icon,
+                              color: score.color,
+                              tip: score.tip,
+                              rules: score.rules,
+                            ),
+                          ),
+                      ],
+                    );
+                  }),
+                  const SizedBox(height: 12),
+                  Text(strings.wellbeingTiming,
+                      style: theme.textTheme.bodySmall),
                 ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WellbeingGuideCard extends StatelessWidget {
+  const _WellbeingGuideCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+    required this.tip,
+    required this.rules,
+  });
+
+  final String label, tip;
+  final int value;
+  final IconData icon;
+  final Color color;
+  final List<({int min, int max, String effect})> rules;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final strings = appStrings(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      color: theme.colorScheme.surfaceContainerHigh,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 20, color: color),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: AppText(label, style: theme.textTheme.titleSmall)),
+                Text('$value/100', style: theme.textTheme.labelLarge),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(tip, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 8),
+            for (final rule in rules)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                decoration: BoxDecoration(
+                  color: value >= rule.min && value <= rule.max
+                      ? color.withValues(alpha: .16)
+                      : null,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 56,
+                      child: Text(
+                        rule.min == rule.max
+                            ? '${rule.min}'
+                            : '${rule.min}–${rule.max}',
+                        style: theme.textTheme.labelMedium,
+                      ),
+                    ),
+                    Expanded(
+                        child: Text(rule.effect,
+                            style: theme.textTheme.bodySmall)),
+                    if (value >= rule.min && value <= rule.max)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Icon(Icons.check_circle_outline_rounded,
+                            size: 16,
+                            color: color,
+                            semanticLabel: strings.wellbeingAppliesNow),
+                      ),
+                  ],
+                ),
               ),
           ],
         ),

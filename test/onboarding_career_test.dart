@@ -96,6 +96,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
+    expect(tester.widget<Slider>(find.byType(Slider)).min, 12);
     final name = find.byType(TextField);
     await tester.enterText(name, 'Practice setup');
     await tester.ensureVisible(find.text('Play tutorial'));

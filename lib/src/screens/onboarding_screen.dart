@@ -137,9 +137,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ]),
                           Slider(
                               value: age.toDouble(),
-                              min: 4,
+                              min: 12,
                               max: 80,
-                              divisions: 76,
+                              divisions: 68,
                               label: '$age',
                               onChanged: (value) =>
                                   setState(() => age = value.round())),
