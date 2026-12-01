@@ -98,6 +98,222 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @debtSettleEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle debt early'**
+  String get debtSettleEarly;
+
+  /// No description provided for @debtPayoffAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Payoff amount: {amount}'**
+  String debtPayoffAmount(String amount);
+
+  /// No description provided for @debtCashAfterSettlement.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank balance after settlement: {amount}'**
+  String debtCashAfterSettlement(String amount);
+
+  /// No description provided for @debtSettlementShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {amount} more in your bank balance.'**
+  String debtSettlementShortfall(String amount);
+
+  /// No description provided for @debtInstalmentRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment removed: {amount}'**
+  String debtInstalmentRemoved(String amount);
+
+  /// No description provided for @debtNoLongerOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt is no longer outstanding.'**
+  String get debtNoLongerOutstanding;
+
+  /// No description provided for @debtSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt changes are saved for this session. Retry cloud save before reloading.'**
+  String get debtSaveFailed;
+
+  /// No description provided for @debtHomeVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and vehicle financing'**
+  String get debtHomeVehicle;
+
+  /// No description provided for @earlyDebtSettlements.
+  ///
+  /// In en, this message translates to:
+  /// **'Early debt settlements'**
+  String get earlyDebtSettlements;
+
+  /// No description provided for @wellbeingXpAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing XP adjustment'**
+  String get wellbeingXpAdjustment;
+
+  /// No description provided for @wellbeingHealthRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Health improves when essentials are covered. At 20 or below, it can reduce quest bonus XP. At 80 or above, earn 8 XP, with Excellent Health at 100. At 0, choose a recovery activity.'**
+  String get wellbeingHealthRules;
+
+  /// No description provided for @wellbeingStressRules.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly shortfall can raise stress. At 20 or below, gain 2 health. At 0, also gain 3 joy. At 80 or above, lose 3 health and 3 joy. At 100, choose a recovery activity.'**
+  String get wellbeingStressRules;
+
+  /// No description provided for @wellbeingJoyRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Life choices can lift joy. At 20 or below, it can reduce quest bonus XP. At 80 or above, lose 3 stress. At 100, also earn 6 XP. At 0, choose a recovery activity.'**
+  String get wellbeingJoyRules;
+
+  /// No description provided for @wellbeingTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects use your scores at the start of the month and apply at month end. Quest XP lost is capped at 6. Recovery always has a free option.'**
+  String get wellbeingTiming;
+
+  /// No description provided for @wellbeingScoreGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'What affects these scores?'**
+  String get wellbeingScoreGuide;
+
+  /// No description provided for @wellbeingHealthRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Health needs recovery at month end.'**
+  String get wellbeingHealthRecovery;
+
+  /// No description provided for @wellbeingHealthLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low health reduces quest bonus XP.'**
+  String get wellbeingHealthLow;
+
+  /// No description provided for @wellbeingHealthMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent health · +8 XP at month end'**
+  String get wellbeingHealthMax;
+
+  /// No description provided for @wellbeingHealthHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Good health · +8 XP at month end'**
+  String get wellbeingHealthHigh;
+
+  /// No description provided for @wellbeingStressMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully relaxed · +2 health and +3 joy'**
+  String get wellbeingStressMin;
+
+  /// No description provided for @wellbeingStressLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stress · +2 health'**
+  String get wellbeingStressLow;
+
+  /// No description provided for @wellbeingStressMax.
+  ///
+  /// In en, this message translates to:
+  /// **'A recovery choice is available at month end.'**
+  String get wellbeingStressMax;
+
+  /// No description provided for @wellbeingStressHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High stress · −3 health and −3 joy'**
+  String get wellbeingStressHigh;
+
+  /// No description provided for @wellbeingJoyRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Joy needs recovery at month end.'**
+  String get wellbeingJoyRecovery;
+
+  /// No description provided for @wellbeingJoyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low joy reduces quest bonus XP.'**
+  String get wellbeingJoyLow;
+
+  /// No description provided for @wellbeingJoyMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Thriving · +6 XP and −3 stress'**
+  String get wellbeingJoyMax;
+
+  /// No description provided for @wellbeingJoyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High joy · −3 stress'**
+  String get wellbeingJoyHigh;
+
+  /// No description provided for @wellbeingRecoveryEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to recover'**
+  String get wellbeingRecoveryEvent;
+
+  /// No description provided for @wellbeingRecoveryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A wellbeing score reached its limit. Pick an activity to help your household recover.'**
+  String get wellbeingRecoveryDescription;
+
+  /// No description provided for @wellbeingExtraCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Get extra care'**
+  String get wellbeingExtraCare;
+
+  /// No description provided for @wellbeingExtraCareResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your household paid for extra care and took time to recover.'**
+  String get wellbeingExtraCareResult;
+
+  /// No description provided for @shopCartCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String shopCartCount(int count);
+
+  /// No description provided for @shopContinueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get shopContinueShopping;
+
+  /// No description provided for @shopCheckoutPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout preview'**
+  String get shopCheckoutPreview;
+
+  /// No description provided for @shopUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} each'**
+  String shopUnitPrice(String price);
+
+  /// No description provided for @shopRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {item}'**
+  String shopRemoveItem(String item);
+
   /// No description provided for @shopPantryTitle.
   ///
   /// In en, this message translates to:
@@ -4703,7 +4919,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobWarningDetails.
   ///
   /// In en, this message translates to:
-  /// **'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.'**
+  /// **'Your Budget Score was below 35 for three months in a row. Score at least 35 next month to keep your job.'**
   String get jobWarningDetails;
 
   /// No description provided for @hiringChance.
@@ -4739,7 +4955,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobDismissalDetails.
   ///
   /// In en, this message translates to:
-  /// **'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.'**
+  /// **'Your manager ended your employment after four months in a row with a Budget Score below 35. Apply for a new job from Home.'**
   String get jobDismissalDetails;
 
   /// No description provided for @startingCareerLevel.

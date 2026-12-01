@@ -72,11 +72,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Groceries covered'), findsOneWidget);
     expect(find.text('Healthcare covered'), findsOneWidget);
-    expect(find.text('Projected monthly net after scheduled bills: RM 172.00'),
-        findsOneWidget);
+    final forecast =
+        find.text('Projected monthly net after scheduled bills: RM 172.00');
+    final basketScroll = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(forecast, 100, scrollable: basketScroll);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(basketScroll).contains(tester.getCenter(forecast)),
+        isTrue);
 
-    final checkout = find.text('Pay RM 228.00');
-    await tester.ensureVisible(checkout);
+    final checkout = find.text('Pay RM 228.00').hitTestable();
+    expect(checkout, findsOneWidget);
     await tester.tap(checkout);
     await tester.pumpAndSettle();
     expect(controller.player!.bankBalance, 272);

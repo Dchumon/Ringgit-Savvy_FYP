@@ -374,7 +374,6 @@ class _ShopScreenState extends State<ShopScreen> {
             ),
         ],
       )),
-      if (_basket.isNotEmpty)
         SafeArea(
           top: false,
           minimum: const EdgeInsets.fromLTRB(16, 6, 16, 8),
@@ -382,8 +381,14 @@ class _ShopScreenState extends State<ShopScreen> {
             width: double.infinity,
             child: FilledButton.icon(
               onPressed: _openBasket,
-              icon: const Icon(Icons.shopping_basket_outlined),
-              label: Text(strings.shopReviewBasket(ringgit(_basketTotal))),
+              icon: Badge.count(
+                count: _basketCount,
+                isLabelVisible: _basketCount > 0,
+                child: const Icon(Icons.shopping_cart_outlined),
+              ),
+              label: Text(_basket.isEmpty
+                  ? strings.shopBasket
+                  : strings.shopReviewBasket(ringgit(_basketTotal))),
             ),
           ),
         ),
@@ -401,6 +406,7 @@ class _ShopScreenState extends State<ShopScreen> {
   }
 
   double get _basketTotal => _basketSpending.values.fold(0, (a, b) => a + b);
+  int get _basketCount => _basket.values.fold(0, (a, b) => a + b);
 
   Future<void> _compareChoices(
       ShoppingSituation situation, List<ShopItem> catalog) async {
@@ -446,10 +452,17 @@ class _ShopScreenState extends State<ShopScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
+      useSafeArea: true,
+      constraints: BoxConstraints(
+        maxWidth: 600,
+        maxHeight: MediaQuery.sizeOf(context).height * .9,
+      ),
       builder: (context) => StatefulBuilder(
         builder: (context, refresh) {
           final player = controller.player!;
           final strings = appStrings(context);
+          final theme = Theme.of(context);
+          final colors = theme.colorScheme;
           final total = _basketTotal;
           final gaps = controller.engine
               .essentialGapsFor(player, additions: _basketSpending);
@@ -468,75 +481,192 @@ class _ShopScreenState extends State<ShopScreen> {
           }
 
           return SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(strings.shopBasket,
-                      style: Theme.of(context).textTheme.headlineSmall),
-                  if (_basket.isEmpty) Text(strings.shopEmptyBasket),
-                  for (final entry in _basket.entries)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: AppText(entry.key.name),
-                      subtitle: Text(ringgit(
-                          controller.pricedItem(entry.key).price *
-                              entry.value)),
-                      trailing: QuantityStepper(
-                        quantity: entry.value,
-                        onDecrease: () =>
-                            setQuantity(entry.key, entry.value - 1),
-                        onIncrease: () =>
-                            setQuantity(entry.key, entry.value + 1),
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 10, 12),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: colors.primaryContainer,
+                        foregroundColor: colors.onPrimaryContainer,
+                        child: const Icon(Icons.shopping_cart_outlined),
                       ),
-                    ),
-                  const Divider(),
-                  Text(strings.shopNeedsAfterBasket),
-                  ShoppingNeeds(gaps: gaps),
-                  const SizedBox(height: 12),
-                  Text(strings.shopNetPreview(ringgit(net))),
-                  Text(strings.shopCashAfterBasket(
-                      ringgit(player.bankBalance - total))),
-                  Text(strings.shopForecastNote,
-                      style: Theme.of(context).textTheme.bodySmall),
-                  if (player.monthlyIncome > 0)
-                    Text(strings.shopSavingsGoal(ringgit(
-                        controller.engine.shoppingSavingsGoal(player)))),
-                  if (net < -.005) Text(strings.shopSavingsWarning),
-                  if (!canPay)
-                    const AppText('Not enough bank balance for this payment.'),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: _basket.isEmpty || !canPay
-                          ? null
-                          : () {
-                              if (submitted) return;
-                              submitted = true;
-                              final error = controller.buyBasket(_basket);
-                              if (error != null) {
-                                submitted = false;
-                                showMessage(this.context, error);
-                                return;
-                              }
-                              setState(_basket.clear);
-                              Navigator.pop(context);
-                              showMessage(
-                                  this.context,
-                                  strings.shopBasketPurchased(
-                                      ringgit(total), ringgit(net)));
-                            },
-                      child: Text(strings.shopCheckout(ringgit(total))),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(strings.shopBasket, style: theme.textTheme.titleLarge),
+                            Text(strings.shopCartCount(_basketCount), style: theme.textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                    children: [
+                      if (_basket.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 30),
+                          child: Column(
+                            children: [
+                              Icon(Icons.remove_shopping_cart_outlined, size: 48, color: colors.outline),
+                              const SizedBox(height: 12),
+                              Text(strings.shopEmptyBasket, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+                              const SizedBox(height: 8),
+                              FilledButton.tonal(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text(strings.shopContinueShopping),
+                              ),
+                            ],
+                          ),
+                        )
+                      else ...[
+                        for (final entry in _basket.entries)
+                          _basketCard(context, entry.key, entry.value, (quantity) => setQuantity(entry.key, quantity)),
+                        const SizedBox(height: 12),
+                        Text(strings.shopNeedsAfterBasket, style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 6),
+                        ShoppingNeeds(gaps: gaps, showChips: true),
+                        const SizedBox(height: 12),
+                        Card(
+                          margin: EdgeInsets.zero,
+                          color: colors.surfaceContainerHigh,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(strings.shopCheckoutPreview, style: theme.textTheme.titleMedium),
+                                const SizedBox(height: 8),
+                                Text(strings.shopCashAfterBasket(ringgit(player.bankBalance - total))),
+                                Text(strings.shopNetPreview(ringgit(net))),
+                                if (player.monthlyIncome > 0)
+                                  Text(strings.shopSavingsGoal(ringgit(controller.engine.shoppingSavingsGoal(player)))),
+                                const SizedBox(height: 6),
+                                Text(strings.shopForecastNote, style: theme.textTheme.bodySmall),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (net < -.005)
+                          Card(
+                            margin: const EdgeInsets.only(top: 8),
+                            color: theme.brightness == Brightness.dark ? const Color(0xFF473519) : const Color(0xFFFFEDCD),
+                            child: ListTile(
+                              leading: const Icon(Icons.savings_outlined),
+                              title: Text(strings.shopSavingsWarning, style: theme.textTheme.bodyMedium),
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (_basket.isNotEmpty) ...[
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (!canPay)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Text(strings.debtSettlementShortfall(ringgit(total - player.bankBalance)), style: TextStyle(color: colors.error)),
+                          ),
+                        FilledButton.icon(
+                          onPressed: !canPay || submitted
+                              ? null
+                              : () {
+                                  if (submitted) return;
+                                  submitted = true;
+                                  final error = controller.buyBasket(_basket);
+                                  if (error != null) {
+                                    submitted = false;
+                                    showMessage(this.context, error);
+                                    return;
+                                  }
+                                  setState(_basket.clear);
+                                  Navigator.pop(context);
+                                  showMessage(this.context, strings.shopBasketPurchased(ringgit(total), ringgit(net)));
+                                },
+                          icon: const Icon(Icons.payments_outlined),
+                          label: Text(strings.shopCheckout(ringgit(total))),
+                        ),
+                      ],
                     ),
                   ),
                 ],
-              ),
+              ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _basketCard(BuildContext context, ShopItem item, int quantity, ValueChanged<int> setQuantity) {
+    final strings = appStrings(context);
+    final theme = Theme.of(context);
+    final unitPrice = widget.controller.pricedItem(item).price;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      color: theme.colorScheme.surfaceContainerHigh,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 6, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                SizedBox.square(dimension: 52, child: _itemImage(item)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(item.name, style: theme.textTheme.titleSmall),
+                      Text(strings.shopUnitPrice(ringgit(unitPrice)), style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: strings.shopRemoveItem(translate(context, item.name)),
+                  onPressed: () => setQuantity(0),
+                  icon: const Icon(Icons.delete_outline_rounded),
+                ),
+              ],
+            ),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                QuantityStepper(
+                  quantity: quantity,
+                  onDecrease: () => setQuantity(quantity - 1),
+                  onIncrease: () => setQuantity(quantity + 1),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Text(ringgit(unitPrice * quantity), style: theme.textTheme.titleSmall),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

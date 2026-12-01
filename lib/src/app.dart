@@ -444,6 +444,15 @@ class GameController extends ChangeNotifier {
     return null;
   }
 
+  Future<String?> settleLoan(String loanId) async {
+    if (loanSaving) return 'Your loan is being saved.';
+    final outcome = engine.settleLoan(player!, loanId);
+    if (outcome.error != null) return outcome.error;
+    player = outcome.player;
+    await saveLoanProgress();
+    return null;
+  }
+
   Future<void> saveLoanProgress() async {
     if (loanSaving) return;
     loanSaving = true;
@@ -453,7 +462,7 @@ class GameController extends ChangeNotifier {
       await _save(rethrowFailure: true);
     } catch (_) {
       loanSaveError =
-          'Your loan is active in this session, but cloud sync failed. Retry saving your progress.';
+          'Debt changes are saved for this session. Retry cloud save before reloading.';
     } finally {
       loanSaving = false;
       notifyListeners();
@@ -754,24 +763,29 @@ class GameController extends ChangeNotifier {
         _ => null,
       };
 
-  String? payAssetInFull(String assetId) {
-    final asset = player!.assets.firstWhere((item) => item.id == assetId);
-    if (asset.remainingBalance <= 0) return 'This asset is already fully paid.';
-    if (player!.bankBalance < asset.remainingBalance) {
-      return 'Not enough bank balance.';
+  Future<String?> payAssetInFull(String assetId) async {
+    if (loanSaving) return 'Your loan is being saved.';
+    final state = player!;
+    final asset = state.assets.where((item) => item.id == assetId).firstOrNull;
+    if (asset == null ||
+        asset.paymentPlan != PaymentPlan.instalment ||
+        asset.remainingBalance <= 0) {
+      return 'This debt is no longer outstanding.';
     }
-    final updated = player!.assets
+    final amount = asset.remainingBalance;
+    if (state.bankBalance + 1e-8 < amount) {
+      return 'Not enough bank balance for this payment.';
+    }
+    final updated = state.assets
         .map((item) =>
             item.id == assetId ? item.copyWith(remainingBalance: 0) : item)
         .toList();
-    player = player!.copyWith(
-      bankBalance: player!.bankBalance - asset.remainingBalance,
-      purchaseSpending:
-          player!.recordSpending(asset.type, asset.remainingBalance),
+    player = state.copyWith(
+      bankBalance: max(0.0, state.bankBalance - amount),
+      purchaseSpending: state.recordExpense(earlyDebtSettlementsLabel, amount),
       assets: updated,
     );
-    notifyListeners();
-    _save();
+    await saveLoanProgress();
     return null;
   }
 

@@ -9,6 +9,143 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get debtSettleEarly => 'Langsaikan hutang awal';
+
+  @override
+  String debtPayoffAmount(String amount) {
+    return 'Jumlah pelunasan: $amount';
+  }
+
+  @override
+  String debtCashAfterSettlement(String amount) {
+    return 'Baki bank selepas pelunasan: $amount';
+  }
+
+  @override
+  String debtSettlementShortfall(String amount) {
+    return 'Anda perlukan tambahan $amount dalam baki bank.';
+  }
+
+  @override
+  String debtInstalmentRemoved(String amount) {
+    return 'Ansuran bulanan yang dihentikan: $amount';
+  }
+
+  @override
+  String get debtNoLongerOutstanding => 'Hutang ini telah selesai.';
+
+  @override
+  String get debtSaveFailed =>
+      'Perubahan hutang disimpan untuk sesi ini. Cuba simpan ke awan sekali lagi sebelum memuat semula.';
+
+  @override
+  String get debtHomeVehicle => 'Pembiayaan rumah dan kenderaan';
+
+  @override
+  String get earlyDebtSettlements => 'Pelunasan awal hutang';
+
+  @override
+  String get wellbeingXpAdjustment => 'Pelarasan XP kesejahteraan';
+
+  @override
+  String get wellbeingHealthRules =>
+      'Kesihatan bertambah baik apabila keperluan asas dipenuhi. Skor 20 atau kurang boleh mengurangkan XP bonus misi. Skor 80 atau lebih memberi 8 XP, dengan status Kesihatan Cemerlang pada 100. Pada 0, pilih aktiviti pemulihan.';
+
+  @override
+  String get wellbeingStressRules =>
+      'Kekurangan wang bulanan boleh menambah tekanan. Skor 20 atau kurang menambah 2 kesihatan. Pada 0, kegembiraan turut naik 3 mata. Skor 80 atau lebih mengurangkan 3 kesihatan dan 3 kegembiraan. Pada 100, pilih aktiviti pemulihan.';
+
+  @override
+  String get wellbeingJoyRules =>
+      'Pilihan hidup boleh meningkatkan kegembiraan. Skor 20 atau kurang boleh mengurangkan XP bonus misi. Skor 80 atau lebih mengurangkan 3 tekanan. Pada 100, anda juga mendapat 6 XP. Pada 0, pilih aktiviti pemulihan.';
+
+  @override
+  String get wellbeingTiming =>
+      'Kesan berdasarkan skor pada awal bulan dan dikenakan pada akhir bulan. Kehilangan XP misi dihadkan kepada 6. Pilihan pemulihan percuma sentiasa tersedia.';
+
+  @override
+  String get wellbeingScoreGuide => 'Apakah yang mempengaruhi skor ini?';
+
+  @override
+  String get wellbeingHealthRecovery =>
+      'Kesihatan perlu dipulihkan pada akhir bulan.';
+
+  @override
+  String get wellbeingHealthLow =>
+      'Kesihatan rendah mengurangkan XP bonus misi.';
+
+  @override
+  String get wellbeingHealthMax =>
+      'Kesihatan cemerlang · +8 XP pada akhir bulan';
+
+  @override
+  String get wellbeingHealthHigh => 'Kesihatan baik · +8 XP pada akhir bulan';
+
+  @override
+  String get wellbeingStressMin =>
+      'Sangat tenang · +2 kesihatan dan +3 kegembiraan';
+
+  @override
+  String get wellbeingStressLow => 'Tekanan rendah · +2 kesihatan';
+
+  @override
+  String get wellbeingStressMax =>
+      'Pilihan pemulihan tersedia pada akhir bulan.';
+
+  @override
+  String get wellbeingStressHigh =>
+      'Tekanan tinggi · −3 kesihatan dan −3 kegembiraan';
+
+  @override
+  String get wellbeingJoyRecovery =>
+      'Kegembiraan perlu dipulihkan pada akhir bulan.';
+
+  @override
+  String get wellbeingJoyLow =>
+      'Kegembiraan rendah mengurangkan XP bonus misi.';
+
+  @override
+  String get wellbeingJoyMax => 'Berkembang maju · +6 XP dan −3 tekanan';
+
+  @override
+  String get wellbeingJoyHigh => 'Kegembiraan tinggi · −3 tekanan';
+
+  @override
+  String get wellbeingRecoveryEvent => 'Masa untuk pulih';
+
+  @override
+  String get wellbeingRecoveryDescription =>
+      'Skor kesejahteraan mencapai hadnya. Pilih aktiviti untuk membantu isi rumah anda pulih.';
+
+  @override
+  String get wellbeingExtraCare => 'Dapatkan penjagaan tambahan';
+
+  @override
+  String get wellbeingExtraCareResult =>
+      'Isi rumah anda membayar untuk penjagaan tambahan dan mengambil masa untuk pulih.';
+
+  @override
+  String shopCartCount(int count) {
+    return '$count barang';
+  }
+
+  @override
+  String get shopContinueShopping => 'Teruskan membeli-belah';
+
+  @override
+  String get shopCheckoutPreview => 'Pratonton bayaran';
+
+  @override
+  String shopUnitPrice(String price) {
+    return '$price seunit';
+  }
+
+  @override
+  String shopRemoveItem(String item) {
+    return 'Keluarkan $item';
+  }
+
+  @override
   String get shopPantryTitle => 'Isi semula bekalan dapur';
 
   @override
@@ -2730,7 +2867,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobWarningDetails =>
-      'Prestasi kewangan rendah selama tiga bulan berturut-turut. Ikut bajet dan capai skor sekurang-kurangnya 35 bulan depan untuk kekal bekerja.';
+      'Skor Bajet anda di bawah 35 selama tiga bulan berturut-turut. Capai skor sekurang-kurangnya 35 bulan depan untuk kekal bekerja.';
 
   @override
   String get hiringChance => 'Peluang mendapat kerja';
@@ -2751,7 +2888,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobDismissalDetails =>
-      'Pengurus menamatkan pekerjaan anda selepas empat bulan berturut-turut dengan prestasi kewangan rendah. Mohon kerja baharu dari laman Utama.';
+      'Pengurus menamatkan pekerjaan anda selepas empat bulan berturut-turut dengan Skor Bajet di bawah 35. Mohon kerja baharu dari laman Utama.';
 
   @override
   String get startingCareerLevel => 'Tahap kerjaya permulaan';

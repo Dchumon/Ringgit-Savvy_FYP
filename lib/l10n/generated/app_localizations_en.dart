@@ -9,6 +9,142 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get debtSettleEarly => 'Settle debt early';
+
+  @override
+  String debtPayoffAmount(String amount) {
+    return 'Payoff amount: $amount';
+  }
+
+  @override
+  String debtCashAfterSettlement(String amount) {
+    return 'Bank balance after settlement: $amount';
+  }
+
+  @override
+  String debtSettlementShortfall(String amount) {
+    return 'You need $amount more in your bank balance.';
+  }
+
+  @override
+  String debtInstalmentRemoved(String amount) {
+    return 'Monthly instalment removed: $amount';
+  }
+
+  @override
+  String get debtNoLongerOutstanding => 'This debt is no longer outstanding.';
+
+  @override
+  String get debtSaveFailed =>
+      'Debt changes are saved for this session. Retry cloud save before reloading.';
+
+  @override
+  String get debtHomeVehicle => 'Home and vehicle financing';
+
+  @override
+  String get earlyDebtSettlements => 'Early debt settlements';
+
+  @override
+  String get wellbeingXpAdjustment => 'Wellbeing XP adjustment';
+
+  @override
+  String get wellbeingHealthRules =>
+      'Health improves when essentials are covered. At 20 or below, it can reduce quest bonus XP. At 80 or above, earn 8 XP, with Excellent Health at 100. At 0, choose a recovery activity.';
+
+  @override
+  String get wellbeingStressRules =>
+      'A monthly shortfall can raise stress. At 20 or below, gain 2 health. At 0, also gain 3 joy. At 80 or above, lose 3 health and 3 joy. At 100, choose a recovery activity.';
+
+  @override
+  String get wellbeingJoyRules =>
+      'Life choices can lift joy. At 20 or below, it can reduce quest bonus XP. At 80 or above, lose 3 stress. At 100, also earn 6 XP. At 0, choose a recovery activity.';
+
+  @override
+  String get wellbeingTiming =>
+      'Effects use your scores at the start of the month and apply at month end. Quest XP lost is capped at 6. Recovery always has a free option.';
+
+  @override
+  String get wellbeingScoreGuide => 'What affects these scores?';
+
+  @override
+  String get wellbeingHealthRecovery => 'Health needs recovery at month end.';
+
+  @override
+  String get wellbeingHealthLow => 'Low health reduces quest bonus XP.';
+
+  @override
+  String get wellbeingHealthMax => 'Excellent health · +8 XP at month end';
+
+  @override
+  String get wellbeingHealthHigh => 'Good health · +8 XP at month end';
+
+  @override
+  String get wellbeingStressMin => 'Fully relaxed · +2 health and +3 joy';
+
+  @override
+  String get wellbeingStressLow => 'Low stress · +2 health';
+
+  @override
+  String get wellbeingStressMax =>
+      'A recovery choice is available at month end.';
+
+  @override
+  String get wellbeingStressHigh => 'High stress · −3 health and −3 joy';
+
+  @override
+  String get wellbeingJoyRecovery => 'Joy needs recovery at month end.';
+
+  @override
+  String get wellbeingJoyLow => 'Low joy reduces quest bonus XP.';
+
+  @override
+  String get wellbeingJoyMax => 'Thriving · +6 XP and −3 stress';
+
+  @override
+  String get wellbeingJoyHigh => 'High joy · −3 stress';
+
+  @override
+  String get wellbeingRecoveryEvent => 'Time to recover';
+
+  @override
+  String get wellbeingRecoveryDescription =>
+      'A wellbeing score reached its limit. Pick an activity to help your household recover.';
+
+  @override
+  String get wellbeingExtraCare => 'Get extra care';
+
+  @override
+  String get wellbeingExtraCareResult =>
+      'Your household paid for extra care and took time to recover.';
+
+  @override
+  String shopCartCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopContinueShopping => 'Continue shopping';
+
+  @override
+  String get shopCheckoutPreview => 'Checkout preview';
+
+  @override
+  String shopUnitPrice(String price) {
+    return '$price each';
+  }
+
+  @override
+  String shopRemoveItem(String item) {
+    return 'Remove $item';
+  }
+
+  @override
   String get shopPantryTitle => 'Restock the kitchen';
 
   @override
@@ -2701,7 +2837,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobWarningDetails =>
-      'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.';
+      'Your Budget Score was below 35 for three months in a row. Score at least 35 next month to keep your job.';
 
   @override
   String get hiringChance => 'Hiring chance';
@@ -2722,7 +2858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobDismissalDetails =>
-      'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.';
+      'Your manager ended your employment after four months in a row with a Budget Score below 35. Apply for a new job from Home.';
 
   @override
   String get startingCareerLevel => 'Starting career level';

@@ -120,6 +120,12 @@ class PersonalLoan {
   PersonalLoan afterMonth(int month) {
     final payment = _paymentCents(month);
     if (payment == 0) return this;
+    return _withBalance(remainingCents - payment, max(0, remainingMonths - 1));
+  }
+
+  PersonalLoan settled() => _withBalance(0, 0);
+
+  PersonalLoan _withBalance(int balanceCents, int months) {
     return PersonalLoan(
       id: id,
       offerId: offerId,
@@ -127,9 +133,9 @@ class PersonalLoan {
       principalCents: principalCents,
       annualFlatRate: annualFlatRate,
       termMonths: termMonths,
-      remainingMonths: max(0, remainingMonths - 1),
+      remainingMonths: months,
       totalRepaymentCents: totalRepaymentCents,
-      remainingCents: remainingCents - payment,
+      remainingCents: balanceCents,
       monthlyPaymentCents: monthlyPaymentCents,
       firstRepaymentMonth: firstRepaymentMonth,
     );

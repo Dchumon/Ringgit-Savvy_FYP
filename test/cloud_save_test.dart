@@ -323,7 +323,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     await endMonth();
-    expect(find.textContaining('Three poor months in a row'), findsWidgets);
+    expect(find.textContaining('below 35 for three months in a row'), findsWidgets);
     await closeResults();
     expect(controller.player!.employment.warned, isTrue);
     await endMonth();

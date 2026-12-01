@@ -31,6 +31,22 @@ class _ApplicationRandom implements Random {
 }
 
 void main() {
+  test('all extreme scores recover together without spending money', () {
+    final engine = GameEngine();
+    final before = engine.createPlayer('Household', 25, HouseholdTier.B40).copyWith(
+      bankBalance: 0,
+      wellbeing: const HouseholdWellbeing(health: 0, stress: 100, joy: 0),
+    );
+    final event = engine.rollEvent(before);
+    expect(event.choices, hasLength(2));
+    for (var i = 0; i < event.choices.length; i++) {
+      final outcome = engine.endMonth(before, resolvedEvent: event.resolve(i));
+      expect(outcome.result.event.cost, 0);
+      expect(outcome.player.wellbeing.health, greaterThan(0));
+      expect(outcome.player.wellbeing.stress, lessThan(100));
+      expect(outcome.player.wellbeing.joy, greaterThan(0));
+    }
+  });
   test('random setup assigns exactly 80 B40, 18 M40 and 2 T20 rolls', () {
     final counts = <HouseholdTier, int>{};
     for (var roll = 0; roll < 100; roll++) {
@@ -120,7 +136,6 @@ void main() {
     expect(recovery.player.employment.poorMonthStreak, 0);
 
     final before = saved.copyWith(
-      purchaseSpending: {...essentials, 'Transport': 3000},
       education: const Education(
           path: LifePath.degree,
           workStudy: true,
@@ -128,13 +143,45 @@ void main() {
           applications: ['reimbursement']),
     );
     final fired = engine.endMonth(before);
-    expect(fired.result.score, greaterThan(35));
+    expect(fired.result.score, lessThan(35));
     expect(fired.result.employmentNotice, EmploymentNotice.dismissed);
     expect(fired.player.monthlyIncome, 0);
     expect(fired.player.progressFor(before.careerPath).totalEarnings, 12000);
     expect(fired.player.education.paused, isTrue);
     expect(fired.player.education.employer, EmployerAid.none);
     expect(fired.player.education.refundDue, greaterThan(0));
+  });
+
+  test('break-even and deficit months clear a warning with a passing score', () {
+    final engine = _EmploymentEngine(50);
+    final warned = engine.createPlayer('Worker', 30, HouseholdTier.B40).copyWith(
+          employment: const Employment(poorMonthStreak: 3),
+          monthlyIncome: 3000,
+        );
+    for (final monthlyNet in [0.0, -500.0]) {
+      final outcome = engine.endMonth(warned.copyWith(purchaseSpending: {
+        'Groceries': 130,
+        'Healthcare': 85,
+        'Transport': 2785 - monthlyNet,
+      }));
+      expect(outcome.result.balanceChange, monthlyNet);
+      expect(outcome.result.score, greaterThanOrEqualTo(35));
+      expect(outcome.result.employmentNotice, isNull);
+      expect(outcome.player.monthlyIncome, warned.monthlyIncome);
+      expect(outcome.player.employment.poorMonthStreak, 0);
+    }
+  });
+
+  test('loading a saved warning drops past months with a passing score', () {
+    const old = Employment(poorMonthStreak: 3, recentMonths: [
+      HiringMonth(30, controlledSpending: false),
+      HiringMonth(35, controlledSpending: false),
+      HiringMonth(20, controlledSpending: true),
+    ]);
+    final restored = Employment.fromJson(old.toJson());
+    expect(restored.poorMonthStreak, 1);
+    expect(restored.warned, isFalse);
+    expect(restored.hiringChance, old.hiringChance);
   });
 
   test(

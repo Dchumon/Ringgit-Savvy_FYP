@@ -70,7 +70,7 @@ Illustrative salary benchmarks draw on Malaysian pay data. [Jobstreet Sales Dire
 
 ### Manager warnings, dismissal and job applications
 
-- **Warning.** For employed adults, a poor month means a Health Score below 35 or a negative monthly balance after expenses. Three poor months in a row trigger a warning on Home and in the month-end results. Finishing the next month with a score of at least 35 and a monthly balance of RM0 or more clears the warning.
+- **Warning.** For employed adults, three consecutive months with a Budget Score below 35 trigger a warning on Home and in the month-end results. A Budget Score of 35 or higher clears the warning regardless of the month's cash flow.
 - **Dismissal.** A fourth consecutive poor month ends the job after the player receives that month's salary. Salary resumes once the player is hired again. Dismissal pauses work-study and ends future employer education support. Any reimbursement already due is still paid.
 - **Applying again.** Open **Home → Apply for a job** to see the hiring chance and choose an occupation. Players can apply once per game month. The chance reflects the Health Scores and spending habits from the last three completed months. While looking for work, players can improve their chances by covering essentials and avoiding optional purchases.
 

@@ -77,6 +77,36 @@ void main() {
     expect(controller.player!.loans, isEmpty);
   });
 
+  testWidgets('financing payoff requires confirmation and preserves the home', (tester) async {
+    controller.player = controller.player!.copyWith(
+      bankBalance: 1000,
+      assets: const [
+        OwnedAsset(
+          id: 'home', name: 'Test home', type: ProductType.home,
+          purchasePrice: 8000, resaleValue: 6000, remainingBalance: 900,
+          monthlyPayment: 250, paymentPlan: PaymentPlan.instalment, icon: 'flat',
+        ),
+      ],
+    );
+    await tester.pumpWidget(MaterialApp(home: LoansScreen(controller: controller)));
+    await tester.tap(find.text('Settle debt early'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bank balance after settlement: RM 100.00'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.bankBalance, 1000);
+
+    await tester.tap(find.text('Settle debt early'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pay RM 900.00'));
+    await tester.pumpAndSettle();
+    expect(repository.saved!.bankBalance, 100);
+    expect(repository.saved!.currentHome!.remainingBalance, 0);
+    expect(repository.saved!.earlyDebtSettlements, 900);
+    expect(controller.engine.endMonth(repository.saved!).result.assetPayments, 0);
+    expect(find.text('Fully paid'), findsOneWidget);
+  });
+
   test('under-18 asset financing is rejected through the purchase API', () {
     controller.player = controller.engine.createPlayer('Teen', 17, HouseholdTier.B40).copyWith(bankBalance: 10000);
     const car = ShopItem(id: 'car', name: 'Car', type: ProductType.car, price: 5000, monthlyPayment: 100, description: '', icon: 'sedan', allowedPlans: [

@@ -308,6 +308,31 @@ class GameEngine {
     );
   }
 
+  ({PlayerState player, String? error}) settleLoan(
+      PlayerState player, String loanId) {
+    final loan = player.loans.where((loan) => loan.id == loanId).firstOrNull;
+    if (loan == null || !loan.active) {
+      return (player: player, error: 'This debt is no longer outstanding.');
+    }
+    final amount = loan.remainingBalance;
+    if (player.bankBalance + 1e-8 < amount) {
+      return (
+        player: player,
+        error: 'Not enough bank balance for this payment.',
+      );
+    }
+    return (
+      player: player.copyWith(
+        bankBalance: max(0.0, player.bankBalance - amount),
+        purchaseSpending: player.recordExpense(earlyDebtSettlementsLabel, amount),
+        loans: [
+          for (final item in player.loans) item.id == loanId ? loan.settled() : item,
+        ],
+      ),
+      error: null,
+    );
+  }
+
   List<Quest> generateQuests(HouseholdTier tier, int age) {
     final pool = _questPool(tier, age);
     return age < 18 ? pool : _pick(pool, 3);
@@ -447,6 +472,7 @@ class GameEngine {
   }
 
   LifeEvent rollEvent(PlayerState player) {
+    if (player.wellbeing.needsRecovery) return _recoveryEvent(player);
     // Job loss stops salary, but surprise expenses can still draw on savings.
     const noIncomeCostBase = 1000.0;
     final costBase =
@@ -632,6 +658,41 @@ class GameEngine {
     return events[_random.nextInt(events.length)];
   }
 
+  LifeEvent _recoveryEvent(PlayerState player) {
+    final wellbeing = player.wellbeing;
+    final health = wellbeing.health == 0 ? 16 : 0;
+    final stress = wellbeing.stress == 100 ? -18 : 0;
+    final joy = wellbeing.joy == 0 ? 12 : 0;
+    final clinicCost = player.cpiPrice(25, '06');
+    return LifeEvent(
+      'Time to recover',
+      'A wellbeing score reached its limit. Pick an activity to help your household recover.',
+      0,
+      'sparkles',
+      choices: [
+        (
+          label: 'Take time to rest at home',
+          outcome: 'Your household took a quiet break and had time to recharge.',
+          cost: 0,
+          wellbeing: (health: health + 4, stress: stress - 3, joy: joy),
+        ),
+        (
+          label: 'Plan a free family outing',
+          outcome: 'Your household spent time together without spending money.',
+          cost: 0,
+          wellbeing: (health: health, stress: stress, joy: joy + 5),
+        ),
+        if (wellbeing.health == 0 && !player.isMinor && player.bankBalance >= clinicCost)
+          (
+            label: 'Get extra care',
+            outcome: 'Your household paid for extra care and took time to recover.',
+            cost: clinicCost,
+            wellbeing: (health: health + 12, stress: stress - 3, joy: joy),
+          ),
+      ],
+    );
+  }
+
   ({PlayerState player, MonthResult result}) endMonth(PlayerState player,
       {LifeEvent? resolvedEvent}) {
     final education = player.education;
@@ -646,7 +707,10 @@ class GameEngine {
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
     final closeoutChange = _cashFlowAtClose(player, debtPayments) - event.cost;
-    final change = closeoutChange - player.purchaseTotal;
+    final netChange = closeoutChange - player.purchaseTotal;
+    // A one-off payoff belongs in the cash report. Routine budget and job
+    // checks measure whether the household can cover its regular expenses.
+    final change = netChange + player.earlyDebtSettlements;
     final savingsRate = player.monthlyIncome > 0
         ? change / player.monthlyIncome
         : (change < 0 ? -.30 : 0.0);
@@ -668,14 +732,16 @@ class GameEngine {
         ) /
         essentialTargets.length;
     final effect = event.wellbeing;
+    final monthlyEffects = player.wellbeing.monthlyEffects;
+    final joyDrift = (player.wellbeing.joy - 50).abs() < 3
+        ? 0
+        : (player.wellbeing.joy < 50 ? 2 : -2);
     final wellbeing = player.wellbeing.adjust(
-      health: (essentialCoverage * 12 - 8).round() + effect.health,
+      health: (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
       stress: (change < 0 ? 7 : -3) +
           (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
-          effect.stress,
-      joy: (player.wellbeing.joy - 50).abs() < 3
-          ? effect.joy
-          : (player.wellbeing.joy < 50 ? 2 : -2) + effect.joy,
+          effect.stress + monthlyEffects.stress,
+      joy: joyDrift + effect.joy + monthlyEffects.joy,
     );
     final evaluatedQuests = currentQuests(player).map((quest) {
       final completedAtMonthEnd = switch (quest.id) {
@@ -706,7 +772,7 @@ class GameEngine {
     final working = !player.isMinor &&
         !education.fullTimeStudent &&
         !employment.seekingWork;
-    final poor = budgetScore < 35 || change < 0;
+    final poor = budgetScore < Employment.minimumBudgetScore;
     final poorMonths = working && poor ? employment.poorMonthStreak + 1 : 0;
     final dismissed = poorMonths >= 4;
     final seekingWork = employment.seekingWork || dismissed;
@@ -718,7 +784,7 @@ class GameEngine {
     // During job search, essentials may come out of savings.
     final controlledSpending = employment.seekingWork
         ? actual.entries.every((entry) =>
-            entry.value <= 0 ||
+            entry.value <= 0 || entry.key == earlyDebtSettlementsLabel ||
             essentialTargets.keys.any((type) => type.label == entry.key))
         : change >= 0;
     final recentMonths = [
@@ -730,7 +796,8 @@ class GameEngine {
     final questXp = evaluatedQuests
         .where((quest) => quest.complete)
         .fold<int>(0, (sum, quest) => sum + quest.rewardXp);
-    final xpGained = budgetScore * 2 + questXp;
+    final wellbeingXpAdjustment = player.wellbeing.xpAdjustment(questXp);
+    final xpGained = budgetScore * 2 + questXp + wellbeingXpAdjustment;
     final newXp = player.xp + xpGained;
     final newLevel = 1 + newXp ~/ 500;
     var high = budgetScore >= 80 ? player.highScoreStreak + 1 : 0;
@@ -870,11 +937,12 @@ class GameEngine {
             'Tuition': education.payable(player.age),
           if (education.repayment > 0) 'PTPTN repayment': education.repayment,
         },
-        balanceChange: change,
+        balanceChange: netChange,
         assetPayments: debtPayments,
         tierMessage: tierMessage,
         unmetEssentials: unmetEssentials,
         loanPayments: loanPayments,
+        wellbeingXpAdjustment: wellbeingXpAdjustment,
         employmentNotice: employmentNotice,
         careerPromotion: promoted,
       ),

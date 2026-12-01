@@ -189,6 +189,11 @@ void main() {
     expect(tester.widget<TextButton>(next).onPressed, isNull);
     await tester.tap(find.text(shopStrings.shopReviewBasket('RM 28.00')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(shopStrings.increasePurchaseQuantity));
+    await tester.pumpAndSettle();
+    expect(find.text(shopStrings.shopCheckout('RM 56.00')), findsOneWidget);
+    await tester.tap(find.byTooltip(shopStrings.decreasePurchaseQuantity));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(shopStrings.shopCheckout('RM 28.00')));
     await tester.pumpAndSettle();
 

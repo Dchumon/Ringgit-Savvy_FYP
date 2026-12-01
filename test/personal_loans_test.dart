@@ -83,6 +83,28 @@ void main() {
     expect(engine.takeLoan(before, 'hlb', 5000, 6).error, isNotNull);
   });
 
+  test('early payoff records the remaining debt once and stops instalments', () {
+    final borrowed = engine.takeLoan(household(), 'cimb', 5000, 2).player;
+    final before = engine.endMonth(engine.endMonth(borrowed).player).player;
+    final loan = before.loans.single;
+    final short = before.copyWith(bankBalance: loan.remainingBalance - .01);
+    expect(engine.settleLoan(short, loan.id).player, same(short));
+
+    final outcome = engine.settleLoan(before, loan.id);
+    expect(outcome.error, isNull);
+    final settled = PlayerState.fromJson(outcome.player.toJson());
+    expect(settled.bankBalance, closeTo(before.bankBalance - loan.remainingBalance, .001));
+    expect(settled.loans.single.active, isFalse);
+    expect(settled.loans.single.remainingMonths, 0);
+    expect(engine.settleLoan(settled, loan.id).player, same(settled));
+    final closed = engine.endMonth(settled);
+    expect(closed.result.loanPayments, 0);
+    expect(closed.player.bankBalance, closeTo(settled.bankBalance + settled.monthlyIncome, .001));
+    final history = SpendingMonth.fromResult(settled, closed.result);
+    expect(history.expenses[earlyDebtSettlementsLabel], loan.remainingBalance);
+    expect(history.balanceChange, closeTo(history.income - history.totalSpent, .001));
+  });
+
   test('Meibank starting rate applies only to the matching amount tier', () {
     final offer = personalLoanOffers.first;
     expect(offer.rateFor(20000), 8);

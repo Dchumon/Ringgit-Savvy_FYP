@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/debt_settlement.dart';
 
 class AssetsScreen extends StatelessWidget {
   const AssetsScreen({super.key, required this.controller, this.onAssetOpened});
@@ -54,8 +55,9 @@ class AssetsScreen extends StatelessWidget {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (sheetContext) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             AppText(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
@@ -65,11 +67,17 @@ class AssetsScreen extends StatelessWidget {
               Text(appStrings(context).monthlyInstalment(ringgit(asset.monthlyPayment))),
             const SizedBox(height: 18),
             if (asset.remainingBalance > 0)
-              SizedBox(width: double.infinity, child: FilledButton.tonalIcon(onPressed: () {
-                final error = controller.payAssetInFull(asset.id);
-                Navigator.pop(sheetContext);
-                showMessage(context, error ?? appStrings(context).isNowPaidInFull(translate(context, (asset.name).toString())));
-              }, icon: const Icon(Icons.account_balance_rounded), label: const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: AppText('Pay remaining balance in full')))),
+              SizedBox(
+                width: double.infinity,
+                child: DebtSettlementButton(
+                  controller: controller,
+                  name: asset.name,
+                  amount: asset.remainingBalance,
+                  instalment: asset.monthlyPayment,
+                  settle: () => controller.payAssetInFull(asset.id),
+                  onSettled: () => Navigator.pop(sheetContext),
+                ),
+              ),
             const SizedBox(height: 8),
             SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: () {
               controller.sellAsset(asset.id);

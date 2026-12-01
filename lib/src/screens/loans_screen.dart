@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../loans.dart';
+import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/debt_settlement.dart';
 
 class LoansScreen extends StatelessWidget {
   const LoansScreen({super.key, required this.controller});
@@ -28,6 +30,9 @@ class LoansScreen extends StatelessWidget {
         animation: controller,
         builder: (context, _) {
           final player = controller.player;
+          final financing = player?.assets.where(
+            (asset) => asset.paymentPlan == PaymentPlan.instalment,
+          );
           return Scaffold(
             appBar: AppBar(title: const AppText('Personal loans')),
             body: player == null
@@ -73,7 +78,7 @@ class LoansScreen extends StatelessWidget {
                                   AppText(loan.active
                                       ? appStrings(context).remainingRepayments(translate(context, (ringgit(loan.remainingBalance)).toString()))
                                       : 'Fully repaid'),
-                                  AppText(
+                                  if (loan.active) AppText(
                                       appStrings(context).monthlyInstalment(translate(context, (ringgit(loan.monthlyPayment)).toString()))),
                                   AppText(
                                       appStrings(context).originalAmount(translate(context, (ringgit(loan.principal)).toString()))),
@@ -85,8 +90,47 @@ class LoansScreen extends StatelessWidget {
                                       player.month < loan.firstRepaymentMonth)
                                     AppText(
                                         appStrings(context).firstPaymentDueAtTheEndOf(translate(context, (loan.firstRepaymentMonth).toString()))),
+                                  if (loan.active) ...[
+                                    const SizedBox(height: 12),
+                                    DebtSettlementButton(
+                                      controller: controller,
+                                      name: loan.name,
+                                      amount: loan.remainingBalance,
+                                      instalment: loan.monthlyPayment,
+                                      settle: () => controller.settleLoan(loan.id),
+                                    ),
+                                  ],
                                 ]),
                           )),
+                      ],
+                      if (financing != null && financing.isNotEmpty) ...[
+                        const SectionTitle('Home and vehicle financing'),
+                        for (final asset in financing)
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(asset.name, style: Theme.of(context).textTheme.titleMedium),
+                                  if (asset.remainingBalance <= 0)
+                                    const AppText('Fully paid')
+                                  else ...[
+                                    Text(appStrings(context).remaining(ringgit(asset.remainingBalance))),
+                                    Text(appStrings(context).monthlyInstalment(ringgit(asset.monthlyPayment))),
+                                    const SizedBox(height: 8),
+                                    DebtSettlementButton(
+                                      controller: controller,
+                                      name: asset.name,
+                                      amount: asset.remainingBalance,
+                                      instalment: asset.monthlyPayment,
+                                      settle: () => controller.payAssetInFull(asset.id),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
                       ],
                       const SectionTitle('Loan options',
                           subtitle: 'Compare costs before borrowing.'),

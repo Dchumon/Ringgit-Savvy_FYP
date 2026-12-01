@@ -301,6 +301,20 @@ class HouseholdWellbeing {
   final int stress;
   final int joy;
 
+  bool get needsRecovery => health == 0 || stress == 100 || joy == 0;
+
+  WellbeingDelta get monthlyEffects => (
+        health: (stress <= 20 ? 2 : 0) - (stress >= 80 ? 3 : 0),
+        stress: joy >= 80 ? -3 : 0,
+        joy: stress == 0 ? 3 : (stress >= 80 ? -3 : 0),
+      );
+
+  int xpAdjustment(int questXp) {
+    final reward = (health >= 80 ? 8 : 0) + (joy == 100 ? 6 : 0);
+    final penalty = (health <= 20 ? 4 : 0) + (joy <= 20 ? 4 : 0);
+    return reward - penalty.clamp(0, questXp.clamp(0, 6));
+  }
+
   HouseholdWellbeing adjust({int health = 0, int stress = 0, int joy = 0}) => HouseholdWellbeing(
         health: (this.health + health).clamp(0, 100),
         stress: (this.stress + stress).clamp(0, 100),
@@ -365,6 +379,7 @@ class MonthResult {
     this.unmetEssentials = const [],
     this.unfinishedQuests = const [],
     this.loanPayments = 0,
+    this.wellbeingXpAdjustment = 0,
     this.employmentNotice,
     this.careerPromotion = false,
   });
@@ -380,6 +395,7 @@ class MonthResult {
   final List<String> unmetEssentials;
   final List<String> unfinishedQuests;
   final double loanPayments;
+  final int wellbeingXpAdjustment;
   final EmploymentNotice? employmentNotice;
   final bool careerPromotion;
   bool get positive => score >= 55 && balanceChange >= 0;
@@ -494,6 +510,7 @@ class Employment {
 
   static const interviewQuestionCount = 2;
   static const rejectionMonths = 3;
+  static const minimumBudgetScore = 35;
 
   static String roleKey(CareerPath path, CareerLevel level) => '${path.name}-${level.name}';
 
@@ -516,14 +533,31 @@ class Employment {
         'recentMonths': recentMonths.map((month) => month.toJson()).toList(),
       };
 
-  factory Employment.fromJson(Map<String, dynamic> json) => Employment(
-        seekingWork: json['seekingWork'] as bool? ?? false,
-        poorMonthStreak: json['poorMonthStreak'] as int? ?? 0,
-        lastApplicationMonth: json['lastApplicationMonth'] as int? ?? 0,
-        reapplyMonths: Map<String, int>.from(json['reapplyMonths'] as Map? ?? const {}),
-        recentMonths: (json['recentMonths'] as List<dynamic>? ?? const []).map((month) => HiringMonth.fromJson(month as Map<String, dynamic>)).toList(),
-      );
+  factory Employment.fromJson(Map<String, dynamic> json) {
+    final recentMonths = (json['recentMonths'] as List<dynamic>? ?? const [])
+        .map((month) => HiringMonth.fromJson(month as Map<String, dynamic>))
+        .toList();
+    final savedStreak = json['poorMonthStreak'] as int? ?? 0;
+    // Older saves also counted cash shortfalls. Retain only months that
+    // qualify under the current rule when the recorded scores are available.
+    final validStreak = recentMonths.isEmpty
+        ? savedStreak
+        : recentMonths
+            .take(savedStreak)
+            .takeWhile((month) => month.healthScore < minimumBudgetScore)
+            .length;
+    return Employment(
+      seekingWork: json['seekingWork'] as bool? ?? false,
+      poorMonthStreak: validStreak,
+      lastApplicationMonth: json['lastApplicationMonth'] as int? ?? 0,
+      reapplyMonths:
+          Map<String, int>.from(json['reapplyMonths'] as Map? ?? const {}),
+      recentMonths: recentMonths,
+    );
+  }
 }
+
+const earlyDebtSettlementsLabel = 'Early debt settlements';
 
 class PlayerState {
   const PlayerState({
@@ -666,9 +700,15 @@ class PlayerState {
 
   double get purchaseTotal => purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
 
-  Map<String, double> recordSpending(ProductType type, double amount) => {
+  double get earlyDebtSettlements =>
+      purchaseSpending[earlyDebtSettlementsLabel] ?? 0;
+
+  Map<String, double> recordSpending(ProductType type, double amount) =>
+      recordExpense(type.label, amount);
+
+  Map<String, double> recordExpense(String label, double amount) => {
         ...purchaseSpending,
-        type.label: (purchaseSpending[type.label] ?? 0) + amount,
+        label: (purchaseSpending[label] ?? 0) + amount,
       };
 
   bool get isMinor => age < 18;

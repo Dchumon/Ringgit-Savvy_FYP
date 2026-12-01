@@ -317,8 +317,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           if (employment.warned)
-                            const AppText(
-                                'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.')
+                            Text(appStrings(context).jobWarningDetails)
                           else ...[
                             Text(
                                 '${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),

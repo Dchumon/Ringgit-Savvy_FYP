@@ -38,9 +38,10 @@ enum ShoppingSituation {
 }
 
 class ShoppingNeeds extends StatelessWidget {
-  const ShoppingNeeds({super.key, required this.gaps});
+  const ShoppingNeeds({super.key, required this.gaps, this.showChips = false});
 
   final Map<ProductType, double> gaps;
+  final bool showChips;
 
   @override
   Widget build(BuildContext context) {
@@ -51,13 +52,32 @@ class ShoppingNeeds extends StatelessWidget {
       runSpacing: 4,
       children: [
         for (final entry in gaps.entries)
-          Text(
-            entry.value == 0
-                ? strings.shopNeedCovered(translate(context, entry.key.label))
-                : strings.shopNeedRemaining(
-                    translate(context, entry.key.label), ringgit(entry.value)),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          if (showChips)
+            Chip(
+              avatar: Icon(
+                  entry.value == 0
+                      ? Icons.check_circle_outline
+                      : Icons.adjust_rounded,
+                  size: 17),
+              label: Text(entry.value == 0
+                  ? strings.shopNeedCovered(translate(context, entry.key.label))
+                  : strings.shopNeedRemaining(
+                      translate(context, entry.key.label),
+                      ringgit(entry.value))),
+              backgroundColor: entry.value == 0
+                  ? Theme.of(context).colorScheme.secondaryContainer
+                  : Theme.of(context).colorScheme.surfaceContainerHigh,
+              side: BorderSide.none,
+            )
+          else
+            Text(
+              entry.value == 0
+                  ? strings.shopNeedCovered(translate(context, entry.key.label))
+                  : strings.shopNeedRemaining(
+                      translate(context, entry.key.label),
+                      ringgit(entry.value)),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
       ],
     );
   }

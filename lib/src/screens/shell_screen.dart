@@ -323,6 +323,8 @@ class ShellScreen extends StatelessWidget {
                 _ResultRow('Budget Score', '${result.score}/100'),
                 _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
                 _ResultRow('XP gained', '+${result.xpGained} XP'),
+                if (result.wellbeingXpAdjustment != 0)
+                  _ResultRow('Wellbeing XP adjustment', '${signedPoints(result.wellbeingXpAdjustment)} XP'),
                 _ResultRow('Net for the month', ringgit(result.balanceChange)),
                 const SizedBox(height: 12),
                 HouseholdWellbeingPanel(
@@ -344,6 +346,8 @@ class ShellScreen extends StatelessWidget {
                     _ResultRow(label, ringgit(result.actualExpenses[label]!)),
                 if (result.loanPayments > 0)
                   _ResultRow('Loan repayments', ringgit(result.loanPayments)),
+                if (player.earlyDebtSettlements > 0)
+                  _ResultRow(earlyDebtSettlementsLabel, ringgit(player.earlyDebtSettlements)),
                 if (result.unmetEssentials.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   AppText(appStrings(context)
@@ -357,7 +361,7 @@ class ShellScreen extends StatelessWidget {
                 if (player.purchaseTotal > 0 || player.monthlyIncome > 0) ...[
                   const SizedBox(height: 10),
                   Text(appStrings(context)
-                      .shopRecapSpent(ringgit(player.purchaseTotal))),
+                      .shopRecapSpent(ringgit(player.purchaseTotal - player.earlyDebtSettlements))),
                   if (featuredSpending > 0)
                     Text(appStrings(context)
                         .shopRecapChoice(ringgit(featuredSpending))),
@@ -392,10 +396,10 @@ class ShellScreen extends StatelessWidget {
                 ],
                 if (result.employmentNotice != null) ...[
                   const SizedBox(height: 12),
-                  AppText(
+                  Text(
                     result.employmentNotice == EmploymentNotice.warning
-                        ? 'Three poor months in a row. Finish the next month within budget and score at least 35 to keep your job.'
-                        : 'Your manager ended your employment after four poor months in a row. Apply for a new job from Home.',
+                        ? appStrings(context).jobWarningDetails
+                        : appStrings(context).jobDismissalDetails,
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ],
