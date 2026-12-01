@@ -223,12 +223,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Utama'), findsOneWidget);
     expect(find.text('Selamat datang, Home'), findsOneWidget);
-    await tester.tap(find.byTooltip('Tetapkan semula kemajuan'));
+    await tester.tap(find.byTooltip('Tetapan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tetapkan semula kemajuan'));
     await tester.pumpAndSettle();
     expect(find.text('Tetapkan semula kemajuan?'), findsOneWidget);
     await tester.tap(find.text('Batal'));
     await tester.pumpAndSettle();
     expect(controller.player, isNotNull);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kedai'));
     await tester.pumpAndSettle();
     expect(find.text('Isi semula bekalan dapur'), findsOneWidget);

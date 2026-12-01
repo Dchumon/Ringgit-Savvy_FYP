@@ -112,6 +112,37 @@ void main() {
     final next = engine.endMonth(promoted).player;
     expect(next.tier, HouseholdTier.M40);
     expect(next.monthlyIncome, promoted.monthlyIncome);
+    final restored = PlayerState.fromJson(next.toJson());
+    final offer = restored.availablePromotion!;
+    expect(offer.occupation, isNot(promoted.occupation));
+    expect(offer.tier, HouseholdTier.M40);
+    expect(offer.salary, inInclusiveRange(5100, 9000));
+    expect(offer.salary, greaterThan(promoted.monthlyIncome));
+    final accepted = engine.respondToPromotion(restored, offer, accept: true);
+    expect(accepted.monthlyIncome, offer.salary);
+    expect(accepted.careerLevel, offer.level);
+    expect(accepted.availablePromotion, isNull);
+    expect(accepted.bankBalance, restored.bankBalance);
+    final declined = engine.respondToPromotion(restored, offer, accept: false);
+    expect(declined.monthlyIncome, promoted.monthlyIncome);
+    expect(declined.availablePromotion, isNull);
+  });
+
+  test('T20 promotion uses the fallback range when survey data is unavailable', () {
+    final engine = QuietIncomeEngine(data)..incomeData = null;
+    final before = engine.createPlayer('Worker', 25, HouseholdTier.M40).copyWith(
+      highScoreStreak: 2,
+      quests: const [],
+      purchaseSpending: const {'Groceries': 130, 'Healthcare': 85},
+    );
+    final next = engine.endMonth(before).player;
+    expect(next.tier, HouseholdTier.T20);
+    expect(next.availablePromotion!.salary, inInclusiveRange(11820, 30000));
+    expect(next.availablePromotion!.salary, greaterThan(before.monthlyIncome));
+    final highPaid = engine.endMonth(before.copyWith(monthlyIncome: 30000)).player;
+    expect(highPaid.tier, HouseholdTier.T20);
+    expect(highPaid.availablePromotion, isNull);
+    expect(highPaid.monthlyIncome, 30000);
   });
 
   test('under-18 allowance uses age and tier with DOSM data loaded', () {

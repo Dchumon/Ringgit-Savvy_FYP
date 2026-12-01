@@ -3,6 +3,20 @@
 import 'app_localizations.dart';
 
 String translateSavedText(AppLocalizations strings, String source) => switch (source) {
+    "Settings" => strings.gameSettings,
+    "English" => strings.englishLanguage,
+    "Bahasa Melayu" => strings.malayLanguage,
+    "Appearance" => strings.gameAppearance,
+    "Open household 2" => strings.openSecondHousehold,
+    "Open household 1" => strings.openFirstHousehold,
+    "Each household has its own progress and spending history." => strings.householdSwitchDetails,
+    "Return to setup for this household. Starting again replaces this household’s progress and keeps its past spending history." => strings.householdResetDetails,
+    "Finish saving before switching households." => strings.householdFinishSaving,
+    "Retry cloud save before switching households." => strings.householdRetrySaving,
+    "Could not open the other household." => strings.householdLoadOtherFailed,
+    "Go to Home to accept or decline this offer." => strings.reviewTierPromotionOnHome,
+    "Accept promotion" => strings.acceptTierPromotion,
+    "Decline" => strings.declineTierPromotion,
     "Settle debt early" => strings.debtSettleEarly,
     "This debt is no longer outstanding." => strings.debtNoLongerOutstanding,
     "Debt changes are saved for this session. Retry cloud save before reloading." => strings.debtSaveFailed,

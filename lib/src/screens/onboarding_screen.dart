@@ -6,6 +6,7 @@ import '../app.dart';
 import '../game_engine.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import 'settings_screen.dart';
 import 'tutorial_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -29,6 +30,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   ({HouseholdTier tier, int age, CareerPath career})? _randomSetup;
 
   bool get needsCareer => !randomise && age > 18 && careerPath == null;
+  bool get busy => starting || widget.controller.switchingHousehold;
 
   @override
   void dispose() {
@@ -58,7 +60,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: starting
+                            onPressed: busy
                                 ? null
                                 : widget.controller.leaveSession,
                             child: AppText(widget.controller.guestMode
@@ -66,6 +68,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 : 'Log out'),
                           ),
                         ),
+                        if (widget.controller.canUseHouseholdProfiles)
+                          HouseholdSwitchTile(controller: widget.controller, enabled: !busy),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 7),
@@ -281,7 +285,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   randomise ? null : _tierColor(tier),
                               foregroundColor: randomise ? null : Colors.white,
                             ),
-                            onPressed: starting || needsCareer ? null : _start,
+                            onPressed: busy || needsCareer ? null : _start,
                             icon: Icon(randomise
                                 ? Icons.casino_rounded
                                 : Icons.rocket_launch_rounded),
@@ -319,7 +323,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       );
   Future<void> _start() async {
-    if (starting || needsCareer) return;
+    if (busy || needsCareer) return;
     final generated = randomise
         ? (_randomSetup ??= widget.controller.engine.randomHousehold())
         : null;

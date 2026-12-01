@@ -149,11 +149,40 @@ class GameEngine {
     }
     // DOSM 2022 household gross-income thresholds: B40 < 5,250,
     // M40 5,250–11,819, T20 >= 11,820. Upper T20 bound is a game cap.
-    return switch (tier) {
-      HouseholdTier.B40 => _between(1800, 5249),
-      HouseholdTier.M40 => _between(5250, 11819),
-      HouseholdTier.T20 => _between(11820, 30000),
-    };
+    final (lower, upper) = _fallbackIncomeRange(tier);
+    return _between(lower, upper);
+  }
+
+  (double, double) _fallbackIncomeRange(HouseholdTier tier) => switch (tier) {
+        HouseholdTier.B40 => (1800, 5249),
+        HouseholdTier.M40 => (5250, 11819),
+        HouseholdTier.T20 => (11820, 30000),
+      };
+
+  TierPromotionOffer? _offerForTier(PlayerState player, HouseholdTier tier) {
+    final incomes = incomeData?.incomesFor(tier);
+    final (lower, upper) = incomes == null
+        ? _fallbackIncomeRange(tier)
+        : (incomes.reduce(min), incomes.reduce(max));
+    final minimumCents = max((lower * 100).ceil(), (player.monthlyIncome * 100).round() + 1);
+    final maximumCents = (upper * 100).floor();
+    if (minimumCents > maximumCents) return null;
+    final level = CareerLevel.values[
+        max(tier.index, min(player.careerLevel.index + 1, CareerLevel.advanced.index))];
+    final target = max(incomeForRole(player.careerPath, level), player.monthlyIncome * 1.10);
+    final salary = (target * 100).round().clamp(minimumCents, maximumCents) / 100;
+    return TierPromotionOffer(tier, player.careerPath, level, salary);
+  }
+
+  PlayerState respondToPromotion(PlayerState player, TierPromotionOffer offer,
+      {required bool accept}) {
+    if (!identical(player.availablePromotion, offer)) return player;
+    return player.copyWith(
+      clearTierPromotion: true,
+      careerLevel: accept ? offer.level : null,
+      monthlyIncome: accept ? offer.salary : null,
+      monthsInRole: accept ? 0 : null,
+    );
   }
 
   ({PlayerState player, bool? hired}) applyForJob(
@@ -863,15 +892,30 @@ class GameEngine {
           100,
     );
     final monthsInRole = working ? player.monthsInRole + 1 : 0;
+    final eligibleForOffer = working && !dismissed && !nextEducation.needsChoice;
+    final newOffer = eligibleForOffer && tier.rank > player.tier.rank
+        ? _offerForTier(player, tier)
+        : null;
+    final pendingOffer = newOffer ??
+        (eligibleForOffer && tier == player.tier ? player.availablePromotion : null);
     final promoted = working &&
         !dismissed &&
+        newOffer == null &&
         monthsInRole >= monthsForCareerPromotion &&
         player.careerLevel != CareerLevel.advanced;
     final careerLevel = promoted
         ? CareerLevel.values[player.careerLevel.index + 1]
         : player.careerLevel;
+    final salary = promoted
+        ? max(player.monthlyIncome, incomeForRole(player.careerPath, careerLevel))
+        : player.monthlyIncome;
+    final offerStillValid = pendingOffer != null &&
+        pendingOffer.salary > salary &&
+        pendingOffer.level.index >= careerLevel.index;
     final updated = player.copyWith(
       careerLevel: careerLevel,
+      tierPromotionOffer: offerStillValid ? pendingOffer : null,
+      clearTierPromotion: !offerStillValid,
       monthsInRole: promoted || dismissed ? 0 : monthsInRole,
       age: nextAge,
       education: nextEducation,
@@ -900,10 +944,7 @@ class GameEngine {
               ? incomeForMinor(nextAge, tier)
               : education.fullTimeStudent
                   ? player.monthlyIncome
-                  : promoted
-                      ? max(player.monthlyIncome,
-                          incomeForRole(player.careerPath, careerLevel))
-                      : player.monthlyIncome,
+                  : salary,
       bankBalance: player.bankBalance + closeoutChange,
       purchaseSpending: const {},
       purchases: const [],

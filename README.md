@@ -2,7 +2,7 @@
 
 A Flutter + Supabase Malaysian household finance simulation game. Players manage a randomized household income, respond to life events, buy goods and services, manage financed assets, complete tier-specific quests and grow from *Rumah Papan* to *Banglo Mewah*.
 
-The translate icon offers **English** and **Bahasa Melayu** on the sign-in and household setup screens and in the game's top bar. The choice is stored on the current device, including for guests. Bundled translations cover screens, validation, shop descriptions, careers, quests, events, receipts, history, and help; no translation service or API key is needed. Existing Malay product names and branding are retained. Unknown messages supplied by an authentication provider remain in their original wording. Language changes leave saved game data and category identifiers intact.
+Choose **English** or **Bahasa Melayu** from the translate icon on the sign-in and household setup screens, or from **Settings** during play. The choice is stored on the current device, including for guests. Bundled translations cover screens, validation, shop descriptions, careers, quests, events, receipts, history, and help; no translation service or API key is needed. Existing Malay product names and branding are retained. Unknown messages supplied by an authentication provider remain in their original wording. Language changes leave saved game data and category identifiers intact.
 
 Maintain English in `lib/l10n/app_en.arb` and Malay in `lib/l10n/app_ms.arb`, using the same message keys. New UI code uses generated accessors, for example `Text(appStrings(context).householdName)`. Messages with values use typed functions such as `appStrings(context).welcome(player.name)`; placeholders are declared in the English ARB metadata. Flutter handles ICU message escaping through `l10n.yaml`.
 
@@ -56,7 +56,7 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ### Salary offers and career progression
 
-Salaried roles draw a monthly offer within 10% of their benchmark when the player starts a job. The offer stays fixed until a promotion or a new job. A salaried player advances to the next role after 12 completed months in the current role, up to the advanced level. B40, M40 and T20 changes affect household progression and leave salary and career level in place. DOSM household income data informs adult starting savings. Older saves keep their current salary and receive a career level based on their previous tier.
+Salaried roles draw a monthly offer within 10% of their benchmark when the player starts a job. A salaried player can advance to the next role after 12 completed months in the current role, up to the advanced level. Moving up a household tier can also unlock an employer offer on Home. Players can accept or decline a new role with higher pay within the new tier's income range. The game uses loaded DOSM ranges or the bundled fallback ranges. Players without salaried work and players whose current pay already meets or exceeds the new range's ceiling do not receive an offer. Older saves keep their salary and career level.
 
 | Career | Entry benchmark | Experienced benchmark | Advanced benchmark |
 | --- | ---: | ---: | ---: |
@@ -83,7 +83,7 @@ Illustrative salary benchmarks draw on Malaysian pay data. [Jobstreet Sales Dire
 - **Junior/Senior ranks.** Career paths start at Junior and reach Senior after 25 completed jobs. The progress bar caps at 100%; job counts and earnings continue accumulating after Senior is reached. Rank alone does not increase salary or add a payment. Household tier changes still update the occupation and subsequent tier-based income, while retaining the selected career path's recorded history.
 - **Dashboard career history.** Adult players can tap their occupation card or its open icon on Home to view saved career statistics. This popup is read-only during an active run, so viewing other cards does not switch the player's career or change their balance.
 - **English/Malay localization.** The language selector is available before sign-in, during setup and in the top bar. Its choice is remembered on the device. All bundled messages are maintained in English and Malay `.arb` files, with Flutter-generated accessors for dynamic UI text and an exact compatibility lookup for existing screen labels and saved English content. The custom runtime sentence matcher has been removed. `tools/update_localizations.ps1` regenerates localization code and checks translation coverage; no translation API or recurring translation charge is required.
-- **Reset progress shortcut.** The top bar has a reset icon and confirmation dialog. Confirming returns to household setup. For signed-in users, creating a new household replaces the saved game while retaining the account and past spending history.
+- **Settings.** The gear icon opens language, appearance and reset controls. Signed-in players can open a second household from Settings and return to the first household from either Settings or setup. Each slot has its own progress and spending history. Resetting replaces progress only in the current slot once a new household is created there.
 - **Validation.** All 109 tests passed after these changes. Career progression and popup tests cover salary accounting without duplicate credit, the 25-job Senior threshold, save/restore compatibility, history retention on promotion, under-18 exclusions, confirmation and tier selection, English/Malay layouts, and light/dark popup rendering. Translation coverage passed for all 617 bundled entries. Static analysis reported only the three existing uppercase B40/M40/T20 naming notices. Generated UI previews are kept in ignored `output/ui/` files.
 
 ## Update — 28 November 2026
@@ -342,7 +342,7 @@ month and base period. Tests include rising/falling CPI, incomplete months, froz
 and restored receipts, checkout amounts and unchanged existing contracts.
 
 1. Create a Supabase project.
-2. Open the SQL Editor and execute `supabase/schema.sql`.
+2. Open the SQL Editor and execute `supabase/schema.sql`, then `supabase/household_profiles.sql` for the second household slot. For an existing installation, run only `supabase/household_profiles.sql` to add the slot. This leaves the original save and history as household 1.
 3. Enable the **Email** provider under Authentication → Providers. Configure email confirmation to suit your project.
 4. To enable Google sign-in, enable **Google** under Authentication → Providers and enter the OAuth client ID and secret from Google Cloud. In the Google OAuth client, add `https://YOUR_PROJECT.supabase.co/auth/v1/callback` as an authorized redirect URI. In Supabase Authentication → URL Configuration, set your web app's site URL and allowed redirect URLs.
 5. Start Flutter. The app uses the public project settings in `lib/main.dart` by default.

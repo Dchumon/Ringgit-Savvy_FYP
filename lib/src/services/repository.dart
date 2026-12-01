@@ -4,11 +4,24 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models.dart';
 
+enum HouseholdSlot {
+  primary('game_saves', 'month_history'),
+  secondary('second_household_saves', 'second_household_history');
+
+  const HouseholdSlot(this.saveTable, this.historyTable);
+
+  final String saveTable;
+  final String historyTable;
+
+  HouseholdSlot get other => this == primary ? secondary : primary;
+}
+
 class GameRepository {
   GameRepository({required this.supabaseEnabled});
   final bool supabaseEnabled;
   bool cloudConnected = false;
   String? loadError;
+  HouseholdSlot activeHousehold = HouseholdSlot.primary;
   Future<void> _pendingSave = Future.value();
 
   SupabaseClient? get _client => supabaseEnabled ? Supabase.instance.client : null;
@@ -51,14 +64,28 @@ class GameRepository {
       final user = client.auth.currentUser;
       if (user == null || user.isAnonymous) return null;
       cloudConnected = true;
-      final row = await client.from('game_saves').select('state').eq('user_id', user.id).maybeSingle();
-      if (row == null) return null;
-      return PlayerState.fromJson(row['state'] as Map<String, dynamic>);
+      return await loadHousehold(activeHousehold);
     } catch (_) {
       cloudConnected = false;
       loadError = 'Could not load your saved game. Check your connection and the game_saves table permissions, then retry. Your cloud save has not been replaced.';
       return null;
     }
+  }
+
+  Future<PlayerState?> loadHousehold(HouseholdSlot slot) async {
+    final user = currentUser;
+    if (user == null || user.isAnonymous || !cloudConnected) {
+      throw StateError('Could not open the other household.');
+    }
+    await _pendingSave;
+    if (currentUser?.id != user.id) {
+      throw StateError('Could not open the other household.');
+    }
+    final row = await _client!.from(slot.saveTable).select('state')
+        .eq('user_id', user.id).maybeSingle();
+    return row == null
+        ? null
+        : PlayerState.fromJson(row['state'] as Map<String, dynamic>);
   }
 
   Future<bool> register(String email, String password) async {
@@ -111,17 +138,21 @@ class GameRepository {
       'state': state.toJson(),
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     };
+    final table = activeHousehold.saveTable;
     final save = _pendingSave.then((_) async {
       if (currentUser?.id != user.id) throw StateError('Account changed before saving.');
-      await _client!.from('game_saves').upsert(data);
+      await _client!.from(table).upsert(data);
     });
     _pendingSave = save.then<void>((_) {}, onError: (Object _, StackTrace __) {});
     await save;
   }
 
-  Future<List<SpendingMonth>> loadHistory() async {
+  Future<List<SpendingMonth>> loadHistory() =>
+      loadHouseholdHistory(activeHousehold);
+
+  Future<List<SpendingMonth>> loadHouseholdHistory(HouseholdSlot slot) async {
     if (!cloudConnected || currentUser == null) return [];
-    final rows = await _client!.from('month_history').select('month_number,income,balance_change,health_score,event_title,actual_expenses').eq('user_id', currentUser!.id).order('month_number', ascending: false);
+    final rows = await _client!.from(slot.historyTable).select('month_number,income,balance_change,health_score,event_title,actual_expenses').eq('user_id', currentUser!.id).order('month_number', ascending: false);
     return rows.map((row) => SpendingMonth.fromJson(row)).toList();
   }
 
@@ -129,7 +160,7 @@ class GameRepository {
     if (!cloudConnected) return;
     final user = _client!.auth.currentUser;
     if (user == null) return;
-    await _client!.from('month_history').insert({
+    await _client!.from(activeHousehold.historyTable).insert({
       'user_id': user.id,
       'month_number': month.month,
       'tier': tier.name,

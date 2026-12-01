@@ -5,7 +5,7 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
-import '../models.dart' show CareerPath, Employment, PlayerState;
+import '../models.dart' show CareerPath, Employment, HouseholdTierX, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
@@ -209,6 +209,40 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: HouseholdWellbeingPanel(wellbeing: player.wellbeing),
         ),
+        if (player.availablePromotion case final offer?)
+          Card(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(appStrings(context).tierPromotionTitle(offer.tier.label),
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 6),
+                  AppText(offer.occupation),
+                  Text(appStrings(context).tierPromotionPay(
+                    ringgit(player.monthlyIncome), ringgit(offer.salary),
+                  )),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      FilledButton(
+                        onPressed: () => controller.respondToPromotion(offer, accept: true),
+                        child: Text(appStrings(context).acceptTierPromotion),
+                      ),
+                      TextButton(
+                        onPressed: () => controller.respondToPromotion(offer, accept: false),
+                        child: Text(appStrings(context).declineTierPromotion),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
         EducationProfile(
             player: player,
             onSchoolChanged: controller.setPrivateSchool,

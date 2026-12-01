@@ -253,8 +253,9 @@ class _EducationDetail extends StatelessWidget {
 }
 
 class EducationChoiceScreen extends StatefulWidget {
-  const EducationChoiceScreen({super.key, required this.controller});
+  const EducationChoiceScreen({super.key, required this.controller, this.actions = const []});
   final GameController controller;
+  final List<Widget> actions;
   @override
   State<EducationChoiceScreen> createState() => _EducationChoiceScreenState();
 }
@@ -275,7 +276,8 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
     String tr(String value) => translate(context, value);
     return Scaffold(
       appBar: AppBar(
-          title: AppText(graduate ? 'Graduation' : 'Your next step at 18')),
+          title: AppText(graduate ? 'Graduation' : 'Your next step at 18'),
+          actions: widget.actions),
       body: SafeArea(
           child: ListView(padding: const EdgeInsets.all(20), children: [
         if (graduate)

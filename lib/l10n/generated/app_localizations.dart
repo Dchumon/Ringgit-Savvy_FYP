@@ -98,6 +98,102 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @gameSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get gameSettings;
+
+  /// No description provided for @englishLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get englishLanguage;
+
+  /// No description provided for @malayLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bahasa Melayu'**
+  String get malayLanguage;
+
+  /// No description provided for @gameAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get gameAppearance;
+
+  /// No description provided for @openSecondHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Open household 2'**
+  String get openSecondHousehold;
+
+  /// No description provided for @openFirstHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Open household 1'**
+  String get openFirstHousehold;
+
+  /// No description provided for @householdSwitchDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Each household has its own progress and spending history.'**
+  String get householdSwitchDetails;
+
+  /// No description provided for @householdResetDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to setup for this household. Starting again replaces this household’s progress and keeps its past spending history.'**
+  String get householdResetDetails;
+
+  /// No description provided for @householdFinishSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish saving before switching households.'**
+  String get householdFinishSaving;
+
+  /// No description provided for @householdRetrySaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry cloud save before switching households.'**
+  String get householdRetrySaving;
+
+  /// No description provided for @householdLoadOtherFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the other household.'**
+  String get householdLoadOtherFailed;
+
+  /// No description provided for @tierPromotionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} promotion offer'**
+  String tierPromotionTitle(String tier);
+
+  /// No description provided for @tierPromotionPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly pay: {current} → {offered}'**
+  String tierPromotionPay(String current, String offered);
+
+  /// No description provided for @reviewTierPromotionOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home to accept or decline this offer.'**
+  String get reviewTierPromotionOnHome;
+
+  /// No description provided for @acceptTierPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept promotion'**
+  String get acceptTierPromotion;
+
+  /// No description provided for @declineTierPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineTierPromotion;
+
   /// No description provided for @debtSettleEarly.
   ///
   /// In en, this message translates to:

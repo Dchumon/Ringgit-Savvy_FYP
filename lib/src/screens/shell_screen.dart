@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../models.dart';
-import '../color_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'assets_screen.dart';
@@ -13,6 +12,7 @@ import 'help_screen.dart';
 import 'home_screen.dart';
 import 'history_screen.dart';
 import 'quests_screen.dart';
+import 'settings_screen.dart';
 import 'shop_screen.dart';
 import 'shopping_plan.dart';
 
@@ -37,7 +37,10 @@ class ShellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final player = controller.player!;
     if (player.education.needsChoice) {
-      return EducationChoiceScreen(controller: controller);
+      return EducationChoiceScreen(
+        controller: controller,
+        actions: [if (onTutorialExit == null) SettingsButton(controller: controller)],
+      );
     }
     final pages = [
       HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
@@ -81,50 +84,7 @@ class ShellScreen extends StatelessWidget {
               child: const AppText('Exit tutorial'),
             )
           else ...[
-            LanguageButton(onSelected: controller.setLanguage),
-            IconButton(
-              tooltip: translate(context, 'Reset progress'),
-              onPressed: () => _resetProgress(context),
-              icon: const Icon(Icons.restart_alt_rounded),
-            ),
-            PopupMenuButton<String>(
-              tooltip: translate(context, 'Color theme'),
-              icon: const Icon(Icons.palette_outlined),
-              onSelected: (value) {
-                if (value == 'brightness') {
-                  controller.setTheme(!player.themeDark);
-                } else {
-                  controller.setColorTheme(AppColorTheme.fromJson(value));
-                }
-              },
-              itemBuilder: (context) => [
-                for (final theme in AppColorTheme.values)
-                  CheckedPopupMenuItem<String>(
-                    value: theme.name,
-                    checked: player.colorTheme == theme,
-                    child: Row(children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: theme.swatch,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: Theme.of(context).colorScheme.outline),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      AppText(theme.label),
-                    ]),
-                  ),
-                const PopupMenuDivider(),
-                CheckedPopupMenuItem<String>(
-                  value: 'brightness',
-                  checked: player.themeDark,
-                  child: const AppText('Dark mode'),
-                ),
-              ],
-            ),
+            SettingsButton(controller: controller),
             IconButton(
               tooltip: translate(context, 'Spending history'),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
@@ -190,32 +150,6 @@ class ShellScreen extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  Future<void> _resetProgress(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.restart_alt_rounded),
-        title: const AppText('Reset progress?'),
-        content: AppText(controller.guestMode
-            ? 'Return to household setup and start again. Your current household progress will be lost.'
-            : 'Return to household setup. Starting a new household will replace your saved game. Your account and past spending history will be kept.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const AppText('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const AppText('Reset progress'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true && context.mounted) {
-      await controller.restart();
-    }
   }
 
   Future<int?> _chooseScenario(BuildContext context, LifeEvent event) =>
@@ -297,6 +231,7 @@ class ShellScreen extends StatelessWidget {
     final result = await controller.endMonth(resolvedEvent: resolvedEvent);
     if (!context.mounted) return;
     final wellbeing = controller.player!.wellbeing;
+    final promotionOffer = controller.player!.availablePromotion;
     final shoppingGoal = controller.engine.shoppingSavingsGoal(player);
     final featuredIds = ShoppingSituation.forMonth(player).itemIds;
     final featuredSpending = player.purchases
@@ -393,6 +328,17 @@ class ShellScreen extends StatelessWidget {
                   AppText(controller.player!.occupation),
                   _ResultRow('New monthly salary',
                       ringgit(controller.player!.monthlyIncome)),
+                ],
+                if (promotionOffer != null &&
+                    !identical(promotionOffer, player.availablePromotion)) ...[
+                  const SizedBox(height: 12),
+                  Text(appStrings(context).tierPromotionTitle(promotionOffer.tier.label),
+                      style: Theme.of(context).textTheme.titleSmall),
+                  AppText(promotionOffer.occupation),
+                  Text(appStrings(context).tierPromotionPay(
+                    ringgit(player.monthlyIncome), ringgit(promotionOffer.salary),
+                  )),
+                  Text(appStrings(context).reviewTierPromotionOnHome),
                 ],
                 if (result.employmentNotice != null) ...[
                   const SizedBox(height: 12),

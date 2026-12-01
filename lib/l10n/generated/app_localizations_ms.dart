@@ -9,6 +9,64 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get gameSettings => 'Tetapan';
+
+  @override
+  String get englishLanguage => 'English';
+
+  @override
+  String get malayLanguage => 'Bahasa Melayu';
+
+  @override
+  String get gameAppearance => 'Paparan';
+
+  @override
+  String get openSecondHousehold => 'Buka isi rumah 2';
+
+  @override
+  String get openFirstHousehold => 'Buka isi rumah 1';
+
+  @override
+  String get householdSwitchDetails =>
+      'Setiap isi rumah mempunyai kemajuan dan sejarah perbelanjaan tersendiri.';
+
+  @override
+  String get householdResetDetails =>
+      'Kembali ke persediaan isi rumah ini. Bermula semula menggantikan kemajuan isi rumah ini dan mengekalkan sejarah perbelanjaannya.';
+
+  @override
+  String get householdFinishSaving =>
+      'Tunggu sehingga penyimpanan selesai sebelum bertukar isi rumah.';
+
+  @override
+  String get householdRetrySaving =>
+      'Cuba simpan ke awan sekali lagi sebelum bertukar isi rumah.';
+
+  @override
+  String get householdLoadOtherFailed =>
+      'Isi rumah yang lain tidak dapat dibuka.';
+
+  @override
+  String tierPromotionTitle(String tier) {
+    return 'Tawaran kenaikan pangkat $tier';
+  }
+
+  @override
+  String tierPromotionPay(String current, String offered) {
+    return 'Gaji bulanan: $current → $offered';
+  }
+
+  @override
+  String get reviewTierPromotionOnHome =>
+      'Pergi ke Utama untuk menerima atau menolak tawaran ini.';
+
+  @override
+  String get acceptTierPromotion => 'Terima kenaikan pangkat';
+
+  @override
+  String get declineTierPromotion => 'Tolak';
+
+  @override
   String get debtSettleEarly => 'Langsaikan hutang awal';
 
   @override

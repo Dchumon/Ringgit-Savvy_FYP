@@ -559,6 +559,32 @@ class Employment {
 
 const earlyDebtSettlementsLabel = 'Early debt settlements';
 
+class TierPromotionOffer {
+  const TierPromotionOffer(this.tier, this.career, this.level, this.salary);
+
+  final HouseholdTier tier;
+  final CareerPath career;
+  final CareerLevel level;
+  final double salary;
+
+  String get occupation => career.occupationForLevel(level);
+
+  Map<String, dynamic> toJson() => {
+        'tier': tier.name,
+        'career': career.name,
+        'level': level.name,
+        'salary': salary,
+      };
+
+  factory TierPromotionOffer.fromJson(Map<String, dynamic> json) =>
+      TierPromotionOffer(
+        HouseholdTier.values.byName(json['tier'] as String),
+        CareerPath.values.byName(json['career'] as String),
+        CareerLevel.values.byName(json['level'] as String),
+        (json['salary'] as num).toDouble(),
+      );
+}
+
 class PlayerState {
   const PlayerState({
     required this.name,
@@ -567,6 +593,7 @@ class PlayerState {
     required this.tier,
     this.careerPath = CareerPath.service,
     this.careerLevel = CareerLevel.entry,
+    this.tierPromotionOffer,
     this.monthsInRole = 0,
     this.careerProgress = const {},
     this.employment = const Employment(),
@@ -599,6 +626,22 @@ class PlayerState {
   final HouseholdTier tier;
   final CareerPath careerPath;
   final CareerLevel careerLevel;
+  final TierPromotionOffer? tierPromotionOffer;
+  TierPromotionOffer? get availablePromotion {
+    final offer = tierPromotionOffer;
+    if (offer == null ||
+        isMinor ||
+        employment.seekingWork ||
+        education.fullTimeStudent ||
+        education.needsChoice ||
+        offer.tier != tier ||
+        offer.career != careerPath ||
+        offer.level.index < careerLevel.index ||
+        offer.salary <= monthlyIncome) {
+      return null;
+    }
+    return offer;
+  }
   final int monthsInRole;
   final Employment employment;
   final Map<String, CareerProgress> careerProgress;
@@ -732,6 +775,8 @@ class PlayerState {
     HouseholdTier? tier,
     CareerPath? careerPath,
     CareerLevel? careerLevel,
+    TierPromotionOffer? tierPromotionOffer,
+    bool clearTierPromotion = false,
     int? monthsInRole,
     Map<String, CareerProgress>? careerProgress,
     Employment? employment,
@@ -764,6 +809,9 @@ class PlayerState {
         tier: tier ?? this.tier,
         careerPath: careerPath ?? this.careerPath,
         careerLevel: careerLevel ?? this.careerLevel,
+        tierPromotionOffer: clearTierPromotion
+            ? null
+            : tierPromotionOffer ?? this.tierPromotionOffer,
         monthsInRole: monthsInRole ?? this.monthsInRole,
         careerProgress: careerProgress ?? this.careerProgress,
         employment: employment ?? this.employment,
@@ -797,6 +845,7 @@ class PlayerState {
         'tier': tier.name,
         'careerPath': careerPath.name,
         'careerLevel': careerLevel.name,
+        if (tierPromotionOffer case final offer?) 'tierPromotionOffer': offer.toJson(),
         'monthsInRole': monthsInRole,
         'employment': employment.toJson(),
         'careerProgress': careerProgress.map((key, value) => MapEntry(key, value.toJson())),
@@ -827,6 +876,9 @@ class PlayerState {
     return PlayerState(
       careerPath: formerOwner ? CareerPath.business : CareerPath.fromJson(json['careerPath']),
       careerLevel: json['careerLevel'] is String ? CareerLevel.values.byName(json['careerLevel'] as String) : CareerLevel.values[HouseholdTier.values.byName((json['tier'] as String).toUpperCase()).index],
+      tierPromotionOffer: json['tierPromotionOffer'] is Map<String, dynamic>
+          ? TierPromotionOffer.fromJson(json['tierPromotionOffer'] as Map<String, dynamic>)
+          : null,
       monthsInRole: formerOwner ? 0 : json['monthsInRole'] as int? ?? 0,
       employment: Employment.fromJson({
         ...?json['employment'] as Map<String, dynamic>?,

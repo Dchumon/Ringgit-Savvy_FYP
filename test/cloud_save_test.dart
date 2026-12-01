@@ -10,6 +10,8 @@ import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/screens/cloud_restore_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
+import 'package:rumah_ku_game/src/screens/settings_screen.dart';
+import 'package:rumah_ku_game/src/screens/onboarding_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SaveRepository extends GameRepository {
@@ -53,6 +55,43 @@ class SaveRepository extends GameRepository {
   }
 }
 
+class ProfileRepository extends SaveRepository {
+  final profiles = <HouseholdSlot, PlayerState>{};
+  final histories = <HouseholdSlot, List<SpendingMonth>>{};
+  bool otherProfileUnavailable = false;
+
+  @override
+  Future<PlayerState?> initialize() async {
+    cloudConnected = true;
+    return loadHousehold(activeHousehold);
+  }
+
+  @override
+  Future<PlayerState?> loadHousehold(HouseholdSlot slot) async {
+    if (slot == HouseholdSlot.secondary && otherProfileUnavailable) {
+      throw StateError('Unavailable');
+    }
+    return profiles[slot];
+  }
+
+  @override
+  Future<void> save(PlayerState state) async {
+    profiles[activeHousehold] = PlayerState.fromJson(state.toJson());
+  }
+
+  @override
+  Future<List<SpendingMonth>> loadHistory() => loadHouseholdHistory(activeHousehold);
+
+  @override
+  Future<List<SpendingMonth>> loadHouseholdHistory(HouseholdSlot slot) async =>
+      List.of(histories[slot] ?? []);
+
+  @override
+  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained) async {
+    (histories[activeHousehold] ??= []).insert(0, month);
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
@@ -72,6 +111,91 @@ void main() {
   SaveRepository savedRepository() => SaveRepository()
     ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
         .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('two account households keep separate progress and monthly history', () async {
+    final repository = ProfileRepository()
+      ..profiles[HouseholdSlot.primary] =
+          GameEngine().createPlayer('First family', 25, HouseholdTier.B40)
+              .copyWith(month: 6, bankBalance: 2345);
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await controller.initialize();
+    await controller.endMonth();
+    await controller.retryCloudSave();
+    repository.otherProfileUnavailable = true;
+    expect(await controller.switchHousehold(), isNotNull);
+    expect(controller.householdSlot, HouseholdSlot.primary);
+    expect(controller.player!.name, 'First family');
+    repository.otherProfileUnavailable = false;
+
+    expect(await controller.switchHousehold(), isNull);
+    expect(controller.player, isNull);
+    expect(controller.spendingHistory, isEmpty);
+    await controller.createPlayer('Second family', 35, HouseholdTier.M40);
+    await controller.endMonth();
+    await controller.retryCloudSave();
+    expect(controller.spendingHistory.single.month, 1);
+    expect(await controller.switchHousehold(), isNull);
+    expect(controller.player!.name, 'First family');
+    expect(controller.player!.month, 7);
+    expect(controller.spendingHistory.single.month, 6);
+    expect(await controller.switchHousehold(), isNull);
+    expect(controller.player!.name, 'Second family');
+    expect(controller.spendingHistory.single.month, 1);
+  });
+
+  testWidgets('the Settings icon opens language, appearance and reset controls',
+      (tester) async {
+    final controller = GameController(savedRepository())
+      ..player = GameEngine().createPlayer('Family', 25, HouseholdTier.B40)
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(MaterialApp(home: ShellScreen(controller: controller)));
+    await tester.tap(find.byType(SettingsButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Open household 2'), findsNothing);
+    await tester.tap(find.text('Dark mode'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.themeDark, isTrue);
+    await tester.tap(find.text('Reset progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reset progress?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.name, 'Family');
+  });
+
+  testWidgets('signed-in players can return from an empty second household slot',
+      (tester) async {
+    final first = GameEngine().createPlayer('Primary family', 25, HouseholdTier.B40);
+    final repository = ProfileRepository()
+      ..cloudConnected = true
+      ..profiles[HouseholdSlot.primary] = first;
+    final controller = GameController(repository)
+      ..player = first
+      ..sessionSelected = true;
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(MaterialApp(
+      home: AnimatedBuilder(
+        animation: controller,
+        builder: (_, __) => controller.player == null
+            ? OnboardingScreen(controller: controller)
+            : ShellScreen(controller: controller),
+      ),
+    ));
+    await tester.tap(find.byType(SettingsButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open household 2'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsNothing);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    await tester.tap(find.text('Open household 1'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.name, 'Primary family');
+    expect(find.byType(ShellScreen), findsOneWidget);
+  });
 
   test('youth price checks count different items across account reloads', () async {
     final repository = SaveRepository()

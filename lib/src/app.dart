@@ -158,8 +158,8 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                         : !controller.sessionSelected
                             ? AuthScreen(controller: controller)
                             : controller.player == null
-                                ? OnboardingScreen(controller: controller)
-                                : ShellScreen(controller: controller),
+                                ? OnboardingScreen(key: ValueKey(controller.householdSlot), controller: controller)
+                                : ShellScreen(key: ValueKey(controller.householdSlot), controller: controller),
           );
         },
       );
@@ -279,6 +279,7 @@ class GameController extends ChangeNotifier {
   String? restoreError;
   String? saveError;
   bool saving = false;
+  bool switchingHousehold = false;
   int _saveRequests = 0;
   Future<void>? _accountLoad;
 
@@ -295,6 +296,49 @@ class GameController extends ChangeNotifier {
                       : 'Cloud save unavailable · log in or retry';
 
   bool get cloudConnected => repository.cloudConnected;
+  HouseholdSlot get householdSlot => repository.activeHousehold;
+  bool get canUseHouseholdProfiles =>
+      !guestMode && sessionSelected && cloudConnected &&
+      repository.currentUser?.isAnonymous == false;
+
+  Future<String?> switchHousehold() async {
+    if (!canUseHouseholdProfiles || switchingHousehold || saving || loanSaving) {
+      return 'Finish saving before switching households.';
+    }
+    if (saveError != null) return 'Retry cloud save before switching households.';
+    final userId = repository.currentUser!.id;
+    final target = householdSlot.other;
+    switchingHousehold = true;
+    notifyListeners();
+    try {
+      final restored = await repository.loadHousehold(target);
+      List<SpendingMonth> history = [];
+      String? historyLoadError;
+      try {
+        history = await repository.loadHouseholdHistory(target);
+      } catch (_) {
+        historyLoadError = 'Could not load saved spending history.';
+      }
+      if (_disposed || !canUseHouseholdProfiles ||
+          repository.currentUser?.id != userId) {
+        return 'Could not open the other household.';
+      }
+      final next = restored?.copyWith(quests: engine.restoreQuests(restored));
+      repository.activeHousehold = target;
+      player = next;
+      _ensurePricingSnapshot();
+      selectedTab = 0;
+      loanSaveError = null;
+      spendingHistory = history;
+      historyError = historyLoadError;
+      return null;
+    } catch (_) {
+      return 'Could not open the other household.';
+    } finally {
+      switchingHousehold = false;
+      if (!_disposed) notifyListeners();
+    }
+  }
 
   Future<void> _loadIncomeData() => _incomeLoad ??= _fetchIncomeData();
 
@@ -336,6 +380,7 @@ class GameController extends ChangeNotifier {
   }
 
   void playAsGuest() {
+    repository.activeHousehold = HouseholdSlot.primary;
     restoreError = null;
     saveError = null;
     guestMode = true;
@@ -423,6 +468,7 @@ class GameController extends ChangeNotifier {
     if (passwordRecovery || !guestMode) await repository.signOut();
     if (passwordRecovery) await repository.clearPasswordRecoveryRedirect();
     player = null;
+    repository.activeHousehold = HouseholdSlot.primary;
     spendingHistory = [];
     historyError = null;
     restoreError = null;
@@ -442,6 +488,16 @@ class GameController extends ChangeNotifier {
     player = outcome.player;
     await saveLoanProgress();
     return null;
+  }
+
+  void respondToPromotion(TierPromotionOffer offer, {required bool accept}) {
+    final state = player;
+    if (state == null || switchingHousehold) return;
+    final next = engine.respondToPromotion(state, offer, accept: accept);
+    if (identical(state, next)) return;
+    player = next;
+    notifyListeners();
+    unawaited(_save());
   }
 
   Future<String?> settleLoan(String loanId) async {
@@ -843,12 +899,17 @@ class GameController extends ChangeNotifier {
 
   Future<void> _recordMonthHistory(
       SpendingMonth entry, HouseholdTier tier, int xp) async {
+    final slot = householdSlot;
+    final userId = repository.currentUser?.id;
+    bool currentHousehold() => householdSlot == slot && repository.currentUser?.id == userId;
     try {
       await repository.recordMonth(entry, tier, xp);
-      historyError = null;
+      if (currentHousehold()) historyError = null;
     } catch (_) {
-      historyError =
-          'Your monthly result is available in this session, but spending history could not sync to the cloud.';
+      if (currentHousehold()) {
+        historyError =
+            'Your monthly result is available in this session, but spending history could not sync to the cloud.';
+      }
     }
     if (!_disposed) notifyListeners();
   }

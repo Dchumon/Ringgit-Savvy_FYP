@@ -9,6 +9,63 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get gameSettings => 'Settings';
+
+  @override
+  String get englishLanguage => 'English';
+
+  @override
+  String get malayLanguage => 'Bahasa Melayu';
+
+  @override
+  String get gameAppearance => 'Appearance';
+
+  @override
+  String get openSecondHousehold => 'Open household 2';
+
+  @override
+  String get openFirstHousehold => 'Open household 1';
+
+  @override
+  String get householdSwitchDetails =>
+      'Each household has its own progress and spending history.';
+
+  @override
+  String get householdResetDetails =>
+      'Return to setup for this household. Starting again replaces this household’s progress and keeps its past spending history.';
+
+  @override
+  String get householdFinishSaving =>
+      'Finish saving before switching households.';
+
+  @override
+  String get householdRetrySaving =>
+      'Retry cloud save before switching households.';
+
+  @override
+  String get householdLoadOtherFailed => 'Could not open the other household.';
+
+  @override
+  String tierPromotionTitle(String tier) {
+    return '$tier promotion offer';
+  }
+
+  @override
+  String tierPromotionPay(String current, String offered) {
+    return 'Monthly pay: $current → $offered';
+  }
+
+  @override
+  String get reviewTierPromotionOnHome =>
+      'Go to Home to accept or decline this offer.';
+
+  @override
+  String get acceptTierPromotion => 'Accept promotion';
+
+  @override
+  String get declineTierPromotion => 'Decline';
+
+  @override
   String get debtSettleEarly => 'Settle debt early';
 
   @override
