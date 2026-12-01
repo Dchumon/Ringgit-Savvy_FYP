@@ -1,3 +1,4 @@
+import 'avatars.dart';
 import 'loans.dart';
 import 'education.dart';
 export 'education.dart';
@@ -588,6 +589,7 @@ class TierPromotionOffer {
 class PlayerState {
   const PlayerState({
     required this.name,
+    this.avatarId = 'malay_male',
     required this.age,
     this.education = const Education(),
     required this.tier,
@@ -621,6 +623,7 @@ class PlayerState {
   });
 
   final String name;
+  final String avatarId;
   final int age;
   final Education education;
   final HouseholdTier tier;
@@ -770,6 +773,7 @@ class PlayerState {
   }
 
   PlayerState copyWith({
+    String? avatarId,
     int? age,
     Education? education,
     HouseholdTier? tier,
@@ -804,6 +808,7 @@ class PlayerState {
   }) =>
       PlayerState(
         name: name,
+        avatarId: avatarId ?? this.avatarId,
         age: age ?? this.age,
         education: education ?? this.education,
         tier: tier ?? this.tier,
@@ -840,6 +845,7 @@ class PlayerState {
 
   Map<String, dynamic> toJson() => {
         'name': name,
+        'avatarId': avatarId,
         'age': age,
         'education': education.toJson(),
         'tier': tier.name,
@@ -874,6 +880,7 @@ class PlayerState {
   factory PlayerState.fromJson(Map<String, dynamic> json) {
     final formerOwner = json['careerPath'] == 'owner';
     return PlayerState(
+      avatarId: GameAvatar.resolve(json['avatarId']).id,
       careerPath: formerOwner ? CareerPath.business : CareerPath.fromJson(json['careerPath']),
       careerLevel: json['careerLevel'] is String ? CareerLevel.values.byName(json['careerLevel'] as String) : CareerLevel.values[HouseholdTier.values.byName((json['tier'] as String).toUpperCase()).index],
       tierPromotionOffer: json['tierPromotionOffer'] is Map<String, dynamic>

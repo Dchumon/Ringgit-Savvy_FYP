@@ -3,6 +3,8 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../avatars.dart';
+import '../widgets/avatar_picker.dart';
 import '../game_engine.dart';
 import '../models.dart';
 import '../widgets/common.dart';
@@ -20,6 +22,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final nameController = TextEditingController();
   int age = 25;
+  String avatarId = 'malay_male';
   bool privateSchool = false;
   HouseholdTier tier = HouseholdTier.B40;
   CareerPath? careerPath;
@@ -113,6 +116,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 : 'Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.',
                           ),
                         const SizedBox(height: 28),
+                        AvatarPicker(selected: avatarId, onChanged: busy ? null : (id) => setState(() => avatarId = id)),
+                        const SizedBox(height: 20),
                         TextField(
                             controller: nameController,
                             decoration: InputDecoration(
@@ -339,6 +344,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         final finished = await Navigator.of(context).push<bool>(
           MaterialPageRoute(
             builder: (_) => TutorialScreen(
+              avatarId: avatarId,
               age: setupAge,
               tier: setupTier,
               career: setupCareer,
@@ -351,6 +357,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
       await widget.controller.createPlayer(
         setupName,
+        avatarId: avatarId,
         setupAge,
         setupTier,
         privateSchool: setupSchool,
@@ -379,7 +386,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               label: const AppText('Randomise household'),
               selected: randomise,
               onSelected:
-                  starting ? null : (_) => setState(() => randomise = true),
+                  starting ? null : (_) => setState(() { randomise = true; avatarId = GameAvatar.randomId(); }),
             ),
             ChoiceChip(
               avatar: const Icon(Icons.tune_rounded, size: 18),

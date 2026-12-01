@@ -13,6 +13,7 @@ import 'cpi_pricing.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'income_data.dart';
 import 'models.dart';
+import 'avatars.dart';
 import 'color_theme.dart';
 import 'shopping_lessons.dart';
 import 'screens/onboarding_screen.dart';
@@ -528,7 +529,8 @@ class GameController extends ChangeNotifier {
 
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
       {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
-      bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry}) async {
+      bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry,
+      String avatarId = 'malay_male'}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
@@ -538,7 +540,7 @@ class GameController extends ChangeNotifier {
         .createPlayer(
             name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier,
             careerPath: careerPath, careerLevel: careerLevel)
-        .copyWith(education: Education(privateInstitution: privateSchool));
+        .copyWith(avatarId: GameAvatar.resolve(avatarId).id, education: Education(privateInstitution: privateSchool));
     if (age == 18 && chooseAt18) {
       player = player!.copyWith(
         education: const Education(path: LifePath.deciding),
@@ -549,6 +551,13 @@ class GameController extends ChangeNotifier {
     player = cpiData!.snapshot(player!);
     notifyListeners();
     await _save();
+  }
+
+  void setAvatar(String id) {
+    if (player == null || switchingHousehold) return;
+    player = player!.copyWith(avatarId: GameAvatar.resolve(id).id);
+    notifyListeners();
+    unawaited(_save());
   }
 
   void setPrivateSchool(bool value) {

@@ -22,6 +22,7 @@ class HelpScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(context).push<bool>(
                     MaterialPageRoute(
                       builder: (_) => TutorialScreen(
+                        avatarId: player.avatarId,
                         age: player.age,
                         tier: player.tier,
                         career: player.careerPath,

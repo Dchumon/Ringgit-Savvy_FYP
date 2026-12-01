@@ -5,6 +5,7 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../widgets/avatar_picker.dart';
 import '../models.dart' show CareerPath, Employment, HouseholdTierX, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
@@ -139,6 +140,13 @@ class HomeScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
+        Card(margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), child: ListTile(
+          leading: AvatarPortrait(id: player.avatarId, size: 56),
+          title: Text(player.name),
+          subtitle: Text('Age ${player.age} · ${player.tier.name}\n${player.occupation}\nLevel ${player.level} · Month ${player.month}'),
+          isThreeLine: true,
+          trailing: IconButton(tooltip: 'Edit profile appearance', icon: const Icon(Icons.edit_outlined), onPressed: controller.switchingHousehold ? null : () => editAvatar(context, controller)),
+        )),
         SectionTitle(appStrings(context).welcome((player.name).toString()),
             subtitle: player.isMinor
                 ? appStrings(context).allowanceMonth(

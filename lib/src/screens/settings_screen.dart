@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../widgets/avatar_picker.dart';
 import '../color_theme.dart';
 import '../localization.dart';
 import '../models.dart' show AppColorTheme;
@@ -44,6 +45,12 @@ class SettingsScreen extends StatelessWidget {
               body: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
+                  if (player != null) Card(child: ListTile(
+                    leading: AvatarPortrait(id: player.avatarId, size: 48),
+                    title: const Text('Edit profile appearance'),
+                    trailing: const Icon(Icons.edit_outlined),
+                    onTap: busy ? null : () => editAvatar(context, controller),
+                  )),
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.translate_rounded),
@@ -70,6 +77,7 @@ class SettingsScreen extends StatelessWidget {
                     Card(
                       child: Column(
                         children: [
+
                           ListTile(
                             leading: const Icon(Icons.palette_outlined),
                             title: Text(strings.gameAppearance),

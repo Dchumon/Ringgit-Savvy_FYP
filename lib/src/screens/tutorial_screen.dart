@@ -10,6 +10,7 @@ class TutorialScreen extends StatefulWidget {
   const TutorialScreen({
     super.key,
     required this.age,
+    this.avatarId = 'malay_male',
     required this.tier,
     required this.career,
     required this.careerLevel,
@@ -17,6 +18,7 @@ class TutorialScreen extends StatefulWidget {
   });
 
   final int age;
+  final String avatarId;
   final HouseholdTier tier;
   final CareerPath career;
   final CareerLevel careerLevel;
@@ -66,6 +68,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
       careerLevel: widget.careerLevel,
     )
         .copyWith(
+      avatarId: widget.avatarId,
       education: Education(privateInstitution: widget.privateSchool),
       bankBalance: 2000,
       assets: [

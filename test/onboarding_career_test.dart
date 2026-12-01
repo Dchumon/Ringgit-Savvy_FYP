@@ -238,6 +238,8 @@ void main() {
           )
           .first,
     );
+    await Scrollable.ensureVisible(tester.element(endMonth), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(endMonth);
     await tester.pumpAndSettle();
     final scenario = find.byKey(const ValueKey('scenario-choice-0'));
