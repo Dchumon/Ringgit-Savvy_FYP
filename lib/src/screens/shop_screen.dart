@@ -361,7 +361,7 @@ class _ShopScreenState extends State<ShopScreen> {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: Scrollbar(
                 controller: _categoryScrollController,
                 thumbVisibility: true,
