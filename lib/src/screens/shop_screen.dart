@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import 'shopping_plan.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key, required this.controller});
@@ -38,6 +39,7 @@ class ShopScreen extends StatefulWidget {
 
 class _ShopScreenState extends State<ShopScreen> {
   final _categoryScrollController = ScrollController();
+  final _basket = <ShopItem, int>{};
   ProductType? filter;
   int page = 0;
   static const pageSize = 9;
@@ -184,104 +186,358 @@ class _ShopScreenState extends State<ShopScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isMinor = widget.controller.player!.isMinor;
-    final ageCatalog = ShopScreen.catalogForAge(widget.controller.player!.age)
-        .where((item) => item.type != ProductType.utilities || widget.controller.player!.currentHome != null)
+    final controller = widget.controller;
+    final player = controller.player!;
+    final strings = appStrings(context);
+    final isMinor = player.isMinor;
+    final ageCatalog = ShopScreen.catalogForAge(player.age)
+        .where((item) =>
+            item.type != ProductType.utilities || player.currentHome != null)
         .toList();
-    final categories = ProductType.values.where((type) => ageCatalog.any((item) => item.type == type)).toList();
+    final situation = ShoppingSituation.forMonth(player);
+    final essentialGaps = controller.engine.essentialGapsFor(player);
+    final unplanned =
+        controller.engine.essentialGapsFor(player, additions: _basketSpending);
+    final essentials = [
+      for (final item in ageCatalog)
+        if ((item.id == 'basket' || item.id == 'clinic') &&
+            (unplanned[item.type] ?? 0) > 0)
+          item,
+    ];
+    final categories = ProductType.values
+        .where((type) => ageCatalog.any((item) => item.type == type))
+        .toList();
     final activeFilter = categories.contains(filter) ? filter : null;
-    final items = ageCatalog.where((item) => activeFilter == null || item.type == activeFilter).toList();
+    final items = ageCatalog
+        .where((item) => activeFilter == null || item.type == activeFilter)
+        .toList();
     final pageCount = (items.length + pageSize - 1) ~/ pageSize;
     if (page >= pageCount) page = pageCount > 0 ? pageCount - 1 : 0;
     final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(child: SectionTitle('Goods & services', subtitle: '${translate(context, isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.')}\n${pricingText(context, widget.controller.player?.cpiMonth)}')),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Scrollbar(
-              controller: _categoryScrollController,
-              thumbVisibility: true,
-              trackVisibility: true,
-              interactive: true,
-              scrollbarOrientation: ScrollbarOrientation.bottom,
-              child: SingleChildScrollView(
-                controller: _categoryScrollController,
-                padding: const EdgeInsets.only(bottom: 14),
-                scrollDirection: Axis.horizontal,
-                child: Row(children: [
-                  ChoiceChip(
-                      label: const AppText('All'),
-                      selected: activeFilter == null,
-                      onSelected: (_) => setState(() {
-                            filter = null;
-                            page = 0;
-                          })),
-                  ...categories.map((type) => Padding(
-                        padding: const EdgeInsets.only(left: 8),
-                        child: ChoiceChip(
-                            label: AppText(type.label),
-                            selected: activeFilter == type,
-                            onSelected: (_) => setState(() {
-                                  filter = type;
-                                  page = 0;
-                                })),
-                      )),
-                ]),
-              ),
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.all(16),
-          sliver: SliverGrid.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              mainAxisExtent: 142,
-              crossAxisSpacing: 6,
-              mainAxisSpacing: 6,
-            ),
-            itemCount: visibleItems.length,
-            itemBuilder: (context, index) {
-              final originalItem = visibleItems[index];
-              final item = widget.controller.pricedItem(originalItem);
-              return Card(
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => _openItem(originalItem),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Expanded(child: _itemImage(item)),
-                      const SizedBox(height: 5),
-                      AppText(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900)),
-                      const SizedBox(height: 5),
-                      AppText(item.price == 0 ? appStrings(context).mo(translate(context, (ringgit(item.monthlyPayment)).toString())) : ringgit(item.price), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
-                    ]),
+    return Column(children: [
+      Expanded(
+          child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+              child: SectionTitle('Goods & services',
+                  subtitle:
+                      '${translate(context, isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.')}\n${pricingText(context, widget.controller.player?.cpiMonth)}')),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(situation.title(strings),
+                          style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 8),
+                      ShoppingNeeds(gaps: essentialGaps),
+                      const SizedBox(height: 4),
+                      Text(strings.shopShoppingRoom(ringgit(
+                          controller.engine.projectedShoppingNet(player)))),
+                      Wrap(spacing: 8, runSpacing: 4, children: [
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              _compareChoices(situation, ageCatalog),
+                          icon: const Icon(Icons.compare_arrows_rounded),
+                          label: Text(strings.shopCompareChoices),
+                        ),
+                        if (essentials.isNotEmpty)
+                          TextButton.icon(
+                            onPressed: () => setState(() {
+                              for (final item in essentials) {
+                                _basket.update(item, (quantity) => quantity + 1,
+                                    ifAbsent: () => 1);
+                              }
+                            }),
+                            icon: const Icon(Icons.playlist_add_rounded),
+                            label: Text(strings.shopPlanEssentials),
+                          ),
+                      ]),
+                    ],
                   ),
                 ),
-              );
-            },
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Scrollbar(
+                controller: _categoryScrollController,
+                thumbVisibility: true,
+                trackVisibility: true,
+                interactive: true,
+                scrollbarOrientation: ScrollbarOrientation.bottom,
+                child: SingleChildScrollView(
+                  controller: _categoryScrollController,
+                  padding: const EdgeInsets.only(bottom: 14),
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children: [
+                    ChoiceChip(
+                        label: const AppText('All'),
+                        selected: activeFilter == null,
+                        onSelected: (_) => setState(() {
+                              filter = null;
+                              page = 0;
+                            })),
+                    ...categories.map((type) => Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: ChoiceChip(
+                              label: AppText(type.label),
+                              selected: activeFilter == type,
+                              onSelected: (_) => setState(() {
+                                    filter = type;
+                                    page = 0;
+                                  })),
+                        )),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            sliver: SliverGrid.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisExtent: 142,
+                crossAxisSpacing: 6,
+                mainAxisSpacing: 6,
+              ),
+              itemCount: visibleItems.length,
+              itemBuilder: (context, index) {
+                final originalItem = visibleItems[index];
+                final item = widget.controller.pricedItem(originalItem);
+                return Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => _openItem(originalItem),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _itemImage(item)),
+                            const SizedBox(height: 5),
+                            AppText(item.name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(fontWeight: FontWeight.w900)),
+                            const SizedBox(height: 5),
+                            AppText(
+                                item.price == 0
+                                    ? appStrings(context).mo(translate(
+                                        context,
+                                        (ringgit(item.monthlyPayment))
+                                            .toString()))
+                                    : ringgit(item.price),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelSmall),
+                          ]),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          if (pageCount > 1)
+            SliverToBoxAdapter(
+              child:
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                IconButton(
+                  tooltip: translate(context, 'Previous shop page'),
+                  onPressed: page > 0 ? () => setState(() => page--) : null,
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Flexible(
+                  child: Text(
+                    appStrings(context).pageOf('${page + 1}', '$pageCount'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                IconButton(
+                  tooltip: translate(context, 'Next shop page'),
+                  onPressed: page + 1 < pageCount
+                      ? () => setState(() => page++)
+                      : null,
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ]),
+            ),
+        ],
+      )),
+      if (_basket.isNotEmpty)
+        SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: _openBasket,
+              icon: const Icon(Icons.shopping_basket_outlined),
+              label: Text(strings.shopReviewBasket(ringgit(_basketTotal))),
+            ),
           ),
         ),
-        if (pageCount > 1)
-          SliverToBoxAdapter(
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              IconButton(
-                tooltip: translate(context, 'Previous shop page'),
-                onPressed: page > 0 ? () => setState(() => page--) : null,
-                icon: const Icon(Icons.chevron_left),
-              ),
-              AppText(appStrings(context).pageOf(translate(context, (page + 1).toString()), translate(context, (pageCount).toString()))),
-              IconButton(
-                tooltip: translate(context, 'Next shop page'),
-                onPressed: page + 1 < pageCount ? () => setState(() => page++) : null,
-                icon: const Icon(Icons.chevron_right),
-              ),
-            ]),
+    ]);
+  }
+
+  Map<ProductType, double> get _basketSpending {
+    final totals = <ProductType, double>{};
+    for (final entry in _basket.entries) {
+      final total = widget.controller.pricedItem(entry.key).price * entry.value;
+      totals.update(entry.key.type, (amount) => amount + total,
+          ifAbsent: () => total);
+    }
+    return totals;
+  }
+
+  double get _basketTotal => _basketSpending.values.fold(0, (a, b) => a + b);
+
+  Future<void> _compareChoices(
+      ShoppingSituation situation, List<ShopItem> catalog) async {
+    final choices = [
+      for (final id in situation.itemIds)
+        catalog.firstWhere((item) => item.id == id),
+    ];
+    final chosen = await showModalBottomSheet<ShopItem>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(shrinkWrap: true, children: [
+          SectionTitle(
+            situation.title(appStrings(context)),
+            subtitle: situation.prompt(appStrings(context)),
           ),
-      ],
+          for (final item in choices)
+            ListTile(
+              title: AppText(item.name),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(item.description),
+                  Text(appStrings(context).shopChoicePrice(
+                    ringgit(widget.controller.pricedItem(item).price),
+                    ringgit(item.price),
+                  )),
+                ],
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pop(context, item),
+            ),
+        ]),
+      ),
+    );
+    if (mounted && chosen != null) await _openItem(chosen);
+  }
+
+  Future<void> _openBasket() async {
+    final controller = widget.controller;
+    var submitted = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) {
+          final player = controller.player!;
+          final strings = appStrings(context);
+          final total = _basketTotal;
+          final gaps = controller.engine
+              .essentialGapsFor(player, additions: _basketSpending);
+          final net = controller.engine
+              .projectedShoppingNet(player, basketTotal: total);
+          final canPay = total - player.bankBalance <= 1e-8;
+          void setQuantity(ShopItem item, int quantity) {
+            setState(() {
+              if (quantity == 0) {
+                _basket.remove(item);
+              } else {
+                _basket[item] = quantity;
+              }
+            });
+            refresh(() {});
+          }
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(strings.shopBasket,
+                      style: Theme.of(context).textTheme.headlineSmall),
+                  if (_basket.isEmpty) Text(strings.shopEmptyBasket),
+                  for (final entry in _basket.entries)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: AppText(entry.key.name),
+                      subtitle: Text(ringgit(
+                          controller.pricedItem(entry.key).price *
+                              entry.value)),
+                      trailing: QuantityStepper(
+                        quantity: entry.value,
+                        onDecrease: () =>
+                            setQuantity(entry.key, entry.value - 1),
+                        onIncrease: () =>
+                            setQuantity(entry.key, entry.value + 1),
+                      ),
+                    ),
+                  const Divider(),
+                  Text(strings.shopNeedsAfterBasket),
+                  ShoppingNeeds(gaps: gaps),
+                  const SizedBox(height: 12),
+                  Text(strings.shopNetPreview(ringgit(net))),
+                  Text(strings.shopCashAfterBasket(
+                      ringgit(player.bankBalance - total))),
+                  Text(strings.shopForecastNote,
+                      style: Theme.of(context).textTheme.bodySmall),
+                  if (player.monthlyIncome > 0)
+                    Text(strings.shopSavingsGoal(ringgit(
+                        controller.engine.shoppingSavingsGoal(player)))),
+                  if (net < -.005) Text(strings.shopSavingsWarning),
+                  if (!canPay)
+                    const AppText('Not enough bank balance for this payment.'),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: _basket.isEmpty || !canPay
+                          ? null
+                          : () {
+                              if (submitted) return;
+                              submitted = true;
+                              final error = controller.buyBasket(_basket);
+                              if (error != null) {
+                                submitted = false;
+                                showMessage(this.context, error);
+                                return;
+                              }
+                              setState(_basket.clear);
+                              Navigator.pop(context);
+                              showMessage(
+                                  this.context,
+                                  strings.shopBasketPurchased(
+                                      ringgit(total), ringgit(net)));
+                            },
+                      child: Text(strings.shopCheckout(ringgit(total))),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -290,11 +546,7 @@ class _ShopScreenState extends State<ShopScreen> {
     widget.controller.recordCatalogView(item);
     var submitted = false;
     var quantity = 1;
-    final canChooseQuantity = item.allowedPlans.length == 1 &&
-        item.allowedPlans.single == PaymentPlan.once &&
-        item.type != ProductType.home &&
-        item.type != ProductType.car &&
-        item.type != ProductType.utilities;
+    final canChooseQuantity = item.canAddToBasket;
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -328,8 +580,9 @@ class _ShopScreenState extends State<ShopScreen> {
                     ),
                     QuantityStepper(
                       quantity: quantity,
-                      onDecrease:
-                          quantity > 1 ? () => setState(() => quantity--) : null,
+                      onDecrease: quantity > 1
+                          ? () => setState(() => quantity--)
+                          : null,
                       onIncrease: (quantity + 1) * item.price <=
                               widget.controller.player!.bankBalance
                           ? () => setState(() => quantity++)
@@ -345,6 +598,15 @@ class _ShopScreenState extends State<ShopScreen> {
                         onPressed: () {
                           if (submitted) return;
                           submitted = true;
+                          if (item.canAddToBasket) {
+                            this.setState(() => _basket.update(
+                                  originalItem,
+                                  (count) => count + quantity,
+                                  ifAbsent: () => quantity,
+                                ));
+                            Navigator.pop(context);
+                            return;
+                          }
                           final error = widget.controller
                               .buy(originalItem, plan, quantity: quantity);
                           final message = error ??
@@ -355,7 +617,10 @@ class _ShopScreenState extends State<ShopScreen> {
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 13),
-                          child: AppText(_planLabel(item, plan, quantity)),
+                          child: item.canAddToBasket
+                              ? Text(appStrings(context).shopAddToBasket(
+                                  ringgit(item.price * quantity)))
+                              : AppText(_planLabel(item, plan, quantity)),
                         ),
                       ),
                     ),
@@ -368,11 +633,17 @@ class _ShopScreenState extends State<ShopScreen> {
     );
   }
 
-  String _planLabel(ShopItem item, PaymentPlan plan, int quantity) => switch (plan) {
-        PaymentPlan.full => appStrings(context).payInFull(translate(context, (ringgit(item.price)).toString())),
-        PaymentPlan.instalment => appStrings(context).message10DepositMo(translate(context, (ringgit(item.price * .1)).toString()), translate(context, (ringgit(item.monthlyPayment)).toString())),
-        PaymentPlan.rent => appStrings(context).rentMo(translate(context, (ringgit(item.monthlyPayment)).toString())),
-        PaymentPlan.once => appStrings(context).buy(ringgit(item.price * quantity)),
+  String _planLabel(ShopItem item, PaymentPlan plan, int quantity) =>
+      switch (plan) {
+        PaymentPlan.full => appStrings(context)
+            .payInFull(translate(context, (ringgit(item.price)).toString())),
+        PaymentPlan.instalment => appStrings(context).message10DepositMo(
+            translate(context, (ringgit(item.price * .1)).toString()),
+            translate(context, (ringgit(item.monthlyPayment)).toString())),
+        PaymentPlan.rent => appStrings(context).rentMo(
+            translate(context, (ringgit(item.monthlyPayment)).toString())),
+        PaymentPlan.once =>
+          appStrings(context).buy(ringgit(item.price * quantity)),
       };
 
   Widget _itemImage(ShopItem item) => ClipRRect(
@@ -394,7 +665,8 @@ class _ShopScreenState extends State<ShopScreen> {
           color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(_itemIcon(item), color: Theme.of(context).colorScheme.primary),
+        child:
+            Icon(_itemIcon(item), color: Theme.of(context).colorScheme.primary),
       );
 
   IconData _itemIcon(ShopItem item) => switch (item.type) {

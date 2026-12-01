@@ -9,6 +9,148 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get shopPantryTitle => 'Isi semula bekalan dapur';
+
+  @override
+  String get shopPantryPrompt =>
+      'Bandingkan barang dapur asas dengan pakej barangan runcit. Apakah yang memenuhi keperluan anda sambil membolehkan anda menyimpan?';
+
+  @override
+  String get shopOutingTitle => 'Peruntukkan bajet untuk bersiar-siar';
+
+  @override
+  String get shopOutingPrompt =>
+      'Pilih aktiviti yang mampu dibayar, atau simpan wang untuk bulan lain. Semak baki sebelum membuat keputusan.';
+
+  @override
+  String get shopCommuteTitle => 'Rancang perjalanan ke bandar';
+
+  @override
+  String get shopCommutePrompt =>
+      'Bandingkan tambang bas, kereta api dan e-panggilan. Berapakah tambahan yang sanggup anda bayar untuk perjalanan yang lebih mudah?';
+
+  @override
+  String get shopSchoolTitle => 'Bersedia untuk ke sekolah';
+
+  @override
+  String get shopSchoolPrompt =>
+      'Bandingkan alat tulis, kasut dan beg sekolah. Pilih apa yang diperlukan sekarang dan simpan sebahagian wang saku untuk kemudian.';
+
+  @override
+  String get shopLunchTitle => 'Rancang makan tengah hari di sekolah';
+
+  @override
+  String get shopLunchPrompt =>
+      'Bandingkan pek snek, bahan untuk bekal dan hidangan siap. Yang manakah sesuai dengan wang saku anda hari ini?';
+
+  @override
+  String get shopNeedsCoveredByFamily =>
+      'Keluarga menanggung keperluan isi rumah. Rancang penggunaan wang saku anda.';
+
+  @override
+  String shopNeedCovered(String category) {
+    return '$category sudah mencukupi';
+  }
+
+  @override
+  String shopNeedRemaining(String category, String amount) {
+    return '$category masih memerlukan $amount';
+  }
+
+  @override
+  String shopChoicePrice(String current, String base) {
+    return '$current bulan ini · $base harga asas permainan';
+  }
+
+  @override
+  String get shopCompareChoices => 'Bandingkan pilihan';
+
+  @override
+  String get shopPlanEssentials => 'Tambah keperluan yang dicadangkan';
+
+  @override
+  String shopReviewBasket(String total) {
+    return 'Semak bakul · $total';
+  }
+
+  @override
+  String get shopBasket => 'Bakul anda';
+
+  @override
+  String get shopEmptyBasket => 'Bakul anda kosong.';
+
+  @override
+  String get shopNeedsAfterBasket => 'Keperluan selepas bayaran';
+
+  @override
+  String shopNetPreview(String amount) {
+    return 'Anggaran baki bersih bulanan selepas bil berjadual: $amount';
+  }
+
+  @override
+  String get shopForecastNote =>
+      'Peristiwa kehidupan boleh mengubah anggaran ini.';
+
+  @override
+  String shopSavingsGoal(String amount) {
+    return 'Sasaran simpanan bulanan: $amount';
+  }
+
+  @override
+  String get shopSavingsWarning =>
+      'Pelan ini akan menggunakan sebahagian simpanan sedia ada.';
+
+  @override
+  String shopCheckout(String total) {
+    return 'Bayar $total';
+  }
+
+  @override
+  String shopBasketPurchased(String total, String net) {
+    return 'Bayaran $total diterima. Anggaran baki bersih bulanan: $net.';
+  }
+
+  @override
+  String shopAddToBasket(String total) {
+    return 'Tambah ke bakul · $total';
+  }
+
+  @override
+  String shopRecapSpent(String amount) {
+    return 'Pembelian dan bil yang dibayar bulan ini: $amount';
+  }
+
+  @override
+  String shopRecapUsedSavings(String amount) {
+    return 'Anda menggunakan $amount daripada simpanan bulan ini.';
+  }
+
+  @override
+  String shopRecapGoalMet(String goal) {
+    return 'Anda mencapai sasaran simpanan sebanyak $goal.';
+  }
+
+  @override
+  String shopRecapGoalMissed(String amount) {
+    return 'Anda memerlukan $amount lagi untuk mencapai sasaran simpanan.';
+  }
+
+  @override
+  String shopCashAfterBasket(String amount) {
+    return 'Baki tunai sejurus selepas bayaran: $amount';
+  }
+
+  @override
+  String shopShoppingRoom(String amount) {
+    return 'Baki bajet bulanan selepas bil berjadual: $amount';
+  }
+
+  @override
+  String shopRecapChoice(String amount) {
+    return 'Anda membelanjakan $amount untuk pilihan yang diketengahkan di kedai bulan ini.';
+  }
+
+  @override
   String get wirelessMouse => 'Tetikus tanpa wayar';
 
   @override
@@ -2690,7 +2832,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get tutorialShop =>
-      'Pilih Barangan dapur, buka satu barang dan belinya dengan wang latihan.';
+      'Pilih Barangan dapur, tambah barang ke bakul, kemudian semak dan bayar dengan wang latihan.';
 
   @override
   String get tutorialSpending =>

@@ -44,6 +44,64 @@ void main() {
     expect(items.any((item) => item.type == ProductType.car), isTrue);
   });
 
+  testWidgets('planning essentials previews spending before checkout',
+      (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    controller.player = controller.engine
+        .createPlayer('Player', 25, HouseholdTier.B40)
+        .copyWith(bankBalance: 500, monthlyIncome: 400, cpiFactors: {'01': 1.1});
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: ShopScreen(controller: controller)),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Compare choices'));
+    await tester.pumpAndSettle();
+    expect(find.text('RM 30.80 this month · RM 28.00 base game price'),
+        findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add suggested essentials'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.purchaseTotal, 0);
+    expect(controller.player!.bankBalance, 500);
+    await tester.tap(find.text('Review basket · RM 228.00'));
+    await tester.pumpAndSettle();
+    expect(find.text('Groceries covered'), findsOneWidget);
+    expect(find.text('Healthcare covered'), findsOneWidget);
+    expect(find.text('Projected monthly net after scheduled bills: RM 172.00'),
+        findsOneWidget);
+
+    final checkout = find.text('Pay RM 228.00');
+    await tester.ensureVisible(checkout);
+    await tester.tap(checkout);
+    await tester.pumpAndSettle();
+    expect(controller.player!.bankBalance, 272);
+    expect(controller.player!.purchases.map((line) => line.itemId),
+        containsAll(['basket', 'clinic']));
+    expect(find.text('Review basket · RM 228.00'), findsNothing);
+  });
+
+  test('an unaffordable basket leaves spending and purchases untouched', () {
+    final controller = GameController(GameRepository(supabaseEnabled: false))
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    final before = controller.engine
+        .createPlayer('Player', 25, HouseholdTier.B40)
+        .copyWith(bankBalance: 150);
+    controller.player = before;
+    final catalogue = ShopScreen.catalogForAge(before.age);
+    final groceries = catalogue.firstWhere((item) => item.id == 'basket');
+    final clinic = catalogue.firstWhere((item) => item.id == 'clinic');
+
+    expect(controller.buyBasket({groceries: 1, clinic: 1}),
+        'Not enough bank balance for this payment.');
+    expect(controller.player, same(before));
+  });
+
   testWidgets('shop categories expose a draggable horizontal scrollbar',
       (tester) async {
     final controller = GameController(GameRepository(supabaseEnabled: false));

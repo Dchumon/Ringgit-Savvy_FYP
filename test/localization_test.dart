@@ -231,9 +231,17 @@ void main() {
     expect(controller.player, isNotNull);
     await tester.tap(find.text('Kedai'));
     await tester.pumpAndSettle();
-    expect(find.text('Tetikus tanpa wayar'), findsOneWidget);
+    expect(find.text('Isi semula bekalan dapur'), findsOneWidget);
     expect(find.textContaining('Layari barangan harian'), findsOneWidget);
-    await tester.tap(find.text('Tetikus tanpa wayar'));
+    final wirelessMouse = find.text('Tetikus tanpa wayar');
+    final shopScroll = find.descendant(
+      of: find.byType(ShopScreen),
+      matching: find.byWidgetPredicate((widget) =>
+          widget is Scrollable && widget.axisDirection == AxisDirection.down),
+    );
+    await tester.scrollUntilVisible(wirelessMouse, 150, scrollable: shopScroll);
+    await tester.pumpAndSettle();
+    await tester.tap(wirelessMouse);
     await tester.pumpAndSettle();
     expect(find.text('Tetikus mudah alih untuk belajar dan bekerja.'),
         findsOneWidget);

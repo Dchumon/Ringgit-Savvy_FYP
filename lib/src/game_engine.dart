@@ -219,6 +219,52 @@ class GameEngine {
                 ProductType.utilities: player.utilityTotal,
             };
 
+  Map<ProductType, double> essentialGapsFor(PlayerState player,
+      {Map<ProductType, double> additions = const {}}) {
+    final gaps = <ProductType, double>{};
+    for (final entry in essentialTargetsFor(player).entries) {
+      if (entry.value <= 0) continue;
+      final spent = player.purchaseSpending[entry.key.label] ?? 0;
+      final remaining = entry.value - spent - (additions[entry.key] ?? 0);
+      gaps[entry.key] = max(0, (remaining * 100).round()) / 100;
+    }
+    return gaps;
+  }
+
+  double shoppingSavingsGoal(PlayerState player) =>
+      player.monthlyIncome *
+      (player.isMinor
+          ? .20
+          : switch (player.tier) {
+              HouseholdTier.B40 => .05,
+              HouseholdTier.M40 => .15,
+              HouseholdTier.T20 => .25,
+            });
+
+  double projectedShoppingNet(PlayerState player, {double basketTotal = 0}) =>
+      _cashFlowAtClose(player, _assetPaymentsFor(player)) -
+      player.purchaseTotal -
+      basketTotal -
+      (essentialGapsFor(player)[ProductType.utilities] ?? 0);
+
+  double _assetPaymentDue(OwnedAsset asset, int month) =>
+      asset.paymentPlan == PaymentPlan.rent
+          ? (asset.rentPaidThroughMonth < month ? asset.monthlyPayment : 0)
+          : min(asset.remainingBalance, asset.monthlyPayment);
+
+  double _assetPaymentsFor(PlayerState player) => player.assets.fold<double>(
+      0, (sum, asset) => sum + _assetPaymentDue(asset, player.month));
+
+  double _cashFlowAtClose(PlayerState player, double assetPayments) {
+    final education = player.education;
+    return player.monthlyIncome +
+        education.refundDue -
+        assetPayments -
+        player.loanPaymentDue -
+        education.payable(player.age) -
+        education.repayment;
+  }
+
   ({PlayerState player, String? error}) takeLoan(
       PlayerState player, String offerId, double amount, int years) {
     if (player.isMinor) {
@@ -278,7 +324,8 @@ class GameEngine {
       if (category == null) return quest;
       final spent = player.purchaseSpending[category.label] ?? 0;
       final target = targets[category]!;
-      return quest.copyWith(progress: spent >= target ? quest.target : 0);
+      return quest.copyWith(
+          progress: spent + 1e-8 >= target ? quest.target : 0);
     }).toList();
   }
 
@@ -593,29 +640,20 @@ class GameEngine {
     final event =
         rolledEvent.choices.isEmpty ? rolledEvent : rolledEvent.resolve(0);
     final actual = player.purchaseSpending;
-    double paymentDue(OwnedAsset asset) => asset.paymentPlan == PaymentPlan.rent
-        ? (asset.rentPaidThroughMonth < player.month ? asset.monthlyPayment : 0)
-        : min(asset.remainingBalance, asset.monthlyPayment);
-    final debtPayments = player.assets.fold<double>(
-      0,
-      (sum, asset) => sum + paymentDue(asset),
-    );
+    double paymentDue(OwnedAsset asset) =>
+        _assetPaymentDue(asset, player.month);
+    final debtPayments = _assetPaymentsFor(player);
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
-    final closeoutChange = player.monthlyIncome +
-        education.refundDue -
-        event.cost -
-        debtPayments -
-        loanPayments -
-        education.payable(player.age) -
-        education.repayment;
+    final closeoutChange = _cashFlowAtClose(player, debtPayments) - event.cost;
     final change = closeoutChange - player.purchaseTotal;
     final savingsRate = player.monthlyIncome > 0
         ? change / player.monthlyIncome
         : (change < 0 ? -.30 : 0.0);
     final essentialTargets = essentialTargetsFor(player);
-    final unmetEssentials = essentialTargets.entries
-        .where((entry) => (actual[entry.key.label] ?? 0) < entry.value)
+    final unmetEssentials = essentialGapsFor(player)
+        .entries
+        .where((entry) => entry.value > 0)
         .map((entry) => entry.key.label)
         .toList();
     final essentialsMet = unmetEssentials.isEmpty;

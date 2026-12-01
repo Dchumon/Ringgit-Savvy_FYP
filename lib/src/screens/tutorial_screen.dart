@@ -113,7 +113,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
         _TutorialStep.home =>
           'Find your bank balance and monthly income or allowance.',
         _TutorialStep.shop =>
-          'Choose Groceries, open an item and buy it with practice money.',
+          'Choose Groceries, add an item to your basket, then review and pay with practice money.',
         _TutorialStep.spending =>
           'In Spending, open your purchase list, remove one grocery unit and check the refund.',
         _TutorialStep.quests =>

@@ -172,14 +172,24 @@ void main() {
     expect(find.text('Practice month · 2/6'), findsOneWidget);
     expect(tester.widget<TextButton>(next).onPressed, isNull);
     final groceries = find.widgetWithText(ChoiceChip, 'Groceries');
-    await tester.ensureVisible(groceries);
+    final shopScroll = find.byWidgetPredicate((widget) =>
+        widget is Scrollable && widget.axisDirection == AxisDirection.down);
+    await tester.scrollUntilVisible(groceries, 140, scrollable: shopScroll);
     await tester.pumpAndSettle();
     await tester.tap(groceries);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Rice'));
+    final rice = find.text('Rice');
+    await tester.scrollUntilVisible(rice, 140, scrollable: shopScroll);
+    await tester.pumpAndSettle();
+    await tester.tap(rice);
     await tester.pumpAndSettle();
     final shopStrings = appStrings(tester.element(find.text('Rice').last));
-    await tester.tap(find.text(shopStrings.buy('RM 28.00')));
+    await tester.tap(find.text(shopStrings.shopAddToBasket('RM 28.00')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextButton>(next).onPressed, isNull);
+    await tester.tap(find.text(shopStrings.shopReviewBasket('RM 28.00')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(shopStrings.shopCheckout('RM 28.00')));
     await tester.pumpAndSettle();
 
     await advance();

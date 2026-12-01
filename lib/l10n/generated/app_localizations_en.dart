@@ -9,6 +9,147 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get shopPantryTitle => 'Restock the kitchen';
+
+  @override
+  String get shopPantryPrompt =>
+      'Compare pantry staples with a grocery bundle. What covers your needs while leaving room for savings?';
+
+  @override
+  String get shopOutingTitle => 'Make room for a day out';
+
+  @override
+  String get shopOutingPrompt =>
+      'Pick an affordable outing, or save the money for another month. Check what you would have left before deciding.';
+
+  @override
+  String get shopCommuteTitle => 'Find a ride across town';
+
+  @override
+  String get shopCommutePrompt =>
+      'Compare bus, train and ride-hailing fares. How much extra would you pay for a more convenient ride?';
+
+  @override
+  String get shopSchoolTitle => 'Get ready for school';
+
+  @override
+  String get shopSchoolPrompt =>
+      'Compare stationery, shoes and a school bag. Choose what you need now and leave some allowance for later.';
+
+  @override
+  String get shopLunchTitle => 'Plan your school lunch';
+
+  @override
+  String get shopLunchPrompt =>
+      'Compare a snack pack, ingredients for a packed lunch and a ready-made meal. Which fits your allowance today?';
+
+  @override
+  String get shopNeedsCoveredByFamily =>
+      'Your family covers household essentials. Plan with your own allowance.';
+
+  @override
+  String shopNeedCovered(String category) {
+    return '$category covered';
+  }
+
+  @override
+  String shopNeedRemaining(String category, String amount) {
+    return '$category needs $amount';
+  }
+
+  @override
+  String shopChoicePrice(String current, String base) {
+    return '$current this month · $base base game price';
+  }
+
+  @override
+  String get shopCompareChoices => 'Compare choices';
+
+  @override
+  String get shopPlanEssentials => 'Add suggested essentials';
+
+  @override
+  String shopReviewBasket(String total) {
+    return 'Review basket · $total';
+  }
+
+  @override
+  String get shopBasket => 'Your basket';
+
+  @override
+  String get shopEmptyBasket => 'Your basket is empty.';
+
+  @override
+  String get shopNeedsAfterBasket => 'Essentials after checkout';
+
+  @override
+  String shopNetPreview(String amount) {
+    return 'Projected monthly net after scheduled bills: $amount';
+  }
+
+  @override
+  String get shopForecastNote => 'Life events can change this estimate.';
+
+  @override
+  String shopSavingsGoal(String amount) {
+    return 'Monthly savings goal: $amount';
+  }
+
+  @override
+  String get shopSavingsWarning =>
+      'This plan would use some of your existing savings.';
+
+  @override
+  String shopCheckout(String total) {
+    return 'Pay $total';
+  }
+
+  @override
+  String shopBasketPurchased(String total, String net) {
+    return 'Paid $total. Projected monthly net: $net.';
+  }
+
+  @override
+  String shopAddToBasket(String total) {
+    return 'Add to basket · $total';
+  }
+
+  @override
+  String shopRecapSpent(String amount) {
+    return 'Purchases and paid bills this month: $amount';
+  }
+
+  @override
+  String shopRecapUsedSavings(String amount) {
+    return 'This month used $amount from your savings.';
+  }
+
+  @override
+  String shopRecapGoalMet(String goal) {
+    return 'You reached your $goal savings goal.';
+  }
+
+  @override
+  String shopRecapGoalMissed(String amount) {
+    return 'You were $amount short of your savings goal.';
+  }
+
+  @override
+  String shopCashAfterBasket(String amount) {
+    return 'Cash left immediately after checkout: $amount';
+  }
+
+  @override
+  String shopShoppingRoom(String amount) {
+    return 'Monthly budget left after scheduled bills: $amount';
+  }
+
+  @override
+  String shopRecapChoice(String amount) {
+    return 'You spent $amount on the choices featured in this month’s shop.';
+  }
+
+  @override
   String get wirelessMouse => 'Wireless Mouse';
 
   @override
@@ -2661,7 +2802,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialShop =>
-      'Choose Groceries, open an item and buy it with practice money.';
+      'Choose Groceries, add an item to your basket, then review and pay with practice money.';
 
   @override
   String get tutorialSpending =>

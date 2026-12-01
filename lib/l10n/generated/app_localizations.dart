@@ -98,6 +98,210 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @shopPantryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock the kitchen'**
+  String get shopPantryTitle;
+
+  /// No description provided for @shopPantryPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare pantry staples with a grocery bundle. What covers your needs while leaving room for savings?'**
+  String get shopPantryPrompt;
+
+  /// No description provided for @shopOutingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make room for a day out'**
+  String get shopOutingTitle;
+
+  /// No description provided for @shopOutingPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an affordable outing, or save the money for another month. Check what you would have left before deciding.'**
+  String get shopOutingPrompt;
+
+  /// No description provided for @shopCommuteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a ride across town'**
+  String get shopCommuteTitle;
+
+  /// No description provided for @shopCommutePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare bus, train and ride-hailing fares. How much extra would you pay for a more convenient ride?'**
+  String get shopCommutePrompt;
+
+  /// No description provided for @shopSchoolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready for school'**
+  String get shopSchoolTitle;
+
+  /// No description provided for @shopSchoolPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare stationery, shoes and a school bag. Choose what you need now and leave some allowance for later.'**
+  String get shopSchoolPrompt;
+
+  /// No description provided for @shopLunchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your school lunch'**
+  String get shopLunchTitle;
+
+  /// No description provided for @shopLunchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare a snack pack, ingredients for a packed lunch and a ready-made meal. Which fits your allowance today?'**
+  String get shopLunchPrompt;
+
+  /// No description provided for @shopNeedsCoveredByFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family covers household essentials. Plan with your own allowance.'**
+  String get shopNeedsCoveredByFamily;
+
+  /// No description provided for @shopNeedCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} covered'**
+  String shopNeedCovered(String category);
+
+  /// No description provided for @shopNeedRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} needs {amount}'**
+  String shopNeedRemaining(String category, String amount);
+
+  /// No description provided for @shopChoicePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} this month · {base} base game price'**
+  String shopChoicePrice(String current, String base);
+
+  /// No description provided for @shopCompareChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare choices'**
+  String get shopCompareChoices;
+
+  /// No description provided for @shopPlanEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Add suggested essentials'**
+  String get shopPlanEssentials;
+
+  /// No description provided for @shopReviewBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Review basket · {total}'**
+  String shopReviewBasket(String total);
+
+  /// No description provided for @shopBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Your basket'**
+  String get shopBasket;
+
+  /// No description provided for @shopEmptyBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Your basket is empty.'**
+  String get shopEmptyBasket;
+
+  /// No description provided for @shopNeedsAfterBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials after checkout'**
+  String get shopNeedsAfterBasket;
+
+  /// No description provided for @shopNetPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected monthly net after scheduled bills: {amount}'**
+  String shopNetPreview(String amount);
+
+  /// No description provided for @shopForecastNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Life events can change this estimate.'**
+  String get shopForecastNote;
+
+  /// No description provided for @shopSavingsGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly savings goal: {amount}'**
+  String shopSavingsGoal(String amount);
+
+  /// No description provided for @shopSavingsWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan would use some of your existing savings.'**
+  String get shopSavingsWarning;
+
+  /// No description provided for @shopCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {total}'**
+  String shopCheckout(String total);
+
+  /// No description provided for @shopBasketPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {total}. Projected monthly net: {net}.'**
+  String shopBasketPurchased(String total, String net);
+
+  /// No description provided for @shopAddToBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to basket · {total}'**
+  String shopAddToBasket(String total);
+
+  /// No description provided for @shopRecapSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases and paid bills this month: {amount}'**
+  String shopRecapSpent(String amount);
+
+  /// No description provided for @shopRecapUsedSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'This month used {amount} from your savings.'**
+  String shopRecapUsedSavings(String amount);
+
+  /// No description provided for @shopRecapGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached your {goal} savings goal.'**
+  String shopRecapGoalMet(String goal);
+
+  /// No description provided for @shopRecapGoalMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'You were {amount} short of your savings goal.'**
+  String shopRecapGoalMissed(String amount);
+
+  /// No description provided for @shopCashAfterBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left immediately after checkout: {amount}'**
+  String shopCashAfterBasket(String amount);
+
+  /// No description provided for @shopShoppingRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly budget left after scheduled bills: {amount}'**
+  String shopShoppingRoom(String amount);
+
+  /// No description provided for @shopRecapChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {amount} on the choices featured in this month’s shop.'**
+  String shopRecapChoice(String amount);
+
   /// No description provided for @wirelessMouse.
   ///
   /// In en, this message translates to:
@@ -4685,7 +4889,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialShop.
   ///
   /// In en, this message translates to:
-  /// **'Choose Groceries, open an item and buy it with practice money.'**
+  /// **'Choose Groceries, add an item to your basket, then review and pay with practice money.'**
   String get tutorialShop;
 
   /// No description provided for @tutorialSpending.

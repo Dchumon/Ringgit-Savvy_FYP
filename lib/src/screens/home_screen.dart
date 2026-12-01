@@ -144,6 +144,17 @@ class HomeScreen extends StatelessWidget {
                 ? appStrings(context).allowanceMonth(
                     translate(context, (player.month).toString()))
                 : 'Your household command centre'),
+        Card(
+          margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: ListTile(
+            leading: const Icon(Icons.cake_outlined),
+            title: Text('${translate(context, 'Age')} ${player.age}'),
+            subtitle: Text(
+              '$monthsUntilBirthday '
+              '${translate(context, monthsUntilBirthday == 1 ? 'month until birthday' : 'months until birthday')}',
+            ),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
@@ -197,17 +208,6 @@ class HomeScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: HouseholdWellbeingPanel(wellbeing: player.wellbeing),
-        ),
-        Card(
-          margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: ListTile(
-            leading: const Icon(Icons.cake_outlined),
-            title: Text('${translate(context, 'Age')} ${player.age}'),
-            subtitle: Text(
-              '$monthsUntilBirthday '
-              '${translate(context, monthsUntilBirthday == 1 ? 'month until birthday' : 'months until birthday')}',
-            ),
-          ),
         ),
         EducationProfile(
             player: player,

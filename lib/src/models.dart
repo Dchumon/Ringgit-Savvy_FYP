@@ -224,6 +224,13 @@ class ShopItem {
   final String description;
   final String icon;
   final List<PaymentPlan> allowedPlans;
+
+  bool get canAddToBasket =>
+      allowedPlans.length == 1 &&
+      allowedPlans.single == PaymentPlan.once &&
+      type != ProductType.home &&
+      type != ProductType.car &&
+      type != ProductType.utilities;
 }
 
 class PurchaseLine {

@@ -594,20 +594,50 @@ class GameController extends ChangeNotifier {
   }
 
   String? buy(ShopItem item, PaymentPlan plan, {int quantity = 1}) {
-    item = pricedItem(item);
     final p = player!;
+    final (updated, error) = _applyPurchase(p, item, plan, quantity);
+    if (error != null) return error;
+    _commitPurchases(updated);
+    return null;
+  }
+
+  String? buyBasket(Map<ShopItem, int> basket) {
+    var updated = player!;
+    if (basket.isEmpty) return null;
+    for (final entry in basket.entries) {
+      if (!entry.key.canAddToBasket) return 'Payment plan unavailable.';
+      final (next, error) =
+          _applyPurchase(updated, entry.key, PaymentPlan.once, entry.value);
+      if (error != null) return error;
+      updated = next;
+    }
+    _commitPurchases(updated);
+    return null;
+  }
+
+  void _commitPurchases(PlayerState updated) {
+    player = updated;
+    notifyListeners();
+    _save();
+  }
+
+  (PlayerState, String?) _applyPurchase(
+      PlayerState p, ShopItem item, PaymentPlan plan, int quantity) {
+    item = priceItem(item, p);
     if (item.type == ProductType.utilities &&
         (p.isMinor || p.currentHome == null)) {
-      return 'Utilities apply only when you own or rent a home.';
+      return (p, 'Utilities apply only when you own or rent a home.');
     }
     if (p.isMinor &&
         (item.type == ProductType.home || item.type == ProductType.car)) {
-      return 'Homes and cars are available from age 18.';
+      return (p, 'Homes and cars are available from age 18.');
     }
     if (p.isMinor && plan == PaymentPlan.instalment) {
-      return 'Instalment financing is available from age 18.';
+      return (p, 'Instalment financing is available from age 18.');
     }
-    if (!item.allowedPlans.contains(plan)) return 'Payment plan unavailable.';
+    if (!item.allowedPlans.contains(plan)) {
+      return (p, 'Payment plan unavailable.');
+    }
     final purchase = PurchaseLine(
       itemId: item.id,
       name: item.name,
@@ -621,11 +651,11 @@ class GameController extends ChangeNotifier {
       quantity: quantity,
     );
     if (quantity < 1 || (quantity != 1 && !purchase.canRemove)) {
-      return 'Invalid purchase quantity.';
+      return (p, 'Invalid purchase quantity.');
     }
     final upfront = purchase.total;
-    if (p.bankBalance < upfront) {
-      return 'Not enough bank balance for this payment.';
+    if (p.bankBalance - upfront < -1e-8) {
+      return (p, 'Not enough bank balance for this payment.');
     }
 
     var assets = List<OwnedAsset>.of(p.assets);
@@ -664,16 +694,16 @@ class GameController extends ChangeNotifier {
           purchase.withQuantity(purchases[matchingIndex].quantity + quantity);
     }
     final updated = p.copyWith(
-      bankBalance: p.bankBalance - upfront,
+      bankBalance: max(0.0, p.bankBalance - upfront),
       assets: assets,
       purchaseSpending: p.recordSpending(item.type, upfront),
       purchases: purchases,
     );
     final questId = _purchaseQuestId(purchase);
-    player = questId == null ? updated : _incrementQuests(updated, {questId});
-    notifyListeners();
-    _save();
-    return null;
+    return (
+      questId == null ? updated : _incrementQuests(updated, {questId}),
+      null
+    );
   }
 
   String? removePurchase(PurchaseLine purchase, int quantity) {

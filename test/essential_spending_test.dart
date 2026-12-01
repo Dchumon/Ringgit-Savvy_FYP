@@ -25,6 +25,19 @@ void main() {
 
   Map<String, double> coveredEssentials(PlayerState player) => engine.essentialTargetsFor(player).map((type, target) => MapEntry(type.label, target));
 
+  test('basket forecast reserves unpaid utilities once', () {
+    final player = household().copyWith(purchaseSpending: {'Utilities': 40});
+    const basket = 215.0;
+    final preview = engine.projectedShoppingNet(player, basketTotal: basket);
+    final checkout = player.copyWith(purchaseSpending: {
+      'Utilities': player.utilityTotal,
+      'Groceries': 130,
+      'Healthcare': 85,
+    });
+    expect(engine.essentialGapsFor(player)[ProductType.utilities], 110);
+    expect(preview, engine.endMonth(checkout).result.balanceChange);
+  });
+
   for (final tier in HouseholdTier.values) {
     test('${tier.label} cannot earn a positive result by spending nothing', () {
       final player = household(tier: tier).copyWith(

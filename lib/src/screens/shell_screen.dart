@@ -14,6 +14,7 @@ import 'home_screen.dart';
 import 'history_screen.dart';
 import 'quests_screen.dart';
 import 'shop_screen.dart';
+import 'shopping_plan.dart';
 
 class ShellScreen extends StatelessWidget {
   const ShellScreen({
@@ -41,7 +42,7 @@ class ShellScreen extends StatelessWidget {
     final pages = [
       HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
       BudgetScreen(controller: controller),
-      ShopScreen(controller: controller),
+      ShopScreen(key: ValueKey(player.month), controller: controller),
       QuestsScreen(controller: controller),
       AssetsScreen(controller: controller, onAssetOpened: onAssetOpened),
     ];
@@ -296,6 +297,11 @@ class ShellScreen extends StatelessWidget {
     final result = await controller.endMonth(resolvedEvent: resolvedEvent);
     if (!context.mounted) return;
     final wellbeing = controller.player!.wellbeing;
+    final shoppingGoal = controller.engine.shoppingSavingsGoal(player);
+    final featuredIds = ShoppingSituation.forMonth(player).itemIds;
+    final featuredSpending = player.purchases
+        .where((purchase) => featuredIds.contains(purchase.itemId))
+        .fold<double>(0, (total, purchase) => total + purchase.total);
     final acknowledged = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -347,6 +353,23 @@ class ShellScreen extends StatelessWidget {
                                   .map((label) => translate(context, label))
                                   .join(', '))
                               .toString()))),
+                ],
+                if (player.purchaseTotal > 0 || player.monthlyIncome > 0) ...[
+                  const SizedBox(height: 10),
+                  Text(appStrings(context)
+                      .shopRecapSpent(ringgit(player.purchaseTotal))),
+                  if (featuredSpending > 0)
+                    Text(appStrings(context)
+                        .shopRecapChoice(ringgit(featuredSpending))),
+                  if (result.balanceChange < -.005)
+                    Text(appStrings(context)
+                        .shopRecapUsedSavings(ringgit(-result.balanceChange)))
+                  else if (shoppingGoal > 0)
+                    Text(result.balanceChange + 1e-8 >= shoppingGoal
+                        ? appStrings(context)
+                            .shopRecapGoalMet(ringgit(shoppingGoal))
+                        : appStrings(context).shopRecapGoalMissed(
+                            ringgit(shoppingGoal - result.balanceChange))),
                 ],
                 const Divider(height: 26),
                 AppText(appStrings(context).message2(
