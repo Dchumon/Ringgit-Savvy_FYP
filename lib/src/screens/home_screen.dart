@@ -141,6 +141,7 @@ class HomeScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 28),
       children: [
         Card(margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), child: ListTile(
+          titleAlignment: ListTileTitleAlignment.center,
           leading: AvatarPortrait(id: player.avatarId, size: 56),
           title: Text(player.name),
           subtitle: Text('Age ${player.age} · ${player.tier.name}\n${player.occupation}\nLevel ${player.level} · Month ${player.month}'),

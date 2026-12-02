@@ -28,20 +28,26 @@ class AvatarPicker extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           LayoutBuilder(
-              builder: (context, constraints) => Wrap(
+              builder: (context, constraints) {
+                final textScale = MediaQuery.textScalerOf(context).scale(13) / 13;
+                final columns = ((constraints.maxWidth + 8) / (140 * textScale + 8))
+                    .floor()
+                    .clamp(1, 4);
+                return Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
                       for (final avatar in GameAvatar.all)
                         SizedBox(
-                          width: (constraints.maxWidth -
-                                  (constraints.maxWidth >= 520 ? 24 : 8)) /
-                              (constraints.maxWidth >= 520 ? 4 : 2),
+                          width: (constraints.maxWidth - (columns - 1) * 8) / columns,
                           child: Semantics(
                             selected: selected == avatar.id,
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.all(8),
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                                 backgroundColor: selected == avatar.id
                                     ? Theme.of(context)
                                         .colorScheme
@@ -57,17 +63,38 @@ class AvatarPicker extends StatelessWidget {
                               onPressed: onChanged == null
                                   ? null
                                   : () => onChanged!(avatar.id),
-                              child: Column(children: [
-                                AvatarPortrait(id: avatar.id),
-                                Text(avatar.label, textAlign: TextAlign.center),
-                                if (selected == avatar.id)
-                                  const Icon(Icons.check_circle, size: 20),
-                              ]),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Center(child: AvatarPortrait(id: avatar.id)),
+                                  const SizedBox(height: 10),
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(minHeight: 13 * 1.4 * 3 * textScale),
+                                    child: Center(child: Text(
+                                      avatar.label,
+                                      textAlign: TextAlign.center,
+                                      softWrap: true,
+                                      style: const TextStyle(
+                                        fontFamily: 'Verdana',
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        height: 1.4,
+                                        letterSpacing: 0.1,
+                                      ),
+                                    )),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  SizedBox(height: 20, child: selected == avatar.id
+                                    ? const Icon(Icons.check_circle, size: 20)
+                                    : null),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                     ],
-                  )),
+                  );
+              }),
           const SizedBox(height: 12),
           OutlinedButton.icon(
               onPressed: onChanged == null
