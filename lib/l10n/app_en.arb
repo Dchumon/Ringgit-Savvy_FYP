@@ -1587,5 +1587,21 @@
   "interviewBusinessInvoice": "You spot a supplier invoice that may have been entered twice. What should you do?",
   "interviewCheckInvoice": "Compare the invoice and payment records before approving it.",
   "interviewPayInvoice": "Pay it again to avoid delaying the supplier.",
-  "interviewDeleteInvoice": "Delete both entries from the records."
+  "interviewDeleteInvoice": "Delete both entries from the records.",
+  "setupNext": "Next",
+  "setupBack": "Back",
+  "setupReview": "Review your household",
+  "setupSchool": "School",
+  "setupOccupation": "Occupation",
+  "setupStepProgress": "Step {current} of {total}",
+  "@setupStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  }
 }

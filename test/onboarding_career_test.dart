@@ -9,6 +9,7 @@ import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/career_picker.dart';
+import 'package:rumah_ku_game/src/widgets/tutorial_pointer.dart';
 import 'package:rumah_ku_game/src/screens/help_screen.dart';
 import 'package:rumah_ku_game/src/screens/home_screen.dart';
 import 'package:rumah_ku_game/src/screens/onboarding_screen.dart';
@@ -92,16 +93,36 @@ void main() {
     });
   }
 
+  final nextSetup = find.byKey(const ValueKey('setup-next'));
+  final backSetup = find.byKey(const ValueKey('setup-back'));
+
+  Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> nextSteps(WidgetTester tester, int count) async {
+    for (var i = 0; i < count; i++) {
+      await tapAndSettle(tester, nextSetup);
+    }
+  }
+
   testWidgets('exiting the optional tutorial returns to new household setup',
       (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(tester.widget<Slider>(find.byType(Slider)).min, 12);
     final name = find.byType(TextField);
     await tester.enterText(name, 'Practice setup');
-    await tester.ensureVisible(find.text('Play tutorial'));
-    await tester.tap(find.text('Play tutorial'));
+    final startingLeft = tester.getTopLeft(name).dx;
+    await tester.tap(nextSetup);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(tester.getTopLeft(name).dx, lessThan(startingLeft));
     await tester.pumpAndSettle();
+    await nextSteps(tester, 1);
+    expect(tester.widget<Slider>(find.byType(Slider)).min, 12);
+    await nextSteps(tester, 2);
     final career = find.byKey(const ValueKey('occupation-service'));
     await tester.ensureVisible(career);
     await tester.tap(career);
@@ -110,6 +131,11 @@ void main() {
     await tester.ensureVisible(confirm);
     await tester.tap(confirm);
     await tester.pumpAndSettle();
+    await nextSteps(tester, 1);
+    expect(find.text('Review your household'), findsOneWidget);
+    expect(find.text('Practice setup'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Play tutorial'));
+    expect(find.byIcon(Icons.touch_app_rounded), findsOneWidget);
     final start = find.text('Start practice month');
     await tester.ensureVisible(start);
     await tester.tap(start);
@@ -119,12 +145,14 @@ void main() {
 
     await tester.tap(find.text('Exit tutorial'));
     await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(name).controller!.text, 'Practice setup');
+    expect(find.text('Review your household'), findsOneWidget);
+    expect(find.text('Practice setup'), findsOneWidget);
     expect(controller.player, isNull);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('random setup shows the odds and bypasses manual career selection',
+  testWidgets(
+      'random setup shows the odds and bypasses manual career selection',
       (tester) async {
     await tester.pumpWidget(app());
     final randomMode = find.widgetWithText(ChoiceChip, 'Randomise household');
@@ -133,12 +161,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('B40 80%  •  M40 18%  •  T20 2%'), findsOneWidget);
+    await nextSteps(tester, 2);
     expect(find.byKey(const ValueKey('occupation-service')), findsNothing);
-    final start = find.widgetWithText(FilledButton, 'Start household');
-    expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
-    await tester.ensureVisible(start);
+    expect(find.text('Review your household'), findsOneWidget);
+    final ageLabel = find.byWidgetPredicate((widget) =>
+        widget is Text &&
+        widget.textSpan?.toPlainText().startsWith('Age: ') == true);
+    final reviewedAge = tester.widget<Text>(ageLabel).textSpan!.toPlainText();
+    await tapAndSettle(tester, backSetup);
+    await nextSteps(tester, 1);
+    expect(tester.widget<Text>(ageLabel).textSpan!.toPlainText(), reviewedAge);
+    expect(tester.widget<FilledButton>(nextSetup).onPressed, isNotNull);
     await tester.runAsync(() async {
-      await tester.tap(start);
+      await tester.tap(nextSetup);
       for (var i = 0; i < 100 && controller.player == null; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
@@ -146,8 +181,36 @@ void main() {
     await tester.pumpAndSettle();
     final player = controller.player!;
     expect(player.age, inInclusiveRange(19, 30));
+    expect(reviewedAge, 'Age: ${player.age}');
     expect(player.careerLevel, CareerLevel.entry);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('age 18 skips career and younger players can review school',
+      (tester) async {
+    await tester.pumpWidget(app());
+    await nextSteps(tester, 2);
+
+    void selectAge(double age) =>
+        tester.widget<Slider>(find.byType(Slider)).onChanged!(age);
+
+    selectAge(18);
+    await tester.pump();
+    await nextSteps(tester, 2);
+    expect(find.text('Review your household'), findsOneWidget);
+    expect(find.text('Your next step at 18'), findsOneWidget);
+    expect(find.byKey(const ValueKey('occupation-service')), findsNothing);
+
+    await tapAndSettle(tester, backSetup);
+    await tapAndSettle(tester, backSetup);
+    selectAge(16);
+    await tester.pump();
+    await nextSteps(tester, 2);
+    await tapAndSettle(tester, find.text('Private school'));
+    await nextSteps(tester, 1);
+    expect(find.text('Review your household'), findsOneWidget);
+    expect(find.text('School: Private institution', findRichText: true),
+        findsOneWidget);
   });
 
   testWidgets('the replay walks through real actions without changing the save',
@@ -177,6 +240,12 @@ void main() {
         widget is Scrollable && widget.axisDirection == AxisDirection.down);
     await tester.scrollUntilVisible(groceries, 140, scrollable: shopScroll);
     await tester.pumpAndSettle();
+    expect(
+        find.ancestor(
+            of: groceries,
+            matching: find.byWidgetPredicate(
+                (widget) => widget is TutorialPointer && widget.active)),
+        findsOneWidget);
     await tester.tap(groceries);
     await tester.pumpAndSettle();
     final rice = find.text('Rice');
@@ -269,9 +338,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(app(locale: locale));
       await tester.pumpAndSettle();
-      final startButton = find.widgetWithText(FilledButton,
-          locale == 'en' ? 'Start household' : 'Mulakan isi rumah');
-      expect(tester.widget<FilledButton>(startButton).onPressed, isNull);
+      await nextSteps(tester, 4);
+      expect(tester.widget<FilledButton>(nextSetup).onPressed, isNull);
       await tester
           .ensureVisible(find.byKey(const ValueKey('occupation-service')));
       await tester.tap(find.byKey(const ValueKey('occupation-service')));
@@ -280,11 +348,16 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('confirm-career')));
       await tester.tap(find.byKey(const ValueKey('confirm-career')));
       await tester.pumpAndSettle();
-      expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
-      await tester.ensureVisible(find.byKey(const ValueKey('tier-M40')));
-      await tester.tap(find.byKey(const ValueKey('tier-M40')));
-      await tester.pumpAndSettle();
-      expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
+      expect(tester.widget<FilledButton>(nextSetup).onPressed, isNotNull);
+      await tapAndSettle(tester, backSetup);
+      await tapAndSettle(tester, find.byKey(const ValueKey('tier-M40')));
+      await nextSteps(tester, 2);
+      expect(tester.widget<FilledButton>(nextSetup).onPressed, isNotNull);
+      expect(
+          find.text(locale == 'en'
+              ? 'Review your household'
+              : 'Semak isi rumah anda'),
+          findsOneWidget);
       await capture(tester, 'setup-$locale');
       expect(tester.takeException(), isNull);
     });

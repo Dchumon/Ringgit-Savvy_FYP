@@ -5,6 +5,7 @@ import '../app.dart';
 import '../models.dart';
 import '../shopping_lessons.dart';
 import '../widgets/common.dart';
+import '../widgets/tutorial_pointer.dart';
 import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
 
@@ -215,6 +216,7 @@ class _ShopScreenState extends State<ShopScreen> {
         .where((type) => ageCatalog.any((item) => item.type == type))
         .toList();
     final activeFilter = categories.contains(filter) ? filter : null;
+    final guideShopping = TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final query = _search.text.trim().toLowerCase();
     final items = [
       for (final item in ageCatalog)
@@ -382,13 +384,18 @@ class _ShopScreenState extends State<ShopScreen> {
                             })),
                     ...categories.map((type) => Padding(
                           padding: const EdgeInsets.only(left: 8),
-                          child: ChoiceChip(
+                          child: TutorialPointer(
+                            active: guideShopping && _basket.isEmpty &&
+                                activeFilter != ProductType.groceries &&
+                                type == ProductType.groceries,
+                            child: ChoiceChip(
                               label: AppText(type.label),
                               selected: activeFilter == type,
                               onSelected: (_) => setState(() {
                                     filter = type;
                                     page = 0;
                                   })),
+                          ),
                         )),
                   ]),
                 ),
@@ -415,7 +422,10 @@ class _ShopScreenState extends State<ShopScreen> {
               itemBuilder: (context, index) {
                 final entry = visibleItems[index];
                 final item = entry.priced;
-                return Card(
+                return TutorialPointer(
+                  active: guideShopping && _basket.isEmpty &&
+                      activeFilter == ProductType.groceries && index == 0,
+                  child: Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => _openItem(entry.original),
@@ -447,7 +457,7 @@ class _ShopScreenState extends State<ShopScreen> {
                           ]),
                     ),
                   ),
-                );
+                ));
               },
             ),
           ),
@@ -482,7 +492,9 @@ class _ShopScreenState extends State<ShopScreen> {
           minimum: const EdgeInsets.fromLTRB(16, 6, 16, 8),
           child: SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
+            child: TutorialPointer(
+              active: guideShopping && _basket.isNotEmpty,
+              child: FilledButton.icon(
               onPressed: _openBasket,
               icon: Badge.count(
                 count: _basketCount,
@@ -492,7 +504,7 @@ class _ShopScreenState extends State<ShopScreen> {
               label: Text(_basket.isEmpty
                   ? strings.shopBasket
                   : strings.shopReviewBasket(ringgit(_basketTotal))),
-            ),
+            )),
           ),
         ),
     ]);
@@ -549,6 +561,7 @@ class _ShopScreenState extends State<ShopScreen> {
   }
 
   Future<void> _openBasket() async {
+    final guideCheckout = TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final controller = widget.controller;
     var submitted = false;
     await showModalBottomSheet<void>(
@@ -690,7 +703,8 @@ class _ShopScreenState extends State<ShopScreen> {
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Text(strings.debtSettlementShortfall(ringgit(total - player.bankBalance)), style: TextStyle(color: colors.error)),
                           ),
-                        FilledButton.icon(
+                        TutorialPointer(active: guideCheckout && canPay,
+                          child: FilledButton.icon(
                           onPressed: !canPay || submitted
                               ? null
                               : () {
@@ -708,7 +722,7 @@ class _ShopScreenState extends State<ShopScreen> {
                                 },
                           icon: const Icon(Icons.payments_outlined),
                           label: Text(strings.shopCheckout(ringgit(total))),
-                        ),
+                        )),
                       ],
                     ),
                   ),
@@ -775,6 +789,8 @@ class _ShopScreenState extends State<ShopScreen> {
   }
 
   Future<void> _openItem(ShopItem originalItem) async {
+    final guideAdd = originalItem.type == ProductType.groceries &&
+        TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final item = widget.controller.pricedItem(originalItem);
     widget.controller.recordCatalogView(item);
     var submitted = false;
@@ -827,7 +843,8 @@ class _ShopScreenState extends State<ShopScreen> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: SizedBox(
                       width: double.infinity,
-                      child: FilledButton.tonal(
+                      child: TutorialPointer(active: guideAdd && canChooseQuantity,
+                        child: FilledButton.tonal(
                         onPressed: () {
                           if (submitted) return;
                           submitted = true;
@@ -855,7 +872,7 @@ class _ShopScreenState extends State<ShopScreen> {
                                   ringgit(item.price * quantity)))
                               : AppText(_planLabel(item, plan, quantity)),
                         ),
-                      ),
+                      )),
                     ),
                   ),
               ],

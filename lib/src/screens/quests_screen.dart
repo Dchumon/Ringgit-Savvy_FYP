@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../shopping_lessons.dart';
 import '../widgets/common.dart';
+import '../widgets/tutorial_pointer.dart';
 import 'shop_screen.dart';
 import 'shopping_lesson_dialog.dart';
 
@@ -15,15 +16,21 @@ class QuestsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final player = controller.player!;
     final lessonId = ShoppingLesson.forMonth(player.month).id;
+    final quests = controller.engine.currentQuests(player);
+    final guideQuestIndex = TutorialTargets.pointsTo(context, TutorialTarget.quest)
+        ? quests.indexWhere((quest) => quest.checkedAtMonthEnd && !quest.complete)
+        : -1;
     return ListView(
       padding: const EdgeInsets.only(bottom: 30),
       children: [
         SectionTitle(appStrings(context).quests2(translate(context, (player.isMinor ? 'Youth' : player.tier.name).toString())),
             subtitle:
                 'Progress updates as you browse, shop, and finish a month.'),
-        ...controller.engine.currentQuests(player).map((quest) => Padding(
+        ...quests.asMap().entries.map((entry) {
+          final quest = entry.value;
+          return Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Card(
+              child: TutorialPointer(active: entry.key == guideQuestIndex, child: Card(
                 child: Padding(
                   padding: const EdgeInsets.all(18),
                   child: Row(children: [
@@ -104,8 +111,9 @@ class QuestsScreen extends StatelessWidget {
                         ])),
                   ]),
                 ),
-              ),
-            )),
+              )),
+            );
+        }),
       ],
     );
   }

@@ -998,5 +998,11 @@
   "interviewBusinessInvoice": "Anda menjumpai invois pembekal yang mungkin direkodkan dua kali. Apakah tindakan anda?",
   "interviewCheckInvoice": "Bandingkan invois dan rekod pembayaran sebelum meluluskannya.",
   "interviewPayInvoice": "Bayar sekali lagi untuk mengelakkan kelewatan kepada pembekal.",
-  "interviewDeleteInvoice": "Padam kedua-dua catatan daripada rekod."
+  "interviewDeleteInvoice": "Padam kedua-dua catatan daripada rekod.",
+  "setupNext": "Seterusnya",
+  "setupBack": "Kembali",
+  "setupReview": "Semak isi rumah anda",
+  "setupSchool": "Sekolah",
+  "setupOccupation": "Pekerjaan",
+  "setupStepProgress": "Langkah {current} daripada {total}"
 }

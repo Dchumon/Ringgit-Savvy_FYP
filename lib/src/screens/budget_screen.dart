@@ -5,6 +5,7 @@ import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import '../widgets/spending_pie.dart';
+import '../widgets/tutorial_pointer.dart';
 import 'inflation_screen.dart';
 import 'loans_screen.dart';
 import 'purchases_screen.dart';
@@ -16,6 +17,8 @@ class BudgetScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    final guidePurchases =
+        TutorialTargets.pointsTo(context, TutorialTarget.purchases);
     final essentialTargets = controller.engine.essentialTargetsFor(player);
     final categories = [
       ...essentialTargets.keys,
@@ -44,13 +47,17 @@ class BudgetScreen extends StatelessWidget {
               if (player.education.studying)
                 ListTile(title: const AppText('Monthly tuition you pay'),
                     trailing: Text(ringgit(player.education.payable(player.age)))),
-              ListTile(
-                leading: const Icon(Icons.receipt_long_outlined),
-                title: Text(appStrings(context).monthlyPurchasesTitle),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => PurchasesScreen(controller: controller),
-                )),
+              TutorialPointer(
+                active: guidePurchases,
+                child: ListTile(
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: Text(appStrings(context).monthlyPurchasesTitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => PurchasesScreen(
+                        controller: controller, guideRefund: guidePurchases),
+                  )),
+                ),
               ),
             ],
           ),

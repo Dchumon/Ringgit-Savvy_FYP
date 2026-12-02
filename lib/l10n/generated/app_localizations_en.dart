@@ -3488,4 +3488,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interviewDeleteInvoice => 'Delete both entries from the records.';
+
+  @override
+  String get setupNext => 'Next';
+
+  @override
+  String get setupBack => 'Back';
+
+  @override
+  String get setupReview => 'Review your household';
+
+  @override
+  String get setupSchool => 'School';
+
+  @override
+  String get setupOccupation => 'Occupation';
+
+  @override
+  String setupStepProgress(String current, String total) {
+    return 'Step $current of $total';
+  }
 }

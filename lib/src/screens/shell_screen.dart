@@ -5,6 +5,7 @@ import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
+import '../widgets/tutorial_pointer.dart';
 import 'assets_screen.dart';
 import 'education_screen.dart';
 import 'budget_screen.dart';
@@ -21,6 +22,7 @@ class ShellScreen extends StatelessWidget {
     super.key,
     required this.controller,
     this.tutorialGuide,
+    this.tutorialTab,
     this.onTutorialExit,
     this.onTutorialFinished,
     this.canEndPracticeMonth = false,
@@ -28,6 +30,7 @@ class ShellScreen extends StatelessWidget {
   });
   final GameController controller;
   final Widget? tutorialGuide;
+  final int? tutorialTab;
   final VoidCallback? onTutorialExit;
   final VoidCallback? onTutorialFinished;
   final bool canEndPracticeMonth;
@@ -51,6 +54,10 @@ class ShellScreen extends StatelessWidget {
     ];
     final gamePages =
         IndexedStack(index: controller.selectedTab, children: pages);
+    Widget tabIcon(int index, IconData icon) => TutorialPointer(
+          active: tutorialTab == index,
+          child: Icon(icon),
+        );
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 72,
@@ -129,22 +136,22 @@ class ShellScreen extends StatelessWidget {
         onDestinationSelected: controller.setTab,
         destinations: [
           NavigationDestination(
-              icon: Icon(Icons.space_dashboard_outlined),
+              icon: tabIcon(0, Icons.space_dashboard_outlined),
               selectedIcon: Icon(Icons.space_dashboard_rounded),
               label: translate(context, 'Home')),
           NavigationDestination(
-              icon: Icon(Icons.receipt_long_rounded),
+              icon: tabIcon(1, Icons.receipt_long_rounded),
               label: translate(context, 'Spending')),
           NavigationDestination(
-              icon: Icon(Icons.storefront_outlined),
+              icon: tabIcon(2, Icons.storefront_outlined),
               selectedIcon: Icon(Icons.storefront_rounded),
               label: translate(context, 'Shop')),
           NavigationDestination(
-              icon: Icon(Icons.flag_outlined),
+              icon: tabIcon(3, Icons.flag_outlined),
               selectedIcon: Icon(Icons.flag_rounded),
               label: translate(context, 'Quests')),
           NavigationDestination(
-              icon: Icon(Icons.key_outlined),
+              icon: tabIcon(4, Icons.key_outlined),
               selectedIcon: Icon(Icons.key_rounded),
               label: translate(context, 'Assets')),
         ],

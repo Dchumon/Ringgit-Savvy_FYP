@@ -203,7 +203,7 @@ void main() {
     await tester.pumpWidget(app(OnboardingScreen(controller: controller)));
     await tester.pumpAndSettle();
     expect(find.text('Nama isi rumah'), findsOneWidget);
-    expect(find.text('Pilih pekerjaan'), findsOneWidget);
+    expect(find.text('Seterusnya'), findsOneWidget);
     await controller.setLanguage('en');
     await tester.pumpAndSettle();
     expect(find.text('Household name'), findsOneWidget);

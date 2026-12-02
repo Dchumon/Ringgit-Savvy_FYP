@@ -6007,6 +6007,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete both entries from the records.'**
   String get interviewDeleteInvoice;
+
+  /// No description provided for @setupNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get setupNext;
+
+  /// No description provided for @setupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get setupBack;
+
+  /// No description provided for @setupReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your household'**
+  String get setupReview;
+
+  /// No description provided for @setupSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get setupSchool;
+
+  /// No description provided for @setupOccupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation'**
+  String get setupOccupation;
+
+  /// No description provided for @setupStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String setupStepProgress(String current, String total);
 }
 
 class _AppLocalizationsDelegate

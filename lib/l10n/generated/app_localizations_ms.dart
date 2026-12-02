@@ -3523,4 +3523,24 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get interviewDeleteInvoice =>
       'Padam kedua-dua catatan daripada rekod.';
+
+  @override
+  String get setupNext => 'Seterusnya';
+
+  @override
+  String get setupBack => 'Kembali';
+
+  @override
+  String get setupReview => 'Semak isi rumah anda';
+
+  @override
+  String get setupSchool => 'Sekolah';
+
+  @override
+  String get setupOccupation => 'Pekerjaan';
+
+  @override
+  String setupStepProgress(String current, String total) {
+    return 'Langkah $current daripada $total';
+  }
 }

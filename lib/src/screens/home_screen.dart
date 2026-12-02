@@ -12,6 +12,7 @@ import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
 import 'job_interview.dart';
 import '../widgets/utility_receipt.dart';
+import '../widgets/tutorial_pointer.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen(
@@ -175,7 +176,9 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                      AppText('BANK BALANCE',
+                      TutorialPointer(
+                        active: TutorialTargets.pointsTo(context, TutorialTarget.balance),
+                        child: AppText('BANK BALANCE',
                           style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme
@@ -183,6 +186,7 @@ class HomeScreen extends StatelessWidget {
                                   .withValues(alpha: .75),
                               fontWeight: FontWeight.w900,
                               letterSpacing: 1.2)),
+                      ),
                       const SizedBox(height: 6),
                       AppText(ringgit(player.bankBalance),
                           style: Theme.of(context)
@@ -466,12 +470,15 @@ class HomeScreen extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: FilledButton.icon(
-            onPressed: onEndMonth,
-            icon: const Icon(Icons.skip_next_rounded),
-            label: const Padding(
-                padding: EdgeInsets.symmetric(vertical: 15),
-                child: AppText('End month & calculate results')),
+          child: TutorialPointer(
+            active: TutorialTargets.pointsTo(context, TutorialTarget.endMonth),
+            child: FilledButton.icon(
+              onPressed: onEndMonth,
+              icon: const Icon(Icons.skip_next_rounded),
+              label: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 15),
+                  child: AppText('End month & calculate results')),
+            ),
           ),
         ),
         Padding(

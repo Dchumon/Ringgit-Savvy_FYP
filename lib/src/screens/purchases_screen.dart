@@ -4,11 +4,14 @@ import '../app.dart';
 import '../localization.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/tutorial_pointer.dart';
 
 class PurchasesScreen extends StatelessWidget {
-  const PurchasesScreen({super.key, required this.controller});
+  const PurchasesScreen(
+      {super.key, required this.controller, this.guideRefund = false});
 
   final GameController controller;
+  final bool guideRefund;
 
   @override
   Widget build(BuildContext context) {
@@ -34,26 +37,30 @@ class PurchasesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final purchase = purchases[purchases.length - 1 - index];
               return Card(
-                child: ListTile(
-                  leading: Icon(purchase.type.categoryIcon),
-                  title: AppText(purchase.name),
-                  subtitle: Text(purchase.canRemove
-                      ? strings.purchaseLineDetails(
-                          purchase.quantity.toString(),
-                          ringgit(purchase.unitPaid),
-                          ringgit(purchase.total))
-                      : strings.assetPurchaseDetails),
-                  trailing: purchase.canRemove
-                      ? IconButton(
-                          tooltip: strings.removePurchaseQuantity,
-                          onPressed: () => _remove(context, purchase),
-                          icon: const Icon(Icons.remove_circle_outline),
-                        )
-                      : Text(ringgit(purchase.total)),
-                  onTap: purchase.canRemove
-                      ? () => _remove(context, purchase)
-                      : null,
-                ),
+                child: TutorialPointer(
+                    active: guideRefund &&
+                        purchase.canRemove &&
+                        purchase.type == ProductType.groceries,
+                    child: ListTile(
+                      leading: Icon(purchase.type.categoryIcon),
+                      title: AppText(purchase.name),
+                      subtitle: Text(purchase.canRemove
+                          ? strings.purchaseLineDetails(
+                              purchase.quantity.toString(),
+                              ringgit(purchase.unitPaid),
+                              ringgit(purchase.total))
+                          : strings.assetPurchaseDetails),
+                      trailing: purchase.canRemove
+                          ? IconButton(
+                              tooltip: strings.removePurchaseQuantity,
+                              onPressed: () => _remove(context, purchase),
+                              icon: const Icon(Icons.remove_circle_outline),
+                            )
+                          : Text(ringgit(purchase.total)),
+                      onTap: purchase.canRemove
+                          ? () => _remove(context, purchase)
+                          : null,
+                    )),
               );
             },
           );
@@ -93,10 +100,12 @@ class PurchasesScreen extends StatelessWidget {
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(strings.cancel),
             ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, quantity),
-              child: Text(strings.confirmPurchaseRemoval),
-            ),
+            TutorialPointer(
+                active: guideRefund && purchase.type == ProductType.groceries,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(dialogContext, quantity),
+                  child: Text(strings.confirmPurchaseRemoval),
+                )),
           ],
         ),
       ),

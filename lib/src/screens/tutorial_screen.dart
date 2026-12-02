@@ -4,6 +4,7 @@ import '../app.dart';
 import '../localization.dart';
 import '../models.dart';
 import '../services/repository.dart';
+import '../widgets/tutorial_pointer.dart';
 import 'shell_screen.dart';
 
 class TutorialScreen extends StatefulWidget {
@@ -29,16 +30,17 @@ class TutorialScreen extends StatefulWidget {
 }
 
 enum _TutorialStep {
-  home(0, 'Home'),
-  shop(2, 'Shop'),
-  spending(1, 'Spending'),
-  quests(3, 'Quests'),
-  assets(4, 'Assets'),
-  endMonth(0, 'Home');
+  home(0, 'Home', TutorialTarget.balance),
+  shop(2, 'Shop', TutorialTarget.shop),
+  spending(1, 'Spending', TutorialTarget.purchases),
+  quests(3, 'Quests', TutorialTarget.quest),
+  assets(4, 'Assets', TutorialTarget.asset),
+  endMonth(0, 'Home', TutorialTarget.endMonth);
 
-  const _TutorialStep(this.tab, this.label);
+  const _TutorialStep(this.tab, this.label, this.target);
   final int tab;
   final String label;
+  final TutorialTarget target;
 }
 
 class _TutorialScreenState extends State<TutorialScreen> {
@@ -134,45 +136,59 @@ class _TutorialScreenState extends State<TutorialScreen> {
         builder: (context, _) {
           final onStepTab = _practice.selectedTab == _step.tab;
           final theme = Theme.of(context);
-          return ShellScreen(
-            controller: _practice,
-            onTutorialExit: () => Navigator.pop(context, false),
-            onTutorialFinished: () => Navigator.pop(context, true),
-            canEndPracticeMonth: _step == _TutorialStep.endMonth,
-            onAssetOpened: () {
-              if (_step == _TutorialStep.assets && !_openedAsset) {
-                setState(() => _openedAsset = true);
-              }
-            },
-            tutorialGuide: Material(
-              color: theme.colorScheme.secondaryContainer,
-              child: SizedBox(
-                width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${translate(context, 'Practice month')} · '
-                        '${_step.index + 1}/${_TutorialStep.values.length}',
-                        style: theme.textTheme.labelLarge,
-                      ),
-                      AppText(_instruction),
-                      if (!onStepTab)
-                        TextButton(
-                          onPressed: () => _practice.setTab(_step.tab),
-                          child: AppText(_step.label),
-                        )
-                      else if (_step != _TutorialStep.endMonth)
-                        TextButton(
-                          onPressed: _stepDone ? _advance : null,
-                          child: const AppText('Next tutorial step'),
+          final done = _stepDone;
+          return TutorialTargets(
+            target: onStepTab &&
+                    (!done ||
+                        _step == _TutorialStep.home ||
+                        _step == _TutorialStep.quests ||
+                        _step == _TutorialStep.endMonth)
+                ? _step.target
+                : null,
+            child: ShellScreen(
+              controller: _practice,
+              tutorialTab: onStepTab ? null : _step.tab,
+              onTutorialExit: () => Navigator.pop(context, false),
+              onTutorialFinished: () => Navigator.pop(context, true),
+              canEndPracticeMonth: _step == _TutorialStep.endMonth,
+              onAssetOpened: () {
+                if (_step == _TutorialStep.assets && !_openedAsset) {
+                  setState(() => _openedAsset = true);
+                }
+              },
+              tutorialGuide: Material(
+                color: theme.colorScheme.secondaryContainer,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${translate(context, 'Practice month')} · '
+                          '${_step.index + 1}/${_TutorialStep.values.length}',
+                          style: theme.textTheme.labelLarge,
                         ),
-                    ],
+                        AppText(_instruction),
+                        if (!onStepTab)
+                          TextButton(
+                            onPressed: () => _practice.setTab(_step.tab),
+                            child: AppText(_step.label),
+                          )
+                        else if (_step != _TutorialStep.endMonth)
+                          TutorialPointer(
+                            active: done,
+                            child: TextButton(
+                              onPressed: done ? _advance : null,
+                              child: const AppText('Next tutorial step'),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -5,6 +5,7 @@ import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import '../widgets/debt_settlement.dart';
+import '../widgets/tutorial_pointer.dart';
 
 class AssetsScreen extends StatelessWidget {
   const AssetsScreen({super.key, required this.controller, this.onAssetOpened});
@@ -26,7 +27,10 @@ class AssetsScreen extends StatelessWidget {
         else
           ...assets.map((asset) => Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Card(
+                child: TutorialPointer(
+                  active: asset.id == 'tutorial_car' &&
+                      TutorialTargets.pointsTo(context, TutorialTarget.asset),
+                  child: Card(
                   child: InkWell(
                     borderRadius: BorderRadius.circular(22),
                     onTap: () => _manage(context, asset),
@@ -44,7 +48,7 @@ class AssetsScreen extends StatelessWidget {
                       ]),
                     ),
                   ),
-                ),
+                )),
               )),
       ],
     );
