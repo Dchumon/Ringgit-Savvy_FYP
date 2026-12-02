@@ -186,6 +186,12 @@ class OwnedAsset {
   final int rentPaidThroughMonth;
   final String icon;
 
+  factory OwnedAsset.fullyPaid(ShopItem item) => OwnedAsset(
+    id: 'starting_${item.id}', name: item.name, type: item.type,
+    purchasePrice: item.price, resaleValue: item.price * .75,
+    remainingBalance: 0, monthlyPayment: 0, paymentPlan: PaymentPlan.full, icon: item.icon,
+  );
+
   OwnedAsset copyWith({double? remainingBalance}) => OwnedAsset(
         id: id,
         name: name,

@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:rumah_ku_game/src/widgets/part_time_picker.dart';
+import 'package:rumah_ku_game/src/widgets/household_neighbourhood.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -92,6 +94,34 @@ void main() {
       snapshot.dispose();
     });
   }
+
+  testWidgets('players can compare part-time work and cancel or confirm', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(640, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final player = controller.engine.createPlayer('Alex', 25, HouseholdTier.B40).copyWith(monthsInRole: 6);
+    PartTimeJob? result;
+    await tester.pumpWidget(app(child: Scaffold(body: Builder(builder: (context) =>
+      Center(child: FilledButton(onPressed: () async { result = await pickPartTime(context,player:player); },child:const Text('Browse')))))));
+    for(final confirm in [false,true]) {
+      await tester.tap(find.text('Browse')); await tester.pumpAndSettle();
+      await tester.tap(find.text('Café crew')); await tester.pumpAndSettle();
+      expect(find.text('Switching resets your time toward promotion.'),findsOneWidget);
+      if(confirm) await capture(tester,'part-time-comparison');
+      await tester.tap(find.text(confirm?'Confirm job choice':'Cancel')); await tester.pumpAndSettle();
+      expect(result,confirm?PartTimeJob.cafe:null);
+    }
+  });
+  testWidgets('starting groups display their neighbourhood artwork', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(600, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(app(child: Scaffold(body: Column(children:[
+      for(final tier in HouseholdTier.values)
+        HouseholdNeighbourhood(tier:tier,footer:ListTile(title:Text(tier.label))),
+    ]))));
+    await tester.pumpAndSettle();
+    expect(find.byType(HouseholdNeighbourhood),findsNWidgets(3));
+    await capture(tester,'starting-neighbourhoods');
+  });
 
   final nextSetup = find.byKey(const ValueKey('setup-next'));
   final backSetup = find.byKey(const ValueKey('setup-back'));
@@ -191,9 +221,9 @@ void main() {
         widget is Text &&
         widget.textSpan?.toPlainText().startsWith('Age: ') == true);
     final reviewedAge = tester.widget<Text>(ageLabel).textSpan!.toPlainText();
-    expect(find.textContaining('% · Experienced'), findsNothing);
-    await tapAndSettle(tester, find.text('View chances'));
-    expect(find.textContaining('% · Experienced'), findsOneWidget);
+    expect(find.descendant(of: find.byType(ExpansionTile), matching: find.byType(LinearProgressIndicator)), findsNothing);
+    await tapAndSettle(tester, find.text('Starting career chances'));
+    expect(find.descendant(of: find.byType(ExpansionTile), matching: find.byType(LinearProgressIndicator)), findsNWidgets(3));
     await tapAndSettle(tester, backSetup);
     await nextSteps(tester, 1);
     expect(tester.widget<Text>(ageLabel).textSpan!.toPlainText(), reviewedAge);
@@ -208,6 +238,13 @@ void main() {
     final player = controller.player!;
     expect(player.age, inInclusiveRange(19, 30));
     expect(player.name, 'Keluarga Ceria');
+    expect(player.assets.map((asset) => asset.type), [ProductType.home, ProductType.car]);
+    final restored = PlayerState.fromJson(player.toJson());
+    for (final asset in restored.assets) {
+      expect(asset.remainingBalance, 0);
+      expect(asset.paymentPlan, PaymentPlan.full);
+      expect(find.textContaining(asset.name), findsOneWidget);
+    }
     expect(reviewedAge, 'Age: ${player.age}');
     expect([CareerLevel.entry, CareerLevel.experienced, CareerLevel.advanced],
         contains(player.careerLevel));

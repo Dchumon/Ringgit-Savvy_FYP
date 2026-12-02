@@ -4433,7 +4433,7 @@ abstract class AppLocalizations {
   /// No description provided for @every500XPUpgradesYourHouseholdAvatar.
   ///
   /// In en, this message translates to:
-  /// **'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.'**
+  /// **'Every 500 XP raises your level. Your starting household group stays the same. Eligible salaried workers receive a promotion offer after 12 months in a role.'**
   String get every500XPUpgradesYourHouseholdAvatar;
 
   /// No description provided for @avoidBankruptcy.
@@ -4577,7 +4577,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobsProgressExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Salaried roles advance after 12 months in the role.'**
+  /// **'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Eligible salaried workers receive a promotion offer after 12 months in the role.'**
   String get jobsProgressExplanation;
 
   /// No description provided for @closeCareerPopup.
@@ -6278,6 +6278,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can fit alongside study.'**
   String get alongsideStudy;
+
+  /// No description provided for @startGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting household group'**
+  String get startGroup;
+
+  /// No description provided for @careerOfferHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Career promotion offer'**
+  String get careerOfferHeading;
+
+  /// No description provided for @browsePartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore part-time jobs'**
+  String get browsePartTime;
+
+  /// No description provided for @switchPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly income with this job'**
+  String get switchPay;
+
+  /// No description provided for @confirmWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm job choice'**
+  String get confirmWork;
+
+  /// No description provided for @resetRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching resets your time toward promotion.'**
+  String get resetRole;
+
+  /// No description provided for @loseOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pending promotion offer will expire.'**
+  String get loseOffer;
+
+  /// No description provided for @loseAid.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer funding and pending employer applications will end.'**
+  String get loseAid;
+
+  /// No description provided for @studyAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Student allowance'**
+  String get studyAllowance;
+
+  /// No description provided for @monthlyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly change'**
+  String get monthlyChange;
+
+  /// No description provided for @startingCareerChances.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting career chances'**
+  String get startingCareerChances;
+
+  /// No description provided for @careerChancesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Odds of each career level if the household roll picks age {age}.'**
+  String careerChancesDescription(String age);
 }
 
 class _AppLocalizationsDelegate

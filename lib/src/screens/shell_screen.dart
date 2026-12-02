@@ -272,7 +272,7 @@ class _ShellScreenState extends State<ShellScreen> {
       context: context,
       builder: (dialog) => AlertDialog(
         icon: const Icon(Icons.trending_up_rounded),
-        title: Text(strings.tierPromotionTitle(offer.tier.label)),
+        title: Text(strings.careerOfferHeading),
         scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,

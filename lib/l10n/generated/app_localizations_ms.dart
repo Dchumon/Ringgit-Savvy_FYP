@@ -2615,7 +2615,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get every500XPUpgradesYourHouseholdAvatar =>
-      'Setiap 500 XP menaikkan tahap avatar isi rumah anda. Tiga skor 80+ boleh menaikkan kumpulan pendapatan; tiga skor di bawah 35 boleh menurunkannya.';
+      'Setiap 500 XP menaikkan tahap anda. Kumpulan isi rumah permulaan anda kekal sama. Pekerja bergaji yang layak menerima tawaran kenaikan pangkat selepas 12 bulan dalam jawatan.';
 
   @override
   String get avoidBankruptcy => 'Elakkan muflis';
@@ -2703,7 +2703,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Setiap bulan bekerja direkodkan dalam sejarah kerjaya. Jumlah pendapatan dikira pada akhir bulan. Status Senior dicapai selepas 25 bulan bekerja. Pekerjaan bergaji naik pangkat selepas 12 bulan dalam jawatan.';
+      'Setiap bulan bekerja direkodkan dalam sejarah kerjaya. Jumlah pendapatan dikira pada akhir bulan. Status Senior dicapai selepas 25 bulan bekerja. Pekerja bergaji yang layak menerima tawaran kenaikan pangkat selepas 12 bulan dalam jawatan.';
 
   @override
   String get closeCareerPopup => 'Tutup';
@@ -3674,4 +3674,44 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get alongsideStudy => 'Boleh dilakukan sambil belajar.';
+
+  @override
+  String get startGroup => 'Kumpulan isi rumah permulaan';
+
+  @override
+  String get careerOfferHeading => 'Tawaran kenaikan pangkat';
+
+  @override
+  String get browsePartTime => 'Terokai kerja sambilan';
+
+  @override
+  String get switchPay => 'Pendapatan bulanan dengan kerja ini';
+
+  @override
+  String get confirmWork => 'Sahkan pilihan kerja';
+
+  @override
+  String get resetRole =>
+      'Pertukaran ini menetapkan semula tempoh untuk kenaikan pangkat.';
+
+  @override
+  String get loseOffer => 'Tawaran kenaikan pangkat anda akan luput.';
+
+  @override
+  String get loseAid =>
+      'Pembiayaan majikan dan permohonan berkaitan akan ditamatkan.';
+
+  @override
+  String get studyAllowance => 'Elaun pelajar';
+
+  @override
+  String get monthlyChange => 'Perubahan bulanan';
+
+  @override
+  String get startingCareerChances => 'Peluang tahap kerjaya permulaan';
+
+  @override
+  String careerChancesDescription(String age) {
+    return 'Peluang setiap tahap kerjaya jika cabutan isi rumah memilih umur $age.';
+  }
 }

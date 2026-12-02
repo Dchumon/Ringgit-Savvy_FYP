@@ -2598,7 +2598,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get every500XPUpgradesYourHouseholdAvatar =>
-      'Every 500 XP upgrades your household avatar. Three scores of 80+ can promote a class; three scores below 35 can demote it.';
+      'Every 500 XP raises your level. Your starting household group stays the same. Eligible salaried workers receive a promotion offer after 12 months in a role.';
 
   @override
   String get avoidBankruptcy => 'Avoid bankruptcy';
@@ -2684,7 +2684,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Salaried roles advance after 12 months in the role.';
+      'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Eligible salaried workers receive a promotion offer after 12 months in the role.';
 
   @override
   String get closeCareerPopup => 'Close';
@@ -3646,4 +3646,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alongsideStudy => 'Can fit alongside study.';
+
+  @override
+  String get startGroup => 'Starting household group';
+
+  @override
+  String get careerOfferHeading => 'Career promotion offer';
+
+  @override
+  String get browsePartTime => 'Explore part-time jobs';
+
+  @override
+  String get switchPay => 'Monthly income with this job';
+
+  @override
+  String get confirmWork => 'Confirm job choice';
+
+  @override
+  String get resetRole => 'Switching resets your time toward promotion.';
+
+  @override
+  String get loseOffer => 'Your pending promotion offer will expire.';
+
+  @override
+  String get loseAid =>
+      'Employer funding and pending employer applications will end.';
+
+  @override
+  String get studyAllowance => 'Student allowance';
+
+  @override
+  String get monthlyChange => 'Monthly change';
+
+  @override
+  String get startingCareerChances => 'Starting career chances';
+
+  @override
+  String careerChancesDescription(String age) {
+    return 'Odds of each career level if the household roll picks age $age.';
+  }
 }

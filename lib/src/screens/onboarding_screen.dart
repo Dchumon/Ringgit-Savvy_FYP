@@ -1,4 +1,5 @@
 import 'career_picker.dart';
+import 'shop_screen.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -90,12 +91,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     });
   }
 
+  List<OwnedAsset> _startingAssets = const [];
+
+  void _rollSetup() {
+    final roll = widget.controller.engine.randomHousehold();
+    _randomSetup = roll;
+    _startingAssets = widget.controller.engine.rollStartingAssets(roll.tier, ShopScreenState.catalog);
+  }
+
   void _selectMode(bool random) {
     if (randomise == random) return;
     setState(() {
       randomise = random;
       revealed = false;
-      _randomSetup = random ? widget.controller.engine.randomHousehold() : null;
+      if (random) {
+        _rollSetup();
+      } else {
+        _randomSetup = null;
+        _startingAssets = const [];
+      }
       if (random) avatarId = GameAvatar.randomId();
     });
   }
@@ -103,7 +117,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _rerollHousehold() {
     if (busy || !randomise) return;
     setState(() {
-      _randomSetup = widget.controller.engine.randomHousehold();
+      _rollSetup();
       _rollNumber++;
       animateRoll = true;
     });
@@ -315,10 +329,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                HouseholdNeighbourhood(footer: ListTile(
+                HouseholdNeighbourhood(tier: _setupTier, footer: ListTile(
                   leading: AvatarPortrait(id: avatarId, size: 56),
                   title: Text(name.isEmpty ? 'Keluarga Saya' : name),
-                  subtitle: _reviewValue(strings.age, '$age'),
+                  subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [_reviewValue(strings.age, '$age'), Text(strings.startGroup)]),
                   trailing: Chip(label: Text(rolling && randomise
                     ? HouseholdTier.values[(progress * 12).floor() % 3].label : _setupTier.label)),
                 )),
@@ -363,6 +377,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         },
       ),
       if (randomise) ...[
+        ListTile(
+          leading: const Icon(Icons.home_work_outlined),
+          title: Text(strings.yourAssets),
+          subtitle: Text([..._startingAssets.map((asset) => translate(context, asset.name)), strings.fullyPaid].join(' · ')),
+        ),
         _tierOdds(context),
         const SizedBox(height: 8),
         Align(
@@ -374,15 +393,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
       ],
-      if (randomise)
-        ExpansionTile(title: const AppText('View chances'), children: [
-          Builder(builder: (context) {
-            final odds = GameEngine.careerOdds(age);
-            return ListTile(
-                title: Text(strings.careerRollOdds('$age', '${odds.entry}',
-                    '${odds.experienced}', '${odds.advanced}')));
-          }),
-        ]),
+      if (randomise) _careerChances(context, age),
       const Divider(),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
@@ -574,6 +585,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
       await widget.controller.createPlayer(
         setupName,
+        startingAssets: _startingAssets,
         partTimeJob: setupJob,
         avatarId: setupAvatar,
         setupAge,
@@ -619,6 +631,52 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: _tierOdds(context),
           ),
       ],
+    );
+  }
+
+  Widget _careerChances(BuildContext context, int age) {
+    final strings = appStrings(context);
+    final colors = Theme.of(context).colorScheme;
+    final odds = GameEngine.careerOdds(age);
+    return Card(
+      margin: const EdgeInsets.only(top: 12),
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        leading: Icon(Icons.work_outline, color: colors.primary),
+        title: Text(strings.startingCareerChances),
+        subtitle: Text(strings.careerChancesDescription('$age')),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        children: [
+          for (final (level, chance) in [
+            (CareerLevel.entry, odds.entry),
+            (CareerLevel.experienced, odds.experienced),
+            (CareerLevel.advanced, odds.advanced),
+          ])
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Column(
+                children: [
+                  Row(children: [
+                    Expanded(child: AppText(level.label)),
+                    const SizedBox(width: 12),
+                    Text(chance.toString() + '%',
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                  ]),
+                  const SizedBox(height: 6),
+                  ExcludeSemantics(
+                    child: LinearProgressIndicator(
+                      value: chance / 100,
+                      minHeight: 6,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 

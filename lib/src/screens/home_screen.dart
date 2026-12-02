@@ -228,7 +228,7 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(appStrings(context).tierPromotionTitle(offer.tier.label),
+                  Text(appStrings(context).careerOfferHeading,
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   AppText(offer.occupation),
@@ -293,19 +293,6 @@ class HomeScreen extends StatelessWidget {
                       },
                     )),
             ]),
-        if (!player.isMinor)
-          Card(child: ListTile(
-            leading: const Icon(Icons.schedule),
-            title: AppText(player.partTimeJob?.label ?? 'Choose part-time work'),
-            subtitle: player.partTimeJob == null ? null : Text(partTimeTerms(context, player.partTimeJob!)),
-            onTap: () async {
-              final job = await pickPartTime(context);
-              if (job != null && identical(controller.player, player)) controller.setPartTime(job);
-            },
-            trailing: player.partTimeJob == null ? const Icon(Icons.chevron_right) :
-                TextButton(onPressed: () => controller.setPartTime(null), child: const AppText('Leave job')),
-          )),
-        if (!player.education.fullTimeStudent)
           Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Column(
@@ -316,15 +303,31 @@ class HomeScreen extends StatelessWidget {
                   title: AppText('Career profile',
                       style: Theme.of(context).textTheme.titleLarge),
                 ),
+                if (!player.isMinor)
+                  ListTile(leading: const Icon(Icons.schedule), title: Text(appStrings(context).browsePartTime),
+                    subtitle: Text(translate(context, 'Monthly income') + ' · ' + ringgit(player.monthlyIncome)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      final job = await pickPartTime(context, player: player);
+                      if (job != null && identical(controller.player, player)) controller.setPartTime(job);
+                    }),
+                if (player.partTimeJob != null)
+                  TextButton(onPressed: () async {
+                    final leave = await showDialog<bool>(context: context, builder: (dialog)=>AlertDialog(
+                      title: const AppText('Leave job'),content: Text(partTimeTerms(dialog,player.partTimeJob!)),
+                      actions:[TextButton(onPressed:()=>Navigator.pop(dialog,false),child:const AppText('Cancel')),
+                        FilledButton(onPressed:()=>Navigator.pop(dialog,true),child:const AppText('Leave job'))]));
+                    if(leave == true && identical(controller.player,player)) controller.setPartTime(null);
+                  },child:const AppText('Leave job')),
                 ListTile(
-                  onTap: player.isMinor || player.partTimeJob != null || employment.seekingWork
+                  onTap: player.education.fullTimeStudent || player.isMinor || player.partTimeJob != null || employment.seekingWork
                       ? null
                       : () => showCareerPicker(context,
                           level: player.careerLevel,
                           selected: player.careerPath,
                           progress: player.careerProgress,
                           readOnly: true),
-                  trailing: player.isMinor || player.partTimeJob != null || employment.seekingWork
+                  trailing: player.education.fullTimeStudent || player.isMinor || player.partTimeJob != null || employment.seekingWork
                       ? null
                       : IconButton(
                           tooltip: appStrings(context).viewCareerProgress,
@@ -335,13 +338,13 @@ class HomeScreen extends StatelessWidget {
                               readOnly: true),
                           icon: const Icon(Icons.open_in_new_rounded)),
                   title: AppText(player.occupation),
-                  subtitle: AppText(employment.seekingWork
+                  subtitle: AppText(player.education.fullTimeStudent && player.partTimeJob == null ? 'Allowance mode' : employment.seekingWork
                       ? 'Salary paused while you look for work.'
                       : player.isMinor
                           ? 'Allowance mode'
                           : player.partTimeJob != null ? 'Part-time' : player.careerLevel.label),
                 ),
-                if (!player.isMinor && player.partTimeJob == null && !employment.seekingWork &&
+                if (!player.education.fullTimeStudent && !player.isMinor && player.partTimeJob == null && !employment.seekingWork &&
                     player.careerLevel != CareerLevel.values.last)
                   ListTile(leading: const Icon(Icons.trending_up),
                     title: AppText(player.careerPath.occupationForLevel(CareerLevel.values[player.careerLevel.index + 1])),

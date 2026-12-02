@@ -1,23 +1,55 @@
 import 'package:flutter/material.dart';
+import '../education.dart';
 import '../localization.dart';
 import '../models.dart';
+import 'common.dart';
 
 String partTimeTerms(BuildContext context, PartTimeJob job) =>
     appStrings(context).shiftTerms(job.shifts.toString(), job.hours.toString(),
         job.payPerShift.toString(), job.monthlyPay.toInt().toString());
 
-Future<PartTimeJob?> pickPartTime(BuildContext context) =>
-    showDialog<PartTimeJob>(
-      context: context,
-      builder: (dialog) => SimpleDialog(
-        title: const AppText('Choose part-time work'),
-        children: [
-          for (final job in PartTimeJob.values)
-            ListTile(
-              title: AppText(job.label),
-              subtitle: Text(partTimeTerms(dialog, job)),
-              onTap: () => Navigator.pop(dialog, job),
-            ),
-        ],
-      ),
-    );
+Future<PartTimeJob?> pickPartTime(BuildContext context, {PlayerState? player}) {
+  PartTimeJob? selected = player?.partTimeJob;
+  return showDialog<PartTimeJob>(context: context, builder: (dialog) =>
+    StatefulBuilder(builder: (context, update) {
+      final strings = appStrings(context);
+      final job = selected;
+      final student = player?.education.fullTimeStudent ?? false;
+      final allowance = student ? player!.monthlyIncome - (player.partTimeJob?.monthlyPay ?? 0) : 0.0;
+      final total = allowance + (job?.monthlyPay ?? 0);
+      final switching = player != null && !student && !player.education.needsChoice &&
+          !player.employment.seekingWork && player.partTimeJob == null;
+      return AlertDialog(scrollable:true, title: const AppText('Choose part-time work'),
+        content: SizedBox(width:440,child:Column(mainAxisSize:MainAxisSize.min,
+          crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          for(final option in PartTimeJob.values)
+            Builder(builder:(context) {
+              final (accent,icon) = switch(option){
+                PartTimeJob.cafe => (Colors.teal,Icons.local_cafe_outlined),
+                PartTimeJob.retail => (Colors.blue,Icons.shopping_bag_outlined),
+                PartTimeJob.event => (Colors.deepPurple,Icons.confirmation_number_outlined),
+              };
+              final active = option == selected;
+              return Card(color:Color.alphaBlend(accent.withValues(alpha:active ? 0.20 : 0.08),Theme.of(context).colorScheme.surface),
+                shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),
+                  side:BorderSide(color:active ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.outlineVariant)),
+                child:ListTile(selected:active,leading:CircleAvatar(backgroundColor:accent.shade700,child:Icon(icon,color:Colors.white)),
+                  title:AppText(option.label), subtitle:Text(partTimeTerms(context,option)),
+                  trailing:Icon(active?Icons.check_circle:Icons.radio_button_off),
+                  onTap:()=>update(()=>selected=option)));
+            }),
+          if(job!=null && player!=null)...[
+            const Divider(),
+            AppText(player.occupation),
+            Text(strings.tierPromotionPay(ringgit(player.monthlyIncome),ringgit(total))),
+            Text('${strings.monthlyChange}: ${ringgit(total-player.monthlyIncome)}'),
+            if(student) Text('${strings.studyAllowance}: ${ringgit(allowance)}'),
+            if(switching && player.monthsInRole>0) Text(strings.resetRole),
+            if(player.availablePromotion!=null) Text(strings.loseOffer),
+            if(player.education.employer!=EmployerAid.none || player.education.applications.any((a)=>a=='sponsorship'||a=='reimbursement')) Text(strings.loseAid),
+          ],
+        ])),
+        actions:[TextButton(onPressed:()=>Navigator.pop(dialog),child:const AppText('Cancel')),
+          FilledButton(onPressed:job==null || job==player?.partTimeJob ? null : ()=>Navigator.pop(dialog,job),child:Text(strings.confirmWork))]);
+    }));
+}

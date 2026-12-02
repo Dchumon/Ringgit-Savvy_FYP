@@ -580,7 +580,7 @@ class GameController extends ChangeNotifier {
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
       {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
       bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry,
-      PartTimeJob? partTimeJob, String avatarId = 'malay_male'}) async {
+      List<OwnedAsset> startingAssets = const [], PartTimeJob? partTimeJob, String avatarId = 'malay_male'}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
@@ -591,6 +591,7 @@ class GameController extends ChangeNotifier {
             name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier,
             careerPath: careerPath, careerLevel: careerLevel)
         .copyWith(
+          assets: List.of(startingAssets),
           avatarId: GameAvatar.resolve(avatarId).id,
           colorTheme: _signInTheme,
           education: Education(privateInstitution: privateSchool),

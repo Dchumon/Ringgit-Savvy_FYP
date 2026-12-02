@@ -561,7 +561,7 @@ void main() {
     await tester.pumpAndSettle();
     await openMonthEnd(tester);
     final dialog = find.byType(AlertDialog);
-    expect(find.descendant(of: dialog, matching: find.text('M40 promotion offer')),
+    expect(find.descendant(of: dialog, matching: find.text('Career promotion offer')),
         findsOneWidget);
     expect(find.text('Items left in your basket'), findsNothing);
     await tester.tap(find.descendant(of: dialog, matching: find.text('Accept promotion')));
@@ -580,7 +580,7 @@ void main() {
     final controller = GameController(savedRepository())..guestMode = true;
     addTearDown(controller.dispose);
     controller.player = controller.engine.createPlayer('Worker', 25, HouseholdTier.B40)
-        .copyWith(bankBalance: 50000, monthlyIncome: 4000, highScoreStreak: 2,
+        .copyWith(bankBalance: 50000, monthlyIncome: 4000, monthsInRole: 11,
             purchaseSpending: const {'Groceries': 130, 'Healthcare': 85});
     await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
       animation: controller,

@@ -1,7 +1,9 @@
+import '../models.dart';
 import 'package:flutter/material.dart';
 
 class HouseholdNeighbourhood extends StatelessWidget {
-  const HouseholdNeighbourhood({super.key, this.description, this.footer});
+  const HouseholdNeighbourhood({super.key, this.description, this.footer, this.tier});
+  final HouseholdTier? tier;
 
   final String? description;
   final Widget? footer;
@@ -17,9 +19,9 @@ class HouseholdNeighbourhood extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AspectRatio(
-            aspectRatio: footer == null ? 3 : 6,
+            aspectRatio: 3,
             child: CustomPaint(
-              painter: _NeighbourhoodScene(theme.brightness == Brightness.dark),
+              painter: _NeighbourhoodScene(theme.brightness == Brightness.dark, tier),
             ),
           ),
           if (footer != null) footer!,
@@ -38,7 +40,8 @@ class HouseholdNeighbourhood extends StatelessWidget {
 }
 
 class _NeighbourhoodScene extends CustomPainter {
-  const _NeighbourhoodScene(this.dark);
+  const _NeighbourhoodScene(this.dark, this.tier);
+  final HouseholdTier? tier;
 
   final bool dark;
 
@@ -119,7 +122,36 @@ class _NeighbourhoodScene extends CustomPainter {
     const roofs = [Color(0xffaa4d4d), Color(0xff3d6f83), Color(0xffbf6648)];
     const window = Color(0xff345563);
     const trim = Color(0xffffeac1);
-    for (var i = 0; i < wallColors.length; i++) {
+    if (tier == HouseholdTier.B40) {
+      for (var block = 0; block < 3; block++) {
+        final x = 106.0 + block * 128;
+        final y = 62.0 + (block % 2) * 12;
+        rectangle(x,y,108,174-y,wallColors[block],3);
+        rectangle(x-3,y-3,114,6,roofs[block],2);
+        for (var floor=0;floor<3;floor++) {
+          for(var col=0;col<4;col++) {
+            rectangle(x+9+col*24,y+10+floor*24,14,13,window,2);
+          }
+          rectangle(x+4,y+25+floor*24,100,3,trim);
+        }
+        rectangle(x+48,151,16,22,roofs[block]);
+      }
+    } else if (tier == HouseholdTier.M40 || tier == HouseholdTier.T20) {
+      final garden = tier == HouseholdTier.T20;
+      for(var i=0;i<(garden?2:5);i++) {
+        final x = garden ? 120.0 + i*208 : 104.0+i*79;
+        final width = garden ? 138.0 : 77.0;
+        rectangle(x,112,width,61,wallColors[i%3],2);
+        shape(Path()..moveTo(x-5,115)..lineTo(x+width*.5, garden?68:81)..lineTo(x+width+5,115)..close(),roofs[i%3]);
+        rectangle(x+10,124,width*.38,21,window,2);
+        rectangle(x+width*.68,130,16,43,roofs[i%3]);
+        rectangle(x+4,162,width*.52,10,const Color(0xff53835a),4);
+        if(garden) {
+          rectangle(x-18,135,5,38,const Color(0xff74604b));
+          circle(x-16,128,17,const Color(0xff38866e));
+        }
+      }
+    } else for (var i = 0; i < wallColors.length; i++) {
       final x = 138.0 + i * 108;
       final roofline = i == 1 ? 82.0 : 94.0;
       rectangle(x, roofline, 106, 172 - roofline, wallColors[i], 2);
@@ -180,5 +212,5 @@ class _NeighbourhoodScene extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _NeighbourhoodScene oldDelegate) =>
-      dark != oldDelegate.dark;
+      dark != oldDelegate.dark || tier != oldDelegate.tier;
 }

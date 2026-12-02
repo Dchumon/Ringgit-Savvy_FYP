@@ -44,7 +44,7 @@ void main() {
       },
     );
     final next = engine.endMonth(player).player;
-    expect(next.tier, HouseholdTier.M40);
+    expect(next.tier, player.tier);
     expect(next.occupation, player.occupation);
     expect(next.monthlyIncome, player.monthlyIncome);
     expect(next.progressFor(CareerPath.service).completedJobs, 9);
@@ -101,16 +101,14 @@ void main() {
             });
         final outcome = engine.endMonth(player);
         expect(outcome.player.tier, tier);
-        expect(outcome.result.careerPromotion, isTrue);
-        expect(outcome.player.careerLevel.index, level.index + 1);
-        expect(outcome.player.careerPath, path);
-        expect(outcome.player.occupation,
-            path.occupationForLevel(outcome.player.careerLevel));
-        expect(outcome.player.occupation, isNot(player.occupation));
-        expect(outcome.player.monthlyIncome, greaterThan(player.monthlyIncome));
+        expect(outcome.player.monthlyIncome, player.monthlyIncome);
         final restored = PlayerState.fromJson(outcome.player.toJson());
-        expect(engine.endMonth(restored).player.monthlyIncome,
-            restored.monthlyIncome);
+        final offer = restored.availablePromotion!;
+        expect(offer.level.index, level.index+1);
+        expect(offer.salary,greaterThan(player.monthlyIncome));
+        final accepted = engine.respondToPromotion(restored,offer,accept:true);
+        expect(accepted.careerLevel,offer.level);
+        expect(accepted.monthlyIncome,offer.salary);
       }
     }
   });

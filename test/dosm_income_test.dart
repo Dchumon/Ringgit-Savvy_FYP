@@ -104,19 +104,18 @@ void main() {
       final next = engine.endMonth(player.copyWith(highScoreStreak: 0)).player;
       expect(next.monthlyIncome, player.monthlyIncome);
     }
-    final promoted = engine.createPlayer('Household', 25, HouseholdTier.B40).copyWith(highScoreStreak: 2, quests: const [], purchaseSpending: const {
+    final promoted = engine.createPlayer('Household', 25, HouseholdTier.B40).copyWith(monthsInRole: 11, highScoreStreak: 2, quests: const [], purchaseSpending: const {
       'Groceries': 130,
       'Healthcare': 85,
       'Utilities': 150
     });
     final next = engine.endMonth(promoted).player;
-    expect(next.tier, HouseholdTier.M40);
+    expect(next.tier, HouseholdTier.B40);
     expect(next.monthlyIncome, promoted.monthlyIncome);
     final restored = PlayerState.fromJson(next.toJson());
     final offer = restored.availablePromotion!;
     expect(offer.occupation, isNot(promoted.occupation));
-    expect(offer.tier, HouseholdTier.M40);
-    expect(offer.salary, inInclusiveRange(5100, 9000));
+    expect(offer.tier, HouseholdTier.B40);
     expect(offer.salary, greaterThan(promoted.monthlyIncome));
     final accepted = engine.respondToPromotion(restored, offer, accept: true);
     expect(accepted.monthlyIncome, offer.salary);
@@ -128,7 +127,7 @@ void main() {
     expect(declined.availablePromotion, isNull);
   });
 
-  test('T20 promotion uses the fallback range when survey data is unavailable', () {
+  test('Budget streaks preserve the starting background and do not grant job offers', () {
     final engine = QuietIncomeEngine(data)..incomeData = null;
     final before = engine.createPlayer('Worker', 25, HouseholdTier.M40).copyWith(
       highScoreStreak: 2,
@@ -136,11 +135,10 @@ void main() {
       purchaseSpending: const {'Groceries': 130, 'Healthcare': 85},
     );
     final next = engine.endMonth(before).player;
-    expect(next.tier, HouseholdTier.T20);
-    expect(next.availablePromotion!.salary, inInclusiveRange(11820, 30000));
-    expect(next.availablePromotion!.salary, greaterThan(before.monthlyIncome));
+    expect(next.tier, before.tier);
+    expect(next.availablePromotion, isNull);
     final highPaid = engine.endMonth(before.copyWith(monthlyIncome: 30000)).player;
-    expect(highPaid.tier, HouseholdTier.T20);
+    expect(highPaid.tier, before.tier);
     expect(highPaid.availablePromotion, isNull);
     expect(highPaid.monthlyIncome, 30000);
   });

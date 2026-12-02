@@ -344,7 +344,7 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
         ],
         if (player.age >= 18) ...[
           OutlinedButton.icon(icon: const Icon(Icons.schedule), onPressed: () async {
-            final job = await pickPartTime(context);
+            final job = await pickPartTime(context, player: working ? player : null);
             if (!mounted || job == null) return;
             if (working) {
               widget.controller.setPartTime(job);

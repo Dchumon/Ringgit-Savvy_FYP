@@ -27,6 +27,7 @@ class EducationController extends Fake implements GameController {
   @override
   void choosePath(LifePath path,
       {CareerPath? career,
+      PartTimeJob? studyJob,
       bool privateInstitution = false,
       bool parents = false,
       bool scholarship = false,
@@ -38,6 +39,7 @@ class EducationController extends Fake implements GameController {
         parents: parents,
         scholarship: scholarship,
         ptptn: ptptn);
+    if (studyJob != null && player!.education.fullTimeStudent) player = GameEngine().setPartTime(player!, studyJob);
   }
 }
 

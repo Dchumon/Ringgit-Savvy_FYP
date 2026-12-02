@@ -49,6 +49,19 @@ class GameEngine {
     );
   }
 
+  List<OwnedAsset> rollStartingAssets(HouseholdTier tier, List<ShopItem> catalog) {
+    final (homes, cars) = switch (tier) {
+      HouseholdTier.B40 => (['kampung_home', 'affordable_apartment'], ['used_compact_car', 'used_sedan']),
+      HouseholdTier.M40 => (['flat_home', 'terrace_home'], ['compact', 'sedan']),
+      HouseholdTier.T20 => (['semi_detached_house', 'bungalow'], ['hybrid_car', 'ev']),
+    };
+    final itemsById = {for (final item in catalog) item.id: item};
+    return [
+      for (final pool in [homes, cars])
+        OwnedAsset.fullyPaid(itemsById[pool[_random.nextInt(pool.length)]]!),
+    ];
+  }
+
   PlayerState setPartTime(PlayerState player, PartTimeJob? job) {
     if (player.isMinor || (job == player.partTimeJob && !player.education.needsChoice)) return player;
     final student = player.education.fullTimeStudent;
@@ -203,21 +216,6 @@ class GameEngine {
         HouseholdTier.M40 => (5250, 11819),
         HouseholdTier.T20 => (11820, 30000),
       };
-
-  TierPromotionOffer? _offerForTier(PlayerState player, HouseholdTier tier) {
-    final incomes = incomeData?.incomesFor(tier);
-    final (lower, upper) = incomes == null
-        ? _fallbackIncomeRange(tier)
-        : (incomes.reduce(min), incomes.reduce(max));
-    final minimumCents = max((lower * 100).ceil(), (player.monthlyIncome * 100).round() + 1);
-    final maximumCents = (upper * 100).floor();
-    if (minimumCents > maximumCents) return null;
-    final level = CareerLevel.values[
-        max(tier.index, min(player.careerLevel.index + 1, CareerLevel.values.last.index))];
-    final target = max(incomeForRole(player.careerPath, level), player.monthlyIncome * 1.10);
-    final salary = (target * 100).round().clamp(minimumCents, maximumCents) / 100;
-    return TierPromotionOffer(tier, player.careerPath, level, salary);
-  }
 
   PlayerState respondToPromotion(PlayerState player, TierPromotionOffer offer,
       {required bool accept}) {
@@ -885,17 +883,7 @@ class GameEngine {
     final newLevel = 1 + newXp ~/ 500;
     var high = budgetScore >= 80 ? player.highScoreStreak + 1 : 0;
     var low = budgetScore < 35 ? player.lowScoreStreak + 1 : 0;
-    var tier = player.tier;
-    String? tierMessage;
-    if (high >= 3 && tier != HouseholdTier.T20) {
-      tier = HouseholdTier.values[tier.index + 1];
-      tierMessage = 'Promoted to ${tier.label} after 3 strong months.';
-      high = 0;
-    } else if (low >= 3 && tier != HouseholdTier.B40) {
-      tier = HouseholdTier.values[tier.index - 1];
-      tierMessage = 'Moved to ${tier.label}. Rebuild your safety buffer.';
-      low = 0;
-    }
+    final tier = player.tier;
 
     final paidAssets = player.assets.map((asset) {
       if (asset.remainingBalance <= 0) return asset;
@@ -950,30 +938,18 @@ class GameEngine {
     );
     final monthsInRole = working ? player.monthsInRole + 1 : 0;
     final eligibleForOffer = working && !dismissed && !nextEducation.needsChoice;
-    final newOffer = eligibleForOffer && tier.rank > player.tier.rank
-        ? _offerForTier(player, tier)
-        : null;
-    final pendingOffer = newOffer ??
-        (eligibleForOffer && tier == player.tier ? player.availablePromotion : null);
-    final promoted = working &&
-        !dismissed &&
-        newOffer == null &&
-        monthsInRole >= monthsForCareerPromotion &&
-        player.careerLevel != CareerLevel.values.last;
-    final careerLevel = promoted
-        ? CareerLevel.values[player.careerLevel.index + 1]
-        : player.careerLevel;
-    final salary = promoted
-        ? max(player.monthlyIncome, incomeForRole(player.careerPath, careerLevel))
-        : player.monthlyIncome;
-    final offerStillValid = pendingOffer != null &&
-        pendingOffer.salary > salary &&
-        pendingOffer.level.index >= careerLevel.index;
+    var offer = eligibleForOffer ? player.availablePromotion : null;
+    final due = eligibleForOffer && offer == null &&
+        monthsInRole >= monthsForCareerPromotion && player.careerLevel != CareerLevel.values.last;
+    if (due) {
+      final nextLevel = CareerLevel.values[player.careerLevel.index + 1];
+      final salary = max(incomeForRole(player.careerPath, nextLevel), (player.monthlyIncome * 110).round() / 100);
+      offer = TierPromotionOffer(tier, player.careerPath, nextLevel, salary);
+    }
     final updated = player.copyWith(
-      careerLevel: careerLevel,
-      tierPromotionOffer: offerStillValid ? pendingOffer : null,
-      clearTierPromotion: !offerStillValid,
-      monthsInRole: promoted || dismissed ? 0 : monthsInRole,
+      tierPromotionOffer: offer,
+      clearTierPromotion: offer == null,
+      monthsInRole: due || dismissed ? 0 : monthsInRole,
       age: nextAge,
       education: nextEducation,
       employment: Employment(
@@ -1001,7 +977,7 @@ class GameEngine {
               ? incomeForMinor(nextAge, tier)
               : education.fullTimeStudent
                   ? player.monthlyIncome
-                  : salary,
+                  : player.monthlyIncome,
       bankBalance: player.bankBalance + closeoutChange,
       purchaseSpending: const {},
       purchases: const [],
@@ -1037,12 +1013,12 @@ class GameEngine {
         },
         balanceChange: netChange,
         assetPayments: debtPayments,
-        tierMessage: tierMessage,
+        tierMessage: null,
         unmetEssentials: unmetEssentials,
         loanPayments: loanPayments,
         wellbeingXpAdjustment: wellbeingXpAdjustment,
         employmentNotice: employmentNotice,
-        careerPromotion: promoted,
+        careerPromotion: false,
       ),
     );
   }
