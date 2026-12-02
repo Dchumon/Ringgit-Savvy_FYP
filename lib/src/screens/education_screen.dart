@@ -264,6 +264,7 @@ class EducationChoiceScreen extends StatefulWidget {
 }
 
 class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
+  PartTimeJob? studyJob;
   LifePath path = LifePath.diploma;
   bool privateInstitution = false,
       parents = false,
@@ -341,11 +342,20 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
               value: ptptn,
               onChanged: (v) => setState(() => ptptn = v!)),
         ],
-        if (working && player.age >= 18)
-          OutlinedButton(onPressed: () async {
+        if (player.age >= 18) ...[
+          OutlinedButton.icon(icon: const Icon(Icons.schedule), onPressed: () async {
             final job = await pickPartTime(context);
-            if (mounted && job != null) widget.controller.setPartTime(job);
-          }, child: const AppText('Choose part-time work')),
+            if (!mounted || job == null) return;
+            if (working) {
+              widget.controller.setPartTime(job);
+            } else {
+              setState(() => studyJob = job);
+            }
+          }, label: AppText(!working && studyJob != null ? studyJob!.label : 'Choose part-time work')),
+          if (!working) Text(appStrings(context).alongsideStudy),
+          if (!working && studyJob != null)
+            TextButton(onPressed: () => setState(() => studyJob = null), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+        ],
         FilledButton(
             onPressed: () async {
               if (working) {
@@ -360,7 +370,7 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
                     privateInstitution: privateInstitution,
                     parents: parents,
                     scholarship: scholarship,
-                    ptptn: ptptn);
+                    ptptn: ptptn, studyJob: studyJob);
               }
             },
             child: AppText(working

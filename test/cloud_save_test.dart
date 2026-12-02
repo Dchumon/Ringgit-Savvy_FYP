@@ -506,6 +506,103 @@ void main() {
         controller.player!.month + 4);
   });
 
+  Future<void> openMonthEnd(WidgetTester tester) async {
+    final button = find.text('End month & calculate results');
+    final scroll = find.descendant(
+      of: find.byType(HomeScreen),
+      matching: find.byType(Scrollable),
+    ).first;
+    await tester.scrollUntilVisible(button, 250, scrollable: scroll);
+    await Scrollable.ensureVisible(tester.element(button), alignment: .5);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('month end can reopen an unpaid basket before reminding about a pending offer',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final controller = GameController(savedRepository())..guestMode = true;
+    addTearDown(controller.dispose);
+    const offer = TierPromotionOffer(
+      HouseholdTier.M40, CareerPath.service, CareerLevel.experienced, 6000,
+    );
+    controller.player = controller.engine.createPlayer('Worker', 25, HouseholdTier.M40)
+        .copyWith(bankBalance: 2000, tierPromotionOffer: offer);
+    controller.setTab(2);
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add suggested essentials'));
+    await tester.pumpAndSettle();
+    controller.setTab(0);
+    await tester.pumpAndSettle();
+
+    await openMonthEnd(tester);
+    expect(find.text('Items left in your basket'), findsOneWidget);
+    expect(find.textContaining('2 unpaid items'), findsOneWidget);
+    await tester.tap(find.text('Review basket'));
+    await tester.pumpAndSettle();
+    expect(controller.selectedTab, 2);
+    final pay = find.text('Pay RM 215.00');
+    expect(pay, findsOneWidget);
+    expect(controller.player!.purchaseTotal, 0);
+    await tester.tap(pay);
+    await tester.pumpAndSettle();
+    expect(controller.player!.purchaseTotal, 215);
+    expect(controller.player!.month, 1);
+
+    controller.setTab(0);
+    await tester.pumpAndSettle();
+    await openMonthEnd(tester);
+    final dialog = find.byType(AlertDialog);
+    expect(find.descendant(of: dialog, matching: find.text('M40 promotion offer')),
+        findsOneWidget);
+    expect(find.text('Items left in your basket'), findsNothing);
+    await tester.tap(find.descendant(of: dialog, matching: find.text('Accept promotion')));
+    await tester.pumpAndSettle();
+    expect(controller.player!.availablePromotion, isNull);
+    expect(controller.player!.monthlyIncome, 6000);
+    expect(controller.player!.month, 1);
+  });
+
+  testWidgets('a new month-end promotion opens its own dialog after the recap',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final controller = GameController(savedRepository())..guestMode = true;
+    addTearDown(controller.dispose);
+    controller.player = controller.engine.createPlayer('Worker', 25, HouseholdTier.B40)
+        .copyWith(bankBalance: 50000, monthlyIncome: 4000, highScoreStreak: 2,
+            purchaseSpending: const {'Groceries': 130, 'Healthcare': 85});
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    await openMonthEnd(tester);
+    final scenario = find.byKey(const ValueKey('scenario-choice-0'));
+    if (scenario.evaluate().isNotEmpty) {
+      await tester.ensureVisible(scenario);
+      await tester.tap(scenario);
+      await tester.pumpAndSettle();
+    }
+    expect(controller.player!.availablePromotion, isNotNull);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Decide later'), findsOneWidget);
+    await tester.tap(find.text('Decide later'));
+    await tester.pumpAndSettle();
+    expect(controller.player!.availablePromotion, isNotNull);
+    expect(controller.player!.month, 2);
+  });
+
   testWidgets('end-month results appear while history and sound are pending', (tester) async {
     tester.view.physicalSize = const Size(1000, 1400);
     tester.view.devicePixelRatio = 1;

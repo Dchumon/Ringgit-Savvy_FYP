@@ -160,14 +160,14 @@ void main() {
     }
     await tester.pumpWidget(app());
     final randomMode = find.widgetWithText(ChoiceChip, 'Randomise household');
-    expect(find.textContaining('Chance per 100 households'), findsNothing);
+    expect(find.textContaining('Your chance on each roll'), findsNothing);
     await tester.enterText(find.byType(TextField), 'Keluarga Ceria');
     await tester.ensureVisible(randomMode);
     await tester.tap(randomMode);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
 
-    expect(find.text('Chance per 100 households: B40 80 · M40 18 · T20 2'),
+    expect(find.text('Your chance on each roll'),
         findsOneWidget);
     await capture(tester, 'setup-neighbourhood');
     await nextSteps(tester, 2);

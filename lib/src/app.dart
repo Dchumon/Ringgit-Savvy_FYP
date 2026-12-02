@@ -689,12 +689,12 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  void choosePath(LifePath path, {CareerPath? career, bool privateInstitution = false,
+  void choosePath(LifePath path, {CareerPath? career, PartTimeJob? studyJob, bool privateInstitution = false,
       bool parents = false, bool scholarship = false, bool ptptn = false}) {
     final updated = engine.choosePath(player!, path, career: career, privateInstitution: privateInstitution,
         parents: parents, scholarship: scholarship, ptptn: ptptn);
     if (identical(updated, player)) return;
-    player = updated;
+    player = studyJob != null && updated.education.fullTimeStudent ? engine.setPartTime(updated, studyJob) : updated;
     notifyListeners();
     _save();
   }

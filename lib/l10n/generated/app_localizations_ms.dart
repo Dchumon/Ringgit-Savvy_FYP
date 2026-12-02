@@ -218,6 +218,27 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pergi ke Utama untuk menerima atau menolak tawaran ini.';
 
   @override
+  String get monthEndPendingPromotion =>
+      'Anda masih mempunyai tawaran kenaikan pangkat. Semak sebelum menamatkan bulan, atau teruskan dan buat keputusan kemudian.';
+
+  @override
+  String get monthEndContinueAnyway => 'Tetap tamatkan bulan';
+
+  @override
+  String get monthEndDecideLater => 'Putuskan kemudian';
+
+  @override
+  String get monthEndBasketTitle => 'Barang masih dalam bakul';
+
+  @override
+  String monthEndBasketDetails(int count) {
+    return 'Anda mempunyai $count barang yang belum dibayar dalam bakul. Bakul akan dikosongkan apabila bulan tamat.';
+  }
+
+  @override
+  String get monthEndReviewBasket => 'Semak bakul';
+
+  @override
   String get acceptTierPromotion => 'Terima kenaikan pangkat';
 
   @override
@@ -3619,4 +3640,38 @@ class AppLocalizationsMs extends AppLocalizations {
   String nextPromotionMonths(String months, String requiredMonths) {
     return 'Kenaikan seterusnya · $months/$requiredMonths bulan';
   }
+
+  @override
+  String get ringgitRookie => 'Pemula Ringgit';
+
+  @override
+  String get budgetBuilder => 'Perancang Bajet';
+
+  @override
+  String get ringgitStrategist => 'Ahli Strategi Ringgit';
+
+  @override
+  String get rollChance => 'Peluang pada setiap cabutan';
+
+  @override
+  String get lowerIncomeStart => 'Pendapatan awal rendah';
+
+  @override
+  String get middleIncomeStart => 'Pendapatan awal sederhana';
+
+  @override
+  String get higherIncomeStart => 'Pendapatan awal tinggi';
+
+  @override
+  String get rerollSameOdds =>
+      'Peluang tetap sama setiap kali anda mencabut semula.';
+
+  @override
+  String get workTypeLabel => 'Jenis pekerjaan';
+
+  @override
+  String get fullTimeMode => 'Sepenuh masa';
+
+  @override
+  String get alongsideStudy => 'Boleh dilakukan sambil belajar.';
 }

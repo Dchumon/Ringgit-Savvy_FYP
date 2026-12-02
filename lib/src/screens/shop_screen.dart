@@ -16,7 +16,7 @@ class ShopScreen extends StatefulWidget {
   final GameController controller;
 
   static List<ShopItem> catalogForAge(int age) {
-    if (age >= 18) return _ShopScreenState.catalog;
+    if (age >= 18) return ShopScreenState.catalog;
     const excludedIds = {
       'weekend_getaway', 'service', 'electricity_bill', 'water_bill',
       'cooking_gas', 'internet', 'childcare', 'repair', 'donation',
@@ -24,7 +24,7 @@ class ShopScreen extends StatefulWidget {
       'house_cleaning', 'petrol_top_up', 'parking_fee',
     };
     return [
-      ..._ShopScreenState.catalog.where((item) =>
+      ...ShopScreenState.catalog.where((item) =>
           item.type != ProductType.home &&
           item.type != ProductType.car &&
           !excludedIds.contains(item.id)),
@@ -39,10 +39,10 @@ class ShopScreen extends StatefulWidget {
   }
 
   @override
-  State<ShopScreen> createState() => _ShopScreenState();
+  ShopScreenState createState() => ShopScreenState();
 }
 
-class _ShopScreenState extends State<ShopScreen> {
+class ShopScreenState extends State<ShopScreen> {
   final _categoryScrollController = ScrollController();
   final _search = TextEditingController();
   final _basket = <ShopItem, int>{};
@@ -498,7 +498,7 @@ class _ShopScreenState extends State<ShopScreen> {
             child: TutorialPointer(
               active: guideShopping && _basket.isNotEmpty,
               child: FilledButton.icon(
-              onPressed: _openBasket,
+              onPressed: openBasket,
               icon: Badge.count(
                 count: _basketCount,
                 isLabelVisible: _basketCount > 0,
@@ -525,6 +525,7 @@ class _ShopScreenState extends State<ShopScreen> {
 
   double get _basketTotal => _basketSpending.values.fold(0, (a, b) => a + b);
   int get _basketCount => _basket.values.fold(0, (a, b) => a + b);
+  int get unpaidItemCount => _basketCount;
 
   Future<void> _compareChoices(
       ShoppingSituation situation, List<ShopItem> catalog) async {
@@ -563,7 +564,7 @@ class _ShopScreenState extends State<ShopScreen> {
     if (mounted && chosen != null) await _openItem(chosen);
   }
 
-  Future<void> _openBasket() async {
+  Future<void> openBasket() async {
     final guideCheckout = TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final controller = widget.controller;
     var submitted = false;

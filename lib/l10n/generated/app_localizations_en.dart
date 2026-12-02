@@ -218,6 +218,35 @@ class AppLocalizationsEn extends AppLocalizations {
       'Go to Home to accept or decline this offer.';
 
   @override
+  String get monthEndPendingPromotion =>
+      'You still have a promotion offer. Review it before ending the month, or continue and decide later.';
+
+  @override
+  String get monthEndContinueAnyway => 'End month anyway';
+
+  @override
+  String get monthEndDecideLater => 'Decide later';
+
+  @override
+  String get monthEndBasketTitle => 'Items left in your basket';
+
+  @override
+  String monthEndBasketDetails(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You have $count unpaid items in your basket. Ending the month clears the basket.',
+      one:
+          'You have 1 unpaid item in your basket. Ending the month clears the basket.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthEndReviewBasket => 'Review basket';
+
+  @override
   String get acceptTierPromotion => 'Accept promotion';
 
   @override
@@ -3584,4 +3613,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String nextPromotionMonths(String months, String requiredMonths) {
     return 'Next promotion · $months/$requiredMonths months';
   }
+
+  @override
+  String get ringgitRookie => 'Ringgit Rookie';
+
+  @override
+  String get budgetBuilder => 'Budget Builder';
+
+  @override
+  String get ringgitStrategist => 'Ringgit Strategist';
+
+  @override
+  String get rollChance => 'Your chance on each roll';
+
+  @override
+  String get lowerIncomeStart => 'Lower-income start';
+
+  @override
+  String get middleIncomeStart => 'Middle-income start';
+
+  @override
+  String get higherIncomeStart => 'Higher-income start';
+
+  @override
+  String get rerollSameOdds => 'Every reroll uses the same odds.';
+
+  @override
+  String get workTypeLabel => 'Work type';
+
+  @override
+  String get fullTimeMode => 'Full-time';
+
+  @override
+  String get alongsideStudy => 'Can fit alongside study.';
 }

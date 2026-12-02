@@ -451,8 +451,11 @@ class HomeScreen extends StatelessWidget {
                           child: AppText(
                               appStrings(context).level(
                                   translate(context, (player.level).toString()),
-                                  translate(
-                                      context, (player.avatarName).toString())),
+                                  switch (player.playerRank) {
+                                    3 => appStrings(context).ringgitStrategist,
+                                    2 => appStrings(context).budgetBuilder,
+                                    _ => appStrings(context).ringgitRookie,
+                                  }),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium

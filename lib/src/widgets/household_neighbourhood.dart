@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 class HouseholdNeighbourhood extends StatelessWidget {
-  const HouseholdNeighbourhood({super.key, required this.description});
+  const HouseholdNeighbourhood({super.key, this.description, this.footer});
 
-  final String description;
+  final String? description;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -16,15 +17,16 @@ class HouseholdNeighbourhood extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AspectRatio(
-            aspectRatio: 3,
+            aspectRatio: footer == null ? 3 : 6,
             child: CustomPaint(
               painter: _NeighbourhoodScene(theme.brightness == Brightness.dark),
             ),
           ),
-          Padding(
+          if (footer != null) footer!,
+          if (description != null) Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Text(
-              description,
+              description!,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
             ),

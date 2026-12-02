@@ -428,6 +428,42 @@ abstract class AppLocalizations {
   /// **'Go to Home to accept or decline this offer.'**
   String get reviewTierPromotionOnHome;
 
+  /// No description provided for @monthEndPendingPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'You still have a promotion offer. Review it before ending the month, or continue and decide later.'**
+  String get monthEndPendingPromotion;
+
+  /// No description provided for @monthEndContinueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'End month anyway'**
+  String get monthEndContinueAnyway;
+
+  /// No description provided for @monthEndDecideLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide later'**
+  String get monthEndDecideLater;
+
+  /// No description provided for @monthEndBasketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items left in your basket'**
+  String get monthEndBasketTitle;
+
+  /// No description provided for @monthEndBasketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You have 1 unpaid item in your basket. Ending the month clears the basket.} other{You have {count} unpaid items in your basket. Ending the month clears the basket.}}'**
+  String monthEndBasketDetails(int count);
+
+  /// No description provided for @monthEndReviewBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Review basket'**
+  String get monthEndReviewBasket;
+
   /// No description provided for @acceptTierPromotion.
   ///
   /// In en, this message translates to:
@@ -6176,6 +6212,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next promotion · {months}/{requiredMonths} months'**
   String nextPromotionMonths(String months, String requiredMonths);
+
+  /// No description provided for @ringgitRookie.
+  ///
+  /// In en, this message translates to:
+  /// **'Ringgit Rookie'**
+  String get ringgitRookie;
+
+  /// No description provided for @budgetBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Builder'**
+  String get budgetBuilder;
+
+  /// No description provided for @ringgitStrategist.
+  ///
+  /// In en, this message translates to:
+  /// **'Ringgit Strategist'**
+  String get ringgitStrategist;
+
+  /// No description provided for @rollChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chance on each roll'**
+  String get rollChance;
+
+  /// No description provided for @lowerIncomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower-income start'**
+  String get lowerIncomeStart;
+
+  /// No description provided for @middleIncomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle-income start'**
+  String get middleIncomeStart;
+
+  /// No description provided for @higherIncomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher-income start'**
+  String get higherIncomeStart;
+
+  /// No description provided for @rerollSameOdds.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reroll uses the same odds.'**
+  String get rerollSameOdds;
+
+  /// No description provided for @workTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Work type'**
+  String get workTypeLabel;
+
+  /// No description provided for @fullTimeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-time'**
+  String get fullTimeMode;
+
+  /// No description provided for @alongsideStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Can fit alongside study.'**
+  String get alongsideStudy;
 }
 
 class _AppLocalizationsDelegate

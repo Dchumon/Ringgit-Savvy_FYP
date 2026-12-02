@@ -293,36 +293,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   List<Widget> _review(BuildContext context) {
     final strings = appStrings(context);
-    final avatar = GameAvatar.resolve(avatarId);
+
     final name = nameController.text.trim();
     final age = _setupAge;
     return [
       Text(strings.setupReview,
           style: Theme.of(context).textTheme.headlineSmall),
       const SizedBox(height: 12),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: AvatarPortrait(id: avatarId, size: 56),
-        title: Text(name.isEmpty ? 'Keluarga Saya' : name),
-        subtitle: Text(avatar.label),
-      ),
-      const Divider(),
-      _reviewValue(
-          translate(context, 'Household setup'),
-          translate(context,
-              randomise ? 'Randomise household' : 'Customise your life')),
-      if (randomise) ...[
-        Text(strings.setupTierOdds),
-        const SizedBox(height: 8),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            onPressed: busy ? null : _rerollHousehold,
-            icon: const Icon(Icons.casino_outlined),
-            label: Text(strings.rerollHousehold),
-          ),
-        ),
-      ],
       TweenAnimationBuilder<double>(
         key: ValueKey(_rollNumber),
         tween: Tween(
@@ -338,28 +315,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (randomise)
-                  Wrap(spacing: 8, children: [
-                    for (final option in HouseholdTier.values)
-                      Chip(
-                          backgroundColor: option ==
-                                  (rolling
-                                      ? HouseholdTier
-                                          .values[(progress * 12).floor() % 3]
-                                      : _setupTier)
-                              ? Theme.of(context).colorScheme.primaryContainer
-                              : null,
-                          label: Text(option.label)),
-                  ]),
+                HouseholdNeighbourhood(footer: ListTile(
+                  leading: AvatarPortrait(id: avatarId, size: 56),
+                  title: Text(name.isEmpty ? 'Keluarga Saya' : name),
+                  subtitle: _reviewValue(strings.age, '$age'),
+                  trailing: Chip(label: Text(rolling && randomise
+                    ? HouseholdTier.values[(progress * 12).floor() % 3].label : _setupTier.label)),
+                )),
+                const SizedBox(height: 8),
                 Opacity(
                     key: const ValueKey('household-review-details'),
                     opacity: ((progress - 0.72) / 0.28).clamp(0.0, 1.0),
-                    child: Column(
+                    child: Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          _reviewValue(strings.age, '$age'),
-                          _reviewValue(
-                              strings.householdClass, _setupTier.label),
                           if (age < 18) ...[
                             _reviewValue(
                                 strings.setupSchool,
@@ -389,10 +358,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             CareerPayPreview(
                                 path: _setupCareer, level: _setupLevel),
                           ],
-                        ])),
+                        ])))),
               ]);
         },
       ),
+      if (randomise) ...[
+        _tierOdds(context),
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            onPressed: busy ? null : _rerollHousehold,
+            icon: const Icon(Icons.casino_outlined),
+            label: Text(strings.rerollHousehold),
+          ),
+        ),
+      ],
       if (randomise)
         ExpansionTile(title: const AppText('View chances'), children: [
           Builder(builder: (context) {
@@ -512,19 +493,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _sectionHeading(Icons.work_outline_rounded,
             translate(context, 'Choose an occupation')),
         const SizedBox(height: 6),
-        TextButton.icon(
-            icon: const Icon(Icons.schedule),
-            label: const AppText('Choose part-time work'),
-            onPressed: () async {
-              final job = await pickPartTime(context);
-              if (mounted && job != null) setState(() => partTime = job);
-            }),
-        if (partTime case final job?) ...[
-          AppText(job.label),
-          Text(partTimeTerms(context, job)),
-          TextButton(
-              onPressed: () => setState(() => partTime = null),
-              child: const AppText('Choose full-time work')),
+        Text(appStrings(context).workTypeLabel),
+        SegmentedButton<bool>(
+          segments: [
+            ButtonSegment(value:false,icon:const Icon(Icons.work_outline),label:Text(appStrings(context).fullTimeMode)),
+            ButtonSegment(value:true,icon:const Icon(Icons.schedule),label:Text(appStrings(context).partTimeMode)),
+          ],
+          selected:{partTime != null},
+          onSelectionChanged:(choice)=>setState(()=> partTime = choice.single ? PartTimeJob.values.first : null),
+        ),
+        const SizedBox(height:12),
+        if (partTime != null) ...[
+          for(final job in PartTimeJob.values)
+            Card(child: ListTile(
+              selected:partTime == job,
+              leading:Icon(partTime == job ? Icons.radio_button_checked : Icons.radio_button_off),
+              title:AppText(job.label),subtitle:Text(partTimeTerms(context,job)),
+              onTap:()=>setState(()=>partTime=job),
+            )),
         ] else ...[
           DropdownButtonFormField<CareerLevel>(
             initialValue: careerLevel,
@@ -630,10 +616,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         if (randomise)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(appStrings(context).setupTierOdds),
+            child: _tierOdds(context),
           ),
       ],
     );
+  }
+
+  Widget _tierOdds(BuildContext context) {
+    final strings = appStrings(context);
+    final tiers = [
+      ('B40',80,Colors.teal,strings.lowerIncomeStart),
+      ('M40',18,Colors.blue,strings.middleIncomeStart),
+      ('T20',2,Colors.deepPurple,strings.higherIncomeStart),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(strings.rollChance, style: Theme.of(context).textTheme.titleSmall),
+      const SizedBox(height: 8),
+      ClipRRect(borderRadius: BorderRadius.circular(6),
+        child: Row(children: [for (final t in tiers) Expanded(flex:t.$2, child: Container(height:8,color:t.$3))])),
+      const SizedBox(height: 8),
+      Wrap(spacing:16,runSpacing:6,children:[
+        for(final t in tiers) Text.rich(TextSpan(children:[
+          TextSpan(text:'● ',style:TextStyle(color:t.$3)),
+          TextSpan(text:t.$1 + ' · ' + t.$2.toString() + '% ',style:const TextStyle(fontWeight:FontWeight.bold)),
+          TextSpan(text:t.$4),
+        ])),
+      ]),
+      const SizedBox(height: 4),
+      Text(strings.rerollSameOdds,style:Theme.of(context).textTheme.bodySmall),
+    ]);
   }
 
   Future<void> _pickCareer(CareerPath initial) async {

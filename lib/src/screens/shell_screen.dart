@@ -17,7 +17,9 @@ import 'settings_screen.dart';
 import 'shop_screen.dart';
 import 'shopping_plan.dart';
 
-class ShellScreen extends StatelessWidget {
+enum _PromotionAction { accept, decline, continueMonth }
+
+class ShellScreen extends StatefulWidget {
   const ShellScreen({
     super.key,
     required this.controller,
@@ -37,8 +39,36 @@ class ShellScreen extends StatelessWidget {
   final VoidCallback? onAssetOpened;
 
   @override
+  State<ShellScreen> createState() => _ShellScreenState();
+}
+
+class _ShellScreenState extends State<ShellScreen> {
+  var _shopKey = GlobalKey<ShopScreenState>();
+  int? _basketMonth;
+  bool _endingMonth = false;
+
+  GameController get controller => widget.controller;
+  Widget? get tutorialGuide => widget.tutorialGuide;
+  int? get tutorialTab => widget.tutorialTab;
+  VoidCallback? get onTutorialExit => widget.onTutorialExit;
+  VoidCallback? get onTutorialFinished => widget.onTutorialFinished;
+
+  @override
+  void didUpdateWidget(covariant ShellScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != controller) {
+      _basketMonth = null;
+      _endingMonth = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    if (_basketMonth != player.month) {
+      _basketMonth = player.month;
+      _shopKey = GlobalKey<ShopScreenState>();
+    }
     if (player.education.needsChoice) {
       return EducationChoiceScreen(
         controller: controller,
@@ -48,9 +78,9 @@ class ShellScreen extends StatelessWidget {
     final pages = [
       HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
       BudgetScreen(controller: controller),
-      ShopScreen(key: ValueKey(player.month), controller: controller),
+      ShopScreen(key: _shopKey, controller: controller),
       QuestsScreen(controller: controller),
-      AssetsScreen(controller: controller, onAssetOpened: onAssetOpened),
+      AssetsScreen(controller: controller, onAssetOpened: widget.onAssetOpened),
     ];
     final gamePages =
         IndexedStack(index: controller.selectedTab, children: pages);
@@ -212,7 +242,8 @@ class ShellScreen extends StatelessWidget {
       );
 
   Future<void> _endMonth(BuildContext context) async {
-    if (onTutorialFinished != null && !canEndPracticeMonth) {
+    if (_endingMonth) return;
+    if (onTutorialFinished != null && !widget.canEndPracticeMonth) {
       showMessage(
           context, 'Follow the tutorial steps before ending the month.');
       return;
@@ -222,7 +253,111 @@ class ShellScreen extends StatelessWidget {
           context, 'Pay your utility receipt on Home before ending the month.');
       return;
     }
+    _endingMonth = true;
+    try {
+      await _confirmAndCloseMonth(context);
+    } finally {
+      _endingMonth = false;
+    }
+  }
+
+  Future<bool> _showPromotionOffer(
+    BuildContext context,
+    PlayerState player,
+    TierPromotionOffer offer, {
+    required bool beforeMonthEnd,
+  }) async {
+    final strings = appStrings(context);
+    final action = await showDialog<_PromotionAction>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        icon: const Icon(Icons.trending_up_rounded),
+        title: Text(strings.tierPromotionTitle(offer.tier.label)),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (beforeMonthEnd) ...[
+              Text(strings.monthEndPendingPromotion),
+              const SizedBox(height: 12),
+            ],
+            AppText(offer.occupation),
+            Text(strings.tierPromotionPay(
+              ringgit(player.monthlyIncome), ringgit(offer.salary),
+            )),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, _PromotionAction.continueMonth),
+            child: Text(beforeMonthEnd
+                ? strings.monthEndContinueAnyway
+                : strings.monthEndDecideLater),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, _PromotionAction.decline),
+            child: Text(strings.declineTierPromotion),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, _PromotionAction.accept),
+            child: Text(strings.acceptTierPromotion),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted || !identical(controller.player, player)) return false;
+    if (action == _PromotionAction.accept || action == _PromotionAction.decline) {
+      controller.respondToPromotion(offer, accept: action == _PromotionAction.accept);
+    }
+    return action == _PromotionAction.continueMonth;
+  }
+
+  Future<void> _confirmAndCloseMonth(BuildContext context) async {
     final player = controller.player!;
+    final shop = _shopKey.currentState;
+    final itemCount = shop?.unpaidItemCount ?? 0;
+    if (itemCount > 0) {
+      final strings = appStrings(context);
+      final continueWithoutBasket = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          icon: const Icon(Icons.shopping_cart_outlined),
+          title: Text(strings.monthEndBasketTitle),
+          content: Text(strings.monthEndBasketDetails(itemCount)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(strings.monthEndContinueAnyway),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(strings.monthEndReviewBasket),
+            ),
+          ],
+        ),
+      );
+      if (!context.mounted || !identical(controller.player, player)) return;
+      if (continueWithoutBasket == false) {
+        controller.setTab(2);
+        await WidgetsBinding.instance.endOfFrame;
+        if (context.mounted && identical(controller.player, player)) {
+          await _shopKey.currentState?.openBasket();
+        }
+      }
+      if (continueWithoutBasket != true) return;
+    }
+
+    final existingOffer = player.availablePromotion;
+    if (onTutorialFinished == null && existingOffer != null) {
+      final proceed = await _showPromotionOffer(
+        context, player, existingOffer, beforeMonthEnd: true,
+      );
+      if (!proceed || !context.mounted || !identical(controller.player, player)) {
+        return;
+      }
+    }
+
     final previousTier = player.tier;
     final event = controller.engine.rollEvent(player);
     LifeEvent resolvedEvent = event;
@@ -237,8 +372,11 @@ class ShellScreen extends StatelessWidget {
     }
     final result = await controller.endMonth(resolvedEvent: resolvedEvent);
     if (!context.mounted) return;
-    final wellbeing = controller.player!.wellbeing;
-    final promotionOffer = controller.player!.availablePromotion;
+    final nextPlayer = controller.player!;
+    final wellbeing = nextPlayer.wellbeing;
+    final promotionOffer = nextPlayer.availablePromotion;
+    final newOffer = promotionOffer != null && !identical(promotionOffer, existingOffer)
+        ? promotionOffer : null;
     final shoppingGoal = controller.engine.shoppingSavingsGoal(player);
     final featuredIds = ShoppingSituation.forMonth(player).itemIds;
     final featuredSpending = player.purchases
@@ -336,17 +474,6 @@ class ShellScreen extends StatelessWidget {
                   _ResultRow('New monthly salary',
                       ringgit(controller.player!.monthlyIncome)),
                 ],
-                if (promotionOffer != null &&
-                    !identical(promotionOffer, player.availablePromotion)) ...[
-                  const SizedBox(height: 12),
-                  Text(appStrings(context).tierPromotionTitle(promotionOffer.tier.label),
-                      style: Theme.of(context).textTheme.titleSmall),
-                  AppText(promotionOffer.occupation),
-                  Text(appStrings(context).tierPromotionPay(
-                    ringgit(player.monthlyIncome), ringgit(promotionOffer.salary),
-                  )),
-                  Text(appStrings(context).reviewTierPromotionOnHome),
-                ],
                 if (result.employmentNotice != null) ...[
                   const SizedBox(height: 12),
                   Text(
@@ -368,13 +495,18 @@ class ShellScreen extends StatelessWidget {
         ),
       ),
     );
-    if (!context.mounted) return;
+    if (!context.mounted || !identical(controller.player, nextPlayer)) return;
     if (onTutorialFinished != null && acknowledged == true) {
       onTutorialFinished!();
       return;
     }
     if (onTutorialFinished != null) return;
-    if (controller.player!.bankBalance >= 0) return;
+    if (nextPlayer.bankBalance >= 0) {
+      if (newOffer != null) {
+        await _showPromotionOffer(context, nextPlayer, newOffer, beforeMonthEnd: false);
+      }
+      return;
+    }
     await showDialog<void>(
       context: context,
       barrierDismissible: false,

@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app.dart';
 import '../color_theme.dart';
-import '../models.dart' show AppColorTheme;
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key, required this.controller});
@@ -115,24 +114,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         Wrap(
                           alignment: WrapAlignment.end,
                           children: [
-                            PopupMenuButton<AppColorTheme>(
-                              tooltip: appStrings(context).gameAppearance,
-                              icon: const Icon(Icons.palette_outlined),
-                              enabled: !_busy,
-                              onSelected: widget.controller.selectSignInTheme,
-                              itemBuilder: (context) => [
-                                for (final palette in AppColorTheme.values)
-                                  CheckedPopupMenuItem(
-                                    value: palette,
-                                    checked: widget.controller.colorTheme == palette,
-                                    child: Row(children: [
-                                      CircleAvatar(radius: 8, backgroundColor: palette.swatch),
-                                      const SizedBox(width: 10),
-                                      Flexible(child: AppText(palette.label)),
-                                    ]),
-                                  ),
-                              ],
-                            ),
                             LanguageButton(onSelected: widget.controller.setLanguage),
                           ],
                         ),

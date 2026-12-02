@@ -70,6 +70,13 @@
   "tierPromotionPay": "Monthly pay: {current} → {offered}",
   "@tierPromotionPay": {"placeholders":{"current":{"type":"String"},"offered":{"type":"String"}}},
   "reviewTierPromotionOnHome": "Go to Home to accept or decline this offer.",
+  "monthEndPendingPromotion": "You still have a promotion offer. Review it before ending the month, or continue and decide later.",
+  "monthEndContinueAnyway": "End month anyway",
+  "monthEndDecideLater": "Decide later",
+  "monthEndBasketTitle": "Items left in your basket",
+  "monthEndBasketDetails": "{count, plural, =1{You have 1 unpaid item in your basket. Ending the month clears the basket.} other{You have {count} unpaid items in your basket. Ending the month clears the basket.}}",
+  "@monthEndBasketDetails": {"placeholders":{"count":{"type":"int"}}},
+  "monthEndReviewBasket": "Review basket",
   "acceptTierPromotion": "Accept promotion",
   "declineTierPromotion": "Decline",
   "debtSettleEarly": "Settle debt early",
@@ -1667,5 +1674,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ringgitRookie": "Ringgit Rookie",
+  "budgetBuilder": "Budget Builder",
+  "ringgitStrategist": "Ringgit Strategist",
+  "rollChance": "Your chance on each roll",
+  "lowerIncomeStart": "Lower-income start",
+  "middleIncomeStart": "Middle-income start",
+  "higherIncomeStart": "Higher-income start",
+  "rerollSameOdds": "Every reroll uses the same odds.",
+  "workTypeLabel": "Work type",
+  "fullTimeMode": "Full-time",
+  "partTimeMode": "Part-time",
+  "alongsideStudy": "Can fit alongside study."
 }

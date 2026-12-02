@@ -91,13 +91,9 @@ class _CareerPickerState extends State<_CareerPicker> {
                       : constraints.maxWidth >= 480
                           ? 2
                           : 1;
-                  final width =
-                      (constraints.maxWidth - (columns - 1) * 12) / columns;
-                  return Wrap(spacing: 12, runSpacing: 12, children: [
+                  final cards = [
                     for (final path in CareerPath.values)
-                      SizedBox(
-                          width: width,
-                          child: _JobCard(
+                      _JobCard(
                             path: path,
                             level: widget.level,
                             selected: selected == path,
@@ -109,7 +105,19 @@ class _CareerPickerState extends State<_CareerPicker> {
                                     widget.unavailable.containsKey(path)
                                 ? null
                                 : () => setState(() => selected = path),
-                          )),
+                          ),
+                  ];
+                  return Column(children: [
+                    for (var i = 0; i < cards.length; i += columns)
+                      Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+                        child: IntrinsicHeight(child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var j = 0; j < columns; j++) ...[
+                              if (j > 0) const SizedBox(width: 12),
+                              Expanded(child: i+j < cards.length ? cards[i+j] : const SizedBox()),
+                            ],
+                          ]))),
                   ]);
                 }),
                 const SizedBox(height: 18),
@@ -256,6 +264,7 @@ class _JobCard extends StatelessWidget {
                                     color: accent,
                                     fontWeight: FontWeight.w800)),
                           ),
+                          const Spacer(),
                           if (readOnly)
                             Padding(
                                 padding: const EdgeInsets.only(top: 8),

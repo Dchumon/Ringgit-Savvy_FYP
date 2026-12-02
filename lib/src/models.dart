@@ -774,13 +774,7 @@ class PlayerState {
 
   bool get isMinor => age < 18;
   int get nextLevelXp => level * 500;
-  String get avatarName {
-    if (level >= 8) return 'Banglo Mewah';
-    if (level >= 6) return 'Semi-D Harmoni';
-    if (level >= 4) return 'Rumah Teres';
-    if (level >= 2) return 'Flat Bandar';
-    return 'Rumah Papan';
-  }
+  int get playerRank => level >= 8 ? 3 : level >= 4 ? 2 : 1;
 
   OwnedAsset? get currentHome {
     final homes = assets.where((asset) => asset.type == ProductType.home);
