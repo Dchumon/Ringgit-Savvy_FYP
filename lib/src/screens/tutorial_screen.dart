@@ -12,6 +12,7 @@ class TutorialScreen extends StatefulWidget {
     super.key,
     required this.age,
     this.avatarId = 'malay_male',
+    this.partTimeJob,
     required this.tier,
     required this.career,
     required this.careerLevel,
@@ -19,6 +20,7 @@ class TutorialScreen extends StatefulWidget {
   });
 
   final int age;
+  final PartTimeJob? partTimeJob;
   final String avatarId;
   final HouseholdTier tier;
   final CareerPath career;
@@ -87,6 +89,9 @@ class _TutorialScreenState extends State<TutorialScreen> {
         ),
       ],
     );
+    if (widget.partTimeJob != null) {
+      _practice.player = _practice.engine.setPartTime(_practice.player!, widget.partTimeJob);
+    }
   }
 
   @override

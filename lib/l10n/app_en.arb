@@ -1545,7 +1545,7 @@
   "setupRandomTutorial": "Your practice month uses the same household setup as your game.",
   "wellbeingHelp": "Health reflects how well you cover essentials. Stress rises when you spend more than you earn or your balance turns negative. Scenario choices can also affect Health, Stress and Joy.",
   "wellbeingSpendingHint": "Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.",
-  "setupTierOdds": "B40 80%  •  M40 18%  •  T20 2%",
+  "setupTierOdds": "Chance per 100 households: B40 80 · M40 18 · T20 2",
   "quietRest": "Take time to rest at home",
   "quietRestResult": "Your household took a quiet break and had time to recharge.",
   "quietOuting": "Plan a free family outing",
@@ -1600,6 +1600,70 @@
         "type": "String"
       },
       "total": {
+        "type": "String"
+      }
+    }
+  },
+  "viewRollChances": "View chances",
+  "pickPartTime": "Choose part-time work",
+  "pickFullTime": "Choose full-time work",
+  "leavePartTime": "Leave job",
+  "partTimeMode": "Part-time",
+  "cafeCrew": "Café crew",
+  "retailAssistant": "Shop assistant",
+  "eventCrew": "Event crew",
+  "leadCareer": "Lead career",
+  "executiveCareer": "Executive career",
+  "regionalSales": "Regional sales director",
+  "chiefCommercial": "Chief commercial officer",
+  "techLead": "Technology lead",
+  "techDirector": "Technology director",
+  "managingDirector": "Managing director",
+  "groupDirector": "Group managing director",
+  "shiftTerms": "{shifts} shifts/month · {hours}h per shift · RM{rate}/shift · RM{total}/month",
+  "@shiftTerms": {
+    "placeholders": {
+      "shifts": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "careerRollOdds": "Age {age} · Entry {entry}% · Experienced {experienced}% · Advanced {advanced}%",
+  "@careerRollOdds": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "entry": {
+        "type": "String"
+      },
+      "experienced": {
+        "type": "String"
+      },
+      "advanced": {
+        "type": "String"
+      }
+    }
+  },
+  "rerollHousehold": "Reroll household",
+  "setupRandomDescription": "Draw a starting age, household tier and career. Review the result before you play.",
+  "setupCustomDescription": "Choose your age, household tier and career or school. Then put your budget to the test in month one.",
+  "nextPromotionMonths": "Next promotion · {months}/{requiredMonths} months",
+  "@nextPromotionMonths": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "requiredMonths": {
         "type": "String"
       }
     }

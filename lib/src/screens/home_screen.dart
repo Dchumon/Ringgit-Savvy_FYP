@@ -5,8 +5,10 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../game_engine.dart';
+import '../widgets/part_time_picker.dart';
 import '../widgets/avatar_picker.dart';
-import '../models.dart' show CareerPath, Employment, HouseholdTierX, PlayerState;
+import '../models.dart' show CareerLevel, CareerPath, Employment, HouseholdTierX, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
@@ -27,7 +29,7 @@ class HomeScreen extends StatelessWidget {
     for (final path in CareerPath.values) {
       final reapplyMonth = employment
           .reapplyMonths[Employment.roleKey(path, player.careerLevel)];
-      if (!employment.seekingWork && path == player.careerPath) {
+      if (player.partTimeJob == null && !employment.seekingWork && path == player.careerPath) {
         unavailable[path] = strings.currentCareer;
       } else if (reapplyMonth != null && reapplyMonth > player.month) {
         unavailable[path] = strings.reapplyInMonth(reapplyMonth);
@@ -115,7 +117,7 @@ class HomeScreen extends StatelessWidget {
     );
     if (confirmed != true || !context.mounted) return;
     CareerPath? career;
-    if (plan.fullTimeStudent) {
+    if (plan.fullTimeStudent && player.partTimeJob == null) {
       career = await showCareerPicker(context,
           level: player.careerLevel, selected: player.careerPath);
       if (career == null || !context.mounted) return;
@@ -144,16 +146,11 @@ class HomeScreen extends StatelessWidget {
         Card(margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), child: ListTile(
           titleAlignment: ListTileTitleAlignment.center,
           leading: AvatarPortrait(id: player.avatarId, size: 56),
-          title: Text(player.name),
+          title: Text(appStrings(context).welcome(player.name)),
           subtitle: Text('Age ${player.age} · ${player.tier.name}\n${player.occupation}\nLevel ${player.level} · Month ${player.month}'),
           isThreeLine: true,
           trailing: IconButton(tooltip: 'Edit profile appearance', icon: const Icon(Icons.edit_outlined), onPressed: controller.switchingHousehold ? null : () => editAvatar(context, controller)),
         )),
-        SectionTitle(appStrings(context).welcome((player.name).toString()),
-            subtitle: player.isMinor
-                ? appStrings(context).allowanceMonth(
-                    translate(context, (player.month).toString()))
-                : 'Your household command centre'),
         Card(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: ListTile(
@@ -203,7 +200,7 @@ class HomeScreen extends StatelessWidget {
                               translate(
                                   context,
                                   (player.isMinor ||
-                                              player.education.fullTimeStudent
+                                              (player.education.fullTimeStudent && player.partTimeJob == null)
                                           ? 'Allowance'
                                           : 'Income')
                                       .toString()),
@@ -296,6 +293,18 @@ class HomeScreen extends StatelessWidget {
                       },
                     )),
             ]),
+        if (!player.isMinor)
+          Card(child: ListTile(
+            leading: const Icon(Icons.schedule),
+            title: AppText(player.partTimeJob?.label ?? 'Choose part-time work'),
+            subtitle: player.partTimeJob == null ? null : Text(partTimeTerms(context, player.partTimeJob!)),
+            onTap: () async {
+              final job = await pickPartTime(context);
+              if (job != null && identical(controller.player, player)) controller.setPartTime(job);
+            },
+            trailing: player.partTimeJob == null ? const Icon(Icons.chevron_right) :
+                TextButton(onPressed: () => controller.setPartTime(null), child: const AppText('Leave job')),
+          )),
         if (!player.education.fullTimeStudent)
           Card(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -308,14 +317,14 @@ class HomeScreen extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleLarge),
                 ),
                 ListTile(
-                  onTap: player.isMinor || employment.seekingWork
+                  onTap: player.isMinor || player.partTimeJob != null || employment.seekingWork
                       ? null
                       : () => showCareerPicker(context,
                           level: player.careerLevel,
                           selected: player.careerPath,
                           progress: player.careerProgress,
                           readOnly: true),
-                  trailing: player.isMinor || employment.seekingWork
+                  trailing: player.isMinor || player.partTimeJob != null || employment.seekingWork
                       ? null
                       : IconButton(
                           tooltip: appStrings(context).viewCareerProgress,
@@ -330,7 +339,13 @@ class HomeScreen extends StatelessWidget {
                       ? 'Salary paused while you look for work.'
                       : player.isMinor
                           ? 'Allowance mode'
-                          : player.careerLevel.label),
+                          : player.partTimeJob != null ? 'Part-time' : player.careerLevel.label),
+                ),
+                if (!player.isMinor && player.partTimeJob == null && !employment.seekingWork &&
+                    player.careerLevel != CareerLevel.values.last)
+                  ListTile(leading: const Icon(Icons.trending_up),
+                    title: AppText(player.careerPath.occupationForLevel(CareerLevel.values[player.careerLevel.index + 1])),
+                    subtitle: Text(appStrings(context).nextPromotionMonths('${player.monthsInRole}', '${GameEngine.monthsForCareerPromotion}')),
                 ),
                 if (!player.isMinor &&
                     !player.education.fullTimeStudent &&

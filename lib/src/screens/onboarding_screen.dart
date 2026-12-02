@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../avatars.dart';
+import '../widgets/part_time_picker.dart';
 import '../widgets/avatar_picker.dart';
 import '../game_engine.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/household_neighbourhood.dart';
 import 'settings_screen.dart';
 import 'tutorial_screen.dart';
 import '../widgets/tutorial_pointer.dart';
@@ -35,9 +37,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool playTutorial = false;
   bool starting = false;
   bool randomise = false;
-  ({HouseholdTier tier, int age, CareerPath career})? _randomSetup;
+  ({
+    HouseholdTier tier,
+    int age,
+    CareerPath career,
+    CareerLevel level
+  })? _randomSetup;
 
-  bool get needsCareer => !randomise && age > 18 && careerPath == null;
+  PartTimeJob? partTime;
+  bool revealed = false;
+  bool animateRoll = false;
+  int _rollNumber = 0;
+  PartTimeJob? get setupJob => !randomise && age > 18 ? partTime : null;
+  bool get needsCareer =>
+      !randomise && age > 18 && setupJob == null && careerPath == null;
   bool get busy => starting || widget.controller.switchingHousehold;
 
   List<_SetupStep> get _steps => [
@@ -55,7 +68,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   HouseholdTier get _setupTier => _randomSetup?.tier ?? tier;
   CareerPath get _setupCareer =>
       _randomSetup?.career ?? careerPath ?? CareerPath.service;
-  CareerLevel get _setupLevel => randomise ? CareerLevel.entry : careerLevel;
+  CareerLevel get _setupLevel =>
+      _randomSetup?.level ??
+      (setupJob == null ? careerLevel : CareerLevel.entry);
   bool get _setupSchool => !randomise && _setupAge < 18 && privateSchool;
 
   @override
@@ -70,6 +85,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() {
       _direction = direction.toDouble();
       _step = steps[steps.indexOf(_step) + direction];
+      animateRoll = randomise && _step == _SetupStep.review && !revealed;
+      if (animateRoll) revealed = true;
     });
   }
 
@@ -77,8 +94,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (randomise == random) return;
     setState(() {
       randomise = random;
+      revealed = false;
       _randomSetup = random ? widget.controller.engine.randomHousehold() : null;
       if (random) avatarId = GameAvatar.randomId();
+    });
+  }
+
+  void _rerollHousehold() {
+    if (busy || !randomise) return;
+    setState(() {
+      _randomSetup = widget.controller.engine.randomHousehold();
+      _rollNumber++;
+      animateRoll = true;
     });
   }
 
@@ -232,9 +259,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             HouseholdSwitchTile(controller: widget.controller, enabled: !busy),
           AppText('Build a home.\nBuild resilience.',
               style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 12),
-          const AppText(
-              'Manage a household month by month. Your choices shape your bank balance, home and future.'),
           const SizedBox(height: 24),
           TextField(
             controller: nameController,
@@ -246,6 +270,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 20),
           _setupMode(context),
+          const SizedBox(height: 20),
+          HouseholdNeighbourhood(
+            description: randomise
+                ? strings.setupRandomDescription
+                : strings.setupCustomDescription,
+          ),
         ],
       _SetupStep.avatar => [
           AvatarPicker(
@@ -281,23 +311,97 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           translate(context, 'Household setup'),
           translate(context,
               randomise ? 'Randomise household' : 'Customise your life')),
-      _reviewValue(strings.age, '$age'),
-      _reviewValue(strings.householdClass, _setupTier.label),
-      if (age < 18) ...[
-        _reviewValue(
-            strings.setupSchool,
-            translate(context,
-                _setupSchool ? 'Private institution' : 'Public institution')),
-        _reviewValue(strings.monthlyAllowance, _allowancePreview()),
-      ] else if (age == 18)
-        AppText('Your next step at 18')
-      else ...[
-        _reviewValue(strings.setupOccupation,
-            translate(context, _setupCareer.occupationForLevel(_setupLevel))),
-        _reviewValue(translate(context, 'Starting career level'),
-            translate(context, _setupLevel.label)),
-        CareerPayPreview(path: _setupCareer, level: _setupLevel),
+      if (randomise) ...[
+        Text(strings.setupTierOdds),
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            onPressed: busy ? null : _rerollHousehold,
+            icon: const Icon(Icons.casino_outlined),
+            label: Text(strings.rerollHousehold),
+          ),
+        ),
       ],
+      TweenAnimationBuilder<double>(
+        key: ValueKey(_rollNumber),
+        tween: Tween(
+            begin: animateRoll && !MediaQuery.disableAnimationsOf(context)
+                ? 0.0
+                : 1.0,
+            end: 1.0),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 850),
+        builder: (context, progress, _) {
+          final rolling = progress < 0.72;
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (randomise)
+                  Wrap(spacing: 8, children: [
+                    for (final option in HouseholdTier.values)
+                      Chip(
+                          backgroundColor: option ==
+                                  (rolling
+                                      ? HouseholdTier
+                                          .values[(progress * 12).floor() % 3]
+                                      : _setupTier)
+                              ? Theme.of(context).colorScheme.primaryContainer
+                              : null,
+                          label: Text(option.label)),
+                  ]),
+                Opacity(
+                    key: const ValueKey('household-review-details'),
+                    opacity: ((progress - 0.72) / 0.28).clamp(0.0, 1.0),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _reviewValue(strings.age, '$age'),
+                          _reviewValue(
+                              strings.householdClass, _setupTier.label),
+                          if (age < 18) ...[
+                            _reviewValue(
+                                strings.setupSchool,
+                                translate(
+                                    context,
+                                    _setupSchool
+                                        ? 'Private institution'
+                                        : 'Public institution')),
+                            _reviewValue(
+                                strings.monthlyAllowance, _allowancePreview()),
+                          ] else if (age == 18)
+                            AppText('Your next step at 18')
+                          else if (setupJob case final job?) ...[
+                            _reviewValue(strings.setupOccupation,
+                                translate(context, job.label)),
+                            Text(partTimeTerms(context, job)),
+                          ] else ...[
+                            _reviewValue(
+                                strings.setupOccupation,
+                                translate(
+                                    context,
+                                    _setupCareer
+                                        .occupationForLevel(_setupLevel))),
+                            _reviewValue(
+                                translate(context, 'Starting career level'),
+                                translate(context, _setupLevel.label)),
+                            CareerPayPreview(
+                                path: _setupCareer, level: _setupLevel),
+                          ],
+                        ])),
+              ]);
+        },
+      ),
+      if (randomise)
+        ExpansionTile(title: const AppText('View chances'), children: [
+          Builder(builder: (context) {
+            final odds = GameEngine.careerOdds(age);
+            return ListTile(
+                title: Text(strings.careerRollOdds('$age', '${odds.entry}',
+                    '${odds.experienced}', '${odds.advanced}')));
+          }),
+        ]),
       const Divider(),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
@@ -408,51 +512,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _sectionHeading(Icons.work_outline_rounded,
             translate(context, 'Choose an occupation')),
         const SizedBox(height: 6),
-        Text(appStrings(context).chooseOccupationHint,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        const SizedBox(height: 14),
-        DropdownButtonFormField<CareerLevel>(
-          initialValue: careerLevel,
-          isExpanded: true,
-          decoration: InputDecoration(
-              labelText: translate(context, 'Starting career level')),
-          items: [
-            for (final level in CareerLevel.values)
-              DropdownMenuItem(
-                  value: level,
-                  child: AppText(level.label,
-                      maxLines: 1, overflow: TextOverflow.ellipsis)),
-          ],
-          onChanged: (level) => setState(() {
-            careerLevel = level!;
-            careerPath = null;
-          }),
-        ),
-        const SizedBox(height: 12),
-        for (final path in CareerPath.values)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _CareerOption(
-              path: path,
-              tier: tier,
-              level: careerLevel,
-              selected: careerPath == path,
-              onTap: () => _pickCareer(path),
-            ),
+        TextButton.icon(
+            icon: const Icon(Icons.schedule),
+            label: const AppText('Choose part-time work'),
+            onPressed: () async {
+              final job = await pickPartTime(context);
+              if (mounted && job != null) setState(() => partTime = job);
+            }),
+        if (partTime case final job?) ...[
+          AppText(job.label),
+          Text(partTimeTerms(context, job)),
+          TextButton(
+              onPressed: () => setState(() => partTime = null),
+              child: const AppText('Choose full-time work')),
+        ] else ...[
+          DropdownButtonFormField<CareerLevel>(
+            initialValue: careerLevel,
+            isExpanded: true,
+            decoration: InputDecoration(
+                labelText: translate(context, 'Starting career level')),
+            items: [
+              for (final level in CareerLevel.values)
+                DropdownMenuItem(
+                    value: level,
+                    child: AppText(level.label,
+                        maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ],
+            onChanged: (level) => setState(() {
+              careerLevel = level!;
+              careerPath = null;
+            }),
           ),
-        const SizedBox(height: 2),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded,
-              size: 17, color: Theme.of(context).colorScheme.onSurfaceVariant),
-          const SizedBox(width: 8),
-          Expanded(
-              child: AppText(
-                  'Salary is based on your occupation. Your household class sets your starting household scenario.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      height: 1.5))),
-        ]),
+          const SizedBox(height: 12),
+          for (final path in CareerPath.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _CareerOption(
+                path: path,
+                tier: tier,
+                level: careerLevel,
+                selected: careerPath == path,
+                onTap: () => _pickCareer(path),
+              ),
+            ),
+        ],
         if (needsCareer) Text(appStrings(context).chooseOccupationToContinue),
       ];
 
@@ -471,6 +574,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         final finished = await Navigator.of(context).push<bool>(
           MaterialPageRoute(
             builder: (_) => TutorialScreen(
+              partTimeJob: setupJob,
               avatarId: setupAvatar,
               age: setupAge,
               tier: setupTier,
@@ -484,6 +588,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
       await widget.controller.createPlayer(
         setupName,
+        partTimeJob: setupJob,
         avatarId: setupAvatar,
         setupAge,
         setupTier,
@@ -522,32 +627,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.tertiaryContainer,
-            borderRadius: BorderRadius.circular(16),
+        if (randomise)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(appStrings(context).setupTierOdds),
           ),
-          child: DefaultTextStyle.merge(
-            style: TextStyle(color: theme.colorScheme.onTertiaryContainer),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const AppText('Randomise for the recommended gameplay',
-                    style: TextStyle(fontWeight: FontWeight.w800)),
-                const SizedBox(height: 4),
-                Text(appStrings(context).setupTierOdds),
-                if (randomise) ...[
-                  const SizedBox(height: 4),
-                  const AppText(
-                      'You’ll start at age 19–30 with a random entry-level career.'),
-                ],
-              ],
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -718,7 +802,7 @@ class _CareerOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accent = _readableAccent(context, tier);
-    final nextLevel = level == CareerLevel.advanced
+    final nextLevel = level == CareerLevel.values.last
         ? null
         : CareerLevel.values[level.index + 1];
     return _ChoiceSurface(

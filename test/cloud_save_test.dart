@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/screens/cloud_restore_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
+import 'package:rumah_ku_game/src/screens/home_screen.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:rumah_ku_game/src/screens/settings_screen.dart';
 import 'package:rumah_ku_game/src/screens/onboarding_screen.dart';
@@ -111,6 +113,21 @@ void main() {
   SaveRepository savedRepository() => SaveRepository()
     ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
         .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('a sign-in palette survives an auth redirect and updates the restored save', () async {
+    const key = 'ringgit_savvy_pending_color_theme';
+    SharedPreferences.setMockInitialValues({key: 'blue'});
+    final repository = savedRepository();
+    final controller = GameController(repository);
+    addTearDown(controller.dispose);
+    await controller.initialize();
+
+    expect(controller.colorTheme, AppColorTheme.blue);
+    expect(repository.stored!.colorTheme, AppColorTheme.blue);
+    expect(repository.stored!.bankBalance, 2345);
+    expect((await SharedPreferences.getInstance()).getString(key), isNull);
+    expect(repository.saves, 1);
+  });
 
   test('two account households keep separate progress and monthly history', () async {
     final repository = ProfileRepository()
@@ -359,9 +376,19 @@ void main() {
       animation: controller,
       builder: (_, __) => ShellScreen(controller: controller),
     )));
-    Future<void> tapLabel(String label) async {
+    Future<Finder> revealLabel(String label) async {
       final target = find.text(label);
+      if (target.evaluate().isEmpty && find.byType(HomeScreen).evaluate().isNotEmpty) {
+        final scroll = find.descendant(of: find.byType(HomeScreen), matching: find.byType(Scrollable)).first;
+        tester.state<ScrollableState>(scroll).position.jumpTo(0);
+        await tester.pump();
+        await tester.scrollUntilVisible(target, 180, scrollable: scroll);
+      }
       await tester.ensureVisible(target);
+      return target;
+    }
+    Future<void> tapLabel(String label) async {
+      final target = await revealLabel(label);
       await tester.tap(target);
       await tester.pumpAndSettle();
     }
@@ -409,7 +436,7 @@ void main() {
     expect(withdrawn.education.repayment, 150);
     expect(withdrawn.education.payable(withdrawn.age), 0);
     expect(withdrawn.monthlyIncome, beforeWithdrawal.monthlyIncome);
-    expect(find.text('Pursue tertiary studies'), findsOneWidget);
+    expect(await revealLabel('Pursue tertiary studies'), findsOneWidget);
   });
 
   testWidgets('manager warning leads to the job application picker after dismissal',

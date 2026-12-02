@@ -5777,7 +5777,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupTierOdds.
   ///
   /// In en, this message translates to:
-  /// **'B40 80%  •  M40 18%  •  T20 2%'**
+  /// **'Chance per 100 households: B40 80 · M40 18 · T20 2'**
   String get setupTierOdds;
 
   /// No description provided for @quietRest.
@@ -6043,6 +6043,139 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {current} of {total}'**
   String setupStepProgress(String current, String total);
+
+  /// No description provided for @viewRollChances.
+  ///
+  /// In en, this message translates to:
+  /// **'View chances'**
+  String get viewRollChances;
+
+  /// No description provided for @pickPartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose part-time work'**
+  String get pickPartTime;
+
+  /// No description provided for @pickFullTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose full-time work'**
+  String get pickFullTime;
+
+  /// No description provided for @leavePartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave job'**
+  String get leavePartTime;
+
+  /// No description provided for @partTimeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Part-time'**
+  String get partTimeMode;
+
+  /// No description provided for @cafeCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Café crew'**
+  String get cafeCrew;
+
+  /// No description provided for @retailAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop assistant'**
+  String get retailAssistant;
+
+  /// No description provided for @eventCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Event crew'**
+  String get eventCrew;
+
+  /// No description provided for @leadCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead career'**
+  String get leadCareer;
+
+  /// No description provided for @executiveCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive career'**
+  String get executiveCareer;
+
+  /// No description provided for @regionalSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional sales director'**
+  String get regionalSales;
+
+  /// No description provided for @chiefCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Chief commercial officer'**
+  String get chiefCommercial;
+
+  /// No description provided for @techLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology lead'**
+  String get techLead;
+
+  /// No description provided for @techDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology director'**
+  String get techDirector;
+
+  /// No description provided for @managingDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Managing director'**
+  String get managingDirector;
+
+  /// No description provided for @groupDirector.
+  ///
+  /// In en, this message translates to:
+  /// **'Group managing director'**
+  String get groupDirector;
+
+  /// No description provided for @shiftTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{shifts} shifts/month · {hours}h per shift · RM{rate}/shift · RM{total}/month'**
+  String shiftTerms(String shifts, String hours, String rate, String total);
+
+  /// No description provided for @careerRollOdds.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age} · Entry {entry}% · Experienced {experienced}% · Advanced {advanced}%'**
+  String careerRollOdds(
+      String age, String entry, String experienced, String advanced);
+
+  /// No description provided for @rerollHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll household'**
+  String get rerollHousehold;
+
+  /// No description provided for @setupRandomDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a starting age, household tier and career. Review the result before you play.'**
+  String get setupRandomDescription;
+
+  /// No description provided for @setupCustomDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your age, household tier and career or school. Then put your budget to the test in month one.'**
+  String get setupCustomDescription;
+
+  /// No description provided for @nextPromotionMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Next promotion · {months}/{requiredMonths} months'**
+  String nextPromotionMonths(String months, String requiredMonths);
 }
 
 class _AppLocalizationsDelegate

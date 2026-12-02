@@ -37,6 +37,22 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - Fixed salary offers, independent career promotions, and saved Junior/Senior job history
 - Colorful household setup cards and a career popup with job counts, salary earned and rank progress
 
+## Update - 3 December 2026
+
+- **Random household review.** Starting tier odds appear when **Randomise household** is selected and remain visible on review. Per 100 rolls, the chances are 80 for B40, 18 for M40 and 2 for T20. Ages range from 19 to 30. Experienced and Advanced careers become more likely with age, and **View chances** shows the exact career odds for the age drawn.
+- **Reveal and reroll.** The review briefly highlights the tier before revealing the household details. Reduced-motion settings show the result instantly. **Reroll household** draws a new age, tier and career while keeping the player’s name and avatar. Going back and returning to review preserves the current result.
+- **Career progression.** The existing career paths now have five levels, with Lead and Executive following Advanced. Career cards show pay and the next role, and Home shows progress toward the next promotion.
+- **Part-time work.** Players aged 18 and above can choose part-time employment as their main job and combine it with study. Café crew, shop assistant and event crew listings show shifts, hours and simulated pay.
+- **Clearer screens.** Setup, Home and Careers use shorter copy and fewer repeated headings. The setup screen includes an illustrated Malaysian neighbourhood and a caption for the selected mode. The Groceries tutorial hand has more space so it stays visible while pointing to the category.
+- **Colour theme at sign-in.** The palette icon beside the language selector previews and applies the chosen theme for guests and signed-in players. Returning players who leave the picker alone load their saved household theme.
+
+## Update - 2 December 2026
+
+- **Household avatars.** Choose from eight illustrated Malaysian portraits or randomise the avatar. Random household setup also picks a portrait. Change it later from Home or Settings. The choice saves with the household, and older saves load a default portrait.
+- **Avatar layout.** Labels wrap inside their cards, the picker adapts to smaller screens, and the portrait and edit icon are vertically centred on the Home profile card.
+- **Guided household setup.** Setup is split into steps. **Next** slides the current step left, **Back** retains the player’s choices, and a review screen shows the full setup before play.
+- **Animated tutorial guidance.** Enable **Play tutorial** on review to see a pointer for **Start practice month**. During practice, the hand highlights controls for groceries, checkout, refunds and ending the month. The highlight follows both compact and full-width buttons.
+
 ## Update - 1 December 2026
 
 - **Budget Score and Household Wellbeing.** The former Household Health Score is now called Budget Score. Its calculation still drives XP and household progression. Home displays separate 0–100 meters for Health, Stress and Joy. Health responds to essential spending coverage, and Stress rises when the household spends more than it earns or its balance falls below zero. Lower Stress is better.

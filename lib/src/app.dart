@@ -51,8 +51,7 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
         animation: controller,
         builder: (context, _) {
           final dark = controller.player?.themeDark ?? false;
-          final colorTheme =
-              controller.player?.colorTheme ?? AppColorTheme.green;
+          final colorTheme = controller.colorTheme;
           final yellow = colorTheme == AppColorTheme.yellow;
           const seed = Color(0xFFFFE15A);
           final scheme = yellow
@@ -205,6 +204,50 @@ class GameController extends ChangeNotifier {
     });
   }
   String languageCode = 'en';
+  static const _signInThemeKey = 'ringgit_savvy_pending_color_theme';
+  AppColorTheme? _signInTheme;
+  Future<void>? _signInThemeLoad;
+
+  AppColorTheme get colorTheme =>
+      player?.colorTheme ?? _signInTheme ?? AppColorTheme.green;
+
+  void selectSignInTheme(AppColorTheme theme) {
+    _signInTheme = theme;
+    notifyListeners();
+    unawaited(_storeSignInTheme(theme));
+  }
+
+  Future<void> _storeSignInTheme(AppColorTheme? theme) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (theme == null) {
+        await prefs.remove(_signInThemeKey);
+      } else {
+        await prefs.setString(_signInThemeKey, theme.name);
+      }
+    } catch (_) {
+      // The in-memory choice still works when device storage is unavailable.
+    }
+  }
+
+  Future<void> _loadSignInTheme() => _signInThemeLoad ??= () async {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          final saved = prefs.getString(_signInThemeKey);
+          _signInTheme ??= AppColorTheme.values
+              .where((theme) => theme.name == saved)
+              .firstOrNull;
+        } catch (_) {
+          // A saved household can still load without device storage.
+        }
+      }();
+
+  void _consumeSignInTheme() {
+    if (_signInTheme == null) return;
+    _signInTheme = null;
+    unawaited(_storeSignInTheme(null));
+  }
+
   Future<void> setLanguage(String code) async {
     if (code != 'en' && code != 'ms') return;
     languageCode = code;
@@ -357,7 +400,7 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    await _loadLanguage();
+    await Future.wait([_loadLanguage(), _loadSignInTheme()]);
     if (_disposed) return;
     if (passwordRecovery) {
       loading = false;
@@ -404,6 +447,7 @@ class GameController extends ChangeNotifier {
     loading = true;
     restoreError = null;
     notifyListeners();
+    await _loadSignInTheme();
     await _loadIncomeData();
     if (_disposed) return;
     final restored = await repository.initialize();
@@ -418,9 +462,14 @@ class GameController extends ChangeNotifier {
     await _loadCpiData();
     if (_disposed) return;
     _ensurePricingSnapshot();
+    final saveTheme = player != null &&
+        _signInTheme != null && player!.colorTheme != _signInTheme;
     if (player case final restoredPlayer?) {
-      player =
-          restoredPlayer.copyWith(quests: engine.restoreQuests(restoredPlayer));
+      player = restoredPlayer.copyWith(
+        colorTheme: _signInTheme,
+        quests: engine.restoreQuests(restoredPlayer),
+      );
+      _consumeSignInTheme();
     }
     await _loadHistory();
     guestMode = false;
@@ -428,6 +477,7 @@ class GameController extends ChangeNotifier {
     sessionSelected = true;
     loading = false;
     notifyListeners();
+    if (saveTheme) await _save();
   }
 
   Future<bool> register(String email, String password) async {
@@ -530,7 +580,7 @@ class GameController extends ChangeNotifier {
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
       {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
       bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry,
-      String avatarId = 'malay_male'}) async {
+      PartTimeJob? partTimeJob, String avatarId = 'malay_male'}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
@@ -540,7 +590,13 @@ class GameController extends ChangeNotifier {
         .createPlayer(
             name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier,
             careerPath: careerPath, careerLevel: careerLevel)
-        .copyWith(avatarId: GameAvatar.resolve(avatarId).id, education: Education(privateInstitution: privateSchool));
+        .copyWith(
+          avatarId: GameAvatar.resolve(avatarId).id,
+          colorTheme: _signInTheme,
+          education: Education(privateInstitution: privateSchool),
+        );
+    _consumeSignInTheme();
+    if (partTimeJob != null) player = engine.setPartTime(player!, partTimeJob);
     if (age == 18 && chooseAt18) {
       player = player!.copyWith(
         education: const Education(path: LifePath.deciding),
@@ -590,18 +646,26 @@ class GameController extends ChangeNotifier {
       return;
     }
     if ((!expected.studying && !expected.paused) ||
-        (expected.fullTimeStudent && career == null)) {
+        (expected.fullTimeStudent && career == null && state.partTimeJob == null)) {
       return;
     }
     player = state.copyWith(
       education: expected.withdraw(),
       careerPath: career,
       monthlyIncome: expected.fullTimeStudent
-          ? engine.incomeForRole(career!, state.careerLevel)
+          ? state.partTimeJob?.monthlyPay ?? engine.incomeForRole(career!, state.careerLevel)
           : state.monthlyIncome,
     );
     notifyListeners();
     _save();
+  }
+
+  void setPartTime(PartTimeJob? job) {
+    final state = player;
+    if (state == null) return;
+    player = engine.setPartTime(state, job);
+    notifyListeners();
+    unawaited(_save());
   }
 
   bool? applyForJob(CareerPath career, {required int correctAnswers}) {

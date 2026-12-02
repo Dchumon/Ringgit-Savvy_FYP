@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app.dart';
+import '../widgets/part_time_picker.dart';
 import '../localization.dart';
 import '../models.dart';
 import '../widgets/common.dart';
@@ -340,6 +341,11 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
               value: ptptn,
               onChanged: (v) => setState(() => ptptn = v!)),
         ],
+        if (working && player.age >= 18)
+          OutlinedButton(onPressed: () async {
+            final job = await pickPartTime(context);
+            if (mounted && job != null) widget.controller.setPartTime(job);
+          }, child: const AppText('Choose part-time work')),
         FilledButton(
             onPressed: () async {
               if (working) {

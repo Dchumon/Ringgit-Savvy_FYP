@@ -17,7 +17,9 @@ extension HouseholdTierX on HouseholdTier {
 enum CareerLevel {
   entry('Entry-level career'),
   experienced('Experienced career'),
-  advanced('Advanced career');
+  advanced('Advanced career'),
+  lead('Lead career'),
+  executive('Executive career');
 
   const CareerLevel(this.label);
   final String label;
@@ -33,17 +35,17 @@ enum CareerPath {
         CareerPath.service => [
             'Retail & F&B staff',
             'Retail & F&B manager',
-            'Sales director'
+            'Sales director', 'Regional sales director', 'Chief commercial officer'
           ][level.index],
         CareerPath.technical => [
             'Warehouse & delivery worker',
             'Technical & logistics specialist',
-            'Senior technology specialist'
+            'Senior technology specialist', 'Technology lead', 'Technology director'
           ][level.index],
         CareerPath.business => [
             'Customer service & admin assistant',
             'Business & finance executive',
-            'Company director'
+            'Company director', 'Managing director', 'Group managing director'
           ][level.index],
       };
 
@@ -53,21 +55,32 @@ enum CareerPath {
         CareerPath.service => [
             2200,
             4500,
-            11000
+            11000, 13500, 16000
           ][level.index],
         CareerPath.technical => [
             2400,
             4500,
-            6500
+            6500, 8200, 10500
           ][level.index],
         CareerPath.business => [
             2700,
             4500,
-            12000
+            12000, 14500, 17500
           ][level.index],
       };
 
   static CareerPath fromJson(Object? value) => values.firstWhere((path) => path.name == value, orElse: () => CareerPath.service);
+}
+
+enum PartTimeJob {
+  cafe('Café crew', 12, 4, 50),
+  retail('Shop assistant', 10, 5, 65),
+  event('Event crew', 6, 8, 100);
+
+  const PartTimeJob(this.label, this.shifts, this.hours, this.payPerShift);
+  final String label;
+  final int shifts, hours, payPerShift;
+  double get monthlyPay => (shifts * payPerShift).toDouble();
 }
 
 enum ProductType {
@@ -590,6 +603,7 @@ class PlayerState {
   const PlayerState({
     required this.name,
     this.avatarId = 'malay_male',
+    this.partTimeJob,
     required this.age,
     this.education = const Education(),
     required this.tier,
@@ -624,6 +638,7 @@ class PlayerState {
 
   final String name;
   final String avatarId;
+  final PartTimeJob? partTimeJob;
   final int age;
   final Education education;
   final HouseholdTier tier;
@@ -649,13 +664,13 @@ class PlayerState {
   final Employment employment;
   final Map<String, CareerProgress> careerProgress;
   CareerProgress progressFor(CareerPath path) => careerProgress[path.name] ?? const CareerProgress();
-  String get occupation => education.fullTimeStudent
+  String get occupation => partTimeJob?.label ?? (education.fullTimeStudent
       ? education.stage(age)
       : isMinor
           ? 'Student (parental allowance)'
           : employment.seekingWork
               ? 'Looking for work'
-              : careerPath.occupationForLevel(careerLevel);
+              : careerPath.occupationForLevel(careerLevel));
   final double monthlyIncome;
   final double bankBalance;
   final int month;
@@ -773,6 +788,8 @@ class PlayerState {
   }
 
   PlayerState copyWith({
+    PartTimeJob? partTimeJob,
+    bool clearPartTime = false,
     String? avatarId,
     int? age,
     Education? education,
@@ -808,6 +825,7 @@ class PlayerState {
   }) =>
       PlayerState(
         name: name,
+        partTimeJob: clearPartTime ? null : partTimeJob ?? this.partTimeJob,
         avatarId: avatarId ?? this.avatarId,
         age: age ?? this.age,
         education: education ?? this.education,
@@ -845,6 +863,7 @@ class PlayerState {
 
   Map<String, dynamic> toJson() => {
         'name': name,
+        if (partTimeJob != null) 'partTimeJob': partTimeJob!.name,
         'avatarId': avatarId,
         'age': age,
         'education': education.toJson(),
@@ -880,6 +899,7 @@ class PlayerState {
   factory PlayerState.fromJson(Map<String, dynamic> json) {
     final formerOwner = json['careerPath'] == 'owner';
     return PlayerState(
+      partTimeJob: PartTimeJob.values.where((job) => job.name == json['partTimeJob']).firstOrNull,
       avatarId: GameAvatar.resolve(json['avatarId']).id,
       careerPath: formerOwner ? CareerPath.business : CareerPath.fromJson(json['careerPath']),
       careerLevel: json['careerLevel'] is String ? CareerLevel.values.byName(json['careerLevel'] as String) : CareerLevel.values[HouseholdTier.values.byName((json['tier'] as String).toUpperCase()).index],

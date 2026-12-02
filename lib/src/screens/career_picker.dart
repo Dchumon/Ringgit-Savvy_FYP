@@ -84,10 +84,6 @@ class _CareerPickerState extends State<_CareerPicker> {
                     style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.w800)),
-                if (!widget.readOnly) ...[
-                  const SizedBox(height: 8),
-                  Text(strings.careerPopupHint),
-                ],
                 const SizedBox(height: 18),
                 LayoutBuilder(builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 720
@@ -241,56 +237,63 @@ class _JobCard extends StatelessWidget {
                                     TextStyle(color: theme.colorScheme.error)),
                           ),
                         CareerPayPreview(path: path, level: level),
-                        const SizedBox(height: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 9, vertical: 4),
-                          decoration: BoxDecoration(
-                              color: accent.withValues(alpha: .12),
-                              borderRadius: BorderRadius.circular(20)),
-                          child: Text(
+                        if (level != CareerLevel.values.last)
+                          Text(
+                              '${strings.nextCareer} · ${translate(context, path.occupationForLevel(CareerLevel.values[level.index + 1]))}'),
+                        if (readOnly || progress.completedJobs > 0) ...[
+                          const SizedBox(height: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 9, vertical: 4),
+                            decoration: BoxDecoration(
+                                color: accent.withValues(alpha: .12),
+                                borderRadius: BorderRadius.circular(20)),
+                            child: Text(
+                                progress.isSenior
+                                    ? strings.seniorRank
+                                    : strings.juniorRank,
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                    color: accent,
+                                    fontWeight: FontWeight.w800)),
+                          ),
+                          if (readOnly)
+                            Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: selected
+                                    ? Text(strings.currentCareer,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(color: accent))
+                                    : const SizedBox(height: 16)),
+                          const SizedBox(height: 12),
+                          Text(
+                              strings
+                                  .jobsDone(progress.completedJobs.toString()),
+                              style: theme.textTheme.bodySmall),
+                          const SizedBox(height: 4),
+                          Text(
+                              strings.careerEarnings(
+                                  ringgit(progress.totalEarnings)),
+                              style: theme.textTheme.bodySmall),
+                          const SizedBox(height: 12),
+                          Text(
                               progress.isSenior
-                                  ? strings.seniorRank
-                                  : strings.juniorRank,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                  color: accent, fontWeight: FontWeight.w800)),
-                        ),
-                        if (readOnly)
-                          Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: selected
-                                  ? Text(strings.currentCareer,
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(color: accent))
-                                  : const SizedBox(height: 16)),
-                        const SizedBox(height: 12),
-                        Text(
-                            strings.jobsDone(progress.completedJobs.toString()),
-                            style: theme.textTheme.bodySmall),
-                        const SizedBox(height: 4),
-                        Text(
-                            strings.careerEarnings(
-                                ringgit(progress.totalEarnings)),
-                            style: theme.textTheme.bodySmall),
-                        const SizedBox(height: 12),
-                        Text(
-                            progress.isSenior
-                                ? strings.seniorRankReached
-                                : strings.jobsToSenior(
-                                    progress.jobsUntilSenior.toString()),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant)),
-                        const SizedBox(height: 8),
-                        LinearProgressIndicator(
-                            value: progress.rankProgress,
-                            color: accent,
-                            backgroundColor: accent.withValues(alpha: .12),
-                            borderRadius: BorderRadius.circular(8),
-                            minHeight: 6),
-                        const SizedBox(height: 6),
-                        Text('${(progress.rankProgress * 100).round()}%',
-                            style: theme.textTheme.labelLarge?.copyWith(
-                                color: accent, fontWeight: FontWeight.w900)),
+                                  ? strings.seniorRankReached
+                                  : strings.jobsToSenior(
+                                      progress.jobsUntilSenior.toString()),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant)),
+                          const SizedBox(height: 8),
+                          LinearProgressIndicator(
+                              value: progress.rankProgress,
+                              color: accent,
+                              backgroundColor: accent.withValues(alpha: .12),
+                              borderRadius: BorderRadius.circular(8),
+                              minHeight: 6),
+                          const SizedBox(height: 6),
+                          Text('${(progress.rankProgress * 100).round()}%',
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                  color: accent, fontWeight: FontWeight.w900)),
+                        ],
                       ])),
             )),
       ),

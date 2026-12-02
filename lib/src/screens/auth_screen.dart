@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../app.dart';
+import '../color_theme.dart';
+import '../models.dart' show AppColorTheme;
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key, required this.controller});
@@ -110,7 +112,30 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Align(alignment: Alignment.centerRight, child: LanguageButton(onSelected: widget.controller.setLanguage)),
+                        Wrap(
+                          alignment: WrapAlignment.end,
+                          children: [
+                            PopupMenuButton<AppColorTheme>(
+                              tooltip: appStrings(context).gameAppearance,
+                              icon: const Icon(Icons.palette_outlined),
+                              enabled: !_busy,
+                              onSelected: widget.controller.selectSignInTheme,
+                              itemBuilder: (context) => [
+                                for (final palette in AppColorTheme.values)
+                                  CheckedPopupMenuItem(
+                                    value: palette,
+                                    checked: widget.controller.colorTheme == palette,
+                                    child: Row(children: [
+                                      CircleAvatar(radius: 8, backgroundColor: palette.swatch),
+                                      const SizedBox(width: 10),
+                                      Flexible(child: AppText(palette.label)),
+                                    ]),
+                                  ),
+                              ],
+                            ),
+                            LanguageButton(onSelected: widget.controller.setLanguage),
+                          ],
+                        ),
                         Center(
                           child: Image.asset(
                             'assets/images/ringgit_savvy_logo.png',

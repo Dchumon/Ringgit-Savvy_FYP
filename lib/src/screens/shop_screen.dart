@@ -372,7 +372,10 @@ class _ShopScreenState extends State<ShopScreen> {
                 scrollbarOrientation: ScrollbarOrientation.bottom,
                 child: SingleChildScrollView(
                   controller: _categoryScrollController,
-                  padding: const EdgeInsets.only(bottom: 14),
+                  // The tutorial hand extends beyond the chip's corner.
+                  padding: const EdgeInsetsDirectional.only(
+                    top: 8, end: 8, bottom: 14,
+                  ),
                   scrollDirection: Axis.horizontal,
                   child: Row(children: [
                     ChoiceChip(

@@ -154,20 +154,46 @@ void main() {
   testWidgets(
       'random setup shows the odds and bypasses manual career selection',
       (tester) async {
+    if (_writePreviews) {
+      await tester.binding.setSurfaceSize(const Size(800, 820));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+    }
     await tester.pumpWidget(app());
     final randomMode = find.widgetWithText(ChoiceChip, 'Randomise household');
+    expect(find.textContaining('Chance per 100 households'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'Keluarga Ceria');
     await tester.ensureVisible(randomMode);
     await tester.tap(randomMode);
+    FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
 
-    expect(find.text('B40 80%  •  M40 18%  •  T20 2%'), findsOneWidget);
+    expect(find.text('Chance per 100 households: B40 80 · M40 18 · T20 2'),
+        findsOneWidget);
+    await capture(tester, 'setup-neighbourhood');
     await nextSteps(tester, 2);
     expect(find.byKey(const ValueKey('occupation-service')), findsNothing);
     expect(find.text('Review your household'), findsOneWidget);
+    final portrait = find.descendant(
+      of: find.widgetWithText(ListTile, 'Keluarga Ceria'),
+      matching: find.byType(Image),
+    );
+    final reviewedAvatar = tester.widget<Image>(portrait).image;
+    final reroll = find.widgetWithText(OutlinedButton, 'Reroll household');
+    await tester.ensureVisible(reroll);
+    await tester.tap(reroll);
+    await tester.pump();
+    final details = find.byKey(const ValueKey('household-review-details'));
+    expect(tester.widget<Opacity>(details).opacity, 0);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Opacity>(details).opacity, 1);
+    expect(tester.widget<Image>(portrait).image, reviewedAvatar);
     final ageLabel = find.byWidgetPredicate((widget) =>
         widget is Text &&
         widget.textSpan?.toPlainText().startsWith('Age: ') == true);
     final reviewedAge = tester.widget<Text>(ageLabel).textSpan!.toPlainText();
+    expect(find.textContaining('% · Experienced'), findsNothing);
+    await tapAndSettle(tester, find.text('View chances'));
+    expect(find.textContaining('% · Experienced'), findsOneWidget);
     await tapAndSettle(tester, backSetup);
     await nextSteps(tester, 1);
     expect(tester.widget<Text>(ageLabel).textSpan!.toPlainText(), reviewedAge);
@@ -181,8 +207,10 @@ void main() {
     await tester.pumpAndSettle();
     final player = controller.player!;
     expect(player.age, inInclusiveRange(19, 30));
+    expect(player.name, 'Keluarga Ceria');
     expect(reviewedAge, 'Age: ${player.age}');
-    expect(player.careerLevel, CareerLevel.entry);
+    expect([CareerLevel.entry, CareerLevel.experienced, CareerLevel.advanced],
+        contains(player.careerLevel));
     expect(tester.takeException(), isNull);
   });
 
@@ -240,12 +268,21 @@ void main() {
         widget is Scrollable && widget.axisDirection == AxisDirection.down);
     await tester.scrollUntilVisible(groceries, 140, scrollable: shopScroll);
     await tester.pumpAndSettle();
-    expect(
-        find.ancestor(
-            of: groceries,
-            matching: find.byWidgetPredicate(
-                (widget) => widget is TutorialPointer && widget.active)),
-        findsOneWidget);
+    final groceryPointer = find.ancestor(
+        of: groceries,
+        matching: find.byWidgetPredicate(
+            (widget) => widget is TutorialPointer && widget.active));
+    expect(groceryPointer, findsOneWidget);
+    final hand = find.descendant(
+        of: groceryPointer, matching: find.byIcon(Icons.touch_app_rounded));
+    final categoryStrip = find.ancestor(
+      of: groceries,
+      matching: find.byWidgetPredicate((widget) =>
+          widget is SingleChildScrollView &&
+          widget.scrollDirection == Axis.horizontal),
+    );
+    expect(tester.getRect(hand).top,
+        greaterThanOrEqualTo(tester.getRect(categoryStrip).top));
     await tester.tap(groceries);
     await tester.pumpAndSettle();
     final rice = find.text('Rice');

@@ -23,6 +23,7 @@ class HelpScreen extends StatelessWidget {
                     MaterialPageRoute(
                       builder: (_) => TutorialScreen(
                         avatarId: player.avatarId,
+                        partTimeJob: player.partTimeJob,
                         age: player.age,
                         tier: player.tier,
                         career: player.careerPath,

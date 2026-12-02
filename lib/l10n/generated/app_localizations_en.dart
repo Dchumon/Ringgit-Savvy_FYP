@@ -3343,7 +3343,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.';
 
   @override
-  String get setupTierOdds => 'B40 80%  •  M40 18%  •  T20 2%';
+  String get setupTierOdds =>
+      'Chance per 100 households: B40 80 · M40 18 · T20 2';
 
   @override
   String get quietRest => 'Take time to rest at home';
@@ -3507,5 +3508,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String setupStepProgress(String current, String total) {
     return 'Step $current of $total';
+  }
+
+  @override
+  String get viewRollChances => 'View chances';
+
+  @override
+  String get pickPartTime => 'Choose part-time work';
+
+  @override
+  String get pickFullTime => 'Choose full-time work';
+
+  @override
+  String get leavePartTime => 'Leave job';
+
+  @override
+  String get partTimeMode => 'Part-time';
+
+  @override
+  String get cafeCrew => 'Café crew';
+
+  @override
+  String get retailAssistant => 'Shop assistant';
+
+  @override
+  String get eventCrew => 'Event crew';
+
+  @override
+  String get leadCareer => 'Lead career';
+
+  @override
+  String get executiveCareer => 'Executive career';
+
+  @override
+  String get regionalSales => 'Regional sales director';
+
+  @override
+  String get chiefCommercial => 'Chief commercial officer';
+
+  @override
+  String get techLead => 'Technology lead';
+
+  @override
+  String get techDirector => 'Technology director';
+
+  @override
+  String get managingDirector => 'Managing director';
+
+  @override
+  String get groupDirector => 'Group managing director';
+
+  @override
+  String shiftTerms(String shifts, String hours, String rate, String total) {
+    return '$shifts shifts/month · ${hours}h per shift · RM$rate/shift · RM$total/month';
+  }
+
+  @override
+  String careerRollOdds(
+      String age, String entry, String experienced, String advanced) {
+    return 'Age $age · Entry $entry% · Experienced $experienced% · Advanced $advanced%';
+  }
+
+  @override
+  String get rerollHousehold => 'Reroll household';
+
+  @override
+  String get setupRandomDescription =>
+      'Draw a starting age, household tier and career. Review the result before you play.';
+
+  @override
+  String get setupCustomDescription =>
+      'Choose your age, household tier and career or school. Then put your budget to the test in month one.';
+
+  @override
+  String nextPromotionMonths(String months, String requiredMonths) {
+    return 'Next promotion · $months/$requiredMonths months';
   }
 }

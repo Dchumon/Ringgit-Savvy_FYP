@@ -3378,7 +3378,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Penuhi keperluan asas bulanan untuk meningkatkan Skor Bajet. Pembelian dipaparkan di sini secara automatik.';
 
   @override
-  String get setupTierOdds => 'B40 80%  •  M40 18%  •  T20 2%';
+  String get setupTierOdds =>
+      'Peluang setiap 100 isi rumah: B40 80 · M40 18 · T20 2';
 
   @override
   String get quietRest => 'Berehat di rumah';
@@ -3542,5 +3543,80 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String setupStepProgress(String current, String total) {
     return 'Langkah $current daripada $total';
+  }
+
+  @override
+  String get viewRollChances => 'Lihat peluang';
+
+  @override
+  String get pickPartTime => 'Pilih kerja sambilan';
+
+  @override
+  String get pickFullTime => 'Pilih kerja sepenuh masa';
+
+  @override
+  String get leavePartTime => 'Berhenti kerja';
+
+  @override
+  String get partTimeMode => 'Sambilan';
+
+  @override
+  String get cafeCrew => 'Kru kafe';
+
+  @override
+  String get retailAssistant => 'Pembantu kedai';
+
+  @override
+  String get eventCrew => 'Kru acara';
+
+  @override
+  String get leadCareer => 'Peringkat ketua';
+
+  @override
+  String get executiveCareer => 'Peringkat eksekutif';
+
+  @override
+  String get regionalSales => 'Pengarah jualan wilayah';
+
+  @override
+  String get chiefCommercial => 'Ketua pegawai komersial';
+
+  @override
+  String get techLead => 'Ketua teknologi';
+
+  @override
+  String get techDirector => 'Pengarah teknologi';
+
+  @override
+  String get managingDirector => 'Pengarah urusan';
+
+  @override
+  String get groupDirector => 'Pengarah urusan kumpulan';
+
+  @override
+  String shiftTerms(String shifts, String hours, String rate, String total) {
+    return '$shifts syif/bulan · $hours jam setiap syif · RM$rate/syif · RM$total/bulan';
+  }
+
+  @override
+  String careerRollOdds(
+      String age, String entry, String experienced, String advanced) {
+    return 'Umur $age · Permulaan $entry% · Berpengalaman $experienced% · Lanjutan $advanced%';
+  }
+
+  @override
+  String get rerollHousehold => 'Jana semula isi rumah';
+
+  @override
+  String get setupRandomDescription =>
+      'Dapatkan umur, kelas isi rumah dan kerjaya secara rawak. Semak hasilnya sebelum mula bermain.';
+
+  @override
+  String get setupCustomDescription =>
+      'Pilih umur, kelas isi rumah serta kerjaya atau sekolah. Kemudian lihat sejauh mana bajet bulan pertama anda boleh membantu.';
+
+  @override
+  String nextPromotionMonths(String months, String requiredMonths) {
+    return 'Kenaikan seterusnya · $months/$requiredMonths bulan';
   }
 }
