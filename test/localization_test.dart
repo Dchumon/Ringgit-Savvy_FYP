@@ -237,7 +237,11 @@ void main() {
     await tester.tap(find.text('Kedai'));
     await tester.pumpAndSettle();
     expect(find.text('Isi semula bekalan dapur'), findsOneWidget);
-    expect(find.textContaining('Layari barangan harian'), findsOneWidget);
+    final search = find.byTooltip(ms.shopSearchItems);
+    await tester.ensureVisible(search);
+    await tester.pumpAndSettle();
+    await tester.tap(search);
+    await tester.pumpAndSettle();
     final wirelessMouse = find.text('Tetikus tanpa wayar');
     final shopScroll = find.descendant(
       of: find.byType(ShopScreen),

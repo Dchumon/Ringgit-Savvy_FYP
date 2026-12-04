@@ -210,7 +210,7 @@ void main() {
     const ids = {'minor_budget', 'minor_save', 'minor_compare'};
     for (final tier in HouseholdTier.values) {
       expect(engine.generateQuests(tier, 17).map((quest) => quest.id).toSet(),
-          {...ids, 'shopping_unit_price'});
+          {...ids, 'shopping_unit_price', 'compare_lunch'});
       final adultIds =
           engine.generateQuests(tier, 18).map((quest) => quest.id).toSet();
       expect(adultIds.intersection(ids), isEmpty);
@@ -224,6 +224,38 @@ void main() {
     expect(RepairGameEngine().endMonth(atCap).result.questsCompleted, 1);
     final aboveCap = player.copyWith(purchaseSpending: const {'Food & Snacks': 80});
     expect(engine.endMonth(aboveCap).result.questsCompleted, 1);
+  });
+
+  test('household size, tier and guardian support determine targets', () {
+    final single = household();
+    final large = single.copyWith(householdSize: 4);
+    double target(PlayerState state) => engine.essentialTargetsFor(state)[ProductType.groceries]!;
+    expect(target(large), greaterThan(target(single.copyWith(tier: HouseholdTier.T20))));
+    expect(target(single.copyWith(tier: HouseholdTier.M40)), greaterThan(target(single)));
+    expect(target(large.copyWith(age: 17)), 0);
+    expect(PlayerState.fromJson(large.toJson()).householdSize, 4);
+    final legacy = single.toJson()..remove('householdSize')..remove('staysWithFamily')..remove('walkableCommute');
+    final loaded = PlayerState.fromJson(legacy);
+    expect(loaded.householdSize, 1);
+    expect(loaded.staysWithFamily && loaded.walkableCommute, isTrue);
+  });
+
+  test('housing instability has a stronger effect than unreliable transport', () {
+    final family = household().copyWith(assets: []);
+    HouseholdWellbeing close(PlayerState p) => engine.endMonth(p).player.wellbeing;
+    final baseline = close(family);
+    final unstable = family.copyWith(staysWithFamily: false);
+    final first = engine.endMonth(unstable).player;
+    expect(first.wellbeing.stress - baseline.stress, 14);
+    expect(first.monthsWithoutShelter, 1);
+    expect(close(unstable.copyWith(monthsWithoutShelter: 1)).health, lessThan(first.wellbeing.health));
+    final isolated = family.copyWith(walkableCommute: false);
+    expect(close(isolated).stress - baseline.stress, 5);
+    final bus = isolated.copyWith(purchases: const [PurchaseLine(itemId: 'pass', name: 'Transit Monthly Pass',
+      type: ProductType.transport, plan: PaymentPlan.once, unitPaid: 100, quantity: 1)]);
+    expect(bus.lacksTransport, isFalse);
+    expect(unstable.copyWith(age: 17).lacksShelter, isFalse);
+    expect(unstable.copyWith(assets: [testHome]).lacksShelter, isFalse);
   });
 
   test('older saves replace retired quests and retain completed debt quests', () {
@@ -245,7 +277,7 @@ void main() {
       Quest(id: 'health_ready', title: '', description: '', target: 1, rewardXp: 75),
     ]);
     final covered = player.copyWith(
-      purchaseSpending: const {'Groceries': 130, 'Healthcare': 85},
+      purchaseSpending: coveredEssentials(player),
     );
     final liveQuests = engine.currentQuests(covered);
     expect(liveQuests.every((quest) => quest.complete), isTrue);

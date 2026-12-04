@@ -58,6 +58,9 @@ if (require.main === module) {
     // Existing Malay product/avatar names, branding, and internal diagnostics.
     const unchanged = new Set([
       'Bakul Dapur', 'Banglo Mewah', 'Condo Sewa', 'EV Bandar', 'Flat Bandar',
+      'Seri Pagi', 'Hospital Seri Bayu', 'Stesen Merpati', 'Motor Kenari',
+      'Warung Sudut Kita', 'Bazar Pelangi', 'Wisma Sentosa', 'Farmasi Bunga Raya',
+      'RM 45 × 18', 'RM 60 × 12', '{0} / kg',
       'Keluarga Saya', 'Kereta Kompak', 'Kuih', 'Nasi Lemak', 'Ringgit Savvy',
       'RinggitSavvy', 'Rumah Kampung', 'Rumah Papan', 'Rumah Teres', 'PTPTN',
       'Sedan Keluarga', 'Semi-D Harmoni', 'SUPABASE_ANON_KEY', 'SUPABASE_URL',

@@ -717,18 +717,43 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
+  void updateHousehold({int? size, bool? withFamily, bool? walkable}) {
+    final state = player;
+    if (state == null || state.isMinor || switchingHousehold) return;
+    player = state.copyWith(householdSize: size?.clamp(1, 8),
+        staysWithFamily: withFamily, walkableCommute: walkable);
+    notifyListeners();
+    unawaited(_save());
+  }
+
   void recordCatalogView(ShopItem item) {
     final state = player!;
-    if (!state.quests.any((quest) =>
-            (quest.id == 'compare' || quest.id == 'minor_compare') &&
-            !quest.complete) ||
-        state.viewedCatalogItems.contains(item.id)) {
-      return;
+    final comparison = Quest.priceComparison(state.isMinor);
+    final comparisonKey = 'price:${item.id}';
+    final freshView = !state.viewedCatalogItems.contains(item.id);
+    final newComparison = Quest.comparisonItems(state.isMinor).contains(item.id) &&
+        !state.viewedCatalogItems.contains(comparisonKey);
+    final ids = {
+      if (freshView) ...{'compare', 'minor_compare'},
+      if (newComparison) comparison.id,
+    };
+    if (!state.quests.any((q) => ids.contains(q.id) && !q.complete)) return;
+    var updated = _incrementQuests(
+        state.copyWith(viewedCatalogItems: {
+          ...state.viewedCatalogItems,
+          item.id,
+          if (newComparison) comparisonKey,
+        }),
+        ids);
+    final before = state.quests.where((q) => q.id == comparison.id).firstOrNull;
+    if (newComparison &&
+        before != null &&
+        !before.complete &&
+        updated.quests.firstWhere((q) => q.id == comparison.id).complete) {
+      final xp = updated.xp + before.rewardXp;
+      updated = updated.copyWith(xp: xp, level: 1 + xp ~/ 500);
     }
-    player = _incrementQuests(
-      state.copyWith(viewedCatalogItems: {...state.viewedCatalogItems, item.id}),
-      {'compare', 'minor_compare'},
-    );
+    player = updated;
     notifyListeners();
     _save();
   }
@@ -736,7 +761,7 @@ class GameController extends ChangeNotifier {
   void completeShoppingLesson(PlayerState expected, ShoppingLesson lesson) {
     final state = player;
     if (!identical(state, expected) ||
-        lesson != ShoppingLesson.forMonth(expected.month) ||
+        lesson != ShoppingLesson.forPlayer(expected) ||
         !expected.quests.any((quest) => quest.id == lesson.id && !quest.complete)) {
       return;
     }

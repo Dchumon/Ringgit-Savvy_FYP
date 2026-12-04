@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/month_recap.dart';
 import '../widgets/household_wellbeing.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'assets_screen.dart';
@@ -75,6 +76,7 @@ class _ShellScreenState extends State<ShellScreen> {
         actions: [if (onTutorialExit == null) SettingsButton(controller: controller)],
       );
     }
+    final activeQuests = controller.engine.currentQuests(player).where((q) => !q.complete).length;
     final pages = [
       HomeScreen(controller: controller, onEndMonth: () => _endMonth(context)),
       BudgetScreen(controller: controller),
@@ -177,7 +179,7 @@ class _ShellScreenState extends State<ShellScreen> {
               selectedIcon: Icon(Icons.storefront_rounded),
               label: translate(context, 'Shop')),
           NavigationDestination(
-              icon: tabIcon(3, Icons.flag_outlined),
+              icon: Badge.count(count: activeQuests, isLabelVisible: activeQuests > 0, child: tabIcon(3, Icons.star_outline_rounded)),
               selectedIcon: Icon(Icons.flag_rounded),
               label: translate(context, 'Quests')),
           NavigationDestination(
@@ -388,39 +390,49 @@ class _ShellScreenState extends State<ShellScreen> {
       builder: (context) => PopScope(
         canPop: onTutorialFinished == null,
         child: AlertDialog(
-          icon: Icon(
-              result.positive
-                  ? Icons.celebration_rounded
-                  : Icons.monitor_heart_outlined,
-              size: 44),
-          title: AppText(
-              result.positive ? 'Month complete!' : 'A difficult month'),
+          clipBehavior: Clip.antiAlias,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+          contentPadding: EdgeInsets.zero,
           scrollable: true,
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _ResultRow('Budget Score', '${result.score}/100'),
-                _ResultRow('Quests fulfilled', '${result.questsCompleted}'),
-                _ResultRow('XP gained', '+${result.xpGained} XP'),
+          content: SizedBox(width: 480, child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              RecapHeader(result: result),
+              Padding(padding: const EdgeInsets.all(14), child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                RecapTotals(result: result),
                 if (result.wellbeingXpAdjustment != 0)
                   _ResultRow('Wellbeing XP adjustment', '${signedPoints(result.wellbeingXpAdjustment)} XP'),
-                _ResultRow('Net for the month', ringgit(result.balanceChange)),
-                const SizedBox(height: 12),
+                if (result.unmetEssentials.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  RecapPanel(tint: const Color(0xffa2620c), icon: Icons.shopping_basket_rounded,
+                    label: appStrings(context).recapEssentials, child: Column(children: [
+                      for (final entry in controller.engine.essentialGapsFor(player).entries)
+                        if (entry.value > 0) _ResultRow(entry.key.label, ringgit(entry.value)),
+                    ])),
+                ],
+                const SizedBox(height: 10),
                 HouseholdWellbeingPanel(
                     wellbeing: wellbeing, previous: player.wellbeing),
-                if (result.unfinishedQuests.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  AppText(
-                    'Unfinished quests',
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  for (final title in result.unfinishedQuests)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text('• ${translate(context, title)}'),
-                    ),
-                ],
+                if (player.lacksShelter) const AppText('Unstable housing reduced Health and Joy and increased Stress.'),
+                if (player.lacksTransport) const AppText('Unreliable transport increased Stress and reduced Joy.'),
+                const SizedBox(height: 10),
+                Card(margin: EdgeInsets.zero, child: ExpansionTile(
+                  leading: const Icon(Icons.flag_rounded),
+                  title: AppText(result.unfinishedQuests.isEmpty ? 'Quests fulfilled' : 'Unfinished quests'),
+                  subtitle: Text(appStrings(context).recapQuestCount(
+                    '${result.questsCompleted}', '${result.questsCompleted + result.unfinishedQuests.length}')),
+                  enabled: result.unfinishedQuests.isNotEmpty,
+                  children: [for (final title in result.unfinishedQuests)
+                    ListTile(dense: true, leading: const Icon(Icons.radio_button_unchecked, size: 16),
+                      title: AppText(title), subtitle: switch (player.quests.where((q) => q.title == title).firstOrNull) {
+                        final quest? => QuestBudgetHint(controller: controller, player: player, quest: quest, routineNet: result.balanceChange + player.earlyDebtSettlements),
+                        null => null,
+                      }),
+                  ],
+                )),
+                const SizedBox(height: 10),
                 for (final label in ['Tuition', 'PTPTN repayment'])
                   if (result.actualExpenses.containsKey(label))
                     _ResultRow(label, ringgit(result.actualExpenses[label]!)),
@@ -428,16 +440,6 @@ class _ShellScreenState extends State<ShellScreen> {
                   _ResultRow('Loan repayments', ringgit(result.loanPayments)),
                 if (player.earlyDebtSettlements > 0)
                   _ResultRow(earlyDebtSettlementsLabel, ringgit(player.earlyDebtSettlements)),
-                if (result.unmetEssentials.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  AppText(appStrings(context)
-                      .monthlyEssentialTargetsStillToCover(translate(
-                          context,
-                          (result.unmetEssentials
-                                  .map((label) => translate(context, label))
-                                  .join(', '))
-                              .toString()))),
-                ],
                 if (player.purchaseTotal > 0 || player.monthlyIncome > 0) ...[
                   const SizedBox(height: 10),
                   Text(appStrings(context)
@@ -455,12 +457,14 @@ class _ShellScreenState extends State<ShellScreen> {
                         : appStrings(context).shopRecapGoalMissed(
                             ringgit(shoppingGoal - result.balanceChange))),
                 ],
-                const Divider(height: 26),
-                AppText(appStrings(context).message2(
-                    translate(context, (result.event.title).toString()),
-                    translate(context, (result.event.description).toString()),
-                    translate(
-                        context, (ringgit(result.event.cost)).toString()))),
+                const SizedBox(height: 10),
+                RecapPanel(tint: const Color(0xffa24858), icon: Icons.event_note_rounded,
+                  label: translate(context, result.event.title), child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      AppText(result.event.description),
+                      if (result.event.cost != 0) Text(ringgit(result.event.cost),
+                        style: const TextStyle(fontWeight: FontWeight.w900)),
+                  ])),
                 if (result.tierMessage != null) ...[
                   const SizedBox(height: 10),
                   AppText(
@@ -483,7 +487,8 @@ class _ShellScreenState extends State<ShellScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ],
-              ]),
+              ])),
+            ])),
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(context, true),

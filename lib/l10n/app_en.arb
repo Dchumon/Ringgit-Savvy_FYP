@@ -1,5 +1,101 @@
 {
   "@@locale": "en",
+  "goalQuest": "Save for a school bag",
+  "annualQuest": "Prepare for an annual bill",
+  "goalQuiz": "A school bag costs RM60. You have RM15 and three months to save. How much each month?",
+  "goalFeedback": "Save RM15 for three months to cover the remaining RM45.",
+  "annualQuiz": "A RM360 bill is due in six months. How much should you set aside each month?",
+  "annualFeedback": "Six monthly savings of RM60 cover the full RM360 bill.",
+  "questNeedsIncome": "Monthly income is needed for this savings goal.",
+  "pantryStocked": "Kitchen stocked",
+  "pantryGap": "{amount} of pantry essentials left to cover.",
+  "@pantryGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "afterOuting": "After this outing and essentials: {amount}",
+  "@afterOuting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapHeading": "Monthly recap",
+  "recapEssentials": "Essentials still to cover",
+  "recapQuestCount": "{done} of {total} completed",
+  "@recapQuestCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "streetTitle": "Shopping street",
+  "streetProperty": "Property & services",
+  "streetLeisure": "Leisure & lifestyle",
+  "optionalIdea": "Shopping idea · Optional",
+  "streetGroceries": "Shop groceries",
+  "streetOutings": "Compare outings",
+  "streetFare": "Compare fares",
+  "streetSchool": "Find school supplies",
+  "streetLunch": "Compare lunches",
+  "streetXp": "XP quest",
+  "streetAdded": "XP added",
+  "streetCompare": "Compare grocery prices",
+  "streetCompareYouth": "Compare lunch prices",
+  "streetRiceHint": "Check the price per kg of two rice packs.",
+  "streetYouthHint": "Check two different lunch options in the shop.",
+  "valueRice": "Value rice",
+  "valueRiceHint": "A budget 5 kg pack of rice for home cooking.",
+  "householdArrangements": "Household arrangements",
+  "householdCount": "People in this household",
+  "familyShelter": "Staying with family",
+  "familyShelterHint": "Turn off if you have no stable place to stay.",
+  "walkCommute": "Can walk or share a regular ride",
+  "walkCommuteHint": "Bus and train tickets also cover transport this month.",
+  "shelterResult": "Unstable housing reduced Health and Joy and increased Stress.",
+  "commuteResult": "Unreliable transport increased Stress and reduced Joy.",
+  "onTrackBeforeEvent": "On track before surprise expenses",
+  "lessonAllowance": "Stretch your lunch allowance",
+  "lessonBorrow": "Compare total repayments",
+  "allowanceQuestion": "You have RM25 for five school days. Which daily limit lasts all week?",
+  "loanQuestion": "Two loans cover the same purchase. Which costs less in total?",
+  "allowanceAnswer": "RM5 per day covers all five lunches.",
+  "borrowAnswer": "The totals are RM720 and RM810. The smaller instalment costs RM90 more overall.",
+  "outingRoom": "After bills and essentials: {amount}",
+  "@outingRoom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "netShortfall": "Monthly net is {amount} below goal.",
+  "@netShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "compareProgress": "Compare prices · {done}/{total}",
+  "@compareProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "shopSearchItems": "Search shop items",
   "shopClearSearch": "Clear search",
   "shopSortBy": "Sort by",
@@ -1497,7 +1593,7 @@
   "tutorialOffer": "Try a practice month before starting your household.",
   "tutorialSetup": "Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.",
   "tutorialHome": "Find your bank balance and monthly income or allowance.",
-  "tutorialShop": "Choose Groceries, add an item to your basket, then review and pay with practice money.",
+  "tutorialShop": "Enter Seri Pagi, add groceries to your basket, then review and pay with practice money.",
   "tutorialSpending": "In Spending, open your purchase list, remove one grocery unit and check the refund.",
   "tutorialQuests": "Read a quest marked Checked at month-end. The results will name any unfinished quests.",
   "tutorialYouthAssets": "Open the sample household car to see what it is worth.",

@@ -9,6 +9,175 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get goalQuest => 'Save for a school bag';
+
+  @override
+  String get annualQuest => 'Prepare for an annual bill';
+
+  @override
+  String get goalQuiz =>
+      'A school bag costs RM60. You have RM15 and three months to save. How much each month?';
+
+  @override
+  String get goalFeedback =>
+      'Save RM15 for three months to cover the remaining RM45.';
+
+  @override
+  String get annualQuiz =>
+      'A RM360 bill is due in six months. How much should you set aside each month?';
+
+  @override
+  String get annualFeedback =>
+      'Six monthly savings of RM60 cover the full RM360 bill.';
+
+  @override
+  String get questNeedsIncome =>
+      'Monthly income is needed for this savings goal.';
+
+  @override
+  String get pantryStocked => 'Kitchen stocked';
+
+  @override
+  String pantryGap(String amount) {
+    return '$amount of pantry essentials left to cover.';
+  }
+
+  @override
+  String afterOuting(String amount) {
+    return 'After this outing and essentials: $amount';
+  }
+
+  @override
+  String get recapHeading => 'Monthly recap';
+
+  @override
+  String get recapEssentials => 'Essentials still to cover';
+
+  @override
+  String recapQuestCount(String done, String total) {
+    return '$done of $total completed';
+  }
+
+  @override
+  String get streetTitle => 'Shopping street';
+
+  @override
+  String get streetProperty => 'Property & services';
+
+  @override
+  String get streetLeisure => 'Leisure & lifestyle';
+
+  @override
+  String get optionalIdea => 'Shopping idea · Optional';
+
+  @override
+  String get streetGroceries => 'Shop groceries';
+
+  @override
+  String get streetOutings => 'Compare outings';
+
+  @override
+  String get streetFare => 'Compare fares';
+
+  @override
+  String get streetSchool => 'Find school supplies';
+
+  @override
+  String get streetLunch => 'Compare lunches';
+
+  @override
+  String get streetXp => 'XP quest';
+
+  @override
+  String get streetAdded => 'XP added';
+
+  @override
+  String get streetCompare => 'Compare grocery prices';
+
+  @override
+  String get streetCompareYouth => 'Compare lunch prices';
+
+  @override
+  String get streetRiceHint => 'Check the price per kg of two rice packs.';
+
+  @override
+  String get streetYouthHint =>
+      'Check two different lunch options in the shop.';
+
+  @override
+  String get valueRice => 'Value rice';
+
+  @override
+  String get valueRiceHint => 'A budget 5 kg pack of rice for home cooking.';
+
+  @override
+  String get householdArrangements => 'Household arrangements';
+
+  @override
+  String get householdCount => 'People in this household';
+
+  @override
+  String get familyShelter => 'Staying with family';
+
+  @override
+  String get familyShelterHint =>
+      'Turn off if you have no stable place to stay.';
+
+  @override
+  String get walkCommute => 'Can walk or share a regular ride';
+
+  @override
+  String get walkCommuteHint =>
+      'Bus and train tickets also cover transport this month.';
+
+  @override
+  String get shelterResult =>
+      'Unstable housing reduced Health and Joy and increased Stress.';
+
+  @override
+  String get commuteResult =>
+      'Unreliable transport increased Stress and reduced Joy.';
+
+  @override
+  String get onTrackBeforeEvent => 'On track before surprise expenses';
+
+  @override
+  String get lessonAllowance => 'Stretch your lunch allowance';
+
+  @override
+  String get lessonBorrow => 'Compare total repayments';
+
+  @override
+  String get allowanceQuestion =>
+      'You have RM25 for five school days. Which daily limit lasts all week?';
+
+  @override
+  String get loanQuestion =>
+      'Two loans cover the same purchase. Which costs less in total?';
+
+  @override
+  String get allowanceAnswer => 'RM5 per day covers all five lunches.';
+
+  @override
+  String get borrowAnswer =>
+      'The totals are RM720 and RM810. The smaller instalment costs RM90 more overall.';
+
+  @override
+  String outingRoom(String amount) {
+    return 'After bills and essentials: $amount';
+  }
+
+  @override
+  String netShortfall(String amount) {
+    return 'Monthly net is $amount below goal.';
+  }
+
+  @override
+  String compareProgress(String done, String total) {
+    return 'Compare prices · $done/$total';
+  }
+
+  @override
   String get shopSearchItems => 'Search shop items';
 
   @override
@@ -3182,7 +3351,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialShop =>
-      'Choose Groceries, add an item to your basket, then review and pay with practice money.';
+      'Enter Seri Pagi, add groceries to your basket, then review and pay with practice money.';
 
   @override
   String get tutorialSpending =>

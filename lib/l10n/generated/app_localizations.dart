@@ -98,6 +98,294 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @goalQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for a school bag'**
+  String get goalQuest;
+
+  /// No description provided for @annualQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare for an annual bill'**
+  String get annualQuest;
+
+  /// No description provided for @goalQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'A school bag costs RM60. You have RM15 and three months to save. How much each month?'**
+  String get goalQuiz;
+
+  /// No description provided for @goalFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Save RM15 for three months to cover the remaining RM45.'**
+  String get goalFeedback;
+
+  /// No description provided for @annualQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'A RM360 bill is due in six months. How much should you set aside each month?'**
+  String get annualQuiz;
+
+  /// No description provided for @annualFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Six monthly savings of RM60 cover the full RM360 bill.'**
+  String get annualFeedback;
+
+  /// No description provided for @questNeedsIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly income is needed for this savings goal.'**
+  String get questNeedsIncome;
+
+  /// No description provided for @pantryStocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen stocked'**
+  String get pantryStocked;
+
+  /// No description provided for @pantryGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of pantry essentials left to cover.'**
+  String pantryGap(String amount);
+
+  /// No description provided for @afterOuting.
+  ///
+  /// In en, this message translates to:
+  /// **'After this outing and essentials: {amount}'**
+  String afterOuting(String amount);
+
+  /// No description provided for @recapHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly recap'**
+  String get recapHeading;
+
+  /// No description provided for @recapEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials still to cover'**
+  String get recapEssentials;
+
+  /// No description provided for @recapQuestCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} completed'**
+  String recapQuestCount(String done, String total);
+
+  /// No description provided for @streetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping street'**
+  String get streetTitle;
+
+  /// No description provided for @streetProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Property & services'**
+  String get streetProperty;
+
+  /// No description provided for @streetLeisure.
+  ///
+  /// In en, this message translates to:
+  /// **'Leisure & lifestyle'**
+  String get streetLeisure;
+
+  /// No description provided for @optionalIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping idea · Optional'**
+  String get optionalIdea;
+
+  /// No description provided for @streetGroceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop groceries'**
+  String get streetGroceries;
+
+  /// No description provided for @streetOutings.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare outings'**
+  String get streetOutings;
+
+  /// No description provided for @streetFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare fares'**
+  String get streetFare;
+
+  /// No description provided for @streetSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Find school supplies'**
+  String get streetSchool;
+
+  /// No description provided for @streetLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare lunches'**
+  String get streetLunch;
+
+  /// No description provided for @streetXp.
+  ///
+  /// In en, this message translates to:
+  /// **'XP quest'**
+  String get streetXp;
+
+  /// No description provided for @streetAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'XP added'**
+  String get streetAdded;
+
+  /// No description provided for @streetCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare grocery prices'**
+  String get streetCompare;
+
+  /// No description provided for @streetCompareYouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare lunch prices'**
+  String get streetCompareYouth;
+
+  /// No description provided for @streetRiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the price per kg of two rice packs.'**
+  String get streetRiceHint;
+
+  /// No description provided for @streetYouthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check two different lunch options in the shop.'**
+  String get streetYouthHint;
+
+  /// No description provided for @valueRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Value rice'**
+  String get valueRice;
+
+  /// No description provided for @valueRiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A budget 5 kg pack of rice for home cooking.'**
+  String get valueRiceHint;
+
+  /// No description provided for @householdArrangements.
+  ///
+  /// In en, this message translates to:
+  /// **'Household arrangements'**
+  String get householdArrangements;
+
+  /// No description provided for @householdCount.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this household'**
+  String get householdCount;
+
+  /// No description provided for @familyShelter.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying with family'**
+  String get familyShelter;
+
+  /// No description provided for @familyShelterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off if you have no stable place to stay.'**
+  String get familyShelterHint;
+
+  /// No description provided for @walkCommute.
+  ///
+  /// In en, this message translates to:
+  /// **'Can walk or share a regular ride'**
+  String get walkCommute;
+
+  /// No description provided for @walkCommuteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus and train tickets also cover transport this month.'**
+  String get walkCommuteHint;
+
+  /// No description provided for @shelterResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstable housing reduced Health and Joy and increased Stress.'**
+  String get shelterResult;
+
+  /// No description provided for @commuteResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreliable transport increased Stress and reduced Joy.'**
+  String get commuteResult;
+
+  /// No description provided for @onTrackBeforeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'On track before surprise expenses'**
+  String get onTrackBeforeEvent;
+
+  /// No description provided for @lessonAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch your lunch allowance'**
+  String get lessonAllowance;
+
+  /// No description provided for @lessonBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare total repayments'**
+  String get lessonBorrow;
+
+  /// No description provided for @allowanceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You have RM25 for five school days. Which daily limit lasts all week?'**
+  String get allowanceQuestion;
+
+  /// No description provided for @loanQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Two loans cover the same purchase. Which costs less in total?'**
+  String get loanQuestion;
+
+  /// No description provided for @allowanceAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'RM5 per day covers all five lunches.'**
+  String get allowanceAnswer;
+
+  /// No description provided for @borrowAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The totals are RM720 and RM810. The smaller instalment costs RM90 more overall.'**
+  String get borrowAnswer;
+
+  /// No description provided for @outingRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'After bills and essentials: {amount}'**
+  String outingRoom(String amount);
+
+  /// No description provided for @netShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net is {amount} below goal.'**
+  String netShortfall(String amount);
+
+  /// No description provided for @compareProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare prices · {done}/{total}'**
+  String compareProgress(String done, String total);
+
   /// No description provided for @shopSearchItems.
   ///
   /// In en, this message translates to:
@@ -5483,7 +5771,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialShop.
   ///
   /// In en, this message translates to:
-  /// **'Choose Groceries, add an item to your basket, then review and pay with practice money.'**
+  /// **'Enter Seri Pagi, add groceries to your basket, then review and pay with practice money.'**
   String get tutorialShop;
 
   /// No description provided for @tutorialSpending.

@@ -123,12 +123,11 @@ class HouseholdWellbeingPanel extends StatelessWidget {
                                 children: [
                                   AppText(score.label,
                                       style: theme.textTheme.labelLarge),
-                                  Text(
-                                    score.previous == null
-                                        ? '${score.value}/100'
-                                        : '${score.value}/100 (${signedPoints(score.value - score.previous!)})',
-                                    style: theme.textTheme.labelLarge,
-                                  ),
+                                  Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                    Text('${score.value}/100', style: theme.textTheme.labelLarge),
+                                    if (score.previous case final previous?)
+                                      _ScoreChange(score.value - previous, lowerIsBetter: score.label == 'Stress'),
+                                  ]),
                                 ],
                               ),
                               const SizedBox(height: 6),
@@ -191,6 +190,28 @@ class HouseholdWellbeingPanel extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ScoreChange extends StatelessWidget {
+  const _ScoreChange(this.delta, {required this.lowerIsBetter});
+  final int delta;
+  final bool lowerIsBetter;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final good = lowerIsBetter ? delta < 0 : delta > 0;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = delta == 0 ? colors.onSurfaceVariant : good
+        ? (dark ? const Color(0xff8ae5be) : const Color(0xff145e44))
+        : (dark ? const Color(0xffffc295) : const Color(0xff873f18));
+    return DecoratedBox(
+      decoration: BoxDecoration(color: Color.alphaBlend(ink.withValues(alpha: .12), colors.surface),
+        borderRadius: BorderRadius.circular(12)),
+      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Text(signedPoints(delta), style: TextStyle(color: ink, fontWeight: FontWeight.bold))),
     );
   }
 }

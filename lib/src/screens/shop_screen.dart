@@ -8,6 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
+import '../widgets/shop_street.dart';
 
 enum _ShopSort { featured, priceAscending, priceDescending, nameAscending }
 
@@ -47,7 +48,28 @@ class ShopScreenState extends State<ShopScreen> {
   final _search = TextEditingController();
   final _basket = <ShopItem, int>{};
   _ShopSort _sort = _ShopSort.featured;
+  StreetShop? _shop;
+  bool _browsing = false;
+  Set<String>? _featuredIds;
   ProductType? filter;
+
+  void _enter(StreetShop? shop, {Set<String>? ids}) => setState(() {
+    _shop = shop;
+    _browsing = true;
+    _featuredIds = ids;
+    filter = shop?.types.length == 1 ? shop!.types.single : null;
+    page = 0;
+    _search.clear();
+  });
+
+  void _leave() => setState(() {
+    _browsing = false;
+    _shop = null;
+    _featuredIds = null;
+    filter = null;
+    _search.clear();
+    page = 0;
+  });
   int page = 0;
   static const pageSize = 9;
 
@@ -98,6 +120,7 @@ class ShopScreenState extends State<ShopScreen> {
     ShopItem(id: 'phone_repair', cpiDivision: '08', name: 'Phone Repair', type: ProductType.service, price: 120, description: 'A basic phone repair service.', icon: ''),
     ShopItem(id: 'house_cleaning', cpiDivision: '04', name: 'House Cleaning', type: ProductType.service, price: 90, description: 'A basic household cleaning session.', icon: ''),
     ShopItem(id: 'tuition_session', cpiDivision: '10', name: 'Tuition Session', type: ProductType.service, price: 40, description: 'One guided academic tuition session.', icon: ''),
+    ShopItem(id: 'value_rice', cpiDivision: '01', name: 'Value rice', type: ProductType.groceries, price: 23, description: 'A budget 5 kg pack of rice for home cooking.', icon: ''),
     ShopItem(id: 'rice', cpiDivision: '01', name: 'Rice', type: ProductType.groceries, price: 28, description: 'A 5 kg bag of rice for home cooking.', icon: ''),
     ShopItem(id: 'eggs', cpiDivision: '01', name: 'Eggs', type: ProductType.groceries, price: 8, description: 'A pack of ten eggs.', icon: ''),
     ShopItem(id: 'bread', cpiDivision: '01', name: 'Bread', type: ProductType.groceries, price: 4, description: 'A loaf of sliced bread.', icon: ''),
@@ -197,41 +220,43 @@ class ShopScreenState extends State<ShopScreen> {
     final controller = widget.controller;
     final player = controller.player!;
     final strings = appStrings(context);
-    final isMinor = player.isMinor;
     final ageCatalog = ShopScreen.catalogForAge(player.age)
-        .where((item) =>
-            item.type != ProductType.utilities || player.currentHome != null)
+        .where((item) => item.type != ProductType.utilities || player.currentHome != null)
         .toList();
     final situation = ShoppingSituation.forMonth(player);
     final essentialGaps = controller.engine.essentialGapsFor(player);
-    final unplanned =
-        controller.engine.essentialGapsFor(player, additions: _basketSpending);
-    final essentials = [
-      for (final item in ageCatalog)
-        if ((item.id == 'basket' || item.id == 'clinic') &&
-            (unplanned[item.type] ?? 0) > 0)
-          item,
-    ];
-    final categories = ProductType.values
+    final shops = StreetShop.values
+        .where((shop) => ageCatalog.any((item) => shop.types.contains(item.type)))
+        .toList();
+    final categories = (_shop?.types ?? ProductType.values)
         .where((type) => ageCatalog.any((item) => item.type == type))
         .toList();
+    final comparison = player.quests.where((q) => q.paidOnCompletion).firstOrNull;
+    final lesson =
+        player.quests.where((q) => q.id == ShoppingLesson.forPlayer(player).id).firstOrNull;
     final activeFilter = categories.contains(filter) ? filter : null;
     final guideShopping = TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final query = _search.text.trim().toLowerCase();
     final items = [
       for (final item in ageCatalog)
-        if ((activeFilter == null || item.type == activeFilter) &&
+        if (categories.contains(item.type) &&
+            (_featuredIds?.contains(item.id) ?? true) &&
+            (activeFilter == null || item.type == activeFilter) &&
             (query.isEmpty ||
-                [item.name, translate(context, item.name),
+                [
+                  item.name,
+                  translate(context, item.name),
                   translate(context, item.description),
-                  translate(context, item.type.label)]
-                    .any((text) => text.toLowerCase().contains(query))))
-          (original: item, priced: controller.pricedItem(item),
-            name: translate(context, item.name).toLowerCase()),
+                  translate(context, item.type.label)
+                ].any((text) => text.toLowerCase().contains(query))))
+          (
+            original: item,
+            priced: controller.pricedItem(item),
+            name: translate(context, item.name).toLowerCase()
+          ),
     ];
     if (_sort != _ShopSort.featured) {
-      double listedPrice(ShopItem item) =>
-          item.price == 0 ? item.monthlyPayment : item.price;
+      double listedPrice(ShopItem item) => item.price == 0 ? item.monthlyPayment : item.price;
       items.sort((a, b) {
         final priceOrder = listedPrice(a.priced).compareTo(listedPrice(b.priced));
         final order = switch (_sort) {
@@ -247,269 +272,324 @@ class ShopScreenState extends State<ShopScreen> {
     final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
     return Column(children: [
       Expanded(
-          child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-              child: SectionTitle('Goods & services',
-                  subtitle:
-                      '${translate(context, isMinor ? 'Browse school essentials, snacks, hobbies and everyday purchases.' : 'Browse everyday goods, services and household assets.')}\n${pricingText(context, widget.controller.player?.cpiMonth)}')),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(situation.title(strings),
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 8),
-                      ShoppingNeeds(gaps: essentialGaps),
-                      const SizedBox(height: 4),
-                      Text(strings.shopShoppingRoom(ringgit(
-                          controller.engine.projectedShoppingNet(player)))),
-                      Wrap(spacing: 8, runSpacing: 4, children: [
-                        OutlinedButton.icon(
-                          onPressed: () =>
-                              _compareChoices(situation, ageCatalog),
-                          icon: const Icon(Icons.compare_arrows_rounded),
-                          label: Text(strings.shopCompareChoices),
+          child: AnimatedSwitcher(
+              duration: shopMotion(context, 280),
+              transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                      position:
+                          Tween(begin: const Offset(.04, 0), end: Offset.zero).animate(animation),
+                      child: child)),
+              child: !_browsing
+                  ? ListView(
+                      key: const ValueKey('town'),
+                      padding: const EdgeInsets.only(bottom: 16),
+                      children: [
+                          ShopStreet(
+                              shops: shops,
+                              guide: guideShopping,
+                              onEnter: _enter,
+                              onSearch: () => _enter(null)),
+                          Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                              child:
+                                  Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                                LayoutBuilder(builder: (context, constraints) {
+                                  final idea = _ideaCard(context, situation, essentialGaps);
+                                  if (comparison == null) return idea;
+                                  final quest = _questCard(context, comparison, () => _enter(
+                                      player.isMinor ? null : StreetShop.grocer,
+                                      ids: Quest.comparisonItems(player.isMinor)));
+                                  return constraints.maxWidth >= 740
+                                      ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                          Expanded(child: idea), Expanded(child: quest)])
+                                      : Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          children: [idea, quest]);
+                                }),
+                                if (lesson != null)
+                                  TextButton.icon(
+                                      onPressed: lesson.complete
+                                          ? null
+                                          : () =>
+                                              showShoppingLesson(context, controller, ageCatalog),
+                                      icon: const Icon(Icons.school_outlined),
+                                      label: Text(strings.lessonOpen)),
+                              ])),
+                        ])
+                  : CustomScrollView(
+                      key: const ValueKey('shelves'),
+                      slivers: [
+                        SliverToBoxAdapter(
+                            child: Padding(
+                                padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+                                child: Row(children: [
+                                  IconButton(
+                                      onPressed: _leave,
+                                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                                      icon: const Icon(Icons.arrow_back)),
+                                  if (_shop case final shop?)
+                                    Padding(
+                                        padding: const EdgeInsets.only(right: 10),
+                                        child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(12),
+                                            child: Image.asset(shop.image,
+                                                width: 64, height: 60, fit: BoxFit.cover))),
+                                  Expanded(
+                                      child: Text(_shop?.title ?? strings.shopSearchItems,
+                                          style: Theme.of(context).textTheme.titleLarge)),
+                                  if (_shop != null || _featuredIds != null)
+                                    IconButton(
+                                        onPressed: () => _enter(null),
+                                        tooltip: strings.shopSearchItems,
+                                        icon: const Icon(Icons.travel_explore)),
+                                ]))),
+                        SliverToBoxAdapter(
+                            child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+                                child: Text(pricingText(context, player.cpiMonth),
+                                    style: Theme.of(context).textTheme.bodySmall))),
+                        if (comparison != null &&
+                            (_shop == StreetShop.grocer || _featuredIds != null) &&
+                            (_featuredIds == null ||
+                                _featuredIds!.contains(player.isMinor ? 'snack_pack' : 'rice')))
+                          SliverToBoxAdapter(
+                              child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  child: _questCard(context, comparison, () {
+                                    final candidates = ageCatalog.where((item) =>
+                                        Quest.comparisonItems(player.isMinor).contains(item.id));
+                                    final next = candidates
+                                        .where((item) =>
+                                            !player.viewedCatalogItems.contains('price:${item.id}'))
+                                        .firstOrNull;
+                                    if (next != null) _openItem(next);
+                                  }))),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: LayoutBuilder(builder: (context, constraints) {
+                              final search = TextField(
+                                controller: _search,
+                                textInputAction: TextInputAction.search,
+                                decoration: InputDecoration(
+                                  labelText: strings.shopSearchItems,
+                                  prefixIcon: const Icon(Icons.search_rounded),
+                                  suffixIcon: _search.text.isEmpty
+                                      ? null
+                                      : IconButton(
+                                          tooltip: strings.shopClearSearch,
+                                          onPressed: () => setState(() {
+                                            _search.clear();
+                                            page = 0;
+                                          }),
+                                          icon: const Icon(Icons.close_rounded),
+                                        ),
+                                ),
+                                onChanged: (_) => setState(() => page = 0),
+                              );
+                              final sort = InputDecorator(
+                                decoration: InputDecoration(
+                                  labelText: strings.shopSortBy,
+                                  contentPadding:
+                                      const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                                ),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<_ShopSort>(
+                                    isExpanded: true,
+                                    value: _sort,
+                                    items: [
+                                      for (final option in _ShopSort.values)
+                                        DropdownMenuItem(
+                                          value: option,
+                                          child: Text(switch (option) {
+                                            _ShopSort.featured => strings.shopSortFeatured,
+                                            _ShopSort.priceAscending =>
+                                              strings.shopSortPriceAscending,
+                                            _ShopSort.priceDescending =>
+                                              strings.shopSortPriceDescending,
+                                            _ShopSort.nameAscending =>
+                                              strings.shopSortNameAscending,
+                                          }),
+                                        ),
+                                    ],
+                                    onChanged: (value) {
+                                      if (value == null) return;
+                                      setState(() {
+                                        _sort = value;
+                                        page = 0;
+                                      });
+                                    },
+                                  ),
+                                ),
+                              );
+                              return constraints.maxWidth >= 560
+                                  ? Row(children: [
+                                      Expanded(child: search),
+                                      const SizedBox(width: 12),
+                                      SizedBox(width: 220, child: sort)
+                                    ])
+                                  : Column(children: [search, const SizedBox(height: 8), sort]);
+                            }),
+                          ),
                         ),
-                        if (player.quests.any((quest) =>
-                            quest.id == ShoppingLesson.forMonth(player.month).id))
-                          TextButton.icon(
-                            onPressed: () =>
-                                showShoppingLesson(context, controller, ageCatalog),
-                            icon: const Icon(Icons.school_outlined),
-                            label: Text(strings.lessonOpen),
+                        if (categories.length > 1)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                              child: Scrollbar(
+                                controller: _categoryScrollController,
+                                thumbVisibility: true,
+                                trackVisibility: true,
+                                interactive: true,
+                                scrollbarOrientation: ScrollbarOrientation.bottom,
+                                child: SingleChildScrollView(
+                                  controller: _categoryScrollController,
+                                  // The tutorial hand extends beyond the chip's corner.
+                                  padding: const EdgeInsetsDirectional.only(
+                                    top: 8,
+                                    end: 8,
+                                    bottom: 14,
+                                  ),
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(children: [
+                                    ChoiceChip(
+                                        label: const AppText('All'),
+                                        selected: activeFilter == null,
+                                        onSelected: (_) => setState(() {
+                                              filter = null;
+                                              page = 0;
+                                            })),
+                                    ...categories.map((type) => Padding(
+                                          padding: const EdgeInsets.only(left: 8),
+                                          child: TutorialPointer(
+                                            active: guideShopping &&
+                                                _basket.isEmpty &&
+                                                activeFilter != ProductType.groceries &&
+                                                type == ProductType.groceries,
+                                            child: ChoiceChip(
+                                                label: AppText(type.label),
+                                                selected: activeFilter == type,
+                                                onSelected: (_) => setState(() {
+                                                      filter = type;
+                                                      page = 0;
+                                                    })),
+                                          ),
+                                        )),
+                                  ]),
+                                ),
+                              ),
+                            ),
                           ),
-                        if (essentials.isNotEmpty)
-                          TextButton.icon(
-                            onPressed: () => setState(() {
-                              for (final item in essentials) {
-                                _basket.update(item, (quantity) => quantity + 1,
-                                    ifAbsent: () => 1);
-                              }
-                            }),
-                            icon: const Icon(Icons.playlist_add_rounded),
-                            label: Text(strings.shopPlanEssentials),
+                        if (visibleItems.isEmpty)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(strings.shopNoMatchingItems, textAlign: TextAlign.center),
+                            ),
                           ),
-                      ]),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: LayoutBuilder(builder: (context, constraints) {
-                final search = TextField(
-                  controller: _search,
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    labelText: strings.shopSearchItems,
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: _search.text.isEmpty ? null : IconButton(
-                      tooltip: strings.shopClearSearch,
-                      onPressed: () => setState(() {
-                        _search.clear();
-                        page = 0;
-                      }),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                  ),
-                  onChanged: (_) => setState(() => page = 0),
-                );
-                final sort = InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: strings.shopSortBy,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<_ShopSort>(
-                      isExpanded: true,
-                      value: _sort,
-                      items: [
-                        for (final option in _ShopSort.values)
-                          DropdownMenuItem(
-                            value: option,
-                            child: Text(switch (option) {
-                              _ShopSort.featured => strings.shopSortFeatured,
-                              _ShopSort.priceAscending => strings.shopSortPriceAscending,
-                              _ShopSort.priceDescending => strings.shopSortPriceDescending,
-                              _ShopSort.nameAscending => strings.shopSortNameAscending,
-                            }),
+                        SliverPadding(
+                          padding: const EdgeInsets.all(16),
+                          sliver: SliverGrid.builder(
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              mainAxisExtent: 142,
+                              crossAxisSpacing: 6,
+                              mainAxisSpacing: 6,
+                            ),
+                            itemCount: visibleItems.length,
+                            itemBuilder: (context, index) {
+                              final entry = visibleItems[index];
+                              final item = entry.priced;
+                              return TutorialPointer(
+                                  active: guideShopping &&
+                                      _basket.isEmpty &&
+                                      activeFilter == ProductType.groceries &&
+                                      index == 0,
+                                  child: Card(
+                                    clipBehavior: Clip.antiAlias,
+                                    child: InkWell(
+                                      onTap: () => _openItem(entry.original),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8),
+                                        child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Expanded(child: _itemImage(item)),
+                                              const SizedBox(height: 5),
+                                              AppText(item.name,
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelMedium
+                                                      ?.copyWith(fontWeight: FontWeight.w900)),
+                                              const SizedBox(height: 5),
+                                              AppText(
+                                                  item.price == 0
+                                                      ? appStrings(context).mo(translate(
+                                                          context,
+                                                          (ringgit(item.monthlyPayment))
+                                                              .toString()))
+                                                      : ringgit(item.price),
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: Theme.of(context).textTheme.labelSmall),
+                                            ]),
+                                      ),
+                                    ),
+                                  ));
+                            },
+                          ),
+                        ),
+                        if (pageCount > 1)
+                          SliverToBoxAdapter(
+                            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              IconButton(
+                                tooltip: translate(context, 'Previous shop page'),
+                                onPressed: page > 0 ? () => setState(() => page--) : null,
+                                icon: const Icon(Icons.chevron_left),
+                              ),
+                              Flexible(
+                                child: Text(
+                                  appStrings(context).pageOf('${page + 1}', '$pageCount'),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: translate(context, 'Next shop page'),
+                                onPressed:
+                                    page + 1 < pageCount ? () => setState(() => page++) : null,
+                                icon: const Icon(Icons.chevron_right),
+                              ),
+                            ]),
                           ),
                       ],
-                      onChanged: (value) {
-                        if (value == null) return;
-                        setState(() {
-                          _sort = value;
-                          page = 0;
-                        });
-                      },
-                    ),
-                  ),
-                );
-                return constraints.maxWidth >= 560
-                    ? Row(children: [Expanded(child: search), const SizedBox(width: 12),
-                        SizedBox(width: 220, child: sort)])
-                    : Column(children: [search, const SizedBox(height: 8), sort]);
-              }),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: Scrollbar(
-                controller: _categoryScrollController,
-                thumbVisibility: true,
-                trackVisibility: true,
-                interactive: true,
-                scrollbarOrientation: ScrollbarOrientation.bottom,
-                child: SingleChildScrollView(
-                  controller: _categoryScrollController,
-                  // The tutorial hand extends beyond the chip's corner.
-                  padding: const EdgeInsetsDirectional.only(
-                    top: 8, end: 8, bottom: 14,
-                  ),
-                  scrollDirection: Axis.horizontal,
-                  child: Row(children: [
-                    ChoiceChip(
-                        label: const AppText('All'),
-                        selected: activeFilter == null,
-                        onSelected: (_) => setState(() {
-                              filter = null;
-                              page = 0;
-                            })),
-                    ...categories.map((type) => Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: TutorialPointer(
-                            active: guideShopping && _basket.isEmpty &&
-                                activeFilter != ProductType.groceries &&
-                                type == ProductType.groceries,
-                            child: ChoiceChip(
-                              label: AppText(type.label),
-                              selected: activeFilter == type,
-                              onSelected: (_) => setState(() {
-                                    filter = type;
-                                    page = 0;
-                                  })),
-                          ),
-                        )),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-          if (visibleItems.isEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(strings.shopNoMatchingItems, textAlign: TextAlign.center),
-              ),
-            ),
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                mainAxisExtent: 142,
-                crossAxisSpacing: 6,
-                mainAxisSpacing: 6,
-              ),
-              itemCount: visibleItems.length,
-              itemBuilder: (context, index) {
-                final entry = visibleItems[index];
-                final item = entry.priced;
-                return TutorialPointer(
-                  active: guideShopping && _basket.isEmpty &&
-                      activeFilter == ProductType.groceries && index == 0,
-                  child: Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: () => _openItem(entry.original),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: _itemImage(item)),
-                            const SizedBox(height: 5),
-                            AppText(item.name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelMedium
-                                    ?.copyWith(fontWeight: FontWeight.w900)),
-                            const SizedBox(height: 5),
-                            AppText(
-                                item.price == 0
-                                    ? appStrings(context).mo(translate(
-                                        context,
-                                        (ringgit(item.monthlyPayment))
-                                            .toString()))
-                                    : ringgit(item.price),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.labelSmall),
-                          ]),
-                    ),
-                  ),
-                ));
-              },
-            ),
-          ),
-          if (pageCount > 1)
-            SliverToBoxAdapter(
-              child:
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                IconButton(
-                  tooltip: translate(context, 'Previous shop page'),
-                  onPressed: page > 0 ? () => setState(() => page--) : null,
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Flexible(
-                  child: Text(
-                    appStrings(context).pageOf('${page + 1}', '$pageCount'),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                IconButton(
-                  tooltip: translate(context, 'Next shop page'),
-                  onPressed: page + 1 < pageCount
-                      ? () => setState(() => page++)
-                      : null,
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ]),
-            ),
-        ],
-      )),
-        SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(16, 6, 16, 8),
-          child: SizedBox(
-            width: double.infinity,
-            child: TutorialPointer(
+                    ))),
+      SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+        child: SizedBox(
+          width: double.infinity,
+          child: TutorialPointer(
               active: guideShopping && _basket.isNotEmpty,
               child: FilledButton.icon(
-              onPressed: openBasket,
-              icon: Badge.count(
-                count: _basketCount,
-                isLabelVisible: _basketCount > 0,
-                child: const Icon(Icons.shopping_cart_outlined),
-              ),
-              label: Text(_basket.isEmpty
-                  ? strings.shopBasket
-                  : strings.shopReviewBasket(ringgit(_basketTotal))),
-            )),
-          ),
+                onPressed: openBasket,
+                icon: AnimatedSwitcher(
+                    duration: shopMotion(context, 270),
+                    transitionBuilder: (child, a) => ScaleTransition(
+                        scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack), child: child),
+                    child: Badge.count(
+                      key: ValueKey(_basketCount),
+                      count: _basketCount,
+                      isLabelVisible: _basketCount > 0,
+                      child: const Icon(Icons.shopping_cart_outlined),
+                    )),
+                label: Text(_basket.isEmpty
+                    ? strings.shopBasket
+                    : strings.shopReviewBasket(ringgit(_basketTotal))),
+              )),
         ),
+      ),
     ]);
   }
 
@@ -523,45 +603,126 @@ class ShopScreenState extends State<ShopScreen> {
     return totals;
   }
 
+  double _afterOuting(double cost) {
+    final player = widget.controller.player!;
+    final gaps = widget.controller.engine.essentialGapsFor(player, additions: _basketCoverage);
+    return widget.controller.engine.projectedShoppingNet(player, basketTotal: _basketTotal + cost)
+        - (gaps[ProductType.groceries] ?? 0) - (gaps[ProductType.healthcare] ?? 0);
+  }
+
+  Map<ProductType, double> get _basketCoverage {
+    final totals = _basketSpending;
+    for (final entry in _basket.entries) {
+      final bonus = widget.controller.engine.groceryCreditBonus(widget.controller.player!,
+          entry.key.id, widget.controller.pricedItem(entry.key).price, entry.value);
+      if (bonus != 0) totals.update(ProductType.groceries, (sum) => sum + bonus);
+    }
+    return totals;
+  }
+
   double get _basketTotal => _basketSpending.values.fold(0, (a, b) => a + b);
   int get _basketCount => _basket.values.fold(0, (a, b) => a + b);
   int get unpaidItemCount => _basketCount;
 
-  Future<void> _compareChoices(
-      ShoppingSituation situation, List<ShopItem> catalog) async {
-    final choices = [
-      for (final id in situation.itemIds)
-        catalog.firstWhere((item) => item.id == id),
-    ];
-    final chosen = await showModalBottomSheet<ShopItem>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: ListView(shrinkWrap: true, children: [
-          SectionTitle(
-            situation.title(appStrings(context)),
-            subtitle: situation.prompt(appStrings(context)),
-          ),
-          for (final item in choices)
-            ListTile(
-              title: AppText(item.name),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(item.description),
-                  Text(appStrings(context).shopChoicePrice(
-                    ringgit(widget.controller.pricedItem(item).price),
-                    ringgit(item.price),
-                  )),
-                ],
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.pop(context, item),
-            ),
-        ]),
-      ),
-    );
-    if (mounted && chosen != null) await _openItem(chosen);
+  Widget _ideaCard(
+      BuildContext context, ShoppingSituation situation, Map<ProductType, double> gaps) {
+    final strings = appStrings(context);
+    final (action, icon, destination) = switch (situation) {
+      ShoppingSituation.pantry => ('Shop groceries', Icons.kitchen_outlined, StreetShop.grocer),
+      ShoppingSituation.outing => (
+          'Compare outings',
+          Icons.local_activity_outlined,
+          StreetShop.bazaar
+        ),
+      ShoppingSituation.commute => (
+          'Compare fares',
+          Icons.directions_bus_outlined,
+          StreetShop.transit
+        ),
+      ShoppingSituation.school => (
+          'Find school supplies',
+          Icons.backpack_outlined,
+          StreetShop.bazaar
+        ),
+      ShoppingSituation.lunch => ('Compare lunches', Icons.lunch_dining_outlined, null),
+    };
+    return Card(
+        child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(icon, size: 20),
+                const SizedBox(width: 8),
+                const Expanded(child: AppText('Shopping idea · Optional'))
+              ]),
+              const SizedBox(height: 6),
+              Text(situation.title(strings), style: Theme.of(context).textTheme.titleLarge),
+              Text(situation == ShoppingSituation.pantry
+                  ? ((gaps[ProductType.groceries] ?? 0) > 0
+                      ? strings.pantryGap(ringgit(gaps[ProductType.groceries]!))
+                      : strings.pantryStocked)
+                  : situation.prompt(strings)),
+              if (situation == ShoppingSituation.outing)
+                Text(strings.outingRoom(ringgit(_afterOuting(0)))),
+              TextButton.icon(
+                  onPressed: () => _enter(destination,
+                      ids:
+                          situation == ShoppingSituation.pantry ? null : situation.itemIds.toSet()),
+                  label: AppText(action),
+                  icon: const Icon(Icons.arrow_forward, size: 18),
+                  iconAlignment: IconAlignment.end),
+            ])));
+  }
+
+  Widget _questCard(BuildContext context, Quest quest, VoidCallback onCompare) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = dark ? const Color(0xffe9e1ff) : const Color(0xff392663);
+    return Card(
+        color: dark ? const Color(0xff373046) : const Color(0xfff0eaff),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: dark ? const Color(0xff9384ba) : const Color(0xffc6b6e9))),
+        child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                AnimatedSwitcher(
+                    duration: shopMotion(context, 320),
+                    transitionBuilder: (child, a) => ScaleTransition(
+                        scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack), child: child),
+                    child: Icon(quest.complete ? Icons.stars_rounded : Icons.star_rounded,
+                        key: ValueKey(quest.complete),
+                        color: dark ? Colors.amberAccent : const Color(0xff9a5900))),
+                const SizedBox(width: 8),
+                const Expanded(child: AppText('XP quest')),
+                DecoratedBox(
+                    decoration: BoxDecoration(
+                        color: const Color(0xffffdd85), borderRadius: BorderRadius.circular(12)),
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                        child: Text('+${quest.rewardXp} XP',
+                            style: const TextStyle(
+                                color: Color(0xff493411), fontWeight: FontWeight.w900))))
+              ]),
+              const SizedBox(height: 6),
+              AppText(quest.title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(color: ink, fontWeight: FontWeight.w700)),
+              AppText(quest.complete ? 'XP added' : quest.description),
+              const SizedBox(height: 8),
+              TweenAnimationBuilder<double>(
+                  duration: shopMotion(context, 300),
+                  tween: Tween(end: quest.progress / quest.target),
+                  builder: (_, progress, child) =>
+                      LinearProgressIndicator(value: progress, color: ink)),
+              if (!quest.complete)
+                TextButton(
+                    onPressed: onCompare,
+                    child: Text(appStrings(context)
+                        .compareProgress('${quest.progress}', '${quest.target}'))),
+            ])));
   }
 
   Future<void> openBasket() async {
@@ -585,9 +746,11 @@ class ShopScreenState extends State<ShopScreen> {
           final colors = theme.colorScheme;
           final total = _basketTotal;
           final gaps = controller.engine
-              .essentialGapsFor(player, additions: _basketSpending);
+              .essentialGapsFor(player, additions: _basketCoverage);
           final net = controller.engine
               .projectedShoppingNet(player, basketTotal: total);
+          final suggested = ShopScreen.catalogForAge(player.age).where((item) =>
+              (item.id == 'basket' || item.id == 'clinic') && (gaps[item.type] ?? 0) > 0);
           final canPay = total - player.bankBalance <= 1e-8;
           void setQuantity(ShopItem item, int quantity) {
             setState(() {
@@ -638,6 +801,19 @@ class ShopScreenState extends State<ShopScreen> {
                     shrinkWrap: true,
                     padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                     children: [
+                      if (suggested.isNotEmpty)
+                        Align(alignment: Alignment.centerLeft, child: TextButton.icon(
+                          icon: const Icon(Icons.playlist_add),
+                          label: Text(strings.shopPlanEssentials),
+                          onPressed: () {
+                            setState(() {
+                              for (final item in suggested) {
+                                _basket.update(item, (n) => n + 1, ifAbsent: () => 1);
+                              }
+                            });
+                            refresh(() {});
+                          },
+                        )),
                       if (_basket.isEmpty)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 30),
@@ -825,6 +1001,11 @@ class ShopScreenState extends State<ShopScreen> {
                         ?.copyWith(fontWeight: FontWeight.w900)),
                 const SizedBox(height: 6),
                 AppText(item.description),
+                if (item.canAddToBasket && item.price != originalItem.price)
+                  Text(appStrings(context).shopChoicePrice(ringgit(item.price), ringgit(originalItem.price))),
+                if (ShoppingSituation.outing.itemIds.contains(item.id))
+                  Text(appStrings(context).afterOuting(ringgit(_afterOuting(item.price * quantity)))),
+                if (item.id == 'rice' || item.id == 'value_rice') Text('${ringgit(item.price / 5)} / kg', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 18),
                 if (canChooseQuantity)
                   Row(children: [
@@ -903,7 +1084,7 @@ class ShopScreenState extends State<ShopScreen> {
   Widget _itemImage(ShopItem item) => ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Image.asset(
-          'assets/images/shop/${item.id}.png',
+          item.imageAsset,
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.contain,

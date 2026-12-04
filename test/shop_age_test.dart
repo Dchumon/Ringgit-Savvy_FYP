@@ -53,11 +53,9 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(body: ShopScreen(controller: controller)),
     ));
-    final groceries = find.widgetWithText(ChoiceChip, 'Groceries');
-    await tester.ensureVisible(groceries);
+    await tester.tap(find.text('Seri Pagi'));
     await tester.pumpAndSettle();
-    await tester.tap(groceries);
-    await tester.pumpAndSettle();
+    expect(find.text('Seri Pagi'), findsOneWidget);
     await tester.tap(find.text('Catalogue order'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Price: high to low').last);
@@ -97,6 +95,8 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(body: ShopScreen(controller: controller)),
     ));
+    await tester.ensureVisible(find.text('Try shopping quest'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Try shopping quest'));
     await tester.pumpAndSettle();
     final dialog = find.byType(AlertDialog);
@@ -106,6 +106,7 @@ void main() {
         );
     Future<void> tap(Finder target) async {
       await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
       await tester.tap(target);
       await tester.pumpAndSettle();
     }
@@ -126,7 +127,7 @@ void main() {
     final restored = PlayerState.fromJson(controller.player!.toJson());
     expect(controller.engine.restoreQuests(restored).last.progress, 1);
     final next = controller.engine.endMonth(restored).player;
-    expect(next.quests.last.id, ShoppingLesson.unitPrice.id);
+    expect(next.quests.last.id, ShoppingLesson.allowance.id);
     expect(next.quests.last.complete, isFalse);
   });
 
@@ -143,19 +144,12 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Compare choices'));
+    await tester.tap(find.text('Your basket'));
     await tester.pumpAndSettle();
-    expect(find.text('RM 30.80 this month · RM 28.00 base game price'),
-        findsOneWidget);
-    tester.state<NavigatorState>(find.byType(Navigator)).pop();
-    await tester.pumpAndSettle();
-
     await tester.tap(find.text('Add suggested essentials'));
     await tester.pumpAndSettle();
     expect(controller.player!.purchaseTotal, 0);
     expect(controller.player!.bankBalance, 500);
-    await tester.tap(find.text('Review basket · RM 228.00'));
-    await tester.pumpAndSettle();
     expect(find.text('Groceries covered'), findsOneWidget);
     expect(find.text('Healthcare covered'), findsOneWidget);
     final forecast =
@@ -207,6 +201,11 @@ void main() {
     )));
     await tester.pumpAndSettle();
 
+    final search = find.byTooltip('Search shop items');
+    await tester.ensureVisible(search);
+    await tester.pumpAndSettle();
+    await tester.tap(search);
+    await tester.pumpAndSettle();
     final bar = find.byWidgetPredicate((widget) =>
         widget is Scrollbar &&
         widget.scrollbarOrientation == ScrollbarOrientation.bottom);
@@ -224,6 +223,71 @@ void main() {
     await tester.tap(healthcare);
     await tester.pumpAndSettle();
     expect(tester.widget<ChoiceChip>(healthcare).selected, isTrue);
+  });
+
+  testWidgets('station, hospital and dealership open their own inventories with reduced motion', (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))..guestMode = true;
+    addTearDown(controller.dispose);
+    controller.player = controller.engine.createPlayer('Traveller', 25, HouseholdTier.B40);
+    await tester.pumpWidget(MaterialApp(home: MediaQuery(
+      data: const MediaQueryData(disableAnimations: true),
+      child: Scaffold(body: ShopScreen(controller: controller)))));
+    for (final (building, product) in [
+      ('Stesen Merpati', 'Bus Ticket'),
+      ('Hospital Seri Bayu', 'First-aid Kit'),
+      ('Motor Kenari', 'Used Compact Car'),
+    ]) {
+      final sign = find.text(building);
+      final street = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.right);
+      await tester.scrollUntilVisible(sign, 220, scrollable: street);
+      await tester.pumpAndSettle();
+      await tester.tap(sign);
+      await tester.pumpAndSettle();
+      expect(find.text(product), findsOneWidget);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('town comparison pays XP once before checkout and value rice covers the same need', (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))..guestMode = true;
+    addTearDown(controller.dispose);
+    final start = controller.engine.createPlayer('Shopper', 25, HouseholdTier.B40).copyWith(bankBalance: 500);
+    controller.player = start;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: ListenableBuilder(listenable: controller,
+      builder: (_, child) => ShopScreen(controller: controller)))));
+    Future<void> tap(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+    await tap(find.text('Compare prices · 0/2'));
+    await tap(find.text('Compare prices · 0/2'));
+    expect(find.textContaining('/ kg'), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    await tap(find.text('Compare prices · 1/2'));
+    expect(controller.player!.xp, start.xp + 40);
+    expect(controller.player!.purchaseTotal, 0);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    await tap(find.text('Value rice'));
+    await tap(find.textContaining('Add to basket'));
+    await tap(find.textContaining('Review basket'));
+    expect(find.text('Groceries needs RM 102.00'), findsOneWidget);
+    await tap(find.text('Pay RM 23.00'));
+    expect(controller.player!.purchaseTotal, 23);
+    expect(controller.player!.xp, start.xp + 40);
+    final saved = PlayerState.fromJson(controller.player!.toJson());
+    final restored = controller.engine.restoreQuests(saved);
+    expect(restored.singleWhere((q) => q.paidOnCompletion).complete, isTrue);
+    final closed = controller.engine.endMonth(saved.copyWith(quests: restored),
+        resolvedEvent: const LifeEvent('Quiet', '', 0, ''));
+    expect(closed.player.xp, saved.xp + closed.result.xpGained);
+    final without = controller.engine.endMonth(saved.copyWith(quests: restored.where((q) => !q.paidOnCompletion).toList()),
+        resolvedEvent: const LifeEvent('Quiet', '', 0, ''));
+    expect(closed.result.xpGained - 2 * closed.result.score, without.result.xpGained - 2 * without.result.score);
   });
 
   test('minor cannot purchase or rent assets through the controller', () {

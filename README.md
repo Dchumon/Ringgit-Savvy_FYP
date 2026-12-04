@@ -10,6 +10,15 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 5 December 2026
+
+- **Animated shopping town.** Open **Shop** and tap a cartoon destination. Seri Pagi sells groceries, Stesen Merpati offers tickets and passes, Hospital Seri Bayu lists healthcare supplies and services, and Motor Kenari sells cars to adults. The town also has a café, pharmacy, bazaar and property and services office. All destinations share a basket and a catalogue search. Shop entrances, vehicles, basket feedback and quest progress respect reduced-motion settings.
+- **Optional shopping ideas.** The rotating cards cover groceries, outings, transport, school supplies and school lunches. Each gives the player a relevant action. The outing card shows the projected balance after bills and essentials, and opening an outing shows its effect on that balance. The tutorial now directs players to Seri Pagi. Suggested essentials are available from the basket.
+- **XP quests.** The Quests tab shows the active count, and the Shop highlights the current comparison quest with a star, reward and progress bar. Adults compare two rice packs by price per kilogram and younger players compare two lunch options. Either challenge awards 40 XP once per month, without requiring a purchase. Other quest rewards are paid at month-end. New practice scenarios cover school lunch allowances, saving for a school bag, preparing for an annual bill and comparing total loan repayments.
+- **Household essentials and wellbeing.** Under **Assets → Household arrangements**, adults can set household size and describe their housing and travel options. Grocery and healthcare targets reflect household size, income tier and monthly CPI, while youth essentials are covered by guardians. Both 5 kg rice packs contribute equally to grocery coverage, even though the value pack costs less. Unstable housing lowers wellbeing more than unreliable transport, and reliable alternatives such as walking, shared rides or public transport can cover travel needs.
+- **Monthly recap.** An illustrated header highlights Budget Score, and separate tiles show monthly net and XP. The essentials card lists exactly how much each category fell short. Unfinished quests expand to show details, including the remaining requirements for budget and savings goals. Wellbeing changes have colour-coded badges, with a drop in Stress shown in green. The month's life event has its own card.
+- **Verification.** The shopping town changes compiled for web and passed 30 focused shop and household tests. After the recap update, all 35 tutorial, localisation and cloud-save tests run for that update passed. A password-recovery test also failed on the original code during the broader shopping town test run.
+
 ## Included features
 
 - B40, M40 and T20 household scenarios with starting savings based on DOSM percentile data

@@ -9,6 +9,177 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get goalQuest => 'Menabung untuk beg sekolah';
+
+  @override
+  String get annualQuest => 'Bersedia untuk bil tahunan';
+
+  @override
+  String get goalQuiz =>
+      'Beg sekolah berharga RM60. Anda ada RM15 dan tiga bulan untuk menabung. Berapa perlu disimpan setiap bulan?';
+
+  @override
+  String get goalFeedback =>
+      'Simpan RM15 setiap bulan selama tiga bulan untuk mencukupkan baki RM45.';
+
+  @override
+  String get annualQuiz =>
+      'Bil RM360 perlu dibayar dalam enam bulan. Berapa perlu disimpan setiap bulan?';
+
+  @override
+  String get annualFeedback =>
+      'Simpanan RM60 setiap bulan selama enam bulan mencukupi untuk bil RM360.';
+
+  @override
+  String get questNeedsIncome =>
+      'Pendapatan bulanan diperlukan untuk sasaran simpanan ini.';
+
+  @override
+  String get pantryStocked => 'Bekalan dapur mencukupi';
+
+  @override
+  String pantryGap(String amount) {
+    return 'Keperluan dapur berbaki $amount.';
+  }
+
+  @override
+  String afterOuting(String amount) {
+    return 'Baki selepas aktiviti dan keperluan: $amount';
+  }
+
+  @override
+  String get recapHeading => 'Ringkasan bulanan';
+
+  @override
+  String get recapEssentials => 'Keperluan yang masih belum dipenuhi';
+
+  @override
+  String recapQuestCount(String done, String total) {
+    return '$done daripada $total selesai';
+  }
+
+  @override
+  String get streetTitle => 'Pekan beli-belah';
+
+  @override
+  String get streetProperty => 'Hartanah dan perkhidmatan';
+
+  @override
+  String get streetLeisure => 'Riadah dan gaya hidup';
+
+  @override
+  String get optionalIdea => 'Cadangan beli-belah · Pilihan';
+
+  @override
+  String get streetGroceries => 'Beli barangan dapur';
+
+  @override
+  String get streetOutings => 'Bandingkan aktiviti';
+
+  @override
+  String get streetFare => 'Bandingkan tambang';
+
+  @override
+  String get streetSchool => 'Cari keperluan sekolah';
+
+  @override
+  String get streetLunch => 'Bandingkan makan tengah hari';
+
+  @override
+  String get streetXp => 'Misi XP';
+
+  @override
+  String get streetAdded => 'XP diterima';
+
+  @override
+  String get streetCompare => 'Bandingkan harga barangan dapur';
+
+  @override
+  String get streetCompareYouth => 'Bandingkan harga makan tengah hari';
+
+  @override
+  String get streetRiceHint => 'Semak harga sekilogram bagi dua pek beras.';
+
+  @override
+  String get streetYouthHint => 'Semak dua pilihan makan tengah hari di kedai.';
+
+  @override
+  String get valueRice => 'Beras jimat';
+
+  @override
+  String get valueRiceHint => 'Pek beras jimat 5 kg untuk masakan di rumah.';
+
+  @override
+  String get householdArrangements => 'Keadaan isi rumah';
+
+  @override
+  String get householdCount => 'Bilangan ahli isi rumah';
+
+  @override
+  String get familyShelter => 'Tinggal bersama keluarga';
+
+  @override
+  String get familyShelterHint =>
+      'Matikan jika anda tiada tempat tinggal yang tetap.';
+
+  @override
+  String get walkCommute =>
+      'Boleh berjalan kaki atau berkongsi kenderaan secara tetap';
+
+  @override
+  String get walkCommuteHint =>
+      'Tiket bas dan tren turut memenuhi keperluan pengangkutan bulan ini.';
+
+  @override
+  String get shelterResult =>
+      'Tempat tinggal yang tidak tetap menurunkan Kesihatan dan Keceriaan serta meningkatkan Tekanan.';
+
+  @override
+  String get commuteResult =>
+      'Pengangkutan yang tidak menentu meningkatkan Tekanan dan menurunkan Keceriaan.';
+
+  @override
+  String get onTrackBeforeEvent =>
+      'Mengikut sasaran sebelum perbelanjaan luar jangka';
+
+  @override
+  String get lessonAllowance => 'Urus elaun makan tengah hari';
+
+  @override
+  String get lessonBorrow => 'Bandingkan jumlah bayaran balik';
+
+  @override
+  String get allowanceQuestion =>
+      'Anda ada RM25 untuk lima hari sekolah. Had harian manakah cukup untuk seminggu?';
+
+  @override
+  String get loanQuestion =>
+      'Dua pinjaman membiayai pembelian yang sama. Yang manakah lebih murah secara keseluruhan?';
+
+  @override
+  String get allowanceAnswer =>
+      'RM5 sehari mencukupi untuk lima kali makan tengah hari.';
+
+  @override
+  String get borrowAnswer =>
+      'Jumlahnya ialah RM720 dan RM810. Ansuran lebih kecil menelan belanja tambahan RM90 secara keseluruhan.';
+
+  @override
+  String outingRoom(String amount) {
+    return 'Baki selepas bil dan keperluan: $amount';
+  }
+
+  @override
+  String netShortfall(String amount) {
+    return 'Baki bersih bulanan kurang $amount daripada sasaran.';
+  }
+
+  @override
+  String compareProgress(String done, String total) {
+    return 'Bandingkan harga · $done/$total';
+  }
+
+  @override
   String get shopSearchItems => 'Cari barang di kedai';
 
   @override
@@ -3205,7 +3376,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get tutorialShop =>
-      'Pilih Barangan dapur, tambah barang ke bakul, kemudian semak dan bayar dengan wang latihan.';
+      'Masuk ke Seri Pagi, tambah barangan dapur ke dalam bakul, kemudian semak dan bayar dengan wang latihan.';
 
   @override
   String get tutorialSpending =>

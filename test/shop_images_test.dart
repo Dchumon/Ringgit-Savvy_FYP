@@ -8,19 +8,19 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('every adult and student shop item has a bundled, decodable image', () async {
-    final ids = {
-      ...ShopScreen.catalogForAge(17).map((item) => item.id),
-      ...ShopScreen.catalogForAge(18).map((item) => item.id),
+    final paths = {
+      ...ShopScreen.catalogForAge(17).map((item) => item.imageAsset),
+      ...ShopScreen.catalogForAge(18).map((item) => item.imageAsset),
     };
-    for (final id in ids) {
-      final data = await rootBundle.load('assets/images/shop/$id.png');
+    for (final path in paths) {
+      final data = await rootBundle.load(path);
       final codec = await ui.instantiateImageCodec(
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
         targetWidth: 64,
       );
       final frame = await codec.getNextFrame();
-      expect(frame.image.width, greaterThan(0), reason: id);
-      expect(frame.image.height, greaterThan(0), reason: id);
+      expect(frame.image.width, greaterThan(0), reason: path);
+      expect(frame.image.height, greaterThan(0), reason: path);
       frame.image.dispose();
       codec.dispose();
     }

@@ -122,6 +122,7 @@ class BudgetScreen extends StatelessWidget {
                       width: width,
                       child: _SpendingCategoryCard(
                         type: type,
+                        coverage: controller.engine.essentialCredit(player, type),
                         spent: player.purchaseSpending[type.label] ?? 0,
                         target: essentialTargets[type],
                       ),
@@ -143,10 +144,11 @@ class BudgetScreen extends StatelessWidget {
 
 class _SpendingCategoryCard extends StatelessWidget {
   const _SpendingCategoryCard(
-      {required this.type, required this.spent, this.target});
+      {required this.type, required this.spent, required this.coverage, this.target});
 
   final ProductType type;
   final double spent;
+  final double coverage;
   final double? target;
 
   @override
@@ -193,7 +195,7 @@ class _SpendingCategoryCard extends StatelessWidget {
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant))
           else if (target != null) ...[
             LinearProgressIndicator(
-              value: (spent / target!).clamp(0.0, 1.0),
+              value: (coverage / target!).clamp(0.0, 1.0),
               color: accent,
               backgroundColor: accent.withValues(alpha: .13),
               borderRadius: BorderRadius.circular(6),
@@ -201,9 +203,9 @@ class _SpendingCategoryCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             AppText(
-                spent >= target!
+                coverage >= target!
                     ? appStrings(context).essentialCoveredTarget(translate(context, (ringgit(target!)).toString()))
-                    : appStrings(context).essentialStillNeeded(translate(context, (ringgit((target! - spent).clamp(0.0, target!))).toString())),
+                    : appStrings(context).essentialStillNeeded(translate(context, (ringgit((target! - coverage).clamp(0.0, target!))).toString())),
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ] else

@@ -1,5 +1,101 @@
 {
   "@@locale": "ms",
+  "goalQuest": "Menabung untuk beg sekolah",
+  "annualQuest": "Bersedia untuk bil tahunan",
+  "goalQuiz": "Beg sekolah berharga RM60. Anda ada RM15 dan tiga bulan untuk menabung. Berapa perlu disimpan setiap bulan?",
+  "goalFeedback": "Simpan RM15 setiap bulan selama tiga bulan untuk mencukupkan baki RM45.",
+  "annualQuiz": "Bil RM360 perlu dibayar dalam enam bulan. Berapa perlu disimpan setiap bulan?",
+  "annualFeedback": "Simpanan RM60 setiap bulan selama enam bulan mencukupi untuk bil RM360.",
+  "questNeedsIncome": "Pendapatan bulanan diperlukan untuk sasaran simpanan ini.",
+  "pantryStocked": "Bekalan dapur mencukupi",
+  "pantryGap": "Keperluan dapur berbaki {amount}.",
+  "@pantryGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "afterOuting": "Baki selepas aktiviti dan keperluan: {amount}",
+  "@afterOuting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recapHeading": "Ringkasan bulanan",
+  "recapEssentials": "Keperluan yang masih belum dipenuhi",
+  "recapQuestCount": "{done} daripada {total} selesai",
+  "@recapQuestCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "streetTitle": "Pekan beli-belah",
+  "streetProperty": "Hartanah dan perkhidmatan",
+  "streetLeisure": "Riadah dan gaya hidup",
+  "optionalIdea": "Cadangan beli-belah · Pilihan",
+  "streetGroceries": "Beli barangan dapur",
+  "streetOutings": "Bandingkan aktiviti",
+  "streetFare": "Bandingkan tambang",
+  "streetSchool": "Cari keperluan sekolah",
+  "streetLunch": "Bandingkan makan tengah hari",
+  "streetXp": "Misi XP",
+  "streetAdded": "XP diterima",
+  "streetCompare": "Bandingkan harga barangan dapur",
+  "streetCompareYouth": "Bandingkan harga makan tengah hari",
+  "streetRiceHint": "Semak harga sekilogram bagi dua pek beras.",
+  "streetYouthHint": "Semak dua pilihan makan tengah hari di kedai.",
+  "valueRice": "Beras jimat",
+  "valueRiceHint": "Pek beras jimat 5 kg untuk masakan di rumah.",
+  "householdArrangements": "Keadaan isi rumah",
+  "householdCount": "Bilangan ahli isi rumah",
+  "familyShelter": "Tinggal bersama keluarga",
+  "familyShelterHint": "Matikan jika anda tiada tempat tinggal yang tetap.",
+  "walkCommute": "Boleh berjalan kaki atau berkongsi kenderaan secara tetap",
+  "walkCommuteHint": "Tiket bas dan tren turut memenuhi keperluan pengangkutan bulan ini.",
+  "shelterResult": "Tempat tinggal yang tidak tetap menurunkan Kesihatan dan Keceriaan serta meningkatkan Tekanan.",
+  "commuteResult": "Pengangkutan yang tidak menentu meningkatkan Tekanan dan menurunkan Keceriaan.",
+  "onTrackBeforeEvent": "Mengikut sasaran sebelum perbelanjaan luar jangka",
+  "lessonAllowance": "Urus elaun makan tengah hari",
+  "lessonBorrow": "Bandingkan jumlah bayaran balik",
+  "allowanceQuestion": "Anda ada RM25 untuk lima hari sekolah. Had harian manakah cukup untuk seminggu?",
+  "loanQuestion": "Dua pinjaman membiayai pembelian yang sama. Yang manakah lebih murah secara keseluruhan?",
+  "allowanceAnswer": "RM5 sehari mencukupi untuk lima kali makan tengah hari.",
+  "borrowAnswer": "Jumlahnya ialah RM720 dan RM810. Ansuran lebih kecil menelan belanja tambahan RM90 secara keseluruhan.",
+  "outingRoom": "Baki selepas bil dan keperluan: {amount}",
+  "@outingRoom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "netShortfall": "Baki bersih bulanan kurang {amount} daripada sasaran.",
+  "@netShortfall": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "compareProgress": "Bandingkan harga · {done}/{total}",
+  "@compareProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "shopSearchItems": "Cari barang di kedai",
   "shopClearSearch": "Kosongkan carian",
   "shopSortBy": "Isih mengikut",
@@ -911,7 +1007,7 @@
   "tutorialOffer": "Cuba satu bulan latihan sebelum memulakan isi rumah anda.",
   "tutorialSetup": "Pilih umur dan kategori isi rumah. Umur mempengaruhi perbelanjaan dan misi anda. Kategori menentukan kewangan permulaan, manakala kerjaya menentukan gaji.",
   "tutorialHome": "Cari baki bank dan pendapatan atau elaun bulanan anda.",
-  "tutorialShop": "Pilih Barangan dapur, tambah barang ke bakul, kemudian semak dan bayar dengan wang latihan.",
+  "tutorialShop": "Masuk ke Seri Pagi, tambah barangan dapur ke dalam bakul, kemudian semak dan bayar dengan wang latihan.",
   "tutorialSpending": "Buka Pembelian bulan ini di Perbelanjaan, keluarkan satu unit barangan dapur dan semak bayaran balik.",
   "tutorialQuests": "Baca misi yang bertanda Disemak pada akhir bulan. Keputusan akan menyenaraikan misi yang belum selesai.",
   "tutorialYouthAssets": "Buka kereta contoh isi rumah untuk melihat nilainya.",

@@ -9,8 +9,9 @@ import '../widgets/common.dart';
 Future<void> showShoppingLesson(
     BuildContext context, GameController controller, List<ShopItem> catalog) {
   final player = controller.player!;
-  final lesson = ShoppingLesson.forMonth(player.month);
+  final lesson = ShoppingLesson.forPlayer(player);
   final ids = switch (lesson) {
+    ShoppingLesson.annual || ShoppingLesson.goal || ShoppingLesson.borrowing || ShoppingLesson.allowance => <String>[],
     ShoppingLesson.unitPrice => [player.isMinor ? 'snack_pack' : 'rice'],
     ShoppingLesson.deal => [player.isMinor ? 'school_stationery' : 'eggs'],
     ShoppingLesson.needs => player.isMinor
@@ -66,6 +67,7 @@ class _ShoppingLessonDialogState extends State<_ShoppingLessonDialog> {
       ShoppingLesson.unitPrice => _comparison(context, unitPrice: true),
       ShoppingLesson.deal => _comparison(context, unitPrice: false),
       ShoppingLesson.needs => _practiceBasket(context),
+      ShoppingLesson.annual || ShoppingLesson.goal || ShoppingLesson.allowance || ShoppingLesson.borrowing => _moneyQuestion(context),
     };
 
     return AlertDialog(
@@ -116,6 +118,53 @@ class _ShoppingLessonDialogState extends State<_ShoppingLessonDialog> {
                   },
             child: Text(strings.lessonCheck),
           ),
+      ],
+    );
+  }
+
+  (String, String, bool, bool, List<Widget>) _moneyQuestion(BuildContext context) {
+    final (prompt, options, correct, feedback) = switch (widget.lesson) {
+      ShoppingLesson.goal => (
+          'A school bag costs RM60. You have RM15 and three months to save. How much each month?',
+          ['RM 10', 'RM 15'],
+          1,
+          'Save RM15 for three months to cover the remaining RM45.'
+        ),
+      ShoppingLesson.annual => (
+          'A RM360 bill is due in six months. How much should you set aside each month?',
+          ['RM 30', 'RM 60'],
+          1,
+          'Six monthly savings of RM60 cover the full RM360 bill.'
+        ),
+      ShoppingLesson.allowance => (
+          'You have RM25 for five school days. Which daily limit lasts all week?',
+          ['RM 5', 'RM 10'],
+          0,
+          'RM5 per day covers all five lunches.'
+        ),
+      _ => (
+          'Two loans cover the same purchase. Which costs less in total?',
+          ['RM 60 × 12', 'RM 45 × 18'],
+          0,
+          'The totals are RM720 and RM810. The smaller instalment costs RM90 more overall.'
+        ),
+    };
+    return (
+      translate(context, prompt),
+      translate(context, feedback),
+      answer == correct,
+      answer != null,
+      [
+        for (var i = 0; i < options.length; i++)
+          ChoiceChip(
+              label: Text(options[i]),
+              selected: answer == i,
+              onSelected: passed == true
+                  ? null
+                  : (_) => setState(() {
+                        answer = i;
+                        passed = null;
+                      }))
       ],
     );
   }

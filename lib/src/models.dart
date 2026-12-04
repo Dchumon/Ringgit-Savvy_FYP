@@ -128,6 +128,18 @@ class Quest {
   final int progress;
 
   bool get complete => progress >= target;
+  bool get paidOnCompletion => id == 'compare_pantry' || id == 'compare_lunch';
+  static Set<String> comparisonItems(bool minor) => minor
+      ? const {'snack_pack', 'lunch_ingredients', 'nasi_lemak'}
+      : const {'rice', 'value_rice'};
+
+  static Quest priceComparison(bool minor) => Quest(
+    id: minor ? 'compare_lunch' : 'compare_pantry',
+    title: minor ? 'Compare lunch prices' : 'Compare grocery prices',
+    description: minor ? 'Check two different lunch options in the shop.' : 'Check the price per kg of two rice packs.',
+    target: 2, rewardXp: 40,
+  );
+
   bool get checkedAtMonthEnd => switch (id) {
         'minor_budget' || 'minor_save' || 'budget_all' || 'save5' || 'save15' || 'save25' => true,
         _ => false,
@@ -256,6 +268,8 @@ class ShopItem {
   final String description;
   final String icon;
   final List<PaymentPlan> allowedPlans;
+
+  String get imageAsset => 'assets/images/shop/${id == 'value_rice' ? 'rice' : id}.png';
 
   bool get canAddToBasket => allowedPlans.length == 1 && allowedPlans.single == PaymentPlan.once && type != ProductType.home && type != ProductType.car && type != ProductType.utilities;
 }
@@ -635,6 +649,10 @@ class PlayerState {
     required this.assets,
     required this.quests,
     this.viewedCatalogItems = const {},
+    this.householdSize = 1,
+    this.staysWithFamily = true,
+    this.walkableCommute = true,
+    this.monthsWithoutShelter = 0,
     this.lastEvent,
     this.loans = const [],
     this.cpiMonth,
@@ -693,6 +711,14 @@ class PlayerState {
   final List<PurchaseLine> purchases;
   final List<OwnedAsset> assets;
   final List<Quest> quests;
+  final int householdSize;
+  final bool staysWithFamily;
+  final bool walkableCommute;
+  final int monthsWithoutShelter;
+  bool get lacksShelter => !isMinor && currentHome == null && !staysWithFamily;
+  bool get lacksTransport => !isMinor && !walkableCommute &&
+      !assets.any((asset) => asset.type == ProductType.car) &&
+      !purchases.any((line) => const {'pass', 'bus_ticket', 'train_fare', 'ride_hailing_trip'}.contains(line.itemId));
   final Set<String> viewedCatalogItems;
   final LifeEvent? lastEvent;
   final List<PersonalLoan> loans;
@@ -816,6 +842,10 @@ class PlayerState {
     List<PurchaseLine>? purchases,
     List<OwnedAsset>? assets,
     List<Quest>? quests,
+    int? householdSize,
+    bool? staysWithFamily,
+    bool? walkableCommute,
+    int? monthsWithoutShelter,
     Set<String>? viewedCatalogItems,
     LifeEvent? lastEvent,
     List<PersonalLoan>? loans,
@@ -853,6 +883,10 @@ class PlayerState {
         purchases: purchases ?? this.purchases,
         assets: assets ?? this.assets,
         quests: quests ?? this.quests,
+        householdSize: householdSize ?? this.householdSize,
+        staysWithFamily: staysWithFamily ?? this.staysWithFamily,
+        walkableCommute: walkableCommute ?? this.walkableCommute,
+        monthsWithoutShelter: monthsWithoutShelter ?? this.monthsWithoutShelter,
         viewedCatalogItems: viewedCatalogItems ?? this.viewedCatalogItems,
         lastEvent: lastEvent ?? this.lastEvent,
         loans: loans ?? this.loans,
@@ -889,6 +923,10 @@ class PlayerState {
         'purchases': purchases.map((purchase) => purchase.toJson()).toList(),
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
+        'householdSize': householdSize,
+        'staysWithFamily': staysWithFamily,
+        'walkableCommute': walkableCommute,
+        'monthsWithoutShelter': monthsWithoutShelter,
         'viewedCatalogItems': viewedCatalogItems.toList(),
         'loans': loans.map((loan) => loan.toJson()).toList(),
         'cpiMonth': cpiMonth,
@@ -946,6 +984,10 @@ class PlayerState {
               ))
           .toList(),
       quests: (json['quests'] as List<dynamic>? ?? []).map((item) => Quest.fromJson(item as Map<String, dynamic>)).toList(),
+      householdSize: (json['householdSize'] as int? ?? 1).clamp(1, 8),
+      staysWithFamily: json['staysWithFamily'] as bool? ?? true,
+      walkableCommute: json['walkableCommute'] as bool? ?? true,
+      monthsWithoutShelter: json['monthsWithoutShelter'] as int? ?? 0,
       viewedCatalogItems: (json['viewedCatalogItems'] as List<dynamic>? ?? []).cast<String>().toSet(),
       loans: (json['loans'] as List<dynamic>? ?? []).map((item) => PersonalLoan.fromJson(item as Map<String, dynamic>)).toList(),
     );

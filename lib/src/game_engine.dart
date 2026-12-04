@@ -286,18 +286,31 @@ class GameEngine {
               ProductType.healthcare: 0,
             }
           : {
-              ProductType.groceries: player.cpiPrice(130, '01'),
-              ProductType.healthcare: player.cpiPrice(85, '06'),
+              ProductType.groceries: player.cpiPrice((130 + player.tier.index * 18) * (1 + .65 * (player.householdSize - 1)), '01'),
+              ProductType.healthcare: player.cpiPrice((85 + player.tier.index * 12) * (1 + .45 * (player.householdSize - 1)), '06'),
               if (player.utilityTotal > 0)
                 ProductType.utilities: player.utilityTotal,
             };
+
+  // Both five-kilogram rice packs supply the same amount of pantry food.
+  double groceryCreditBonus(PlayerState player, String id, double price, int quantity) =>
+      id == 'value_rice' ? (player.cpiPrice(28, '01') - price) * quantity : 0;
+
+  double essentialCredit(PlayerState player, ProductType type) =>
+      (player.purchaseSpending[type.label] ?? 0) +
+      (type == ProductType.groceries
+          ? player.purchases.fold<double>(
+              0,
+              (sum, line) =>
+                  sum + groceryCreditBonus(player, line.itemId, line.unitPaid, line.quantity))
+          : 0);
 
   Map<ProductType, double> essentialGapsFor(PlayerState player,
       {Map<ProductType, double> additions = const {}}) {
     final gaps = <ProductType, double>{};
     for (final entry in essentialTargetsFor(player).entries) {
       if (entry.value <= 0) continue;
-      final spent = player.purchaseSpending[entry.key.label] ?? 0;
+      final spent = essentialCredit(player, entry.key);
       final remaining = entry.value - spent - (additions[entry.key] ?? 0);
       gaps[entry.key] = max(0, (remaining * 100).round()) / 100;
     }
@@ -319,6 +332,16 @@ class GameEngine {
       player.purchaseTotal -
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0);
+
+  ({Map<ProductType,double> gaps, double shortfall, bool needsIncome})? questRequirements(
+      PlayerState player, String id, double routineNet) {
+    final rate = switch (id) {
+      'budget_all' => 0.0, 'save5' => .05, 'save15' => .15, 'save25' => .25, _ => null,
+    };
+    if (rate == null) return null;
+    final gaps = essentialGapsFor(player)..removeWhere((type, gap) => gap == 0);
+    return (gaps: gaps, needsIncome: rate > 0 && player.monthlyIncome <= 0, shortfall: max(0, ((player.monthlyIncome * rate - routineNet) * 100).round()) / 100);
+  }
 
   double _assetPaymentDue(OwnedAsset asset, int month) =>
       asset.paymentPlan == PaymentPlan.rent
@@ -410,7 +433,8 @@ class GameEngine {
     final pool = _questPool(tier, age);
     return [
       ...(age < 18 ? pool : _pick(pool, 3)),
-      ShoppingLesson.forMonth(month).quest,
+      Quest.priceComparison(age < 18),
+      ShoppingLesson.forMonth(month, minor: age < 18).quest,
     ];
   }
 
@@ -423,7 +447,7 @@ class GameEngine {
         _ => null,
       };
       if (category == null) return quest;
-      final spent = player.purchaseSpending[category.label] ?? 0;
+      final spent = essentialCredit(player, category);
       final target = targets[category]!;
       return quest.copyWith(
           progress: spent + 1e-8 >= target ? quest.target : 0);
@@ -444,14 +468,17 @@ class GameEngine {
       final isComparison = saved.id == 'compare' || saved.id == 'minor_compare';
       // Older saves did not keep the item IDs behind partial comparisons.
       final progress = isComparison && !saved.complete
-          ? player.viewedCatalogItems.length
+          ? player.viewedCatalogItems.where((id) => !id.startsWith('price:')).length
           : saved.progress;
       restored.add(template.copyWith(progress: min(template.target, progress)));
     }
-    final lesson = ShoppingLesson.forMonth(player.month).quest;
+    final comparison = Quest.priceComparison(player.isMinor);
+    final savedComparison = player.quests.where((q) => q.id == comparison.id).firstOrNull;
+    final lesson = ShoppingLesson.forPlayer(player).quest;
     final savedLesson = player.quests.where((quest) => quest.id == lesson.id).firstOrNull;
     return [
       ...[...restored, ...templates.values].take(3),
+      comparison.copyWith(progress: savedComparison?.progress ?? 0),
       lesson.copyWith(progress: savedLesson?.complete == true ? 1 : 0),
     ];
   }
@@ -801,14 +828,13 @@ class GameEngine {
         .where((entry) => entry.value > 0)
         .map((entry) => entry.key.label)
         .toList();
-    final essentialsMet = unmetEssentials.isEmpty;
     final essentialCoverage = essentialTargets.entries.fold<double>(
           0,
           (sum, entry) =>
               sum +
               (entry.value <= 0
                   ? 1.0
-                  : ((actual[entry.key.label] ?? 0) / entry.value)
+                  : (essentialCredit(player, entry.key) / entry.value)
                       .clamp(0.0, 1.0)),
         ) /
         essentialTargets.length;
@@ -818,20 +844,17 @@ class GameEngine {
         ? 0
         : (player.wellbeing.joy < 50 ? 2 : -2);
     final wellbeing = player.wellbeing.adjust(
-      health: (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
-      stress: (change < 0 ? 7 : -3) +
+      health: (player.lacksShelter ? (player.monthsWithoutShelter > 0 ? -10 : -5) : 0) + (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
+      stress: (player.lacksShelter ? 14 : 0) + (player.lacksTransport ? 5 : 0) + (change < 0 ? 7 : -3) +
           (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
           effect.stress + monthlyEffects.stress,
-      joy: joyDrift + effect.joy + monthlyEffects.joy,
+      joy: (player.lacksShelter ? -10 : 0) + (player.lacksTransport ? -3 : 0) + joyDrift + effect.joy + monthlyEffects.joy,
     );
     final evaluatedQuests = currentQuests(player).map((quest) {
-      final completedAtMonthEnd = switch (quest.id) {
+      final requirements = questRequirements(player, quest.id, change);
+      final completedAtMonthEnd = requirements != null ? !requirements.needsIncome && requirements.gaps.isEmpty && requirements.shortfall == 0 : switch (quest.id) {
         'minor_save' => savingsRate >= .20,
         'minor_budget' => player.purchaseTotal <= player.monthlyIncome * .70,
-        'budget_all' => essentialsMet && change >= 0,
-        'save5' => essentialsMet && savingsRate >= .05,
-        'save15' => essentialsMet && savingsRate >= .15,
-        'save25' => essentialsMet && savingsRate >= .25,
         'utility_budget' => player.utilityTotal > 0 &&
             (actual[ProductType.utilities.label] ?? 0) >= player.utilityTotal &&
             change >= 0,
@@ -875,7 +898,7 @@ class GameEngine {
     ].take(3).toList();
 
     final questXp = evaluatedQuests
-        .where((quest) => quest.complete)
+        .where((quest) => quest.complete && !quest.paidOnCompletion)
         .fold<int>(0, (sum, quest) => sum + quest.rewardXp);
     final wellbeingXpAdjustment = player.wellbeing.xpAdjustment(questXp);
     final xpGained = budgetScore * 2 + questXp + wellbeingXpAdjustment;
@@ -986,6 +1009,7 @@ class GameEngine {
       level: newLevel,
       healthScore: budgetScore,
       wellbeing: wellbeing,
+      monthsWithoutShelter: player.lacksShelter ? player.monthsWithoutShelter + 1 : 0,
       highScoreStreak: high,
       lowScoreStreak: low,
       assets: paidAssets,

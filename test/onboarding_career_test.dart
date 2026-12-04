@@ -300,7 +300,7 @@ void main() {
     await advance();
     expect(find.text('Practice month · 2/6'), findsOneWidget);
     expect(tester.widget<TextButton>(next).onPressed, isNull);
-    final groceries = find.widgetWithText(ChoiceChip, 'Groceries');
+    final groceries = find.text('Seri Pagi');
     final shopScroll = find.byWidgetPredicate((widget) =>
         widget is Scrollable && widget.axisDirection == AxisDirection.down);
     await tester.scrollUntilVisible(groceries, 140, scrollable: shopScroll);
@@ -312,14 +312,7 @@ void main() {
     expect(groceryPointer, findsOneWidget);
     final hand = find.descendant(
         of: groceryPointer, matching: find.byIcon(Icons.touch_app_rounded));
-    final categoryStrip = find.ancestor(
-      of: groceries,
-      matching: find.byWidgetPredicate((widget) =>
-          widget is SingleChildScrollView &&
-          widget.scrollDirection == Axis.horizontal),
-    );
-    expect(tester.getRect(hand).top,
-        greaterThanOrEqualTo(tester.getRect(categoryStrip).top));
+    expect(hand, findsOneWidget);
     await tester.tap(groceries);
     await tester.pumpAndSettle();
     final rice = find.text('Rice');

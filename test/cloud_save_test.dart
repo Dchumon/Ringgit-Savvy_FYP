@@ -538,7 +538,11 @@ void main() {
       builder: (_, __) => ShellScreen(controller: controller),
     )));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Your basket'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Add suggested essentials'));
+    await tester.pumpAndSettle();
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
     controller.setTab(0);
     await tester.pumpAndSettle();

@@ -19,6 +19,36 @@ class AssetsScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 30),
       children: [
         SectionTitle('Your assets', subtitle: 'Tap a home or car to manage its financing or sell it.'),
+        if (!controller.player!.isMinor)
+          Card(
+              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: ExpansionTile(
+                  leading: const Icon(Icons.groups_rounded),
+                  title: const AppText('Household arrangements'),
+                  children: [
+                    ListTile(
+                        title: const AppText('People in this household'),
+                        trailing: DropdownButton<int>(
+                            value: controller.player!.householdSize,
+                            items: [
+                              for (var size = 1; size <= 8; size++)
+                                DropdownMenuItem(value: size, child: Text('$size'))
+                            ],
+                            onChanged: (size) => controller.updateHousehold(size: size))),
+                    if (controller.player!.currentHome == null)
+                      SwitchListTile(
+                          title: const AppText('Staying with family'),
+                          subtitle: const AppText('Turn off if you have no stable place to stay.'),
+                          value: controller.player!.staysWithFamily,
+                          onChanged: (v) => controller.updateHousehold(withFamily: v)),
+                    if (!controller.player!.assets.any((a) => a.type == ProductType.car))
+                      SwitchListTile(
+                          title: const AppText('Can walk or share a regular ride'),
+                          subtitle: const AppText(
+                              'Bus and train tickets also cover transport this month.'),
+                          value: controller.player!.walkableCommute,
+                          onChanged: (v) => controller.updateHousehold(walkable: v)),
+                  ])),
         if (assets.isEmpty)
           Padding(
             padding: const EdgeInsets.all(16),

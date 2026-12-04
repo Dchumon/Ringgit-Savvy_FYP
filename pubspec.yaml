@@ -29,6 +29,7 @@ flutter:
     - assets/avatars/
     - assets/data/cpi_2d.json
     - assets/images/ringgit_savvy_logo.png
+    - assets/images/street/
     - assets/images/shop/ # Bundled thumbnails for adult and student catalogues.
     - assets/audio/happy.wav
     - assets/audio/sad.wav
