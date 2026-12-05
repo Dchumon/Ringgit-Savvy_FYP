@@ -3351,7 +3351,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get finishTutorial => 'Tamatkan tutorial';
 
   @override
-  String get nextTutorialStep => 'Langkah tutorial seterusnya';
+  String get nextTutorialStep => 'Langkah seterusnya';
 
   @override
   String get practiceHousehold => 'Isi rumah latihan';
@@ -3364,7 +3364,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get tutorialOffer =>
-      'Cuba satu bulan latihan sebelum memulakan isi rumah anda.';
+      'Cuba beberapa pilihan belanja dan lihat kesannya pada isi rumah anda. Anda boleh keluar bila-bila masa.';
 
   @override
   String get tutorialSetup =>
@@ -3884,5 +3884,147 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String careerChancesDescription(String age) {
     return 'Peluang setiap tahap kerjaya jika cabutan isi rumah memilih umur $age.';
+  }
+
+  @override
+  String get practicePlanTeen =>
+      'Semak elaun anda dan tentukan jumlah yang mahu disimpan untuk perbelanjaan mengejut.';
+
+  @override
+  String get practicePlanAdult =>
+      'Semak baki selepas membayar bil. Simpan sedikit untuk perbelanjaan mengejut.';
+
+  @override
+  String get practiceShopTeen =>
+      'Keluarga menanggung keperluan rumah. Bandingkan harga barangan sendiri dan simpan sebahagian elaun.';
+
+  @override
+  String get practiceShopAdult =>
+      'Cukupkan barangan dapur dan penjagaan kesihatan. Bandingkan harga dan semak apa yang masih kurang sebelum membeli lagi.';
+
+  @override
+  String get practiceReviewSpending =>
+      'Semak bayaran anda. Cuba buang satu pembelian dan lihat perubahan pada baki bulanan.';
+
+  @override
+  String practiceChooseQuest(String amount) {
+    return 'Pilih misi yang mampu dicapai. Bolehkah anda menyimpan $amount pada akhir bulan?';
+  }
+
+  @override
+  String get practiceAssetsTeen =>
+      'Buka kereta contoh untuk melihat nilai aset isi rumah.';
+
+  @override
+  String get practiceAssetsAdult =>
+      'Buka kereta contoh untuk melihat ansuran yang telah dikira dalam bajet bulanan.';
+
+  @override
+  String get practiceReady =>
+      'Pilih Tamatkan bulan di laman Utama apabila sedia, kemudian bandingkan kos dan kesan setiap pilihan terhadap kesejahteraan.';
+
+  @override
+  String practiceNeeds(String items) {
+    return 'Masih diperlukan · $items';
+  }
+
+  @override
+  String get practiceNeedsMet =>
+      'Keperluan sudah cukup. Belanja tambahan tidak menambah liputan.';
+
+  @override
+  String practiceNetBeforeEvent(String amount) {
+    return 'Anggaran baki bulanan sebelum peristiwa · $amount';
+  }
+
+  @override
+  String practiceNetAfterChoice(String amount) {
+    return 'Anggaran baki bulanan · $amount';
+  }
+
+  @override
+  String get practiceBackToPlan => 'Kembali ke rancangan';
+
+  @override
+  String get practiceStartMyGame => 'Mulakan permainan saya';
+
+  @override
+  String get practiceReturnToGame => 'Kembali ke permainan saya';
+
+  @override
+  String get practiceWhyResult => 'Faktor yang mempengaruhi bulan anda';
+
+  @override
+  String practiceRecapGaps(String items) {
+    return '$items belum mencukupi. Kekurangan ini menurunkan Skor Bajet dan mengehadkan peningkatan Kesihatan.';
+  }
+
+  @override
+  String get practiceRecapNeedsMet =>
+      'Anda memenuhi keperluan asas, lalu membantu Skor Bajet dan Kesihatan.';
+
+  @override
+  String get practiceRecapWithinIncome =>
+      'Belanja biasa dan kos peristiwa muat dalam pendapatan anda. Ini membantu Skor Bajet dan mengurangkan Tekanan.';
+
+  @override
+  String get practiceRecapShortfall =>
+      'Belanja biasa dan kos peristiwa melebihi pendapatan anda. Ini menurunkan Skor Bajet dan meningkatkan Tekanan.';
+
+  @override
+  String get practiceRecapQuests =>
+      'Misi yang selesai boleh menambah mata kepada Skor Bajet.';
+
+  @override
+  String get practiceRetryEssentials =>
+      'Cuba lagi dengan memenuhi satu lagi keperluan dan bandingkan hasilnya.';
+
+  @override
+  String get practiceRetryShortfall =>
+      'Cuba lagi dengan menukar satu pembelian atau memilih pilihan peristiwa yang lebih murah.';
+
+  @override
+  String get practiceRetryChoice =>
+      'Cuba lagi dengan menukar satu keputusan dan lihat kesannya pada simpanan dan kesejahteraan.';
+
+  @override
+  String get practiceSinceLastAttempt =>
+      'Perubahan daripada percubaan sebelumnya';
+
+  @override
+  String practiceStepProgress(String step, String total) {
+    return 'Langkah $step daripada $total';
+  }
+
+  @override
+  String get practicePlanTitle => 'Rancang bulan anda';
+
+  @override
+  String get practiceShopTitle => 'Penuhi keperluan asas';
+
+  @override
+  String get practiceYouthShopTitle => 'Berbelanja dengan elaun anda';
+
+  @override
+  String get practiceSpendingTitle => 'Semak perbelanjaan';
+
+  @override
+  String get practiceQuestsTitle => 'Pilih misi';
+
+  @override
+  String get practiceAssetsTitle => 'Semak aset anda';
+
+  @override
+  String get practiceEndTitle => 'Tamatkan bulan latihan anda';
+
+  @override
+  String get practiceProjectedBalance => 'Anggaran baki sebelum peristiwa';
+
+  @override
+  String get practiceNeedsTitle => 'Masih diperlukan';
+
+  @override
+  String practiceGoToTab(String tab) {
+    return 'Pergi ke $tab';
   }
 }

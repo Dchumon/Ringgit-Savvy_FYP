@@ -5729,7 +5729,7 @@ abstract class AppLocalizations {
   /// No description provided for @nextTutorialStep.
   ///
   /// In en, this message translates to:
-  /// **'Next tutorial step'**
+  /// **'Next step'**
   String get nextTutorialStep;
 
   /// No description provided for @practiceHousehold.
@@ -5753,7 +5753,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialOffer.
   ///
   /// In en, this message translates to:
-  /// **'Try a practice month before starting your household.'**
+  /// **'Try different spending choices and see how they affect your household. Exit anytime.'**
   String get tutorialOffer;
 
   /// No description provided for @tutorialSetup.
@@ -6638,6 +6638,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Odds of each career level if the household roll picks age {age}.'**
   String careerChancesDescription(String age);
+
+  /// No description provided for @practicePlanTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your allowance and decide how much to keep for a surprise expense.'**
+  String get practicePlanTeen;
+
+  /// No description provided for @practicePlanAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what’s left after bills. Leave room for a surprise expense.'**
+  String get practicePlanAdult;
+
+  /// No description provided for @practiceShopTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family covers household essentials. Compare prices for your own purchases and keep some allowance.'**
+  String get practiceShopTeen;
+
+  /// No description provided for @practiceShopAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover groceries and healthcare. Compare prices and check what is still missing before you buy more.'**
+  String get practiceShopAdult;
+
+  /// No description provided for @practiceReviewSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what you paid. Try removing a purchase and see how it changes your monthly balance.'**
+  String get practiceReviewSpending;
+
+  /// No description provided for @practiceChooseQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an achievable quest. Can you finish with {amount} saved?'**
+  String practiceChooseQuest(String amount);
+
+  /// No description provided for @practiceAssetsTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sample car to see what a household asset is worth.'**
+  String get practiceAssetsTeen;
+
+  /// No description provided for @practiceAssetsAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sample car to see the instalment your monthly budget already includes.'**
+  String get practiceAssetsAdult;
+
+  /// No description provided for @practiceReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Select End month on Home when ready, then compare the cost and well-being effects of each event option.'**
+  String get practiceReady;
+
+  /// No description provided for @practiceNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed · {items}'**
+  String practiceNeeds(String items);
+
+  /// No description provided for @practiceNeedsMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials covered. Extra spending adds no more coverage.'**
+  String get practiceNeedsMet;
+
+  /// No description provided for @practiceNetBeforeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected monthly net before the event · {amount}'**
+  String practiceNetBeforeEvent(String amount);
+
+  /// No description provided for @practiceNetAfterChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected monthly net · {amount}'**
+  String practiceNetAfterChoice(String amount);
+
+  /// No description provided for @practiceBackToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to plan'**
+  String get practiceBackToPlan;
+
+  /// No description provided for @practiceStartMyGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my game'**
+  String get practiceStartMyGame;
+
+  /// No description provided for @practiceReturnToGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to my game'**
+  String get practiceReturnToGame;
+
+  /// No description provided for @practiceWhyResult.
+  ///
+  /// In en, this message translates to:
+  /// **'What shaped your month'**
+  String get practiceWhyResult;
+
+  /// No description provided for @practiceRecapGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'You were short on {items}. Missing essentials lowers Budget Score and limits Health gains.'**
+  String practiceRecapGaps(String items);
+
+  /// No description provided for @practiceRecapNeedsMet.
+  ///
+  /// In en, this message translates to:
+  /// **'You covered your essentials, which helped Budget Score and Health.'**
+  String get practiceRecapNeedsMet;
+
+  /// No description provided for @practiceRecapWithinIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Your regular spending and event fit within your income. Staying within income helps Budget Score and eases Stress.'**
+  String get practiceRecapWithinIncome;
+
+  /// No description provided for @practiceRecapShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Your regular spending and event exceeded your income. This pulled Budget Score down and raised Stress.'**
+  String get practiceRecapShortfall;
+
+  /// No description provided for @practiceRecapQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed quests can add points to your Budget Score.'**
+  String get practiceRecapQuests;
+
+  /// No description provided for @practiceRetryEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'On a retry, cover one more essential and compare the results.'**
+  String get practiceRetryEssentials;
+
+  /// No description provided for @practiceRetryShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'On a retry, swap one purchase or try a lower-cost event choice.'**
+  String get practiceRetryShortfall;
+
+  /// No description provided for @practiceRetryChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'On a retry, change one decision to see what happens to savings and well-being.'**
+  String get practiceRetryChoice;
+
+  /// No description provided for @practiceSinceLastAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Change from your last attempt'**
+  String get practiceSinceLastAttempt;
+
+  /// No description provided for @practiceStepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String practiceStepProgress(String step, String total);
+
+  /// No description provided for @practicePlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your month'**
+  String get practicePlanTitle;
+
+  /// No description provided for @practiceShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials'**
+  String get practiceShopTitle;
+
+  /// No description provided for @practiceYouthShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop with your allowance'**
+  String get practiceYouthShopTitle;
+
+  /// No description provided for @practiceSpendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review spending'**
+  String get practiceSpendingTitle;
+
+  /// No description provided for @practiceQuestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a quest'**
+  String get practiceQuestsTitle;
+
+  /// No description provided for @practiceAssetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your assets'**
+  String get practiceAssetsTitle;
+
+  /// No description provided for @practiceEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your practice month'**
+  String get practiceEndTitle;
+
+  /// No description provided for @practiceProjectedBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected balance before the event'**
+  String get practiceProjectedBalance;
+
+  /// No description provided for @practiceNeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get practiceNeedsTitle;
+
+  /// No description provided for @practiceGoToTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {tab}'**
+  String practiceGoToTab(String tab);
 }
 
 class _AppLocalizationsDelegate

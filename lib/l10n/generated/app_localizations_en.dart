@@ -3326,7 +3326,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishTutorial => 'Finish tutorial';
 
   @override
-  String get nextTutorialStep => 'Next tutorial step';
+  String get nextTutorialStep => 'Next step';
 
   @override
   String get practiceHousehold => 'Practice household';
@@ -3339,7 +3339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialOffer =>
-      'Try a practice month before starting your household.';
+      'Try different spending choices and see how they affect your household. Exit anytime.';
 
   @override
   String get tutorialSetup =>
@@ -3853,5 +3853,146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String careerChancesDescription(String age) {
     return 'Odds of each career level if the household roll picks age $age.';
+  }
+
+  @override
+  String get practicePlanTeen =>
+      'Check your allowance and decide how much to keep for a surprise expense.';
+
+  @override
+  String get practicePlanAdult =>
+      'Check what’s left after bills. Leave room for a surprise expense.';
+
+  @override
+  String get practiceShopTeen =>
+      'Your family covers household essentials. Compare prices for your own purchases and keep some allowance.';
+
+  @override
+  String get practiceShopAdult =>
+      'Cover groceries and healthcare. Compare prices and check what is still missing before you buy more.';
+
+  @override
+  String get practiceReviewSpending =>
+      'Review what you paid. Try removing a purchase and see how it changes your monthly balance.';
+
+  @override
+  String practiceChooseQuest(String amount) {
+    return 'Pick an achievable quest. Can you finish with $amount saved?';
+  }
+
+  @override
+  String get practiceAssetsTeen =>
+      'Open the sample car to see what a household asset is worth.';
+
+  @override
+  String get practiceAssetsAdult =>
+      'Open the sample car to see the instalment your monthly budget already includes.';
+
+  @override
+  String get practiceReady =>
+      'Select End month on Home when ready, then compare the cost and well-being effects of each event option.';
+
+  @override
+  String practiceNeeds(String items) {
+    return 'Still needed · $items';
+  }
+
+  @override
+  String get practiceNeedsMet =>
+      'Essentials covered. Extra spending adds no more coverage.';
+
+  @override
+  String practiceNetBeforeEvent(String amount) {
+    return 'Projected monthly net before the event · $amount';
+  }
+
+  @override
+  String practiceNetAfterChoice(String amount) {
+    return 'Projected monthly net · $amount';
+  }
+
+  @override
+  String get practiceBackToPlan => 'Back to plan';
+
+  @override
+  String get practiceStartMyGame => 'Start my game';
+
+  @override
+  String get practiceReturnToGame => 'Return to my game';
+
+  @override
+  String get practiceWhyResult => 'What shaped your month';
+
+  @override
+  String practiceRecapGaps(String items) {
+    return 'You were short on $items. Missing essentials lowers Budget Score and limits Health gains.';
+  }
+
+  @override
+  String get practiceRecapNeedsMet =>
+      'You covered your essentials, which helped Budget Score and Health.';
+
+  @override
+  String get practiceRecapWithinIncome =>
+      'Your regular spending and event fit within your income. Staying within income helps Budget Score and eases Stress.';
+
+  @override
+  String get practiceRecapShortfall =>
+      'Your regular spending and event exceeded your income. This pulled Budget Score down and raised Stress.';
+
+  @override
+  String get practiceRecapQuests =>
+      'Completed quests can add points to your Budget Score.';
+
+  @override
+  String get practiceRetryEssentials =>
+      'On a retry, cover one more essential and compare the results.';
+
+  @override
+  String get practiceRetryShortfall =>
+      'On a retry, swap one purchase or try a lower-cost event choice.';
+
+  @override
+  String get practiceRetryChoice =>
+      'On a retry, change one decision to see what happens to savings and well-being.';
+
+  @override
+  String get practiceSinceLastAttempt => 'Change from your last attempt';
+
+  @override
+  String practiceStepProgress(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get practicePlanTitle => 'Plan your month';
+
+  @override
+  String get practiceShopTitle => 'Cover essentials';
+
+  @override
+  String get practiceYouthShopTitle => 'Shop with your allowance';
+
+  @override
+  String get practiceSpendingTitle => 'Review spending';
+
+  @override
+  String get practiceQuestsTitle => 'Pick a quest';
+
+  @override
+  String get practiceAssetsTitle => 'Review your assets';
+
+  @override
+  String get practiceEndTitle => 'Finish your practice month';
+
+  @override
+  String get practiceProjectedBalance => 'Projected balance before the event';
+
+  @override
+  String get practiceNeedsTitle => 'Still needed';
+
+  @override
+  String practiceGoToTab(String tab) {
+    return 'Go to $tab';
   }
 }

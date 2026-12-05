@@ -7,6 +7,7 @@ import '../localization.dart';
 import '../models.dart' show AppColorTheme;
 import '../services/repository.dart';
 import '../widgets/common.dart';
+import 'tutorial_screen.dart';
 
 class SettingsButton extends StatelessWidget {
   const SettingsButton({super.key, required this.controller});
@@ -113,6 +114,17 @@ class SettingsScreen extends StatelessWidget {
                             onChanged: busy ? null : controller.setTheme,
                           ),
                         ],
+                      ),
+                    ),
+                  if (player != null)
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.school_outlined),
+                        title: Text(strings.replayTutorial),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: busy
+                            ? null
+                            : () => TutorialScreen.replay(context, player),
                       ),
                     ),
                   if (controller.canUseHouseholdProfiles)

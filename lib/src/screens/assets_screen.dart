@@ -8,9 +8,8 @@ import '../widgets/debt_settlement.dart';
 import '../widgets/tutorial_pointer.dart';
 
 class AssetsScreen extends StatelessWidget {
-  const AssetsScreen({super.key, required this.controller, this.onAssetOpened});
+  const AssetsScreen({super.key, required this.controller});
   final GameController controller;
-  final VoidCallback? onAssetOpened;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +84,6 @@ class AssetsScreen extends StatelessWidget {
   }
 
   Future<void> _manage(BuildContext context, OwnedAsset asset) async {
-    onAssetOpened?.call();
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,

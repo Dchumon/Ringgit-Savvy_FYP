@@ -27,17 +27,15 @@ class ShellScreen extends StatefulWidget {
     this.tutorialGuide,
     this.tutorialTab,
     this.onTutorialExit,
-    this.onTutorialFinished,
-    this.canEndPracticeMonth = false,
-    this.onAssetOpened,
+    this.practiceEvent,
+    this.onPracticeMonthEnded,
   });
   final GameController controller;
   final Widget? tutorialGuide;
   final int? tutorialTab;
   final VoidCallback? onTutorialExit;
-  final VoidCallback? onTutorialFinished;
-  final bool canEndPracticeMonth;
-  final VoidCallback? onAssetOpened;
+  final LifeEvent? practiceEvent;
+  final Future<void> Function(PlayerState, MonthResult)? onPracticeMonthEnded;
 
   @override
   State<ShellScreen> createState() => _ShellScreenState();
@@ -52,7 +50,6 @@ class _ShellScreenState extends State<ShellScreen> {
   Widget? get tutorialGuide => widget.tutorialGuide;
   int? get tutorialTab => widget.tutorialTab;
   VoidCallback? get onTutorialExit => widget.onTutorialExit;
-  VoidCallback? get onTutorialFinished => widget.onTutorialFinished;
 
   @override
   void didUpdateWidget(covariant ShellScreen oldWidget) {
@@ -73,7 +70,15 @@ class _ShellScreenState extends State<ShellScreen> {
     if (player.education.needsChoice) {
       return EducationChoiceScreen(
         controller: controller,
-        actions: [if (onTutorialExit == null) SettingsButton(controller: controller)],
+        actions: [
+          if (onTutorialExit != null)
+            TextButton(
+              onPressed: onTutorialExit,
+              child: Text(appStrings(context).exitTutorial),
+            )
+          else
+            SettingsButton(controller: controller),
+        ],
       );
     }
     final activeQuests = controller.engine.currentQuests(player).where((q) => !q.complete).length;
@@ -82,7 +87,7 @@ class _ShellScreenState extends State<ShellScreen> {
       BudgetScreen(controller: controller),
       ShopScreen(key: _shopKey, controller: controller),
       QuestsScreen(controller: controller),
-      AssetsScreen(controller: controller, onAssetOpened: widget.onAssetOpened),
+      AssetsScreen(controller: controller),
     ];
     final gamePages =
         IndexedStack(index: controller.selectedTab, children: pages);
@@ -92,6 +97,7 @@ class _ShellScreenState extends State<ShellScreen> {
         );
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: onTutorialExit == null,
         toolbarHeight: 72,
         titleSpacing: 18,
         title: Row(children: [
@@ -117,12 +123,12 @@ class _ShellScreenState extends State<ShellScreen> {
               ])),
         ]),
         actions: [
-          if (onTutorialExit != null)
+          if (onTutorialExit != null && tutorialGuide == null)
             TextButton(
               onPressed: onTutorialExit,
               child: const AppText('Exit tutorial'),
-            )
-          else ...[
+            ),
+          if (onTutorialExit == null) ...[
             SettingsButton(controller: controller),
             IconButton(
               tooltip: translate(context, 'Spending history'),
@@ -162,7 +168,19 @@ class _ShellScreenState extends State<ShellScreen> {
       ),
       body: tutorialGuide == null
           ? gamePages
-          : Column(children: [tutorialGuide!, Expanded(child: gamePages)]),
+          : LayoutBuilder(
+              builder: (context, constraints) => Column(children: [
+                ConstrainedBox(
+                  constraints:
+                      BoxConstraints(maxHeight: constraints.maxHeight * 2 / 3),
+                  child: SingleChildScrollView(
+                    primary: false,
+                    child: tutorialGuide!,
+                  ),
+                ),
+                Expanded(child: gamePages),
+              ]),
+            ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: controller.selectedTab,
         onDestinationSelected: controller.setTab,
@@ -191,12 +209,13 @@ class _ShellScreenState extends State<ShellScreen> {
     );
   }
 
-  Future<int?> _chooseScenario(BuildContext context, LifeEvent event) =>
+  Future<int?> _chooseScenario(BuildContext context, LifeEvent event,
+          {double? practiceNetBeforeEvent}) =>
       showDialog<int>(
         context: context,
         barrierDismissible: false,
         builder: (context) => PopScope(
-          canPop: false,
+          canPop: practiceNetBeforeEvent != null,
           child: AlertDialog(
             icon: const Icon(Icons.casino_rounded),
             title: AppText(event.title),
@@ -206,6 +225,11 @@ class _ShellScreenState extends State<ShellScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppText(event.description),
+                if (practiceNetBeforeEvent != null) ...[
+                  const SizedBox(height: 8),
+                  Text(appStrings(context)
+                      .practiceNetBeforeEvent(ringgit(practiceNetBeforeEvent))),
+                ],
                 const SizedBox(height: 16),
                 for (final (index, choice) in event.choices.indexed)
                   Padding(
@@ -219,6 +243,12 @@ class _ShellScreenState extends State<ShellScreen> {
                           children: [
                             AppText(choice.label, textAlign: TextAlign.center),
                             Text(ringgit(choice.cost)),
+                            if (practiceNetBeforeEvent != null)
+                              Text(
+                                appStrings(context).practiceNetAfterChoice(
+                                    ringgit(practiceNetBeforeEvent - choice.cost)),
+                                textAlign: TextAlign.center,
+                              ),
                             Wrap(
                               alignment: WrapAlignment.center,
                               spacing: 10,
@@ -239,17 +269,29 @@ class _ShellScreenState extends State<ShellScreen> {
                   ),
               ],
             ),
+            actions: practiceNetBeforeEvent == null
+                ? null
+                : [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(appStrings(context).practiceBackToPlan),
+                    ),
+                    _exitPracticeButton(context),
+                  ],
           ),
         ),
       );
 
+  Widget _exitPracticeButton(BuildContext dialog) => TextButton(
+        onPressed: () {
+          Navigator.pop(dialog);
+          onTutorialExit?.call();
+        },
+        child: Text(appStrings(dialog).exitTutorial),
+      );
+
   Future<void> _endMonth(BuildContext context) async {
     if (_endingMonth) return;
-    if (onTutorialFinished != null && !widget.canEndPracticeMonth) {
-      showMessage(
-          context, 'Follow the tutorial steps before ending the month.');
-      return;
-    }
     if (controller.utilityBillOutstanding > 0) {
       showMessage(
           context, 'Pay your utility receipt on Home before ending the month.');
@@ -328,6 +370,7 @@ class _ShellScreenState extends State<ShellScreen> {
           title: Text(strings.monthEndBasketTitle),
           content: Text(strings.monthEndBasketDetails(itemCount)),
           actions: [
+            if (onTutorialExit != null) _exitPracticeButton(dialog),
             TextButton(
               onPressed: () => Navigator.pop(dialog, true),
               child: Text(strings.monthEndContinueAnyway),
@@ -350,8 +393,9 @@ class _ShellScreenState extends State<ShellScreen> {
       if (continueWithoutBasket != true) return;
     }
 
+    if (!context.mounted || !identical(controller.player, player)) return;
     final existingOffer = player.availablePromotion;
-    if (onTutorialFinished == null && existingOffer != null) {
+    if (widget.practiceEvent == null && existingOffer != null) {
       final proceed = await _showPromotionOffer(
         context, player, existingOffer, beforeMonthEnd: true,
       );
@@ -361,10 +405,13 @@ class _ShellScreenState extends State<ShellScreen> {
     }
 
     final previousTier = player.tier;
-    final event = controller.engine.rollEvent(player);
+    final event = widget.practiceEvent ?? controller.engine.rollEvent(player);
     LifeEvent resolvedEvent = event;
     if (event.choices.isNotEmpty) {
-      final choice = await _chooseScenario(context, event);
+      final choice = await _chooseScenario(context, event,
+          practiceNetBeforeEvent: widget.practiceEvent == null
+              ? null
+              : controller.engine.projectedShoppingNet(player));
       if (choice == null ||
           !context.mounted ||
           !identical(controller.player, player)) {
@@ -374,6 +421,10 @@ class _ShellScreenState extends State<ShellScreen> {
     }
     final result = await controller.endMonth(resolvedEvent: resolvedEvent);
     if (!context.mounted) return;
+    if (widget.onPracticeMonthEnded case final showPracticeRecap?) {
+      await showPracticeRecap(player, result);
+      return;
+    }
     final nextPlayer = controller.player!;
     final wellbeing = nextPlayer.wellbeing;
     final promotionOffer = nextPlayer.availablePromotion;
@@ -384,12 +435,11 @@ class _ShellScreenState extends State<ShellScreen> {
     final featuredSpending = player.purchases
         .where((purchase) => featuredIds.contains(purchase.itemId))
         .fold<double>(0, (total, purchase) => total + purchase.total);
-    final acknowledged = await showDialog<bool>(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => PopScope(
-        canPop: onTutorialFinished == null,
-        child: AlertDialog(
+      builder: (context) {
+        return AlertDialog(
           clipBehavior: Clip.antiAlias,
           insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
           contentPadding: EdgeInsets.zero,
@@ -491,21 +541,14 @@ class _ShellScreenState extends State<ShellScreen> {
             ])),
           actions: [
             FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: AppText(
-                onTutorialFinished == null ? 'Continue' : 'Finish tutorial',
-              ),
+              onPressed: () => Navigator.pop(context),
+              child: const AppText('Continue'),
             )
           ],
-        ),
-      ),
+        );
+      },
     );
     if (!context.mounted || !identical(controller.player, nextPlayer)) return;
-    if (onTutorialFinished != null && acknowledged == true) {
-      onTutorialFinished!();
-      return;
-    }
-    if (onTutorialFinished != null) return;
     if (nextPlayer.bankBalance >= 0) {
       if (newOffer != null) {
         await _showPromotionOffer(context, nextPlayer, newOffer, beforeMonthEnd: false);

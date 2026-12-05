@@ -15,10 +15,34 @@ import 'package:rumah_ku_game/src/widgets/tutorial_pointer.dart';
 import 'package:rumah_ku_game/src/screens/help_screen.dart';
 import 'package:rumah_ku_game/src/screens/home_screen.dart';
 import 'package:rumah_ku_game/src/screens/onboarding_screen.dart';
+import 'package:rumah_ku_game/src/screens/settings_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
+import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 
 const _writePreviews = bool.fromEnvironment('WRITE_SETUP_PREVIEWS');
+
+class _OnboardingController extends GameController {
+  _OnboardingController() : super(GameRepository(supabaseEnabled: false));
+
+  ({String name, List<OwnedAsset> assets})? householdRequest;
+
+  @override
+  Future<void> createPlayer(
+    String name,
+    int age,
+    HouseholdTier tier, {
+    CareerPath careerPath = CareerPath.service,
+    bool privateSchool = false,
+    bool chooseAt18 = false,
+    CareerLevel careerLevel = CareerLevel.entry,
+    List<OwnedAsset> startingAssets = const [],
+    PartTimeJob? partTimeJob,
+    String avatarId = 'malay_male',
+  }) async {
+    householdRequest = (name: name, assets: startingAssets);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -138,9 +162,11 @@ void main() {
     }
   }
 
-  testWidgets('exiting the optional tutorial returns to new household setup',
+  testWidgets('exiting the optional tutorial starts the real household',
       (tester) async {
-    await tester.pumpWidget(app());
+    final onboarding = _OnboardingController();
+    addTearDown(onboarding.dispose);
+    await tester.pumpWidget(app(child: OnboardingScreen(controller: onboarding)));
     await tester.pumpAndSettle();
     final name = find.byType(TextField);
     await tester.enterText(name, 'Practice setup');
@@ -170,15 +196,15 @@ void main() {
     await tester.ensureVisible(start);
     await tester.tap(start);
     await tester.pumpAndSettle();
-    expect(find.text('Practice month · 1/6'), findsOneWidget);
-    expect(controller.player, isNull);
+    expect(find.text('Step 1 of 6'), findsOneWidget);
+    expect(onboarding.householdRequest, isNull);
 
     await tester.tap(find.text('Exit tutorial'));
     await tester.pumpAndSettle();
-    expect(find.text('Review your household'), findsOneWidget);
-    expect(find.text('Practice setup'), findsOneWidget);
-    expect(controller.player, isNull);
+    expect(find.text('Exit tutorial'), findsNothing);
     expect(tester.takeException(), isNull);
+    expect(onboarding.householdRequest?.name, 'Practice setup');
+    expect(onboarding.householdRequest?.assets, isEmpty);
   });
 
   testWidgets(
@@ -278,7 +304,54 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('the replay walks through real actions without changing the save',
+  testWidgets('the practice card adapts to desktop and mobile from Settings',
+      (tester) async {
+    tester.view.physicalSize = const Size(1120, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final saved = controller.engine
+        .createPlayer('Saved household', 16, HouseholdTier.B40)
+        .copyWith(month: 4);
+    controller.player = saved;
+    final settings = find.byType(SettingsScreen);
+    await tester.pumpWidget(app(child: SettingsScreen(controller: controller)));
+    await tapAndSettle(tester, find.text('Replay tutorial'));
+
+    final practice =
+        tester.widget<ShellScreen>(find.byType(ShellScreen)).controller;
+    expect(practice.player!.age, 16);
+    expect(practice.player!.month, 1);
+    final title = find.text('Plan your month');
+    final balance = find.text('Projected balance before the event');
+    expect(tester.getTopLeft(balance).dx,
+        greaterThan(tester.getTopRight(title).dx));
+    expect(find.text('Go to Home'), findsNothing);
+
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(balance).dy,
+        greaterThan(tester.getBottomLeft(title).dy));
+    expect(tester.getBottomLeft(find.byType(HomeScreen)).dy,
+        closeTo(tester.getTopLeft(find.byType(NavigationBar)).dy, 1));
+    await tapAndSettle(
+        tester, find.widgetWithText(NavigationDestination, 'Shop'));
+    await tapAndSettle(tester, find.text('Go to Home'));
+    expect(practice.selectedTab, 0);
+    expect(find.text('Go to Home'), findsNothing);
+    await tapAndSettle(tester, find.text('Next step'));
+    expect(find.text('Shop with your allowance'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Back'));
+    expect(title, findsOneWidget);
+    await tapAndSettle(tester, find.text('Exit tutorial'));
+
+    expect(settings, findsOneWidget);
+    expect(controller.player, same(saved));
+    expect(controller.spendingHistory, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('practice retries compare real choices without changing the save',
       (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -291,18 +364,22 @@ void main() {
     await tester.tap(find.text('Replay tutorial'));
     await tester.pumpAndSettle();
 
-    final next = find.widgetWithText(TextButton, 'Next tutorial step');
+    final next = find.text('Next step');
     Future<void> advance() async {
       await tester.tap(next);
       await tester.pumpAndSettle();
     }
 
     await advance();
-    expect(find.text('Practice month · 2/6'), findsOneWidget);
-    expect(tester.widget<TextButton>(next).onPressed, isNull);
+    expect(find.text('Step 2 of 6'), findsOneWidget);
+    expect(find.text('Cover essentials'), findsOneWidget);
+    expect(find.textContaining('Still needed'), findsOneWidget);
     final groceries = find.text('Seri Pagi');
-    final shopScroll = find.byWidgetPredicate((widget) =>
-        widget is Scrollable && widget.axisDirection == AxisDirection.down);
+    final shopScroll = find.descendant(
+      of: find.byType(ShopScreen),
+      matching: find.byWidgetPredicate((widget) =>
+          widget is Scrollable && widget.axisDirection == AxisDirection.down),
+    );
     await tester.scrollUntilVisible(groceries, 140, scrollable: shopScroll);
     await tester.pumpAndSettle();
     final groceryPointer = find.ancestor(
@@ -323,7 +400,6 @@ void main() {
     final shopStrings = appStrings(tester.element(find.text('Rice').last));
     await tester.tap(find.text(shopStrings.shopAddToBasket('RM 28.00')));
     await tester.pumpAndSettle();
-    expect(tester.widget<TextButton>(next).onPressed, isNull);
     await tester.tap(find.text(shopStrings.shopReviewBasket('RM 28.00')));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(shopStrings.increasePurchaseQuantity));
@@ -333,14 +409,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(shopStrings.shopCheckout('RM 28.00')));
     await tester.pumpAndSettle();
+    ScaffoldMessenger.of(tester.element(next)).hideCurrentSnackBar();
+    await tester.pumpAndSettle();
 
     await advance();
-    expect(find.text('Practice month · 3/6'), findsOneWidget);
-    expect(tester.widget<TextButton>(next).onPressed, isNull);
+    expect(find.text('Step 3 of 6'), findsOneWidget);
     final purchases = find.text("This month's purchases");
-    await tester.ensureVisible(purchases);
-    await tester.tap(purchases);
+    await Scrollable.ensureVisible(tester.element(purchases), alignment: .5);
     await tester.pumpAndSettle();
+    await tapAndSettle(tester, purchases);
     await tester.tap(find.text('Rice'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Remove and refund'));
@@ -349,46 +426,67 @@ void main() {
     await tester.pumpAndSettle();
 
     await advance();
-    expect(find.text('Practice month · 4/6'), findsOneWidget);
+    expect(find.text('Step 4 of 6'), findsOneWidget);
     await advance();
-    expect(find.text('Practice month · 5/6'), findsOneWidget);
-    await tester.tap(find.text('Used Compact Car'));
+    expect(find.text('Step 5 of 6'), findsOneWidget);
+    final practiceCar = find.text('Used Compact Car');
+    await Scrollable.ensureVisible(tester.element(practiceCar), alignment: .5);
     await tester.pumpAndSettle();
+    await tapAndSettle(tester, practiceCar);
     expect(find.textContaining('RM 350.00'), findsWidgets);
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
 
     await advance();
-    expect(find.text('Practice month · 6/6'), findsOneWidget);
+    expect(find.text('Step 6 of 6'), findsOneWidget);
     final practice =
         tester.widget<ShellScreen>(find.byType(ShellScreen)).controller;
+    final income = practice.player!.monthlyIncome;
     expect(practice.player!.purchases, isEmpty);
-    final endMonth = find.text('End month & calculate results');
-    await tester.scrollUntilVisible(
-      endMonth,
-      280,
-      scrollable: find
-          .descendant(
-            of: find.byType(HomeScreen),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await Scrollable.ensureVisible(tester.element(endMonth), alignment: 0.5);
-    await tester.pumpAndSettle();
-    await tester.tap(endMonth);
-    await tester.pumpAndSettle();
-    final scenario = find.byKey(const ValueKey('scenario-choice-0'));
-    if (scenario.evaluate().isNotEmpty) {
-      await tester.ensureVisible(scenario);
-      await tester.tap(scenario);
+    Future<void> finishMonth(int choice) async {
+      final endMonth = find.text('End month & calculate results');
+      await tester.scrollUntilVisible(
+        endMonth,
+        280,
+        scrollable: find
+            .descendant(
+              of: find.byType(HomeScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await Scrollable.ensureVisible(tester.element(endMonth), alignment: 0.5);
       await tester.pumpAndSettle();
+      await tester.tap(endMonth);
+      await tester.pumpAndSettle();
+      expect(find.text('Festive season'), findsOneWidget);
+      expect(find.textContaining('Projected monthly net ·'), findsNWidgets(2));
+      await tapAndSettle(tester,
+          find.byKey(ValueKey('scenario-choice-$choice')));
     }
+    await finishMonth(0);
     expect(find.text('Budget Score'), findsWidgets);
-    expect(find.text('Household Wellbeing'), findsWidgets);
-    expect(find.text('Unfinished quests'), findsOneWidget);
-    await tester.tap(find.text('Finish tutorial'));
+    expect(find.textContaining('You were short on'), findsOneWidget);
+    final firstScore = practice.player!.healthScore;
+    final firstWellbeing = practice.player!.wellbeing;
+    await tapAndSettle(tester, find.text('Try again'));
+    expect(practice.player!.month, 1);
+    expect(practice.player!.monthlyIncome, income);
+    expect(practice.player!.bankBalance, 2000);
+    expect(practice.player!.purchases, isEmpty);
+    expect(practice.spendingHistory, isEmpty);
+    expect(practice.player!.wellbeing.health, 70);
+    final riceItem = ShopScreenState.catalog.singleWhere((item) => item.id == 'value_rice');
+    final clinic = ShopScreenState.catalog.singleWhere((item) => item.id == 'clinic');
+    expect(practice.buyBasket({riceItem: 5, clinic: 1}), isNull);
     await tester.pumpAndSettle();
+    await finishMonth(1);
+    expect(find.text('Change from your last attempt'), findsOneWidget);
+    expect(practice.player!.healthScore, greaterThan(firstScore));
+    expect(practice.player!.wellbeing.health, greaterThan(firstWellbeing.health));
+    expect(practice.player!.wellbeing.stress, lessThan(firstWellbeing.stress));
+    expect(practice.player!.wellbeing.joy, lessThan(firstWellbeing.joy));
+    await tapAndSettle(tester, find.text('Return to my game'));
     expect(find.text('Replay tutorial'), findsOneWidget);
     expect(controller.player, same(saved));
     expect(controller.spendingHistory, isEmpty);

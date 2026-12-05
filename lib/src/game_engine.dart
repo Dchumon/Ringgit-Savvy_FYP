@@ -579,12 +579,60 @@ class GameEngine {
     return [...common, ...tierPool];
   }
 
+  LifeEvent practiceMonthEvent(PlayerState player) {
+    final costBase = _eventCostBase(player);
+    return player.isMinor || player.education.fullTimeStudent
+        ? _schoolProject(costBase)
+        : _festiveSeason(costBase);
+  }
+
+  double _eventCostBase(PlayerState player) =>
+      player.monthlyIncome > 0 ? player.monthlyIncome : 1000;
+
+  LifeEvent _schoolProject(double costBase) => LifeEvent('School project', 'Materials are due this week.',
+        costBase * .12, 'book',
+        choices: [
+          (
+            label: 'Buy new supplies',
+            outcome: 'You bought a full set of new supplies.',
+            cost: costBase * .12,
+            wellbeing: (health: 0, stress: -2, joy: 1),
+          ),
+          (
+            label: 'Reuse materials at home',
+            outcome:
+                'You reused materials and paid for the missing supplies.',
+            cost: costBase * .04,
+            wellbeing: (health: 0, stress: 3, joy: 1),
+          ),
+        ]);
+
+  LifeEvent _festiveSeason(double costBase) => LifeEvent(
+        'Festive season',
+        'Celebrations increase household spending.',
+        costBase * .15,
+        'festival',
+        choices: [
+          (
+            label: 'Host the full celebration',
+            outcome:
+                'You covered the food and supplies for the gathering.',
+            cost: costBase * .15,
+            wellbeing: (health: 0, stress: 2, joy: 10),
+          ),
+          (
+            label: 'Organise a potluck',
+            outcome:
+                'Guests brought dishes and you covered the basics.',
+            cost: costBase * .06,
+            wellbeing: (health: 0, stress: 0, joy: 6),
+          ),
+        ]);
+
   LifeEvent rollEvent(PlayerState player) {
     if (player.wellbeing.needsRecovery) return _recoveryEvent(player);
     // Job loss stops salary, but surprise expenses can still draw on savings.
-    const noIncomeCostBase = 1000.0;
-    final costBase =
-        player.monthlyIncome > 0 ? player.monthlyIncome : noIncomeCostBase;
+    final costBase = _eventCostBase(player);
     const quietMonth = LifeEvent(
       'Quiet month',
       'No surprise spending this month.',
@@ -608,23 +656,7 @@ class GameEngine {
     );
     final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
-            LifeEvent('School project', 'Materials are due this week.',
-                costBase * .12, 'book',
-                choices: [
-                  (
-                    label: 'Buy new supplies',
-                    outcome: 'You bought a full set of new supplies.',
-                    cost: costBase * .12,
-                    wellbeing: (health: 0, stress: -2, joy: 1),
-                  ),
-                  (
-                    label: 'Reuse materials at home',
-                    outcome:
-                        'You reused materials and paid for the missing supplies.',
-                    cost: costBase * .04,
-                    wellbeing: (health: 0, stress: 3, joy: 1),
-                  ),
-                ]),
+            _schoolProject(costBase),
             LifeEvent('Birthday gift', 'A friend invited you to a party.',
                 costBase * .08, 'gift',
                 choices: [
@@ -706,27 +738,7 @@ class GameEngine {
                       wellbeing: (health: 0, stress: 6, joy: -1),
                     ),
                   ]),
-            LifeEvent(
-                'Festive season',
-                'Celebrations increase household spending.',
-                costBase * .15,
-                'festival',
-                choices: [
-                  (
-                    label: 'Host the full celebration',
-                    outcome:
-                        'You covered the food and supplies for the gathering.',
-                    cost: costBase * .15,
-                    wellbeing: (health: 0, stress: 2, joy: 10),
-                  ),
-                  (
-                    label: 'Organise a potluck',
-                    outcome:
-                        'Guests brought dishes and you covered the basics.',
-                    cost: costBase * .06,
-                    wellbeing: (health: 0, stress: 0, joy: 6),
-                  ),
-                ]),
+            _festiveSeason(costBase),
             LifeEvent('Appliance repair', 'The refrigerator needs attention.',
                 costBase * .10, 'tools',
                 choices: [

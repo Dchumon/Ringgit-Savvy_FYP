@@ -19,21 +19,9 @@ class HelpScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
                 child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push<bool>(
-                    MaterialPageRoute(
-                      builder: (_) => TutorialScreen(
-                        avatarId: player.avatarId,
-                        partTimeJob: player.partTimeJob,
-                        age: player.age,
-                        tier: player.tier,
-                        career: player.careerPath,
-                        careerLevel: player.careerLevel,
-                        privateSchool: player.education.privateInstitution,
-                      ),
-                    ),
-                  ),
+                  onPressed: () => TutorialScreen.replay(context, player),
                   icon: const Icon(Icons.school_outlined),
-                  label: const AppText('Replay tutorial'),
+                  label: Text(appStrings(context).replayTutorial),
                 ),
               ),
             ...const [

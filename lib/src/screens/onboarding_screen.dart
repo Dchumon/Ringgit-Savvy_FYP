@@ -398,8 +398,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: const AppText('Play tutorial'),
-        subtitle: const AppText(
-            'Try a practice month before starting your household.'),
+        subtitle: Text(strings.tutorialOffer),
         value: playTutorial,
         onChanged:
             busy ? null : (value) => setState(() => playTutorial = value),
@@ -568,7 +567,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() => starting = true);
     try {
       if (playTutorial) {
-        final finished = await Navigator.of(context).push<bool>(
+        await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => TutorialScreen(
               partTimeJob: setupJob,
@@ -581,7 +580,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
         );
-        if (!mounted || finished != true) return;
+        if (!mounted) return;
       }
       await widget.controller.createPlayer(
         setupName,

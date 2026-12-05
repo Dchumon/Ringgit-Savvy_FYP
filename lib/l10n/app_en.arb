@@ -1586,11 +1586,11 @@
   "replayTutorial": "Replay tutorial",
   "exitTutorial": "Exit tutorial",
   "finishTutorial": "Finish tutorial",
-  "nextTutorialStep": "Next tutorial step",
+  "nextTutorialStep": "Next step",
   "practiceHousehold": "Practice household",
   "practiceMonth": "Practice month",
   "startPracticeMonth": "Start practice month",
-  "tutorialOffer": "Try a practice month before starting your household.",
+  "tutorialOffer": "Try different spending choices and see how they affect your household. Exit anytime.",
   "tutorialSetup": "Choose an age and household tier. Age changes your expenses and quests. The tier sets your starting finances, and a career sets your salary.",
   "tutorialHome": "Find your bank balance and monthly income or allowance.",
   "tutorialShop": "Enter Seri Pagi, add groceries to your basket, then review and pay with practice money.",
@@ -1795,5 +1795,79 @@
   "monthlyChange": "Monthly change",
   "startingCareerChances": "Starting career chances",
   "careerChancesDescription": "Odds of each career level if the household roll picks age {age}.",
-  "@careerChancesDescription": {"placeholders":{"age":{"type":"String"}}}
+  "@careerChancesDescription": {"placeholders":{"age":{"type":"String"}}},
+  "practicePlanTeen": "Check your allowance and decide how much to keep for a surprise expense.",
+  "practicePlanAdult": "Check what’s left after bills. Leave room for a surprise expense.",
+  "practiceShopTeen": "Your family covers household essentials. Compare prices for your own purchases and keep some allowance.",
+  "practiceShopAdult": "Cover groceries and healthcare. Compare prices and check what is still missing before you buy more.",
+  "practiceReviewSpending": "Review what you paid. Try removing a purchase and see how it changes your monthly balance.",
+  "practiceChooseQuest": "Pick an achievable quest. Can you finish with {amount} saved?",
+  "@practiceChooseQuest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceAssetsTeen": "Open the sample car to see what a household asset is worth.",
+  "practiceAssetsAdult": "Open the sample car to see the instalment your monthly budget already includes.",
+  "practiceReady": "Select End month on Home when ready, then compare the cost and well-being effects of each event option.",
+  "practiceNeeds": "Still needed · {items}",
+  "@practiceNeeds": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceNeedsMet": "Essentials covered. Extra spending adds no more coverage.",
+  "practiceNetBeforeEvent": "Projected monthly net before the event · {amount}",
+  "@practiceNetBeforeEvent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceNetAfterChoice": "Projected monthly net · {amount}",
+  "@practiceNetAfterChoice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceBackToPlan": "Back to plan",
+  "practiceStartMyGame": "Start my game",
+  "practiceReturnToGame": "Return to my game",
+  "practiceWhyResult": "What shaped your month",
+  "practiceRecapGaps": "You were short on {items}. Missing essentials lowers Budget Score and limits Health gains.",
+  "@practiceRecapGaps": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceRecapNeedsMet": "You covered your essentials, which helped Budget Score and Health.",
+  "practiceRecapWithinIncome": "Your regular spending and event fit within your income. Staying within income helps Budget Score and eases Stress.",
+  "practiceRecapShortfall": "Your regular spending and event exceeded your income. This pulled Budget Score down and raised Stress.",
+  "practiceRecapQuests": "Completed quests can add points to your Budget Score.",
+  "practiceRetryEssentials": "On a retry, cover one more essential and compare the results.",
+  "practiceRetryShortfall": "On a retry, swap one purchase or try a lower-cost event choice.",
+  "practiceRetryChoice": "On a retry, change one decision to see what happens to savings and well-being.",
+  "practiceSinceLastAttempt": "Change from your last attempt",
+  "practiceStepProgress": "Step {step} of {total}",
+  "@practiceStepProgress": {"placeholders":{"step":{"type":"String"},"total":{"type":"String"}}},
+  "practicePlanTitle": "Plan your month",
+  "practiceShopTitle": "Cover essentials",
+  "practiceYouthShopTitle": "Shop with your allowance",
+  "practiceSpendingTitle": "Review spending",
+  "practiceQuestsTitle": "Pick a quest",
+  "practiceAssetsTitle": "Review your assets",
+  "practiceEndTitle": "Finish your practice month",
+  "practiceProjectedBalance": "Projected balance before the event",
+  "practiceNeedsTitle": "Still needed",
+  "practiceGoToTab": "Go to {tab}",
+  "@practiceGoToTab": {"placeholders":{"tab":{"type":"String"}}}
 }
