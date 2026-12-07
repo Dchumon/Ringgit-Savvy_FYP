@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../widgets/part_time_picker.dart';
 import '../localization.dart';
+import '../glossary.dart';
+import 'glossary_screen.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import 'career_picker.dart';
@@ -36,7 +38,8 @@ class EducationProfile extends StatelessWidget {
         _EducationDetail(
             'Annual tuition estimate', ringgit(plan.monthlyFee(age) * 12)),
       if (!player.isMinor && hasProgramme)
-        _EducationDetail('Programme fee before funding', ringgit(plan.programmeTotal)),
+        _EducationDetail(
+            'Programme fee before funding', ringgit(plan.programmeTotal)),
       if (player.isMinor)
         _EducationDetail(
             'Annual tuition covered by family', ringgit(plan.family(age) * 12)),
@@ -256,7 +259,8 @@ class _EducationDetail extends StatelessWidget {
 }
 
 class EducationChoiceScreen extends StatefulWidget {
-  const EducationChoiceScreen({super.key, required this.controller, this.actions = const []});
+  const EducationChoiceScreen(
+      {super.key, required this.controller, this.actions = const []});
   final GameController controller;
   final List<Widget> actions;
   @override
@@ -330,31 +334,42 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
               value: parents,
               onChanged: (v) => setState(() => parents = v!)),
           CheckboxListTile(
-              title: const AppText('Apply for a scholarship'),
+              title: const GlossaryLabel(
+                  'Apply for a scholarship', GlossaryTerm.scholarship),
               subtitle: const AppText(
                   '40% chance. Covers half of tuition throughout the programme.'),
               value: scholarship,
               onChanged: (v) => setState(() => scholarship = v!)),
           CheckboxListTile(
-              title: const AppText('Apply for simulated PTPTN'),
+              title: const GlossaryLabel(
+                  'Apply for simulated PTPTN', GlossaryTerm.ptptn),
               subtitle: const AppText(
                   '75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.'),
               value: ptptn,
               onChanged: (v) => setState(() => ptptn = v!)),
         ],
         if (player.age >= 18) ...[
-          OutlinedButton.icon(icon: const Icon(Icons.schedule), onPressed: () async {
-            final job = await pickPartTime(context, player: working ? player : null);
-            if (!mounted || job == null) return;
-            if (working) {
-              widget.controller.setPartTime(job);
-            } else {
-              setState(() => studyJob = job);
-            }
-          }, label: AppText(!working && studyJob != null ? studyJob!.label : 'Choose part-time work')),
+          OutlinedButton.icon(
+              icon: const Icon(Icons.schedule),
+              onPressed: () async {
+                final job = await pickPartTime(context,
+                    player: working ? player : null);
+                if (!mounted || job == null) return;
+                if (working) {
+                  widget.controller.setPartTime(job);
+                } else {
+                  setState(() => studyJob = job);
+                }
+              },
+              label: AppText(!working && studyJob != null
+                  ? studyJob!.label
+                  : 'Choose part-time work')),
           if (!working) Text(appStrings(context).alongsideStudy),
           if (!working && studyJob != null)
-            TextButton(onPressed: () => setState(() => studyJob = null), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+            TextButton(
+                onPressed: () => setState(() => studyJob = null),
+                child:
+                    Text(MaterialLocalizations.of(context).cancelButtonLabel)),
         ],
         FilledButton(
             onPressed: () async {
@@ -370,7 +385,8 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
                     privateInstitution: privateInstitution,
                     parents: parents,
                     scholarship: scholarship,
-                    ptptn: ptptn, studyJob: studyJob);
+                    ptptn: ptptn,
+                    studyJob: studyJob);
               }
             },
             child: AppText(working
@@ -514,7 +530,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
         icon: const Icon(Icons.info_outline),
       ),
       children: [
-        Text(strings.adultStudyEmployer, style: theme.textTheme.titleSmall),
+        GlossaryLabel(strings.adultStudyEmployer, GlossaryTerm.employer),
         Wrap(
           spacing: 8,
           runSpacing: 4,
@@ -543,7 +559,8 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           secondary: const Icon(Icons.savings_outlined),
-          title: Text(strings.adultKWSPEducationWithdrawal),
+          title: GlossaryLabel(
+              strings.adultKWSPEducationWithdrawal, GlossaryTerm.epf),
           subtitle: Text(
             eligibleEpf
                 ? strings.adultStudyEpfSummary(ringgit(education.epfBalance))
@@ -559,7 +576,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           secondary: const Icon(Icons.account_balance_outlined),
-          title: Text(strings.adultStudyPtptn),
+          title: GlossaryLabel(strings.adultStudyPtptn, GlossaryTerm.ptptn),
           subtitle: Text(
             eligibleLoan
                 ? strings.adultStudyLoanSummary

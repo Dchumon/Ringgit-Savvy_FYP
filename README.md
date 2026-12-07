@@ -450,3 +450,11 @@ Meibank, Cemerlang Bank and Harmoni Bank are fictional in-game names. The origin
 - A bank balance below RM 0 ends the run.
 
 This game is educational and is not financial advice.
+
+## Update - 8 December 2026: Financial glossary
+
+- Open **Help > Financial Glossary** to search ten entries in English or Malay. KWSP and EPF find the same entry; English and Malay term names are searchable in either language.
+- Each entry separates its plain-language meaning from its effect in Ringgit Savvy. Contextual information buttons explain education funding, loan terms, Budget Score, household income groups and wellbeing without changing game decisions.
+- The glossary follows the app theme and uses scrollable dialogs. Tax and workload mechanics are unchanged.
+- Definition references: [PTPTN education loans](https://www.ptptn.gov.my/pinjaman-pendidikan/), [KWSP education withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal), and [DOSM household income technical notes](https://storage.dosm.gov.my/technotes/hies_income.pdf). Game funding and scoring descriptions reflect the local simulation, rather than real-world approval promises.
+- Focused glossary widget tests cover English/Malay mobile search, empty results, clearing search, dialog dismissal and preserving a selected funding choice with enlarged text.

@@ -4027,4 +4027,142 @@ class AppLocalizationsMs extends AppLocalizations {
   String practiceGoToTab(String tab) {
     return 'Pergi ke $tab';
   }
+
+  @override
+  String get glossaryTitle => 'Glosari Kewangan';
+
+  @override
+  String get glossaryIntro => 'Fahami istilah sebelum pilihan seterusnya.';
+
+  @override
+  String get glossarySearch => 'Cari istilah atau singkatan';
+
+  @override
+  String get glossaryEmpty =>
+      'Tiada istilah sepadan. Cuba PTPTN, KWSP atau simpanan.';
+
+  @override
+  String get glossaryMeaning => 'Maksudnya';
+
+  @override
+  String get glossaryGame => 'Dalam Ringgit Savvy';
+
+  @override
+  String get glossaryClose => 'Tutup';
+
+  @override
+  String get glossaryClear => 'Padam carian';
+
+  @override
+  String get glossaryExplain => 'Terangkan istilah ini';
+
+  @override
+  String get glossaryPtptnTitle => 'PTPTN';
+
+  @override
+  String get glossaryPtptnMeaning =>
+      'Perbadanan Tabung Pendidikan Tinggi Nasional menyediakan pinjaman pendidikan untuk pelajar pengajian tinggi yang layak.';
+
+  @override
+  String get glossaryPtptnGame =>
+      'Pembiayaan yang diluluskan menampung baki yuran sehingga had program dan menambah hutang pendidikan. Bayaran balik diringkaskan dan tanpa faedah dalam permainan ini.';
+
+  @override
+  String get glossaryEpfTitle => 'KWSP / EPF';
+
+  @override
+  String get glossaryEpfMeaning =>
+      'Kumpulan Wang Simpanan Pekerja (Employees Provident Fund) mengurus simpanan persaraan. Ahli yang layak boleh menggunakan sebahagian simpanan untuk pendidikan.';
+
+  @override
+  String get glossaryEpfGame =>
+      'Pengeluaran pendidikan yang diluluskan membantu membayar yuran menggunakan simpanan pendidikan KWSP dan mengurangkan baki tersebut.';
+
+  @override
+  String get glossaryTierTitle => 'B40 / M40 / T20';
+
+  @override
+  String get glossaryTierMeaning =>
+      'Kumpulan pendapatan isi rumah: 40% terbawah, 40% pertengahan dan 20% teratas. Ini merujuk kepada pendapatan isi rumah, bukan jawatan.';
+
+  @override
+  String get glossaryTierGame =>
+      'Kumpulan permulaan membantu menentukan keperluan dan sumber isi rumah. Semak Perbelanjaan untuk sasaran keperluan asas.';
+
+  @override
+  String get glossaryScholarshipTitle => 'Biasiswa';
+
+  @override
+  String get glossaryScholarshipMeaning =>
+      'Pembiayaan pendidikan yang diberikan mengikut syarat penyedia. Ia berbeza daripada meminjam wang.';
+
+  @override
+  String get glossaryScholarshipGame =>
+      'Biasiswa yang diluluskan menampung separuh yuran program dalam simulasi ini.';
+
+  @override
+  String get glossaryEmployerTitle => 'Tajaan / pembayaran balik majikan';
+
+  @override
+  String get glossaryEmployerMeaning =>
+      'Majikan membantu membayar kos pendidikan. Untuk pembayaran balik, anda membayar dahulu dan menerima wang kemudian.';
+
+  @override
+  String get glossaryEmployerGame =>
+      'Bantuan majikan yang diluluskan menampung sebahagian yuran belajar sambil bekerja. Pembayaran balik diterima bulan permainan berikutnya, jadi sediakan wang untuk bayaran awal.';
+
+  @override
+  String get glossaryInstalmentTitle => 'Ansuran';
+
+  @override
+  String get glossaryInstalmentMeaning =>
+      'Bayaran berjadual yang membahagikan pembayaran balik sepanjang suatu tempoh.';
+
+  @override
+  String get glossaryInstalmentGame =>
+      'Bayaran pinjaman dan aset yang dibiayai ialah komitmen berterusan. Semak bayaran bulanan sebelum menerima pembelian atau pinjaman.';
+
+  @override
+  String get glossaryInterestTitle => 'Kadar faedah / keuntungan';
+
+  @override
+  String get glossaryInterestMeaning =>
+      'Caj pinjaman yang dinyatakan sebagai kadar. Kadar dan tempoh mempengaruhi jumlah bayaran balik.';
+
+  @override
+  String get glossaryInterestGame =>
+      'Tawaran pinjaman peribadi menunjukkan kadar faedah/keuntungan rata tahunan. Bandingkan jumlah bayaran balik serta ansuran bulanan.';
+
+  @override
+  String get glossaryBufferTitle => 'Dana kecemasan';
+
+  @override
+  String get glossaryBufferMeaning =>
+      'Wang yang disimpan untuk perbelanjaan tidak dijangka.';
+
+  @override
+  String get glossaryBufferGame =>
+      'Simpan baki selepas keperluan asas dan bayaran balik untuk peristiwa mengejut. Contoh: simpanan RM200 memberi ruang untuk perbelanjaan tidak dijangka RM100.';
+
+  @override
+  String get glossaryBudgetTitle => 'Skor Bajet';
+
+  @override
+  String get glossaryBudgetMeaning =>
+      'Ukuran permainan bagi pengurusan bajet bulanan, daripada 0 hingga 100.';
+
+  @override
+  String get glossaryBudgetGame =>
+      'Penuhi sasaran keperluan asas dahulu. Berbelanja dalam pendapatan, menyimpan dan menyelesaikan misi boleh menambah bonus. Skor ini berasingan daripada kesejahteraan.';
+
+  @override
+  String get glossaryWellbeingTitle => 'Kesejahteraan isi rumah';
+
+  @override
+  String get glossaryWellbeingMeaning =>
+      'Kesihatan, Tekanan dan Kegembiraan menggambarkan keadaan isi rumah. Kesihatan dan Kegembiraan lebih tinggi serta Tekanan lebih rendah adalah lebih baik.';
+
+  @override
+  String get glossaryWellbeingGame =>
+      'Keperluan asas, tekanan kewangan dan pilihan senario mempengaruhi meter ini. Semak ringkasan akhir bulan untuk memahami perubahan.';
 }

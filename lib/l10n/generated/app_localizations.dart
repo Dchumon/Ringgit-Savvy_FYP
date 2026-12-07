@@ -6860,6 +6860,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to {tab}'**
   String practiceGoToTab(String tab);
+
+  /// No description provided for @glossaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Glossary'**
+  String get glossaryTitle;
+
+  /// No description provided for @glossaryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand the terms before your next choice.'**
+  String get glossaryIntro;
+
+  /// No description provided for @glossarySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search terms or abbreviations'**
+  String get glossarySearch;
+
+  /// No description provided for @glossaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching terms. Try PTPTN, EPF or savings.'**
+  String get glossaryEmpty;
+
+  /// No description provided for @glossaryMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'What it means'**
+  String get glossaryMeaning;
+
+  /// No description provided for @glossaryGame.
+  ///
+  /// In en, this message translates to:
+  /// **'In Ringgit Savvy'**
+  String get glossaryGame;
+
+  /// No description provided for @glossaryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get glossaryClose;
+
+  /// No description provided for @glossaryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get glossaryClear;
+
+  /// No description provided for @glossaryExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain this term'**
+  String get glossaryExplain;
+
+  /// No description provided for @glossaryPtptnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN'**
+  String get glossaryPtptnTitle;
+
+  /// No description provided for @glossaryPtptnMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Perbadanan Tabung Pendidikan Tinggi Nasional provides education loans for eligible tertiary students.'**
+  String get glossaryPtptnMeaning;
+
+  /// No description provided for @glossaryPtptnGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved funding covers uncovered tuition up to the programme limit and adds to education debt. Repayments are simplified and interest-free in this game.'**
+  String get glossaryPtptnGame;
+
+  /// No description provided for @glossaryEpfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'KWSP / EPF'**
+  String get glossaryEpfTitle;
+
+  /// No description provided for @glossaryEpfMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Kumpulan Wang Simpanan Pekerja (Employees Provident Fund) manages retirement savings. Eligible members can use some savings for education.'**
+  String get glossaryEpfMeaning;
+
+  /// No description provided for @glossaryEpfGame.
+  ///
+  /// In en, this message translates to:
+  /// **'An approved education withdrawal helps pay tuition using your available KWSP education savings, reducing that balance.'**
+  String get glossaryEpfGame;
+
+  /// No description provided for @glossaryTierTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'B40 / M40 / T20'**
+  String get glossaryTierTitle;
+
+  /// No description provided for @glossaryTierMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Household income groups: the bottom 40%, middle 40% and top 20%. These describe household income, not job titles.'**
+  String get glossaryTierMeaning;
+
+  /// No description provided for @glossaryTierGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your starting group helps determine household needs and starting resources. Check Spending for your essential targets.'**
+  String get glossaryTierGame;
+
+  /// No description provided for @glossaryScholarshipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholarship'**
+  String get glossaryScholarshipTitle;
+
+  /// No description provided for @glossaryScholarshipMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Education funding awarded under a provider’s conditions. It differs from borrowing money.'**
+  String get glossaryScholarshipMeaning;
+
+  /// No description provided for @glossaryScholarshipGame.
+  ///
+  /// In en, this message translates to:
+  /// **'An approved scholarship covers half of programme tuition in this simulation.'**
+  String get glossaryScholarshipGame;
+
+  /// No description provided for @glossaryEmployerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer sponsorship / reimbursement'**
+  String get glossaryEmployerTitle;
+
+  /// No description provided for @glossaryEmployerMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'An employer helps pay education costs. With reimbursement, you pay first and receive money back later.'**
+  String get glossaryEmployerMeaning;
+
+  /// No description provided for @glossaryEmployerGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved employer aid covers part of work-study tuition. Reimbursement arrives next game month, so keep cash for the upfront payment.'**
+  String get glossaryEmployerGame;
+
+  /// No description provided for @glossaryInstalmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment'**
+  String get glossaryInstalmentTitle;
+
+  /// No description provided for @glossaryInstalmentMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A scheduled payment that spreads repayment over time.'**
+  String get glossaryInstalmentMeaning;
+
+  /// No description provided for @glossaryInstalmentGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan and financed-asset payments are ongoing commitments. Check monthly payments before accepting a purchase or loan.'**
+  String get glossaryInstalmentGame;
+
+  /// No description provided for @glossaryInterestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest / profit rate'**
+  String get glossaryInterestTitle;
+
+  /// No description provided for @glossaryInterestMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A borrowing charge expressed as a rate. The rate and duration affect total repayment.'**
+  String get glossaryInterestMeaning;
+
+  /// No description provided for @glossaryInterestGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal loan offers show an annual flat interest/profit rate. Compare total repayment as well as monthly instalments.'**
+  String get glossaryInterestGame;
+
+  /// No description provided for @glossaryBufferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get glossaryBufferTitle;
+
+  /// No description provided for @glossaryBufferMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Money kept available for unexpected expenses.'**
+  String get glossaryBufferMeaning;
+
+  /// No description provided for @glossaryBufferGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a buffer after essentials and repayments to help cover surprise events. Example: keeping RM200 gives you room for an unexpected RM100 expense.'**
+  String get glossaryBufferGame;
+
+  /// No description provided for @glossaryBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Score'**
+  String get glossaryBudgetTitle;
+
+  /// No description provided for @glossaryBudgetMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'The game’s measure of monthly budget management, from 0 to 100.'**
+  String get glossaryBudgetMeaning;
+
+  /// No description provided for @glossaryBudgetGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing.'**
+  String get glossaryBudgetGame;
+
+  /// No description provided for @glossaryWellbeingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Household wellbeing'**
+  String get glossaryWellbeingTitle;
+
+  /// No description provided for @glossaryWellbeingMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Health, Stress and Joy describe how your household is doing. Higher Health and Joy and lower Stress are better.'**
+  String get glossaryWellbeingMeaning;
+
+  /// No description provided for @glossaryWellbeingGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials, financial pressure and scenario choices affect these meters. Check the month-end recap to understand changes.'**
+  String get glossaryWellbeingGame;
 }
 
 class _AppLocalizationsDelegate

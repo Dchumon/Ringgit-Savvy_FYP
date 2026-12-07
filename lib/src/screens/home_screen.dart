@@ -2,6 +2,8 @@ import 'career_picker.dart';
 import '../education.dart';
 import 'education_screen.dart';
 import '../localization.dart';
+import '../glossary.dart';
+import 'glossary_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -423,11 +425,13 @@ class HomeScreen extends StatelessWidget {
             children: [
               MetricTile(
                   label: 'Budget Score',
+                  help: const GlossaryInfoButton(GlossaryTerm.budget),
                   value: '${player.healthScore}/100',
                   icon: Icons.assessment_rounded,
                   accent: scoreColor),
               MetricTile(
                   label: 'Household class',
+                  help: const GlossaryInfoButton(GlossaryTerm.tier),
                   value: player.tier.name,
                   icon: Icons.social_distance_rounded),
               MetricTile(

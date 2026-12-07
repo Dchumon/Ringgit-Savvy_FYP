@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../localization.dart';
 import '../models.dart';
+import '../glossary.dart';
+import '../screens/glossary_screen.dart';
 
 String signedPoints(int value) => value > 0 ? '+$value' : '$value';
 
@@ -93,9 +95,13 @@ class HouseholdWellbeingPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppText('Household Wellbeing',
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Row(children: [
+              Expanded(
+                  child: AppText('Household Wellbeing',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800))),
+              const GlossaryInfoButton(GlossaryTerm.wellbeing)
+            ]),
             const SizedBox(height: 4),
             const AppText('Lower stress is better.'),
             const SizedBox(height: 12),
@@ -123,11 +129,18 @@ class HouseholdWellbeingPanel extends StatelessWidget {
                                 children: [
                                   AppText(score.label,
                                       style: theme.textTheme.labelLarge),
-                                  Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                                    Text('${score.value}/100', style: theme.textTheme.labelLarge),
-                                    if (score.previous case final previous?)
-                                      _ScoreChange(score.value - previous, lowerIsBetter: score.label == 'Stress'),
-                                  ]),
+                                  Wrap(
+                                      spacing: 6,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        Text('${score.value}/100',
+                                            style: theme.textTheme.labelLarge),
+                                        if (score.previous case final previous?)
+                                          _ScoreChange(score.value - previous,
+                                              lowerIsBetter:
+                                                  score.label == 'Stress'),
+                                      ]),
                                 ],
                               ),
                               const SizedBox(height: 6),
@@ -204,14 +217,19 @@ class _ScoreChange extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final good = lowerIsBetter ? delta < 0 : delta > 0;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final ink = delta == 0 ? colors.onSurfaceVariant : good
-        ? (dark ? const Color(0xff8ae5be) : const Color(0xff145e44))
-        : (dark ? const Color(0xffffc295) : const Color(0xff873f18));
+    final ink = delta == 0
+        ? colors.onSurfaceVariant
+        : good
+            ? (dark ? const Color(0xff8ae5be) : const Color(0xff145e44))
+            : (dark ? const Color(0xffffc295) : const Color(0xff873f18));
     return DecoratedBox(
-      decoration: BoxDecoration(color: Color.alphaBlend(ink.withValues(alpha: .12), colors.surface),
-        borderRadius: BorderRadius.circular(12)),
-      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: Text(signedPoints(delta), style: TextStyle(color: ink, fontWeight: FontWeight.bold))),
+      decoration: BoxDecoration(
+          color: Color.alphaBlend(ink.withValues(alpha: .12), colors.surface),
+          borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          child: Text(signedPoints(delta),
+              style: TextStyle(color: ink, fontWeight: FontWeight.bold))),
     );
   }
 }

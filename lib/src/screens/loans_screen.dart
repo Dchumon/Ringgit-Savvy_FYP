@@ -1,4 +1,6 @@
 import '../localization.dart';
+import '../glossary.dart';
+import 'glossary_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -41,11 +43,25 @@ class LoansScreen extends StatelessWidget {
                 : ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 30),
                     children: [
+                      Wrap(children: [
+                        SizedBox(
+                            width: 180,
+                            child: GlossaryLabel(
+                                appStrings(context).glossaryInstalmentTitle,
+                                GlossaryTerm.instalment)),
+                        SizedBox(
+                            width: 220,
+                            child: GlossaryLabel(
+                                appStrings(context).glossaryInterestTitle,
+                                GlossaryTerm.interest))
+                      ]),
                       AppText('Monthly loan repayments',
                           style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 8),
-                      AppText(
-                          appStrings(context).dueAtTheEndOfMonth(translate(context, (ringgit(player.loanPaymentDue)).toString()), translate(context, (player.month).toString()))),
+                      AppText(appStrings(context).dueAtTheEndOfMonth(
+                          translate(context,
+                              (ringgit(player.loanPaymentDue)).toString()),
+                          translate(context, (player.month).toString()))),
                       const SizedBox(height: 8),
                       const AppText(
                           'Loan proceeds increase your bank balance. Repayments reduce your monthly net and are recorded in spending history.'),
@@ -76,20 +92,44 @@ class LoansScreen extends StatelessWidget {
                                           fontWeight: FontWeight.w800)),
                                   const SizedBox(height: 8),
                                   AppText(loan.active
-                                      ? appStrings(context).remainingRepayments(translate(context, (ringgit(loan.remainingBalance)).toString()))
+                                      ? appStrings(context).remainingRepayments(
+                                          translate(
+                                              context,
+                                              (ringgit(loan.remainingBalance))
+                                                  .toString()))
                                       : 'Fully repaid'),
-                                  if (loan.active) AppText(
-                                      appStrings(context).monthlyInstalment(translate(context, (ringgit(loan.monthlyPayment)).toString()))),
-                                  AppText(
-                                      appStrings(context).originalAmount(translate(context, (ringgit(loan.principal)).toString()))),
-                                  AppText(
-                                      appStrings(context).flatInterestProfitRatePA(translate(context, (loan.annualFlatRate.toStringAsFixed(2)).toString()))),
-                                  AppText(
-                                      appStrings(context).ofPaymentsRemaining(translate(context, (loan.remainingMonths).toString()), translate(context, (loan.termMonths).toString()))),
+                                  if (loan.active)
+                                    AppText(appStrings(context)
+                                        .monthlyInstalment(translate(
+                                            context,
+                                            (ringgit(loan.monthlyPayment))
+                                                .toString()))),
+                                  AppText(appStrings(context).originalAmount(
+                                      translate(
+                                          context,
+                                          (ringgit(loan.principal))
+                                              .toString()))),
+                                  AppText(appStrings(context)
+                                      .flatInterestProfitRatePA(translate(
+                                          context,
+                                          (loan.annualFlatRate
+                                                  .toStringAsFixed(2))
+                                              .toString()))),
+                                  AppText(appStrings(context)
+                                      .ofPaymentsRemaining(
+                                          translate(
+                                              context,
+                                              (loan.remainingMonths)
+                                                  .toString()),
+                                          translate(context,
+                                              (loan.termMonths).toString()))),
                                   if (loan.active &&
                                       player.month < loan.firstRepaymentMonth)
-                                    AppText(
-                                        appStrings(context).firstPaymentDueAtTheEndOf(translate(context, (loan.firstRepaymentMonth).toString()))),
+                                    AppText(appStrings(context)
+                                        .firstPaymentDueAtTheEndOf(translate(
+                                            context,
+                                            (loan.firstRepaymentMonth)
+                                                .toString()))),
                                   if (loan.active) ...[
                                     const SizedBox(height: 12),
                                     DebtSettlementButton(
@@ -97,7 +137,8 @@ class LoansScreen extends StatelessWidget {
                                       name: loan.name,
                                       amount: loan.remainingBalance,
                                       instalment: loan.monthlyPayment,
-                                      settle: () => controller.settleLoan(loan.id),
+                                      settle: () =>
+                                          controller.settleLoan(loan.id),
                                     ),
                                   ],
                                 ]),
@@ -112,19 +153,25 @@ class LoansScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  AppText(asset.name, style: Theme.of(context).textTheme.titleMedium),
+                                  AppText(asset.name,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium),
                                   if (asset.remainingBalance <= 0)
                                     const AppText('Fully paid')
                                   else ...[
-                                    Text(appStrings(context).remaining(ringgit(asset.remainingBalance))),
-                                    Text(appStrings(context).monthlyInstalment(ringgit(asset.monthlyPayment))),
+                                    Text(appStrings(context).remaining(
+                                        ringgit(asset.remainingBalance))),
+                                    Text(appStrings(context).monthlyInstalment(
+                                        ringgit(asset.monthlyPayment))),
                                     const SizedBox(height: 8),
                                     DebtSettlementButton(
                                       controller: controller,
                                       name: asset.name,
                                       amount: asset.remainingBalance,
                                       instalment: asset.monthlyPayment,
-                                      settle: () => controller.payAssetInFull(asset.id),
+                                      settle: () =>
+                                          controller.payAssetInFull(asset.id),
                                     ),
                                   ],
                                 ],
@@ -162,13 +209,29 @@ class LoansScreen extends StatelessWidget {
                                                 fontWeight: FontWeight.w800))),
                                   ]),
                                   const SizedBox(height: 12),
-                                  AppText(
-                                      appStrings(context).minimumMonthlyIncome(translate(context, (ringgit(offer.minimumIncome)).toString()))),
-                                  AppText(
-                                      appStrings(context).fromPAFlat(translate(context, (offer.annualFlatRate.toStringAsFixed(2)).toString()))),
-                                  AppText(
-                                      appStrings(context).amount(translate(context, (ringgit(offer.minimumAmount)).toString()), translate(context, (ringgit(offer.maximumAmount)).toString()))),
-                                  AppText(appStrings(context).term2Years(translate(context, (offer.maximumYears).toString()))),
+                                  AppText(appStrings(context)
+                                      .minimumMonthlyIncome(translate(
+                                          context,
+                                          (ringgit(offer.minimumIncome))
+                                              .toString()))),
+                                  AppText(appStrings(context).fromPAFlat(
+                                      translate(
+                                          context,
+                                          (offer.annualFlatRate
+                                                  .toStringAsFixed(2))
+                                              .toString()))),
+                                  AppText(appStrings(context).amount(
+                                      translate(
+                                          context,
+                                          (ringgit(offer.minimumAmount))
+                                              .toString()),
+                                      translate(
+                                          context,
+                                          (ringgit(offer.maximumAmount))
+                                              .toString()))),
+                                  AppText(appStrings(context).term2Years(
+                                      translate(context,
+                                          (offer.maximumYears).toString()))),
                                   if (player.monthlyIncome <
                                       offer.minimumIncome)
                                     const Padding(
@@ -271,36 +334,54 @@ class _LoanQuoteSheetState extends State<_LoanQuoteSheet> {
                 enabled: !_busy,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
-                decoration:
-                    InputDecoration(labelText: translate(context, 'Loan amount (RM)')),
+                decoration: InputDecoration(
+                    labelText: translate(context, 'Loan amount (RM)')),
                 onChanged: (_) => setState(() {}),
                 validator: (_) => validAmount
                     ? null
-                    : translate(context, appStrings(context).enter(translate(context, (ringgit(widget.offer.minimumAmount)).toString()), translate(context, (ringgit(widget.offer.maximumAmount)).toString()))),
+                    : translate(
+                        context,
+                        appStrings(context).enter(
+                            translate(
+                                context,
+                                (ringgit(widget.offer.minimumAmount))
+                                    .toString()),
+                            translate(
+                                context,
+                                (ringgit(widget.offer.maximumAmount))
+                                    .toString()))),
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(
                 initialValue: _years,
-                decoration: InputDecoration(labelText: translate(context, 'Repayment term')),
+                decoration: InputDecoration(
+                    labelText: translate(context, 'Repayment term')),
                 items: [
                   for (var year = 2; year <= widget.offer.maximumYears; year++)
-                    DropdownMenuItem(value: year, child: AppText(appStrings(context).years(translate(context, (year).toString()))))
+                    DropdownMenuItem(
+                        value: year,
+                        child: AppText(appStrings(context)
+                            .years(translate(context, (year).toString()))))
                 ],
                 onChanged:
                     _busy ? null : (value) => setState(() => _years = value!),
               ),
               if (quote != null) ...[
                 const SizedBox(height: 16),
-                AppText(appStrings(context).amountReceived(translate(context, (ringgit(quote.principal)).toString()))),
+                AppText(appStrings(context).amountReceived(
+                    translate(context, (ringgit(quote.principal)).toString()))),
+                AppText(appStrings(context).flatRatePA(translate(context,
+                    (quote.annualFlatRate.toStringAsFixed(2)).toString()))),
+                AppText(appStrings(context).totalInterestProfit(translate(
+                    context, (ringgit(quote.totalInterest)).toString()))),
+                AppText(appStrings(context).totalRepayment(translate(
+                    context, (ringgit(quote.totalRepayment)).toString()))),
                 AppText(
-                    appStrings(context).flatRatePA(translate(context, (quote.annualFlatRate.toStringAsFixed(2)).toString()))),
-                AppText(
-                    appStrings(context).totalInterestProfit(translate(context, (ringgit(quote.totalInterest)).toString()))),
-                AppText(appStrings(context).totalRepayment(translate(context, (ringgit(quote.totalRepayment)).toString()))),
-                AppText(appStrings(context).monthlyInstalment(translate(context, (ringgit(quote.monthlyPayment)).toString())),
+                    appStrings(context).monthlyInstalment(translate(
+                        context, (ringgit(quote.monthlyPayment)).toString())),
                     style: const TextStyle(fontWeight: FontWeight.w800)),
-                AppText(
-                    appStrings(context).firstRepaymentEndOfMonth(translate(context, (quote.firstRepaymentMonth).toString()))),
+                AppText(appStrings(context).firstRepaymentEndOfMonth(translate(
+                    context, (quote.firstRepaymentMonth).toString()))),
               ],
               const SizedBox(height: 12),
               const AppText(

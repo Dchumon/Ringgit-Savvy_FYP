@@ -3995,4 +3995,141 @@ class AppLocalizationsEn extends AppLocalizations {
   String practiceGoToTab(String tab) {
     return 'Go to $tab';
   }
+
+  @override
+  String get glossaryTitle => 'Financial Glossary';
+
+  @override
+  String get glossaryIntro => 'Understand the terms before your next choice.';
+
+  @override
+  String get glossarySearch => 'Search terms or abbreviations';
+
+  @override
+  String get glossaryEmpty => 'No matching terms. Try PTPTN, EPF or savings.';
+
+  @override
+  String get glossaryMeaning => 'What it means';
+
+  @override
+  String get glossaryGame => 'In Ringgit Savvy';
+
+  @override
+  String get glossaryClose => 'Close';
+
+  @override
+  String get glossaryClear => 'Clear search';
+
+  @override
+  String get glossaryExplain => 'Explain this term';
+
+  @override
+  String get glossaryPtptnTitle => 'PTPTN';
+
+  @override
+  String get glossaryPtptnMeaning =>
+      'Perbadanan Tabung Pendidikan Tinggi Nasional provides education loans for eligible tertiary students.';
+
+  @override
+  String get glossaryPtptnGame =>
+      'Approved funding covers uncovered tuition up to the programme limit and adds to education debt. Repayments are simplified and interest-free in this game.';
+
+  @override
+  String get glossaryEpfTitle => 'KWSP / EPF';
+
+  @override
+  String get glossaryEpfMeaning =>
+      'Kumpulan Wang Simpanan Pekerja (Employees Provident Fund) manages retirement savings. Eligible members can use some savings for education.';
+
+  @override
+  String get glossaryEpfGame =>
+      'An approved education withdrawal helps pay tuition using your available KWSP education savings, reducing that balance.';
+
+  @override
+  String get glossaryTierTitle => 'B40 / M40 / T20';
+
+  @override
+  String get glossaryTierMeaning =>
+      'Household income groups: the bottom 40%, middle 40% and top 20%. These describe household income, not job titles.';
+
+  @override
+  String get glossaryTierGame =>
+      'Your starting group helps determine household needs and starting resources. Check Spending for your essential targets.';
+
+  @override
+  String get glossaryScholarshipTitle => 'Scholarship';
+
+  @override
+  String get glossaryScholarshipMeaning =>
+      'Education funding awarded under a provider’s conditions. It differs from borrowing money.';
+
+  @override
+  String get glossaryScholarshipGame =>
+      'An approved scholarship covers half of programme tuition in this simulation.';
+
+  @override
+  String get glossaryEmployerTitle => 'Employer sponsorship / reimbursement';
+
+  @override
+  String get glossaryEmployerMeaning =>
+      'An employer helps pay education costs. With reimbursement, you pay first and receive money back later.';
+
+  @override
+  String get glossaryEmployerGame =>
+      'Approved employer aid covers part of work-study tuition. Reimbursement arrives next game month, so keep cash for the upfront payment.';
+
+  @override
+  String get glossaryInstalmentTitle => 'Instalment';
+
+  @override
+  String get glossaryInstalmentMeaning =>
+      'A scheduled payment that spreads repayment over time.';
+
+  @override
+  String get glossaryInstalmentGame =>
+      'Loan and financed-asset payments are ongoing commitments. Check monthly payments before accepting a purchase or loan.';
+
+  @override
+  String get glossaryInterestTitle => 'Interest / profit rate';
+
+  @override
+  String get glossaryInterestMeaning =>
+      'A borrowing charge expressed as a rate. The rate and duration affect total repayment.';
+
+  @override
+  String get glossaryInterestGame =>
+      'Personal loan offers show an annual flat interest/profit rate. Compare total repayment as well as monthly instalments.';
+
+  @override
+  String get glossaryBufferTitle => 'Emergency fund';
+
+  @override
+  String get glossaryBufferMeaning =>
+      'Money kept available for unexpected expenses.';
+
+  @override
+  String get glossaryBufferGame =>
+      'Keep a buffer after essentials and repayments to help cover surprise events. Example: keeping RM200 gives you room for an unexpected RM100 expense.';
+
+  @override
+  String get glossaryBudgetTitle => 'Budget Score';
+
+  @override
+  String get glossaryBudgetMeaning =>
+      'The game’s measure of monthly budget management, from 0 to 100.';
+
+  @override
+  String get glossaryBudgetGame =>
+      'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing.';
+
+  @override
+  String get glossaryWellbeingTitle => 'Household wellbeing';
+
+  @override
+  String get glossaryWellbeingMeaning =>
+      'Health, Stress and Joy describe how your household is doing. Higher Health and Joy and lower Stress are better.';
+
+  @override
+  String get glossaryWellbeingGame =>
+      'Essentials, financial pressure and scenario choices affect these meters. Check the month-end recap to understand changes.';
 }
