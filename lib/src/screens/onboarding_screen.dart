@@ -38,12 +38,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool playTutorial = false;
   bool starting = false;
   bool randomise = false;
-  ({
-    HouseholdTier tier,
-    int age,
-    CareerPath career,
-    CareerLevel level
-  })? _randomSetup;
+  PlayerState? _randomSetup;
 
   PartTimeJob? partTime;
   bool revealed = false;
@@ -68,9 +63,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int get _setupAge => _randomSetup?.age ?? age;
   HouseholdTier get _setupTier => _randomSetup?.tier ?? tier;
   CareerPath get _setupCareer =>
-      _randomSetup?.career ?? careerPath ?? CareerPath.service;
+      _randomSetup?.careerPath ?? careerPath ?? CareerPath.service;
   CareerLevel get _setupLevel =>
-      _randomSetup?.level ??
+      _randomSetup?.careerLevel ??
       (setupJob == null ? careerLevel : CareerLevel.entry);
   bool get _setupSchool => !randomise && _setupAge < 18 && privateSchool;
 
@@ -94,9 +89,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   List<OwnedAsset> _startingAssets = const [];
 
   void _rollSetup() {
-    final roll = widget.controller.engine.randomHousehold();
+    final roll = widget.controller.engine.randomStartingPlayer(ShopScreenState.catalog);
     _randomSetup = roll;
-    _startingAssets = widget.controller.engine.rollStartingAssets(roll.tier, ShopScreenState.catalog);
+    _startingAssets = roll.assets;
   }
 
   void _selectMode(bool random) {
@@ -343,7 +338,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          if (age < 18) ...[
+                          if (_randomSetup case final profile?) ..._profileDetails(context, profile) else if (age < 18) ...[
                             _reviewValue(
                                 strings.setupSchool,
                                 translate(
@@ -403,6 +398,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onChanged:
             busy ? null : (value) => setState(() => playTutorial = value),
       ),
+    ];
+  }
+
+  List<Widget> _profileDetails(BuildContext context, PlayerState player) {
+    final plan = player.education;
+    final ms = appStrings(context).localeName == 'ms';
+    final title = plan.studying
+        ? '${translate(context, Education.programmeName(plan.path))} · ${ms ? "Tahun" : "Year"} ${1 + plan.monthsStudied ~/ 12}'
+        : translate(context, player.occupation);
+    return [
+      _sectionHeading(plan.studying ? Icons.school_outlined : Icons.work_outline, title),
+      if (plan.studying) _reviewValue(translate(context, 'Study months completed'), '${plan.monthsStudied} / ${plan.duration}'),
+      if (plan.workStudy) _reviewValue(appStrings(context).setupOccupation, translate(context, player.occupation)),
+      if (plan.credential case final qualification?) _reviewValue(translate(context, 'Highest qualification'), translate(context, Education.programmeName(qualification))),
+      if (player.activeShifts case final job?) _reviewValue(translate(context, job.label), ringgit(job.monthlyPay)),
+      const Divider(),
+            Wrap(spacing: 8, runSpacing: 6, children: [
+        Chip(avatar: const Icon(Icons.payments_outlined, size: 18), label: Text('${translate(context, "Monthly income")} · ${ringgit(player.monthlyIncome)}')),
+        Chip(avatar: const Icon(Icons.savings_outlined, size: 18), label: Text('${ms ? "Simpanan" : "Savings"} · ${ringgit(player.bankBalance)}')),
+      ]),
+      if (plan.scholarship) _reviewValue(translate(context, 'Scholarship'), ringgit(plan.award(player.age))),
+      if (plan.studying) _reviewValue(ms ? 'Yuran bulan ini' : 'Tuition due this month', ringgit(plan.payable(player.age))),
+      if (plan.ptptn) _reviewValue(translate(context, 'PTPTN balance'), ringgit(plan.debt)),
+      if (player.workloadStress > 0) _reviewValue(ms ? 'Beban kerja bulanan' : 'Monthly workload', '+${player.workloadStress} ${translate(context, "Stress")}'),
     ];
   }
 
@@ -570,7 +589,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => TutorialScreen(
-              partTimeJob: setupJob,
+              startingProfile: _randomSetup, partTimeJob: setupJob,
               avatarId: setupAvatar,
               age: setupAge,
               tier: setupTier,
@@ -585,7 +604,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       await widget.controller.createPlayer(
         setupName,
         startingAssets: _startingAssets,
-        partTimeJob: setupJob,
+        startingProfile: _randomSetup, partTimeJob: setupJob,
         avatarId: setupAvatar,
         setupAge,
         setupTier,
@@ -711,7 +730,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _sectionHeading(IconData icon, String title) => Row(children: [
-        Icon(icon, color: _tierColor(tier), size: 22),
+        Icon(icon, color: _tierColor(_setupTier), size: 22),
         const SizedBox(width: 9),
         Expanded(
             child: Text(title,

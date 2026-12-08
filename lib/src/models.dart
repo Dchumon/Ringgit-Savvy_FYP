@@ -623,7 +623,7 @@ class PlayerState {
   const PlayerState({
     required this.name,
     this.avatarId = 'malay_male',
-    this.partTimeJob,
+    this.partTimeJob, this.sideJob,
     required this.age,
     this.education = const Education(),
     required this.tier,
@@ -663,6 +663,11 @@ class PlayerState {
   final String name;
   final String avatarId;
   final PartTimeJob? partTimeJob;
+  final PartTimeJob? sideJob;
+  PartTimeJob? get activeShifts => sideJob ?? partTimeJob;
+  double get mainIncome => monthlyIncome - (sideJob?.monthlyPay ?? 0);
+  bool get salaried => !isMinor && !education.needsChoice && !education.fullTimeStudent && !employment.seekingWork && partTimeJob == null;
+  int get workloadStress => sideJob != null ? 4 : education.studying && (education.workStudy || partTimeJob != null) ? 2 : 0;
   final int age;
   final Education education;
   final HouseholdTier tier;
@@ -679,7 +684,7 @@ class PlayerState {
         offer.tier != tier ||
         offer.career != careerPath ||
         offer.level.index < careerLevel.index ||
-        offer.salary <= monthlyIncome) {
+        offer.salary <= mainIncome) {
       return null;
     }
     return offer;
@@ -813,9 +818,9 @@ class PlayerState {
     return homes.isEmpty ? null : homes.last;
   }
 
-  PlayerState copyWith({
+  PlayerState copyWith({String? name,
     PartTimeJob? partTimeJob,
-    bool clearPartTime = false,
+    PartTimeJob? sideJob, bool clearSideJob = false, bool clearPartTime = false,
     String? avatarId,
     int? age,
     Education? education,
@@ -854,8 +859,8 @@ class PlayerState {
     Map<String, double>? utilityReceiptLines,
   }) =>
       PlayerState(
-        name: name,
-        partTimeJob: clearPartTime ? null : partTimeJob ?? this.partTimeJob,
+        name: name ?? this.name,
+        sideJob: clearSideJob ? null : sideJob ?? this.sideJob, partTimeJob: clearPartTime ? null : partTimeJob ?? this.partTimeJob,
         avatarId: avatarId ?? this.avatarId,
         age: age ?? this.age,
         education: education ?? this.education,
@@ -897,7 +902,7 @@ class PlayerState {
 
   Map<String, dynamic> toJson() => {
         'name': name,
-        if (partTimeJob != null) 'partTimeJob': partTimeJob!.name,
+        if (sideJob != null) 'sideJob': sideJob!.name, if (partTimeJob != null) 'partTimeJob': partTimeJob!.name,
         'avatarId': avatarId,
         'age': age,
         'education': education.toJson(),
@@ -937,7 +942,7 @@ class PlayerState {
   factory PlayerState.fromJson(Map<String, dynamic> json) {
     final formerOwner = json['careerPath'] == 'owner';
     return PlayerState(
-      partTimeJob: PartTimeJob.values.where((job) => job.name == json['partTimeJob']).firstOrNull,
+      sideJob: PartTimeJob.values.where((job) => job.name == json['sideJob']).firstOrNull, partTimeJob: PartTimeJob.values.where((job) => job.name == json['partTimeJob']).firstOrNull,
       avatarId: GameAvatar.resolve(json['avatarId']).id,
       careerPath: formerOwner ? CareerPath.business : CareerPath.fromJson(json['careerPath']),
       careerLevel: json['careerLevel'] is String ? CareerLevel.values.byName(json['careerLevel'] as String) : CareerLevel.values[HouseholdTier.values.byName((json['tier'] as String).toUpperCase()).index],

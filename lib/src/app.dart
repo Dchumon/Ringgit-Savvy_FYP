@@ -580,13 +580,13 @@ class GameController extends ChangeNotifier {
   Future<void> createPlayer(String name, int age, HouseholdTier tier,
       {CareerPath careerPath = CareerPath.service, bool privateSchool = false,
       bool chooseAt18 = false, CareerLevel careerLevel = CareerLevel.entry,
-      List<OwnedAsset> startingAssets = const [], PartTimeJob? partTimeJob, String avatarId = 'malay_male'}) async {
+      PlayerState? startingProfile, List<OwnedAsset> startingAssets = const [], PartTimeJob? partTimeJob, String avatarId = 'malay_male'}) async {
     if (restoreError != null) {
       throw StateError('Restore your saved game before starting a new one.');
     }
     await Future.wait([_loadIncomeData(), _loadCpiData()]);
     if (_disposed) return;
-    player = engine
+    player = startingProfile?.copyWith(name: name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), avatarId: avatarId, colorTheme: _signInTheme) ?? engine
         .createPlayer(
             name.trim().isEmpty ? 'Keluarga Saya' : name.trim(), age, tier,
             careerPath: careerPath, careerLevel: careerLevel)
@@ -597,8 +597,8 @@ class GameController extends ChangeNotifier {
           education: Education(privateInstitution: privateSchool),
         );
     _consumeSignInTheme();
-    if (partTimeJob != null) player = engine.setPartTime(player!, partTimeJob);
-    if (age == 18 && chooseAt18) {
+    if (partTimeJob != null) player = engine.setPartTime(player!, partTimeJob, primary: true);
+    if (startingProfile == null && age == 18 && chooseAt18) {
       player = player!.copyWith(
         education: const Education(path: LifePath.deciding),
         monthlyIncome: 0,
@@ -684,7 +684,7 @@ class GameController extends ChangeNotifier {
   void setStudyPaused(bool paused) {
     final state = player!;
     if (!state.education.workStudy || state.education.paused == paused) return;
-    if (!paused && state.employment.seekingWork) return;
+    if (!paused && (state.employment.seekingWork || state.sideJob != null)) return;
     player = state.copyWith(education: state.education.copyWith(paused: paused));
     notifyListeners();
     _save();

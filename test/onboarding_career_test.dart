@@ -37,7 +37,7 @@ class _OnboardingController extends GameController {
     bool chooseAt18 = false,
     CareerLevel careerLevel = CareerLevel.entry,
     List<OwnedAsset> startingAssets = const [],
-    PartTimeJob? partTimeJob,
+    PlayerState? startingProfile, PartTimeJob? partTimeJob,
     String avatarId = 'malay_male',
   }) async {
     householdRequest = (name: name, assets: startingAssets);
@@ -129,7 +129,7 @@ void main() {
     for(final confirm in [false,true]) {
       await tester.tap(find.text('Browse')); await tester.pumpAndSettle();
       await tester.tap(find.text('Café crew')); await tester.pumpAndSettle();
-      expect(find.text('Switching resets your time toward promotion.'),findsOneWidget);
+      expect(find.text('+4 Stress'),findsOneWidget);
       if(confirm) await capture(tester,'part-time-comparison');
       await tester.tap(find.text(confirm?'Confirm job choice':'Cancel')); await tester.pumpAndSettle();
       expect(result,confirm?PartTimeJob.cafe:null);
@@ -262,7 +262,7 @@ void main() {
     });
     await tester.pumpAndSettle();
     final player = controller.player!;
-    expect(player.age, inInclusiveRange(19, 30));
+    expect(player.age, inInclusiveRange(18, 45));
     expect(player.name, 'Keluarga Ceria');
     expect(player.assets.map((asset) => asset.type), [ProductType.home, ProductType.car]);
     final restored = PlayerState.fromJson(player.toJson());

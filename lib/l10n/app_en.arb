@@ -1653,7 +1653,7 @@
   "setupRandomise": "Randomise household",
   "setupCustomise": "Customise your life",
   "setupRecommended": "Randomise for the recommended gameplay",
-  "setupRandomProfile": "You’ll start at age 19–30 with a random entry-level career.",
+  "setupRandomProfile": "Draw a household aged 18–45 with a work or study background. Review your income and savings before you play.",
   "setupRandomTutorial": "Your practice month uses the same household setup as your game.",
   "wellbeingHelp": "Health reflects how well you cover essentials. Stress rises when you spend more than you earn or your balance turns negative. Scenario choices can also affect Health, Stress and Joy.",
   "wellbeingSpendingHint": "Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.",
@@ -1767,7 +1767,7 @@
     }
   },
   "rerollHousehold": "Reroll household",
-  "setupRandomDescription": "Draw a starting age, household tier and career. Review the result before you play.",
+  "setupRandomDescription": "Draw a household aged 18–45 with a work or study background. Review your income and savings before you play.",
   "setupCustomDescription": "Choose your age, household tier and career or school. Then put your budget to the test in month one.",
   "nextPromotionMonths": "Next promotion · {months}/{requiredMonths} months",
   "@nextPromotionMonths": {

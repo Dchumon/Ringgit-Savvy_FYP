@@ -16,7 +16,7 @@ class TutorialScreen extends StatefulWidget {
     super.key,
     required this.age,
     this.avatarId = 'malay_male',
-    this.partTimeJob,
+    this.partTimeJob, this.startingProfile,
     required this.tier,
     required this.career,
     required this.careerLevel,
@@ -25,7 +25,7 @@ class TutorialScreen extends StatefulWidget {
   });
 
   final int age;
-  final PartTimeJob? partTimeJob;
+  final PlayerState? startingProfile; final PartTimeJob? partTimeJob;
   final String avatarId;
   final HouseholdTier tier;
   final CareerPath career;
@@ -84,7 +84,7 @@ class _PracticeRecap extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              RecapTotals(result: result),
+              RecapTotals(result: result), if (before.workloadStress > 0) WorkloadRecap(before),
               const SizedBox(height: 10),
               RecapPanel(
                 tint: const Color(0xff137353),
@@ -263,9 +263,9 @@ class _TutorialScreenState extends State<TutorialScreen> {
         ),
       ],
     );
-    _startingPlayer = widget.partTimeJob == null
+    _startingPlayer = widget.startingProfile?.copyWith(avatarId: widget.avatarId) ?? (widget.partTimeJob == null
         ? player
-        : _practice.engine.setPartTime(player, widget.partTimeJob);
+        : _practice.engine.setPartTime(player, widget.partTimeJob, primary: true));
     _event = _practice.engine.practiceMonthEvent(_startingPlayer);
     _practice.player = _startingPlayer;
   }

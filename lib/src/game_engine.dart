@@ -24,9 +24,9 @@ class GameEngine {
       };
 
   static ({int entry, int experienced, int advanced}) careerOdds(int age) {
-    final years = (age - 19).clamp(0, 11);
-    final experienced = 10 + 3 * years;
-    final advanced = 1 + years;
+    final years = (age - 18).clamp(0, 27);
+    final experienced = years * 2;
+    final advanced = max(0, years - 4);
     return (entry: 100 - experienced - advanced, experienced: experienced, advanced: advanced);
   }
 
@@ -37,7 +37,7 @@ class GameEngine {
         : roll < 98
             ? HouseholdTier.M40
             : HouseholdTier.T20;
-    final age = 19 + _random.nextInt(12);
+    final age = 18 + _random.nextInt(28);
     final odds = careerOdds(age);
     final careerRoll = _random.nextInt(100);
     return (
@@ -47,6 +47,45 @@ class GameEngine {
       age: age,
       career: CareerPath.values[_random.nextInt(CareerPath.values.length)],
     );
+  }
+
+  PlayerState randomStartingPlayer(List<ShopItem> catalog) {
+    final roll = randomHousehold();
+    final age = roll.age;
+    final studying = _random.nextInt(100) < (age <= 22 ? 55 : age <= 29 ? 28 : 15);
+    final workStudy = studying && age >= 23 && _random.nextBool();
+    final student = studying && !workStudy;
+    final level = student ? CareerLevel.entry : roll.level;
+    var player = createPlayer('', age, roll.tier, careerPath: roll.career, careerLevel: level);
+    var education = const Education();
+    if (studying) {
+      final course = age >= 22 && _random.nextInt(3) == 0
+          ? LifePath.masters : _random.nextBool() ? LifePath.degree : LifePath.diploma;
+      final private = _random.nextInt(4) == 0;
+      final terms = EducationTerms.forRoute(course, private)!;
+      final earliestStart = course == LifePath.masters ? 22 : 18;
+      final completed = _random.nextInt(min(terms.months, (age - earliestStart) * 12 + 1));
+      final scholarship = student && _random.nextInt(4) == 0;
+      final loan = !(private && course == LifePath.masters) && _random.nextBool();
+      education = Education(path: course, terms: terms, privateInstitution: private,
+          credential: course == LifePath.masters ? LifePath.degree : null,
+          workStudy: workStudy, scholarship: scholarship, ptptn: loan,
+          applications: [if (scholarship) 'scholarship', if (loan) 'ptptn']);
+      var debt = 0.0;
+      for (var month = 0; month < completed; month++) {
+        debt += education.copyWith(monthsStudied: month).borrowing(age);
+      }
+      education = education.copyWith(monthsStudied: completed, debt: (debt * 100).round() / 100);
+    } else if (age >= 20 && _random.nextBool()) {
+      education = Education(credential: age >= 24 && _random.nextInt(5) == 0
+          ? LifePath.masters : age >= 21 && _random.nextBool() ? LifePath.degree : LifePath.diploma);
+    }
+    player = player.copyWith(education: education, monthlyIncome: student ? 900 : player.monthlyIncome,
+        assets: rollStartingAssets(roll.tier, catalog));
+    if ((student || !studying) && _random.nextInt(4) == 0) {
+      player = setPartTime(player, PartTimeJob.values[_random.nextInt(PartTimeJob.values.length)]);
+    }
+    return player;
   }
 
   List<OwnedAsset> rollStartingAssets(HouseholdTier tier, List<ShopItem> catalog) {
@@ -62,10 +101,19 @@ class GameEngine {
     ];
   }
 
-  PlayerState setPartTime(PlayerState player, PartTimeJob? job) {
+  PlayerState setPartTime(PlayerState player, PartTimeJob? job, {bool primary = false}) {
+    if (!primary && player.salaried) {
+      if (player.sideJob == job || (job != null && player.education.studying)) return player;
+      return player.copyWith(sideJob: job, clearSideJob: job == null,
+          monthlyIncome: player.mainIncome + (job?.monthlyPay ?? 0));
+    }
     if (player.isMinor || (job == player.partTimeJob && !player.education.needsChoice)) return player;
     final student = player.education.fullTimeStudent;
     final allowance = student ? player.monthlyIncome - (player.partTimeJob?.monthlyPay ?? 0) : 0.0;
+    if (student) {
+      return player.copyWith(partTimeJob: job, clearPartTime: job == null,
+          monthlyIncome: allowance + (job?.monthlyPay ?? 0));
+    }
     final education = player.education.needsChoice
         ? player.education.copyWith(path: LifePath.working)
         : player.education.copyWith(
@@ -130,10 +178,10 @@ class GameEngine {
     if (!current.needsChoice) return state;
     if (path == LifePath.working && career != null) {
       return state.copyWith(
-          clearPartTime: true,
+          clearPartTime: true, sideJob: state.partTimeJob,
           careerPath: career,
           monthsInRole: 0,
-          monthlyIncome: incomeForRole(career, state.careerLevel),
+          monthlyIncome: incomeForRole(career, state.careerLevel) + (state.partTimeJob?.monthlyPay ?? 0),
           education: current.copyWith(path: path));
     }
     if (current.path != LifePath.deciding ||
@@ -167,7 +215,7 @@ class GameEngine {
     final terms = EducationTerms.forRoute(course, privateInstitution);
     if (player.isMinor ||
         player.employment.seekingWork ||
-        previous.path != LifePath.working ||
+        player.sideJob != null || previous.path != LifePath.working ||
         terms == null) {
       return player;
     }
@@ -223,7 +271,7 @@ class GameEngine {
     return player.copyWith(
       clearTierPromotion: true,
       careerLevel: accept ? offer.level : null,
-      monthlyIncome: accept ? offer.salary : null,
+      monthlyIncome: accept ? offer.salary + (player.sideJob?.monthlyPay ?? 0) : null,
       monthsInRole: accept ? 0 : null,
     );
   }
@@ -236,7 +284,7 @@ class GameEngine {
     if (player.isMinor ||
         player.education.fullTimeStudent ||
         player.education.needsChoice ||
-        employment.lastApplicationMonth == player.month ||
+        (player.education.studying && player.partTimeJob != null) || employment.lastApplicationMonth == player.month ||
         (employment.reapplyMonths[role] ?? 0) > player.month ||
         (player.partTimeJob == null && !employment.seekingWork && player.careerPath == career)) {
       return (player: player, hired: null);
@@ -250,11 +298,11 @@ class GameEngine {
     const employerRequests = {'sponsorship', 'reimbursement'};
     return (
       player: player.copyWith(
-        clearPartTime: hired,
+        clearPartTime: hired, sideJob: hired ? player.activeShifts : null,
         careerPath: hired ? career : player.careerPath,
         monthsInRole: hired ? 0 : player.monthsInRole,
         monthlyIncome: hired
-            ? incomeForRole(career, player.careerLevel)
+            ? incomeForRole(career, player.careerLevel) + (player.activeShifts?.monthlyPay ?? 0)
             : player.monthlyIncome,
         education: changingEmployer
             ? education.copyWith(
@@ -855,13 +903,6 @@ class GameEngine {
     final joyDrift = (player.wellbeing.joy - 50).abs() < 3
         ? 0
         : (player.wellbeing.joy < 50 ? 2 : -2);
-    final wellbeing = player.wellbeing.adjust(
-      health: (player.lacksShelter ? (player.monthsWithoutShelter > 0 ? -10 : -5) : 0) + (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
-      stress: (player.lacksShelter ? 14 : 0) + (player.lacksTransport ? 5 : 0) + (change < 0 ? 7 : -3) +
-          (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
-          effect.stress + monthlyEffects.stress,
-      joy: (player.lacksShelter ? -10 : 0) + (player.lacksTransport ? -3 : 0) + joyDrift + effect.joy + monthlyEffects.joy,
-    );
     final evaluatedQuests = currentQuests(player).map((quest) {
       final requirements = questRequirements(player, quest.id, change);
       final completedAtMonthEnd = requirements != null ? !requirements.needsIncome && requirements.gaps.isEmpty && requirements.shortfall == 0 : switch (quest.id) {
@@ -891,6 +932,14 @@ class GameEngine {
     final poor = budgetScore < Employment.minimumBudgetScore;
     final poorMonths = working && poor ? employment.poorMonthStreak + 1 : 0;
     final dismissed = poorMonths >= 4;
+    final stressChange = (player.lacksShelter ? 14 : 0) + (player.lacksTransport ? 5 : 0) + (change < 0 ? 7 : poor ? 0 : -3) +
+          (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
+          effect.stress + monthlyEffects.stress + player.workloadStress + (poor ? 2 : 0) + (dismissed ? 6 : 0);
+    final wellbeing = player.wellbeing.adjust(
+      health: (player.lacksShelter ? (player.monthsWithoutShelter > 0 ? -10 : -5) : 0) + (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
+      stress: dismissed ? max(8, stressChange) : poor && player.wellbeing.stress < 100 ? max(2, stressChange) : stressChange,
+      joy: (player.lacksShelter ? -10 : 0) + (player.lacksTransport ? -3 : 0) + joyDrift + effect.joy + monthlyEffects.joy,
+    );
     final seekingWork = employment.seekingWork || dismissed;
     final employmentNotice = dismissed
         ? EmploymentNotice.dismissed
@@ -959,7 +1008,7 @@ class GameEngine {
           : 0,
       epfBalance: ((education.epfBalance -
                       education.withdrawal(player.age) +
-                      (working ? player.monthlyIncome * .03 : 0)) *
+                      (working ? player.mainIncome * .03 : 0)) *
                   100)
               .round() /
           100,
@@ -978,11 +1027,11 @@ class GameEngine {
         monthsInRole >= monthsForCareerPromotion && player.careerLevel != CareerLevel.values.last;
     if (due) {
       final nextLevel = CareerLevel.values[player.careerLevel.index + 1];
-      final salary = max(incomeForRole(player.careerPath, nextLevel), (player.monthlyIncome * 110).round() / 100);
+      final salary = max(incomeForRole(player.careerPath, nextLevel), (player.mainIncome * 110).round() / 100);
       offer = TierPromotionOffer(tier, player.careerPath, nextLevel, salary);
     }
     final updated = player.copyWith(
-      tierPromotionOffer: offer,
+      clearSideJob: dismissed, partTimeJob: dismissed ? player.sideJob : null, tierPromotionOffer: offer,
       clearTierPromotion: offer == null,
       monthsInRole: due || dismissed ? 0 : monthsInRole,
       age: nextAge,
@@ -1003,11 +1052,11 @@ class GameEngine {
               ...player.careerProgress,
               player.careerPath.name: player
                   .progressFor(player.careerPath)
-                  .recordSalary(player.monthlyIncome),
+                  .recordSalary(player.mainIncome),
             },
       tier: tier,
       monthlyIncome: nextEducation.needsChoice || seekingWork
-          ? (player.partTimeJob?.monthlyPay ?? 0)
+          ? (player.activeShifts?.monthlyPay ?? 0)
           : nextAge < 18
               ? incomeForMinor(nextAge, tier)
               : education.fullTimeStudent

@@ -3564,7 +3564,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setupRandomProfile =>
-      'Anda bermula pada umur 19–30 tahun dengan kerjaya peringkat permulaan yang dipilih secara rawak.';
+      'Dapatkan isi rumah berumur 18–45 tahun dengan latar kerja atau pengajian. Semak pendapatan dan simpanan sebelum bermain.';
 
   @override
   String get setupRandomTutorial =>
@@ -3810,7 +3810,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setupRandomDescription =>
-      'Dapatkan umur, kelas isi rumah dan kerjaya secara rawak. Semak hasilnya sebelum mula bermain.';
+      'Dapatkan isi rumah berumur 18–45 tahun dengan latar kerja atau pengajian. Semak pendapatan dan simpanan sebelum bermain.';
 
   @override
   String get setupCustomDescription =>

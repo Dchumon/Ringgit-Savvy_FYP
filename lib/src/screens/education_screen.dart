@@ -353,7 +353,7 @@ class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
               icon: const Icon(Icons.schedule),
               onPressed: () async {
                 final job = await pickPartTime(context,
-                    player: working ? player : null);
+                    player: working ? player : null, studying: !working);
                 if (!mounted || job == null) return;
                 if (working) {
                   widget.controller.setPartTime(job);
@@ -469,7 +469,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
       icon: Icons.school_outlined,
       title: strings.adultStudyProgramme,
       children: [
-        Text(strings.adultStudySalary, style: supportingStyle),
+        Text(strings.adultStudySalary, style: supportingStyle), Text("+2 ${translate(context, 'Stress')} / ${translate(context, 'Month')}"),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,

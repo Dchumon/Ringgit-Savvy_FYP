@@ -465,6 +465,7 @@ class _ShellScreenState extends State<ShellScreen> {
                 const SizedBox(height: 10),
                 HouseholdWellbeingPanel(
                     wellbeing: wellbeing, previous: player.wellbeing),
+                if (player.workloadStress > 0) WorkloadRecap(player),
                 if (player.lacksShelter) const AppText('Unstable housing reduced Health and Joy and increased Stress.'),
                 if (player.lacksTransport) const AppText('Unreliable transport increased Stress and reduced Joy.'),
                 const SizedBox(height: 10),

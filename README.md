@@ -10,6 +10,14 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 9 December 2026
+
+### Quests redesign
+
+- The **Quests** tab shows monthly completion in a banner and highlights each XP reward on a colour-coded card. Cards display in two columns on wide screens and stack on phones.
+- Budget quests list remaining requirements and show when they are checked at month-end. Other quests display progress, and the shopping practice button opens the scenario directly from the tab.
+- All 11 focused tests passed, including the phone and desktop layouts and opening a shopping practice scenario from the Quests tab.
+
 ## Update - 8 December 2026
 
 ### Financial glossary

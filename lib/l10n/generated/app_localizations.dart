@@ -6089,7 +6089,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupRandomProfile.
   ///
   /// In en, this message translates to:
-  /// **'You’ll start at age 19–30 with a random entry-level career.'**
+  /// **'Draw a household aged 18–45 with a work or study background. Review your income and savings before you play.'**
   String get setupRandomProfile;
 
   /// No description provided for @setupRandomTutorial.
@@ -6498,7 +6498,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupRandomDescription.
   ///
   /// In en, this message translates to:
-  /// **'Draw a starting age, household tier and career. Review the result before you play.'**
+  /// **'Draw a household aged 18–45 with a work or study background. Review your income and savings before you play.'**
   String get setupRandomDescription;
 
   /// No description provided for @setupCustomDescription.

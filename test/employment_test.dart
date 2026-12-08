@@ -145,6 +145,7 @@ void main() {
     final fired = engine.endMonth(before);
     expect(fired.result.score, lessThan(35));
     expect(fired.result.employmentNotice, EmploymentNotice.dismissed);
+    expect(fired.player.wellbeing.stress, greaterThanOrEqualTo((before.wellbeing.stress + 8).clamp(0, 100)));
     expect(fired.player.monthlyIncome, 0);
     expect(fired.player.progressFor(before.careerPath).totalEarnings, 12000);
     expect(fired.player.education.paused, isTrue);
@@ -152,6 +153,15 @@ void main() {
     expect(fired.player.education.refundDue, greaterThan(0));
   });
 
+  test('saving cash while skipping essentials still increases Stress', () {
+    final engine = _EmploymentEngine(50);
+    final player = engine.createPlayer('Worker', 30, HouseholdTier.B40)
+        .copyWith(staysWithFamily: true, walkableCommute: true);
+    final outcome = engine.endMonth(player);
+    expect(outcome.result.score, lessThan(35));
+    expect(outcome.result.balanceChange, greaterThan(0));
+    expect(outcome.player.wellbeing.stress, greaterThanOrEqualTo(player.wellbeing.stress + 2));
+  });
   test('break-even and deficit months clear a warning with a passing score', () {
     final engine = _EmploymentEngine(50);
     final warned = engine.createPlayer('Worker', 30, HouseholdTier.B40).copyWith(

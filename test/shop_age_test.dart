@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
+import 'package:rumah_ku_game/src/screens/quests_screen.dart';
 import 'package:rumah_ku_game/src/shopping_lessons.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 
@@ -23,6 +24,42 @@ void main() {
     });
   });
 
+  testWidgets('quests adapt to phone and desktop and open the practice scenario',
+      (tester) async {
+    final controller = GameController(GameRepository(supabaseEnabled: false))
+      ..guestMode = true;
+    addTearDown(controller.dispose);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final player = controller.engine.createPlayer('Alex', 25, HouseholdTier.B40);
+    controller.player = player;
+    final quests = controller.engine.currentQuests(player);
+    final first = find.text(quests[0].title);
+    final second = find.text(quests[1].title);
+
+    for (final width in [360.0, 1200.0]) {
+      await tester.binding.setSurfaceSize(Size(width, 800));
+      await tester.pumpWidget(MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(body: QuestsScreen(controller: controller)),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('0 of ${quests.length} completed'), findsOneWidget);
+      if (width == 360) {
+        expect(tester.getTopLeft(second).dx, tester.getTopLeft(first).dx);
+      } else {
+        expect(tester.getTopLeft(second).dx, greaterThan(tester.getTopLeft(first).dx));
+      }
+      final action = find.text('Try shopping quest');
+      await tester.ensureVisible(action);
+      await tester.pumpAndSettle();
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
   test('under-18 catalog offers student purchases without household assets', () {
     final items = ShopScreen.catalogForAge(17);
     expect(items.any((item) => item.type == ProductType.home), isFalse);

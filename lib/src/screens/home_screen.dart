@@ -283,6 +283,7 @@ class HomeScreen extends StatelessWidget {
                               : 'Pause studies')
                           : 'Pursue tertiary studies'),
                       onPressed: () {
+                        if (player.sideJob != null) { showMessage(context, appStrings(context).localeName == 'ms' ? 'Lepaskan kerja sambilan sebelum belajar.' : 'Leave your side job before starting or resuming studies.'); return; }
                         if (player.education.workStudy) {
                           controller.setStudyPaused(!player.education.paused);
                         } else {
@@ -307,16 +308,16 @@ class HomeScreen extends StatelessWidget {
                 ),
                 if (!player.isMinor)
                   ListTile(leading: const Icon(Icons.schedule), title: Text(appStrings(context).browsePartTime),
-                    subtitle: Text(translate(context, 'Monthly income') + ' · ' + ringgit(player.monthlyIncome)),
+                    subtitle: Text((player.sideJob == null ? '' : ' · ') + translate(context, 'Monthly income') + ' · ' + ringgit(player.monthlyIncome)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () async {
                       final job = await pickPartTime(context, player: player);
                       if (job != null && identical(controller.player, player)) controller.setPartTime(job);
                     }),
-                if (player.partTimeJob != null)
+                if (player.activeShifts != null)
                   TextButton(onPressed: () async {
                     final leave = await showDialog<bool>(context: context, builder: (dialog)=>AlertDialog(
-                      title: const AppText('Leave job'),content: Text(partTimeTerms(dialog,player.partTimeJob!)),
+                      title: const AppText('Leave job'),content: Text(partTimeTerms(dialog,player.activeShifts!)),
                       actions:[TextButton(onPressed:()=>Navigator.pop(dialog,false),child:const AppText('Cancel')),
                         FilledButton(onPressed:()=>Navigator.pop(dialog,true),child:const AppText('Leave job'))]));
                     if(leave == true && identical(controller.player,player)) controller.setPartTime(null);

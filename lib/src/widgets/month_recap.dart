@@ -4,6 +4,14 @@ import '../localization.dart';
 import '../models.dart';
 import 'common.dart';
 
+class WorkloadRecap extends StatelessWidget {
+  const WorkloadRecap(this.player, {super.key});
+  final PlayerState player;
+  @override
+  Widget build(BuildContext context) => Text(
+                  "${appStrings(context).localeName == 'ms' ? 'Beban kerja' : 'Workload'} · +${player.workloadStress} ${translate(context, 'Stress')}${player.activeShifts == null ? '' : ' · ${translate(context, player.activeShifts!.label)} +${ringgit(player.activeShifts!.monthlyPay)}'}");
+}
+
 class RecapHeader extends StatelessWidget {
   const RecapHeader({super.key, required this.result});
   final MonthResult result;
