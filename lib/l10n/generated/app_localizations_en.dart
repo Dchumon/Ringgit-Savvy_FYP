@@ -2191,8 +2191,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'CPI data is unavailable. Please try again after restarting the app.';
 
   @override
-  String latestLoadedCompleteMonthRatesComparePrices(String arg0) {
-    return 'Latest loaded complete month: $arg0. Rates compare prices with the same month one year earlier. Negative rates indicate falling prices. These are national CPI divisions; shop categories may cover multiple divisions.';
+  String cpiDataMonth(String arg0) {
+    return 'Data month · $arg0';
   }
 
   @override
@@ -2200,9 +2200,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Year-earlier comparison unavailable';
 
   @override
-  String yearOnYearCPI(String arg0) {
-    return 'Year-on-year · CPI $arg0';
+  String cpiIndexPoints(String arg0) {
+    return 'CPI · $arg0 points';
   }
+
+  @override
+  String cpiYearOnYearChange(String arg0) {
+    return 'Change vs same month last year · $arg0';
+  }
+
+  @override
+  String get cpiReadingGuide =>
+      'CPI stands for Consumer Price Index. It tracks the price of a basket of goods and services. DOSM uses 2010 as the base year (2010 = 100). A CPI of 161.5 points means the basket costs 61.5% more than in 2010.\n\nYear-on-year change compares prices with the same month last year. At +1.7%, a basket that cost RM100 then would cost about RM101.70 now. A negative percentage means prices fell over that year.';
 
   @override
   String get nA => 'N/A';

@@ -49,6 +49,36 @@ void main() {
     expect(find.textContaining('CPI data is unavailable.'), findsOneWidget);
   });
 
+  testWidgets('CPI points and year-on-year change have separate labels',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final data = CpiData.fromRows([
+      for (final division in cpiDivisions)
+        {'date': cpiBaseMonth, 'division': division, 'index': 161.5},
+      {'date': '2025-09-01', 'division': '01', 'index': 158.8},
+      {'date': '2025-09-01', 'division': '04', 'index': 164.2},
+      {'date': '2025-09-01', 'division': '05', 'index': 161.5},
+    ]);
+    await tester.pumpWidget(MaterialApp(home: InflationScreen(data: data)));
+
+    expect(find.textContaining('2010 = 100'), findsOneWidget);
+    expect(find.textContaining('RM101.70'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Food & beverages'), 100);
+    expect(find.textContaining('CPI · 161.5 points'), findsWidgets);
+    expect(find.textContaining('Change vs same month last year · +1.7%'),
+        findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Clothing & footwear'), 100);
+    expect(find.text('Year-earlier comparison unavailable'), findsWidgets);
+    expect(find.byIcon(Icons.trending_up), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Housing & utilities'), 100);
+    expect(find.byIcon(Icons.trending_down), findsOneWidget);
+    await tester.scrollUntilVisible(
+        find.text('Furnishings & household maintenance'), 100);
+    expect(find.byIcon(Icons.trending_flat), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final brightness in Brightness.values) {
     for (final width in [
       320.0,

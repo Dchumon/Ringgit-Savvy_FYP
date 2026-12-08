@@ -3782,11 +3782,11 @@ abstract class AppLocalizations {
   /// **'CPI data is unavailable. Please try again after restarting the app.'**
   String get cPIDataIsUnavailablePleaseTryAgain;
 
-  /// No description provided for @latestLoadedCompleteMonthRatesComparePrices.
+  /// No description provided for @cpiDataMonth.
   ///
   /// In en, this message translates to:
-  /// **'Latest loaded complete month: {arg0}. Rates compare prices with the same month one year earlier. Negative rates indicate falling prices. These are national CPI divisions; shop categories may cover multiple divisions.'**
-  String latestLoadedCompleteMonthRatesComparePrices(String arg0);
+  /// **'Data month · {arg0}'**
+  String cpiDataMonth(String arg0);
 
   /// No description provided for @yearEarlierComparisonUnavailable.
   ///
@@ -3794,11 +3794,23 @@ abstract class AppLocalizations {
   /// **'Year-earlier comparison unavailable'**
   String get yearEarlierComparisonUnavailable;
 
-  /// No description provided for @yearOnYearCPI.
+  /// No description provided for @cpiIndexPoints.
   ///
   /// In en, this message translates to:
-  /// **'Year-on-year · CPI {arg0}'**
-  String yearOnYearCPI(String arg0);
+  /// **'CPI · {arg0} points'**
+  String cpiIndexPoints(String arg0);
+
+  /// No description provided for @cpiYearOnYearChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change vs same month last year · {arg0}'**
+  String cpiYearOnYearChange(String arg0);
+
+  /// No description provided for @cpiReadingGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'CPI stands for Consumer Price Index. It tracks the price of a basket of goods and services. DOSM uses 2010 as the base year (2010 = 100). A CPI of 161.5 points means the basket costs 61.5% more than in 2010.\n\nYear-on-year change compares prices with the same month last year. At +1.7%, a basket that cost RM100 then would cost about RM101.70 now. A negative percentage means prices fell over that year.'**
+  String get cpiReadingGuide;
 
   /// No description provided for @nA.
   ///

@@ -10,6 +10,27 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 8 December 2026
+
+### Financial glossary
+
+- Open **Help > Financial Glossary** to search ten entries in English or Malay. KWSP and EPF find the same entry; English and Malay term names are searchable in either language.
+- Each entry separates its plain-language meaning from its effect in Ringgit Savvy. Contextual information buttons explain education funding, loan terms, Budget Score, household income groups and wellbeing without changing game decisions.
+- The glossary follows the app theme and uses scrollable dialogs.
+- Definition references: [PTPTN education loans](https://www.ptptn.gov.my/pinjaman-pendidikan/), [KWSP education withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal), and [DOSM household income technical notes](https://storage.dosm.gov.my/technotes/hies_income.pdf). Game funding and scoring descriptions reflect the local simulation, rather than real-world approval promises.
+- Focused glossary widget tests cover English/Malay mobile search, empty results, clearing search, dialog dismissal and preserving a selected funding choice with enlarged text.
+
+### Clearer CPI labels
+
+- In **Spending → View inflation by category**, each card displays CPI in points and labels the percentage as **Change vs same month last year**. If the earlier comparison is unavailable, the card still shows the current CPI.
+- A guide in English and Bahasa Melayu explains the base period and gives a ringgit example. At +1.7%, a basket that cost RM100 in the same month last year would cost about RM101.70 now.
+- All 14 focused CPI and Spending tests passed, including the narrow-screen check. The broader translation audit flagged existing missing entries elsewhere in the game.
+
+### Proposed work and study changes
+
+- The proposal lets players add one part-time job alongside full-time employment while keeping their main salary and career progress. Players could take on up to two commitments at a time.
+- Suggested values for playtesting are +2 Stress at month-end for combining study with work and +4 for combining a full-time job with a part-time job. The job offer would preview monthly pay and workload, and the monthly recap would show the workload's contribution to Stress.
+
 ## Update - 5 December 2026
 
 - **Animated shopping town.** Open **Shop** and tap a cartoon destination. Seri Pagi sells groceries, Stesen Merpati offers tickets and passes, Hospital Seri Bayu lists healthcare supplies and services, and Motor Kenari sells cars to adults. The town also has a café, pharmacy, bazaar and property and services office. All destinations share a basket and a catalogue search. Shop entrances, vehicles, basket feedback and quest progress respect reduced-motion settings.
@@ -103,18 +124,6 @@ Illustrative salary benchmarks draw on Malaysian pay data. [Jobstreet Sales Dire
 - **Dismissal.** A fourth consecutive poor month ends the job after the player receives that month's salary. Salary resumes once the player is hired again. Dismissal pauses work-study and ends future employer education support. Any reimbursement already due is still paid.
 - **Applying again.** Open **Home → Apply for a job** to see the hiring chance and choose an occupation. Players can apply once per game month. The chance reflects the Health Scores and spending habits from the last three completed months. While looking for work, players can improve their chances by covering essentials and avoiding optional purchases.
 
-## Updates - 27 November 2026
-
-- **Green default theme.** Startup, sign-in, household setup and new households now use green by default. Saves with no valid theme setting also fall back to green. Existing saved color selections remain intact, and players can still change their palette from the top bar.
-- **Household setup refresh.** B40, M40 and T20 now use distinct teal, blue and purple cards. Income information has a tinted highlight panel; when DOSM data is available it shows the tier's average monthly household income. Each occupation has its own icon, visible selection state, and a preview of its next-tier role. Cards provide hover, keyboard-focus and selection feedback, with motion disabled when requested by the device. Layouts support English, Malay and narrow screens without adding image assets or packages.
-- **Career selection popup.** Tap an occupation during setup to open **Career · job ranks**. The responsive card grid shows the three roles appropriate to the selected household tier, rank badges, completed jobs, salary earned and progress bars. Confirming chooses the occupation; closing the popup leaves the existing choice unchanged. Changing the household tier clears an incompatible pending selection. The Start household button stays disabled for adult players until a career is confirmed.
-- **Saved job counts and earnings.** Each completed adult game month records one job for the active career path and adds the salary actually credited at that month-end to its cumulative earnings. This is a record of existing income, not an extra payment. Under-18 allowance months do not earn job credit. Progress is stored under `careerProgress` in the existing player JSON; no Supabase table migration is required. Older saves start with zero recorded jobs and earnings from this update, without attempting to reconstruct past salaries.
-- **Junior/Senior ranks.** Career paths start at Junior and reach Senior after 25 completed jobs. The progress bar caps at 100%; job counts and earnings continue accumulating after Senior is reached. Rank alone does not increase salary or add a payment. Household tier changes still update the occupation and subsequent tier-based income, while retaining the selected career path's recorded history.
-- **Dashboard career history.** Adult players can tap their occupation card or its open icon on Home to view saved career statistics. This popup is read-only during an active run, so viewing other cards does not switch the player's career or change their balance.
-- **English/Malay localization.** The language selector is available before sign-in, during setup and in the top bar. Its choice is remembered on the device. All bundled messages are maintained in English and Malay `.arb` files, with Flutter-generated accessors for dynamic UI text and an exact compatibility lookup for existing screen labels and saved English content. The custom runtime sentence matcher has been removed. `tools/update_localizations.ps1` regenerates localization code and checks translation coverage; no translation API or recurring translation charge is required.
-- **Settings.** The gear icon opens language, appearance and reset controls. Signed-in players can open a second household from Settings and return to the first household from either Settings or setup. Each slot has its own progress and spending history. Resetting replaces progress only in the current slot once a new household is created there.
-- **Validation.** All 109 tests passed after these changes. Career progression and popup tests cover salary accounting without duplicate credit, the 25-job Senior threshold, save/restore compatibility, history retention on promotion, under-18 exclusions, confirmation and tier selection, English/Malay layouts, and light/dark popup rendering. Translation coverage passed for all 617 bundled entries. Static analysis reported only the three existing uppercase B40/M40/T20 naming notices. Generated UI previews are kept in ignored `output/ui/` files.
-
 ## Update — 28 November 2026
 
 - **Monthly allowances.** New profiles support starting ages 12–80. Under-18 players receive a simulated allowance based on their age and household tier. A new amount is selected each game month.
@@ -171,6 +180,18 @@ From **Home → Pursue tertiary studies**, working adults can enrol in a public 
 | PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM4,750 for public diplomas, RM6,800 for private diplomas, RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
 
 The game settles any uncovered tuition from the player’s bank balance. Loan draws increase debt. Repayments of up to RM150 per month resume when study pauses or ends. Game fees, approval probabilities and the savings credit are illustrative. [KWSP Education Withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal) · [PTPTN Education Loan](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
+
+## Updates - 27 November 2026
+
+- **Green default theme.** Startup, sign-in, household setup and new households now use green by default. Saves with no valid theme setting also fall back to green. Existing saved color selections remain intact, and players can still change their palette from the top bar.
+- **Household setup refresh.** B40, M40 and T20 now use distinct teal, blue and purple cards. Income information has a tinted highlight panel; when DOSM data is available it shows the tier's average monthly household income. Each occupation has its own icon, visible selection state, and a preview of its next-tier role. Cards provide hover, keyboard-focus and selection feedback, with motion disabled when requested by the device. Layouts support English, Malay and narrow screens without adding image assets or packages.
+- **Career selection popup.** Tap an occupation during setup to open **Career · job ranks**. The responsive card grid shows the three roles appropriate to the selected household tier, rank badges, completed jobs, salary earned and progress bars. Confirming chooses the occupation; closing the popup leaves the existing choice unchanged. Changing the household tier clears an incompatible pending selection. The Start household button stays disabled for adult players until a career is confirmed.
+- **Saved job counts and earnings.** Each completed adult game month records one job for the active career path and adds the salary actually credited at that month-end to its cumulative earnings. This is a record of existing income, not an extra payment. Under-18 allowance months do not earn job credit. Progress is stored under `careerProgress` in the existing player JSON; no Supabase table migration is required. Older saves start with zero recorded jobs and earnings from this update, without attempting to reconstruct past salaries.
+- **Junior/Senior ranks.** Career paths start at Junior and reach Senior after 25 completed jobs. The progress bar caps at 100%; job counts and earnings continue accumulating after Senior is reached. Rank alone does not increase salary or add a payment. Household tier changes still update the occupation and subsequent tier-based income, while retaining the selected career path's recorded history.
+- **Dashboard career history.** Adult players can tap their occupation card or its open icon on Home to view saved career statistics. This popup is read-only during an active run, so viewing other cards does not switch the player's career or change their balance.
+- **English/Malay localization.** The language selector is available before sign-in, during setup and in the top bar. Its choice is remembered on the device. All bundled messages are maintained in English and Malay `.arb` files, with Flutter-generated accessors for dynamic UI text and an exact compatibility lookup for existing screen labels and saved English content. The custom runtime sentence matcher has been removed. `tools/update_localizations.ps1` regenerates localization code and checks translation coverage; no translation API or recurring translation charge is required.
+- **Settings.** The gear icon opens language, appearance and reset controls. Signed-in players can open a second household from Settings and return to the first household from either Settings or setup. Each slot has its own progress and spending history. Resetting replaces progress only in the current slot once a new household is created there.
+- **Validation.** All 109 tests passed after these changes. Career progression and popup tests cover salary accounting without duplicate credit, the 25-job Senior threshold, save/restore compatibility, history retention on promotion, under-18 exclusions, confirmation and tier selection, English/Malay layouts, and light/dark popup rendering. Translation coverage passed for all 617 bundled entries. Static analysis reported only the three existing uppercase B40/M40/T20 naming notices. Generated UI previews are kept in ignored `output/ui/` files.
 
 ## Update — 25 November 2026
 
@@ -450,11 +471,3 @@ Meibank, Cemerlang Bank and Harmoni Bank are fictional in-game names. The origin
 - A bank balance below RM 0 ends the run.
 
 This game is educational and is not financial advice.
-
-## Update - 8 December 2026: Financial glossary
-
-- Open **Help > Financial Glossary** to search ten entries in English or Malay. KWSP and EPF find the same entry; English and Malay term names are searchable in either language.
-- Each entry separates its plain-language meaning from its effect in Ringgit Savvy. Contextual information buttons explain education funding, loan terms, Budget Score, household income groups and wellbeing without changing game decisions.
-- The glossary follows the app theme and uses scrollable dialogs. Tax and workload mechanics are unchanged.
-- Definition references: [PTPTN education loans](https://www.ptptn.gov.my/pinjaman-pendidikan/), [KWSP education withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal), and [DOSM household income technical notes](https://storage.dosm.gov.my/technotes/hies_income.pdf). Game funding and scoring descriptions reflect the local simulation, rather than real-world approval promises.
-- Focused glossary widget tests cover English/Malay mobile search, empty results, clearing search, dialog dismissal and preserving a selected funding choice with enlarged text.

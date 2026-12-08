@@ -2204,8 +2204,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Data IHP tidak tersedia. Cuba lagi selepas memulakan semula aplikasi.';
 
   @override
-  String latestLoadedCompleteMonthRatesComparePrices(String arg0) {
-    return 'Bulan lengkap terkini yang dimuatkan: $arg0. Kadar membandingkan harga dengan bulan yang sama setahun sebelumnya. Kadar negatif menunjukkan penurunan harga. Ini ialah bahagian IHP negara; kategori kedai mungkin merangkumi beberapa bahagian.';
+  String cpiDataMonth(String arg0) {
+    return 'Bulan data · $arg0';
   }
 
   @override
@@ -2213,9 +2213,18 @@ class AppLocalizationsMs extends AppLocalizations {
       'Perbandingan dengan tahun sebelumnya tidak tersedia';
 
   @override
-  String yearOnYearCPI(String arg0) {
-    return 'Tahun ke tahun · IHP $arg0';
+  String cpiIndexPoints(String arg0) {
+    return 'IHP · $arg0 mata';
   }
+
+  @override
+  String cpiYearOnYearChange(String arg0) {
+    return 'Perubahan berbanding bulan yang sama tahun lalu · $arg0';
+  }
+
+  @override
+  String get cpiReadingGuide =>
+      'IHP ialah Indeks Harga Pengguna. Indeks ini menjejaki harga sebakul barangan dan perkhidmatan. DOSM menggunakan tahun 2010 sebagai tahun asas (2010 = 100). IHP 161.5 mata bermaksud kos bakul itu 61.5% lebih tinggi berbanding tahun 2010.\n\nPerubahan tahun ke tahun membandingkan harga dengan bulan yang sama tahun lalu. Pada kadar +1.7%, bakul yang berharga RM100 ketika itu kini berharga kira-kira RM101.70. Peratus negatif bermaksud harga turun dalam tempoh setahun itu.';
 
   @override
   String get nA => 'T/B';
