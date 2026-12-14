@@ -2038,5 +2038,115 @@
   "medalReserve": "Emergency Ready",
   "medalReserveHelp": "Build savings worth three months of your current household essentials.",
   "missionDebt": "Check your repayments",
-  "missionDebtHelp": "Open View loans in Spending to review your debt payments."
+  "missionDebtHelp": "Open View loans in Spending to review your debt payments.",
+  "townWorkshop": "Repair workshop",
+  "townThrift": "Thrift store",
+  "townFun": "Entertainment centre",
+  "townDirectory": "All shops",
+  "townBenefits": "Shopping effects at month-end",
+  "townLimit": "Each different item counts once per month. Shopping can change each meter by up to 4 points.",
+  "townPrior": "Previous event",
+  "townNext": "Next month",
+  "townLater": "Due this month",
+  "townSolved": "You sorted out the laptop in the Shop. No callout fee.",
+  "townFixed": "Back to work with your repaired laptop.",
+  "townBattery": "Your used laptop needs a battery service.",
+  "townWarranty": "Your new laptop comes with setup support.",
+  "townDelay": "Laptop callout due. Repair or buy used in the Shop to avoid the fee and disruption.",
+  "townFridge": "A working fridge makes meal planning easier.",
+  "townTrip": "Collecting the stored groceries takes an extra trip.",
+  "townLaptop": "Laptop breakdown",
+  "townStudy": "Your laptop has stopped charging before an assignment. How will you keep studying?",
+  "townWork": "Your laptop stops charging during a busy week. What will you do?",
+  "townPort": "Repair the charging port",
+  "townService": "The workshop fixed your laptop in two days.",
+  "townBuyUsed": "Buy a used laptop",
+  "townUsed": "You got back to work today with a second-hand laptop.",
+  "townBuyNew": "Buy new with a warranty",
+  "townBought": "You chose a new laptop with support included.",
+  "townBorrow": "Borrow a laptop and postpone the repair",
+  "townBorrowed": "You borrowed a laptop for this month. Visit the workshop or thrift store next month to avoid a callout.",
+  "townCredit": "Grocery coverage",
+  "townAlternative": "Compare laptop options",
+  "townKept": "Already included this month",
+  "townSingle": "1 unit",
+  "townAdd": "Add to basket",
+  "townVisit": "1 session",
+  "townTime": "1 hour",
+  "townInstantNoodles": "Instant noodles",
+  "townInstantNoodlesInfo": "Five quick portions for a tight week.",
+  "townPremiumRice": "Premium fragrant rice",
+  "townPremiumRiceInfo": "Aromatic grains. Covers the same grocery needs as the other 5 kg bags.",
+  "townFrozenMeal": "Frozen chicken rice",
+  "townFrozenMealInfo": "A ready meal for a busy evening.",
+  "townFreshFruit": "Local fruit basket",
+  "townFreshFruitInfo": "Bananas, mangoes and apples to share.",
+  "townTofu": "Fresh tofu",
+  "townTofuInfo": "An affordable centrepiece for a home-cooked meal.",
+  "townRolledOats": "Rolled oats",
+  "townRolledOatsInfo": "Prepare several breakfasts at home.",
+  "townLaptopRepair": "Laptop repair",
+  "townLaptopRepairInfo": "Fix the faulty charging port and keep your laptop.",
+  "townShoeRepair": "Shoe repair",
+  "townShoeRepairInfo": "Mend a worn pair instead of buying new shoes.",
+  "townUsedLaptop": "Used laptop",
+  "townUsedLaptopInfo": "A tested second-hand laptop for study or work.",
+  "townUsedBackpack": "Used backpack",
+  "townUsedBackpackInfo": "A sturdy patched bag. Counts towards school supplies.",
+  "townKaraoke": "Karaoke session",
+  "townKaraokeInfo": "A one-hour singalong with friends.",
+  "townRollerSkating": "Roller skating",
+  "townRollerSkatingInfo": "An active hour at the rink, including skate hire.",
+  "townStudyDelay": "Limited computer access disrupts study. Repair or buy used in the Shop to avoid the callout and catch-up work.",
+  "townAvoid": "Keep this purchase through month-end to avoid the laptop callout and disruption.",
+  "townCalled": "The callout fee was charged because the laptop still needed a repair.",
+  "shelfCompare": "Compare",
+  "shelfVersus": "Compare options",
+  "shelfOther": "Compare with",
+  "shelfLowest": "Lowest price",
+  "shelfLess": "{item} costs {amount} less.",
+  "@shelfLess": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfSame": "Both options cost the same.",
+  "shelfNet": "Monthly net with one more",
+  "shelfSwap": "Switch to {item} and save {amount}",
+  "@shelfSwap": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfRice": "All three 5 kg packs cover the same grocery needs.",
+  "shelfAdded": "Added {item} to your basket",
+  "@shelfAdded": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfDetails": "Details",
+  "shelfHousing": "Monthly rent",
+  "shelfUpfront": "Full price",
+  "shelfWellbeing": "Extra points at month-end",
+  "shelfNoChange": "No change",
+  "homeLight": "Scene lighting",
+  "homeClock": "Follow device time",
+  "homeDay": "Daytime",
+  "homeDusk": "Sunset",
+  "homeNight": "Night",
+  "homeUnsettled": "No stable housing",
+  "homeFamily": "Family home"
 }

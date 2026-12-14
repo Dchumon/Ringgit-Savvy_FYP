@@ -4,11 +4,13 @@ import 'education.dart';
 export 'education.dart';
 
 part 'milestones.dart';
+part 'shopping_effects.dart';
 
+/// The enum names are also the tier codes stored in household and history JSON.
 enum HouseholdTier {
-  B40,
-  M40,
-  T20
+  B40, // ignore: constant_identifier_names
+  M40, // ignore: constant_identifier_names
+  T20 // ignore: constant_identifier_names
 }
 
 extension HouseholdTierX on HouseholdTier {
@@ -133,7 +135,7 @@ class Quest {
   bool get paidOnCompletion => id == 'compare_pantry' || id == 'compare_lunch';
   static Set<String> comparisonItems(bool minor) => minor
       ? const {'snack_pack', 'lunch_ingredients', 'nasi_lemak'}
-      : const {'rice', 'value_rice'};
+      : const {'rice', 'value_rice', 'premium_rice'};
 
   static Quest priceComparison(bool minor) => Quest(
     id: minor ? 'compare_lunch' : 'compare_pantry',
@@ -382,6 +384,7 @@ class HouseholdWellbeing {
 class LifeEvent {
   const LifeEvent(this.title, this.description, this.cost, this.icon,
       {this.choices = const [],
+      this.followUp = FollowUp.none,
       this.wellbeing = (
         health: 0,
         stress: 0,
@@ -392,17 +395,20 @@ class LifeEvent {
   final double cost;
   final String icon;
   final WellbeingDelta wellbeing;
+  final FollowUp followUp;
   final List<
       ({
         String label,
         String outcome,
         double cost,
+        FollowUp followUp,
         WellbeingDelta wellbeing
       })> choices;
 
   LifeEvent resolve(int choiceIndex) {
     final choice = choices[choiceIndex];
-    return LifeEvent(title, choice.outcome, choice.cost, icon, wellbeing: choice.wellbeing);
+    return LifeEvent(title, choice.outcome, choice.cost, icon,
+        wellbeing: choice.wellbeing, followUp: choice.followUp);
   }
 }
 
@@ -668,6 +674,7 @@ class PlayerState {
     this.walkableCommute = true,
     this.monthsWithoutShelter = 0,
     this.lastEvent,
+    this.pendingEffect = FollowUp.none,
     this.loans = const [],
     this.cpiMonth,
     this.cpiFactors = const {},
@@ -741,6 +748,7 @@ class PlayerState {
       !purchases.any((line) => const {'pass', 'bus_ticket', 'train_fare', 'ride_hailing_trip'}.contains(line.itemId));
   final Set<String> viewedCatalogItems;
   final LifeEvent? lastEvent;
+  final FollowUp pendingEffect;
   final List<PersonalLoan> loans;
   final String? cpiMonth;
   final Map<String, double> cpiFactors;
@@ -869,6 +877,7 @@ class PlayerState {
     int? monthsWithoutShelter,
     Set<String>? viewedCatalogItems,
     LifeEvent? lastEvent,
+    FollowUp? pendingEffect,
     List<PersonalLoan>? loans,
     String? cpiMonth,
     Map<String, double>? cpiFactors,
@@ -911,6 +920,7 @@ class PlayerState {
         monthsWithoutShelter: monthsWithoutShelter ?? this.monthsWithoutShelter,
         viewedCatalogItems: viewedCatalogItems ?? this.viewedCatalogItems,
         lastEvent: lastEvent ?? this.lastEvent,
+        pendingEffect: pendingEffect ?? this.pendingEffect,
         loans: loans ?? this.loans,
         cpiMonth: cpiMonth ?? this.cpiMonth,
         cpiFactors: cpiFactors ?? this.cpiFactors,
@@ -945,6 +955,7 @@ class PlayerState {
         'purchases': purchases.map((purchase) => purchase.toJson()).toList(),
         'assets': assets.map((asset) => asset.toJson()).toList(),
         'milestones': milestones.toJson(),
+        'pendingEffect': pendingEffect.name,
         'quests': quests.map((quest) => quest.toJson()).toList(),
         'householdSize': householdSize,
         'staysWithFamily': staysWithFamily,
@@ -1006,7 +1017,9 @@ class PlayerState {
                 legacyRentPaidThroughMonth: json['month'] as int,
               ))
           .toList(),
-      milestones: MilestoneProgress.fromJson(json['milestones'] as Map<String,dynamic>?),
+      pendingEffect: FollowUp.values.firstWhere((e) => e.name == json['pendingEffect'],
+            orElse: () => FollowUp.none),
+        milestones: MilestoneProgress.fromJson(json['milestones'] as Map<String,dynamic>?),
       quests: (json['quests'] as List<dynamic>? ?? []).map((item) => Quest.fromJson(item as Map<String, dynamic>)).toList(),
       householdSize: (json['householdSize'] as int? ?? 1).clamp(1, 8),
       staysWithFamily: json['staysWithFamily'] as bool? ?? true,

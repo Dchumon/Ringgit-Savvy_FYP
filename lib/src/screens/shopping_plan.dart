@@ -6,7 +6,13 @@ import '../widgets/common.dart';
 
 enum ShoppingSituation {
   pantry(['rice', 'eggs', 'basket']),
-  outing(['museum_entry', 'bowling_session', 'cinema_ticket']),
+  outing([
+    'museum_entry',
+    'bowling_session',
+    'cinema_ticket',
+    'karaoke',
+    'roller_skating'
+  ]),
   commute(['bus_ticket', 'train_fare', 'ride_hailing_trip']),
   school(['school_stationery', 'school_shoes', 'school_backpack']),
   lunch(['snack_pack', 'lunch_ingredients', 'nasi_lemak']);
@@ -80,5 +86,69 @@ class ShoppingNeeds extends StatelessWidget {
             ),
       ],
     );
+  }
+}
+
+class CheckoutForecast extends StatelessWidget {
+  const CheckoutForecast(
+      {super.key, required this.cash, required this.net, required this.goal});
+  final double cash, net;
+  final double? goal;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final warning = net < -.005;
+    Widget line(IconData icon, String label, {bool negative = false}) =>
+        Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(icon,
+                  size: 19, color: negative ? colors.error : colors.primary),
+              const SizedBox(width: 9),
+              Expanded(
+                  child: Text(label,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: negative ? colors.error : colors.onSurface))),
+            ]));
+    return DecoratedBox(
+        decoration: BoxDecoration(
+            color: colors.primaryContainer.withValues(alpha: .32),
+            borderRadius: BorderRadius.circular(18)),
+        child: Padding(
+            padding: const EdgeInsets.all(16),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.shopCheckoutPreview,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w900)),
+              line(Icons.account_balance_wallet_outlined,
+                  s.shopCashAfterBasket(ringgit(cash)),
+                  negative: cash < 0),
+              line(Icons.calendar_month_rounded, s.shopNetPreview(ringgit(net)),
+                  negative: warning),
+              if (goal case final amount?) ...[
+                line(
+                    Icons.savings_outlined, s.shopSavingsGoal(ringgit(amount))),
+                if (amount > 0)
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: LinearProgressIndicator(
+                          value: (net / amount).clamp(0.0, 1.0),
+                          color: warning ? colors.error : colors.primary,
+                          backgroundColor: colors.surface,
+                          borderRadius: BorderRadius.circular(5),
+                          minHeight: 6)),
+              ],
+              const SizedBox(height: 6),
+              if (warning)
+                Text(s.shopSavingsWarning,
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: colors.error)),
+              Text(s.shopForecastNote, style: theme.textTheme.bodySmall)
+            ])));
   }
 }

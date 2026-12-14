@@ -10,6 +10,10 @@ import '../widgets/tutorial_pointer.dart';
 import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
 import '../widgets/shop_street.dart';
+import '../widgets/shopping_impact.dart';
+import '../widgets/shop_product.dart';
+
+part 'shop_comparison.dart';
 
 enum _ShopSort { featured, priceAscending, priceDescending, nameAscending }
 
@@ -129,6 +133,7 @@ class ShopScreenState extends State<ShopScreen> {
     ShopItem(id: 'tuition_session', cpiDivision: '10', name: 'Tuition Session', type: ProductType.service, price: 40, description: 'One guided academic tuition session.', icon: ''),
     ShopItem(id: 'value_rice', cpiDivision: '01', name: 'Value rice', type: ProductType.groceries, price: 23, description: 'A budget 5 kg pack of rice for home cooking.', icon: ''),
     ShopItem(id: 'rice', cpiDivision: '01', name: 'Rice', type: ProductType.groceries, price: 28, description: 'A 5 kg bag of rice for home cooking.', icon: ''),
+    ...townProducts,
     ShopItem(id: 'eggs', cpiDivision: '01', name: 'Eggs', type: ProductType.groceries, price: 8, description: 'A pack of ten eggs.', icon: ''),
     ShopItem(id: 'bread', cpiDivision: '01', name: 'Bread', type: ProductType.groceries, price: 4, description: 'A loaf of sliced bread.', icon: ''),
     ShopItem(id: 'milk', cpiDivision: '01', name: 'Milk', type: ProductType.groceries, price: 7, description: 'A 1 litre carton of milk.', icon: ''),
@@ -231,12 +236,13 @@ class ShopScreenState extends State<ShopScreen> {
         .where((item) => item.type != ProductType.utilities || player.currentHome != null)
         .toList();
     final situation = ShoppingSituation.forMonth(player);
+    final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
     final essentialGaps = controller.engine.essentialGapsFor(player);
     final shops = StreetShop.values
-        .where((shop) => ageCatalog.any((item) => shop.types.contains(item.type)))
+        .where((shop) => ageCatalog.any(shop.stocks))
         .toList();
     final categories = (_shop?.types ?? ProductType.values)
-        .where((type) => ageCatalog.any((item) => item.type == type))
+        .where((type) => ageCatalog.any((item) => item.type == type && (_shop?.stocks(item) ?? true)))
         .toList();
     final comparison = player.quests.where((q) => q.paidOnCompletion).firstOrNull;
     final lesson =
@@ -246,7 +252,7 @@ class ShopScreenState extends State<ShopScreen> {
     final query = _search.text.trim().toLowerCase();
     final items = [
       for (final item in ageCatalog)
-        if (categories.contains(item.type) &&
+        if ((_shop?.stocks(item) ?? true) && categories.contains(item.type) &&
             (_featuredIds?.contains(item.id) ?? true) &&
             (activeFilter == null || item.type == activeFilter) &&
             (query.isEmpty ||
@@ -263,9 +269,8 @@ class ShopScreenState extends State<ShopScreen> {
           ),
     ];
     if (_sort != _ShopSort.featured) {
-      double listedPrice(ShopItem item) => item.price == 0 ? item.monthlyPayment : item.price;
       items.sort((a, b) {
-        final priceOrder = listedPrice(a.priced).compareTo(listedPrice(b.priced));
+        final priceOrder = shelfPrice(a.priced).compareTo(shelfPrice(b.priced));
         final order = switch (_sort) {
           _ShopSort.priceAscending => priceOrder,
           _ShopSort.priceDescending => -priceOrder,
@@ -292,6 +297,14 @@ class ShopScreenState extends State<ShopScreen> {
                       key: const ValueKey('town'),
                       padding: const EdgeInsets.only(bottom: 16),
                       children: [
+                          if (player.dueEffect.canResolveInShop)
+                            Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                                EventReminder(player.dueEffect, strings.townLater),
+                                TextButton.icon(onPressed: () => _enter(null, ids: {'laptop_repair','used_laptop'}),
+                                  icon: const Icon(Icons.compare_arrows_rounded),
+                                  label: Text(strings.townAlternative)),
+                              ])),
                           ShopStreet(
                               shops: shops,
                               guide: guideShopping && _basket.isEmpty,
@@ -371,7 +384,7 @@ class ShopScreenState extends State<ShopScreen> {
                                             !player.viewedCatalogItems.contains('price:${item.id}'))
                                         .firstOrNull;
                                     if (next != null) _openItem(next);
-                                  }))),
+                                  }, compact: true))),
                         SliverToBoxAdapter(
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -380,7 +393,10 @@ class ShopScreenState extends State<ShopScreen> {
                                 controller: _search,
                                 textInputAction: TextInputAction.search,
                                 decoration: InputDecoration(
-                                  labelText: strings.shopSearchItems,
+                                  isDense: true,
+                                  filled: true,
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                                  hintText: strings.shopSearchItems,
                                   prefixIcon: const Icon(Icons.search_rounded),
                                   suffixIcon: _search.text.isEmpty
                                       ? null
@@ -395,29 +411,29 @@ class ShopScreenState extends State<ShopScreen> {
                                 ),
                                 onChanged: (_) => setState(() => page = 0),
                               );
+                              String sortLabel(_ShopSort option) => switch (option) {
+                                _ShopSort.featured => strings.shopSortFeatured,
+                                _ShopSort.priceAscending => strings.shopSortPriceAscending,
+                                _ShopSort.priceDescending => strings.shopSortPriceDescending,
+                                _ShopSort.nameAscending => strings.shopSortNameAscending,
+                              };
                               final sort = InputDecorator(
                                 decoration: InputDecoration(
                                   labelText: strings.shopSortBy,
+                                  isDense: true,
                                   contentPadding:
                                       const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                                 ),
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton<_ShopSort>(
                                     isExpanded: true,
+                                    isDense: true,
                                     value: _sort,
                                     items: [
                                       for (final option in _ShopSort.values)
                                         DropdownMenuItem(
                                           value: option,
-                                          child: Text(switch (option) {
-                                            _ShopSort.featured => strings.shopSortFeatured,
-                                            _ShopSort.priceAscending =>
-                                              strings.shopSortPriceAscending,
-                                            _ShopSort.priceDescending =>
-                                              strings.shopSortPriceDescending,
-                                            _ShopSort.nameAscending =>
-                                              strings.shopSortNameAscending,
-                                          }),
+                                          child: Text(sortLabel(option), maxLines: 1, overflow: TextOverflow.ellipsis),
                                         ),
                                     ],
                                     onChanged: (value) {
@@ -430,13 +446,30 @@ class ShopScreenState extends State<ShopScreen> {
                                   ),
                                 ),
                               );
-                              return constraints.maxWidth >= 560
+                              return constraints.maxWidth >= 560 * scale
                                   ? Row(children: [
                                       Expanded(child: search),
                                       const SizedBox(width: 12),
                                       SizedBox(width: 220, child: sort)
                                     ])
-                                  : Column(children: [search, const SizedBox(height: 8), sort]);
+                                  : Row(children: [
+                                      Expanded(child: search),
+                                      const SizedBox(width: 6),
+                                      PopupMenuButton<_ShopSort>(
+                                        tooltip: strings.shopSortBy,
+                                        icon: const Icon(Icons.sort_rounded),
+                                        initialValue: _sort,
+                                        onSelected: (value) => setState(() {
+                                          _sort = value;
+                                          page = 0;
+                                        }),
+                                        itemBuilder: (_) => [
+                                          for (final option in _ShopSort.values)
+                                            CheckedPopupMenuItem(value: option, checked: option == _sort,
+                                              child: Text(sortLabel(option))),
+                                        ],
+                                      ),
+                                    ]);
                             }),
                           ),
                         ),
@@ -497,57 +530,40 @@ class ShopScreenState extends State<ShopScreen> {
                           ),
                         SliverPadding(
                           padding: const EdgeInsets.all(16),
-                          sliver: SliverGrid.builder(
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              mainAxisExtent: 142,
-                              crossAxisSpacing: 6,
-                              mainAxisSpacing: 6,
+                          sliver: SliverLayoutBuilder(builder: (context, constraints) {
+                            final width = constraints.crossAxisExtent;
+                            final columns = width < 270 * scale ? 1 : width < 520 * scale ? 2 : 3;
+                            return SliverGrid.builder(
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: columns,
+                              mainAxisExtent: (width / columns).clamp(130.0, 210.0) + 51 + 109 * scale,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
                             ),
                             itemCount: visibleItems.length,
                             itemBuilder: (context, index) {
                               final entry = visibleItems[index];
                               final item = entry.priced;
+                              final options = comparisonOptions(entry.original, ageCatalog, controller.pricedItem);
                               return TutorialPointer(
                                   active: guideShopping &&
                                       _basket.isEmpty &&
                                       activeFilter == ProductType.groceries &&
                                       index == 0,
-                                  child: Card(
-                                    clipBehavior: Clip.antiAlias,
-                                    child: InkWell(
-                                      onTap: () => _openItem(entry.original),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8),
-                                        child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Expanded(child: _itemImage(item)),
-                                              const SizedBox(height: 5),
-                                              AppText(item.name,
-                                                  maxLines: 2,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .labelMedium
-                                                      ?.copyWith(fontWeight: FontWeight.w900)),
-                                              const SizedBox(height: 5),
-                                              AppText(
-                                                  item.price == 0
-                                                      ? appStrings(context).mo(translate(
-                                                          context,
-                                                          (ringgit(item.monthlyPayment))
-                                                              .toString()))
-                                                      : ringgit(item.price),
-                                                  maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: Theme.of(context).textTheme.labelSmall),
-                                            ]),
-                                      ),
-                                    ),
+                                  child: ShopProductCard(
+                                    item: item,
+                                    image: _itemImage(item),
+                                    pack: _packLabel(context, item),
+                                    count: _basket[entry.original] ?? 0,
+                                    lowest: options.isNotEmpty &&
+                                        shelfPrice(item) < shelfPrice(controller.pricedItem(options.first)),
+                                    onOpen: () => _openItem(entry.original),
+                                    onAdd: () => _addToBasket(entry.original, 1),
+                                    onCompare: options.isEmpty ? null : () => _compare(entry.original, options),
                                   ));
                             },
-                          ),
+                          );
+                          }),
                         ),
                         if (pageCount > 1)
                           SliverToBoxAdapter(
@@ -601,6 +617,22 @@ class ShopScreenState extends State<ShopScreen> {
     ]);
   }
 
+  Iterable<String> get _basketIds => _basket.keys.map((item) => item.id);
+
+  void _addToBasket(ShopItem item, int count) {
+    setState(() => _basket.update(item, (n) => n + count, ifAbsent: () => count));
+    _reportStage();
+  }
+
+  String _packLabel(BuildContext context, ShopItem item) {
+    final s = appStrings(context);
+    if (!item.canAddToBasket) return item.price == 0 ? s.shelfHousing : s.shelfUpfront;
+    if (item.packSize == '1 h') return s.townTime;
+    if (item.packSize != null) return item.packSize!;
+    return item.type == ProductType.service || item.type == ProductType.entertainment
+        ? s.townVisit : s.townSingle;
+  }
+
   Map<ProductType, double> get _basketSpending {
     final totals = <ProductType, double>{};
     for (final entry in _basket.entries) {
@@ -614,7 +646,7 @@ class ShopScreenState extends State<ShopScreen> {
   double _afterOuting(double cost) {
     final player = widget.controller.player!;
     final gaps = widget.controller.engine.essentialGapsFor(player, additions: _basketCoverage);
-    return widget.controller.engine.projectedShoppingNet(player, basketTotal: _basketTotal + cost)
+    return widget.controller.engine.projectedShoppingNet(player, basketTotal: _basketTotal + cost, basketIds: _basketIds)
         - (gaps[ProductType.groceries] ?? 0) - (gaps[ProductType.healthcare] ?? 0);
   }
 
@@ -640,7 +672,7 @@ class ShopScreenState extends State<ShopScreen> {
       ShoppingSituation.outing => (
           'Compare outings',
           Icons.local_activity_outlined,
-          StreetShop.bazaar
+          StreetShop.leisure
         ),
       ShoppingSituation.commute => (
           'Compare fares',
@@ -682,7 +714,35 @@ class ShopScreenState extends State<ShopScreen> {
             ])));
   }
 
-  Widget _questCard(BuildContext context, Quest quest, VoidCallback onCompare) {
+  Widget _questCard(BuildContext context, Quest quest, VoidCallback onCompare, {bool compact = false}) {
+    if (compact) {
+      final theme = Theme.of(context);
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Material(
+          borderRadius: BorderRadius.circular(14),
+          color: theme.colorScheme.tertiaryContainer.withValues(alpha: .55),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: quest.complete ? null : onCompare,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Row(children: [
+                const Icon(Icons.stars_rounded, color: Color(0xffca8614)),
+                const SizedBox(width: 8),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  AppText(quest.title, style: theme.textTheme.titleSmall),
+                  if (quest.complete) const AppText('XP added')
+                  else Text(appStrings(context).compareProgress('${quest.progress}', '${quest.target}'),
+                      style: theme.textTheme.bodySmall),
+                ])),
+                Text('+${quest.rewardXp} XP', style: theme.textTheme.labelLarge),
+                if (!quest.complete) const Icon(Icons.chevron_right),
+              ]),
+            )),
+        ),
+      );
+    }
     final dark = Theme.of(context).brightness == Brightness.dark;
     final ink = dark ? const Color(0xffe9e1ff) : const Color(0xff392663);
     return Card(
@@ -756,8 +816,10 @@ class ShopScreenState extends State<ShopScreen> {
           final gaps = controller.engine
               .essentialGapsFor(player, additions: _basketCoverage);
           final net = controller.engine
-              .projectedShoppingNet(player, basketTotal: total);
-          final suggested = ShopScreen.catalogForAge(player.age).where((item) =>
+              .projectedShoppingNet(player, basketTotal: total, basketIds: _basketIds);
+          final benefits = shoppingBenefits(player.keptItems.followedBy(_basketIds));
+          final catalog = ShopScreen.catalogForAge(player.age);
+          final suggested = catalog.where((item) =>
               (item.id == 'basket' || item.id == 'clinic') && (gaps[item.type] ?? 0) > 0);
           final canPay = total - player.bankBalance <= 1e-8;
           void setQuantity(ShopItem item, int quantity) {
@@ -769,6 +831,14 @@ class ShopScreenState extends State<ShopScreen> {
               }
             });
             _reportStage();
+            refresh(() {});
+          }
+
+          void swap(ShopItem from, ShopItem to) {
+            setState(() {
+              final count = _basket.remove(from)!;
+              _basket.update(to, (n) => n + count, ifAbsent: () => count);
+            });
             refresh(() {});
           }
 
@@ -842,41 +912,32 @@ class ShopScreenState extends State<ShopScreen> {
                         )
                       else ...[
                         for (final entry in _basket.entries)
-                          _basketCard(context, entry.key, entry.value, (quantity) => setQuantity(entry.key, quantity)),
+                          _basketCard(context, entry.key, entry.value,
+                              (quantity) => setQuantity(entry.key, quantity),
+                              catalog, (other) => swap(entry.key, other)),
                         const SizedBox(height: 12),
+                        if (player.dueEffect.canResolveInShop)
+                          if (player.followUpWith(_basketIds) == FollowUp.settled)
+                            Text(strings.townAvoid, style: theme.textTheme.titleSmall)
+                          else
+                            EventReminder(player.dueEffect, strings.townLater),
+                        if (benefits != noChange) ...[
+                          Text(strings.townBenefits, style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 5),
+                          MeterChanges(benefits),
+                          Text(strings.townLimit, style: theme.textTheme.bodySmall),
+                          const SizedBox(height: 12),
+                        ],
                         Text(strings.shopNeedsAfterBasket, style: theme.textTheme.titleMedium),
                         const SizedBox(height: 6),
                         ShoppingNeeds(gaps: gaps, showChips: true),
                         const SizedBox(height: 12),
-                        Card(
-                          margin: EdgeInsets.zero,
-                          color: colors.surfaceContainerHigh,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(strings.shopCheckoutPreview, style: theme.textTheme.titleMedium),
-                                const SizedBox(height: 8),
-                                Text(strings.shopCashAfterBasket(ringgit(player.bankBalance - total))),
-                                Text(strings.shopNetPreview(ringgit(net))),
-                                if (player.monthlyIncome > 0)
-                                  Text(strings.shopSavingsGoal(ringgit(controller.engine.shoppingSavingsGoal(player)))),
-                                const SizedBox(height: 6),
-                                Text(strings.shopForecastNote, style: theme.textTheme.bodySmall),
-                              ],
-                            ),
-                          ),
+                        CheckoutForecast(
+                          cash: player.bankBalance - total,
+                          net: net,
+                          goal: player.monthlyIncome > 0
+                              ? controller.engine.shoppingSavingsGoal(player) : null,
                         ),
-                        if (net < -.005)
-                          Card(
-                            margin: const EdgeInsets.only(top: 8),
-                            color: theme.brightness == Brightness.dark ? const Color(0xFF473519) : const Color(0xFFFFEDCD),
-                            child: ListTile(
-                              leading: const Icon(Icons.savings_outlined),
-                              title: Text(strings.shopSavingsWarning, style: theme.textTheme.bodyMedium),
-                            ),
-                          ),
                       ],
                     ],
                   ),
@@ -927,21 +988,26 @@ class ShopScreenState extends State<ShopScreen> {
     );
   }
 
-  Widget _basketCard(BuildContext context, ShopItem item, int quantity, ValueChanged<int> setQuantity) {
+  Widget _basketCard(BuildContext context, ShopItem item, int quantity, ValueChanged<int> setQuantity,
+      List<ShopItem> catalog, ValueChanged<ShopItem> swap) {
     final strings = appStrings(context);
     final theme = Theme.of(context);
-    final unitPrice = widget.controller.pricedItem(item).price;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      color: theme.colorScheme.surfaceContainerHigh,
+    final price = widget.controller.pricedItem;
+    final unitPrice = price(item).price;
+    // Only offer a direct substitution for the same pack size or school need.
+    final alternative = const {'premium_rice', 'rice', 'school_backpack'}.contains(item.id)
+        ? comparisonOptions(item, catalog, price).firstOrNull : null;
+    final saved = alternative == null ? 0.0 : (unitPrice - price(alternative).price) * quantity;
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outlineVariant))),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 6, 4),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
-                SizedBox.square(dimension: 52, child: _itemImage(item)),
+                SizedBox.square(dimension: 52, child: _itemImage(item, cacheWidth: 156)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -949,6 +1015,7 @@ class ShopScreenState extends State<ShopScreen> {
                     children: [
                       AppText(item.name, style: theme.textTheme.titleSmall),
                       Text(strings.shopUnitPrice(ringgit(unitPrice)), style: theme.textTheme.bodySmall),
+                      if (item.benefit != noChange) MeterChanges(item.benefit, compact: true),
                     ],
                   ),
                 ),
@@ -970,10 +1037,19 @@ class ShopScreenState extends State<ShopScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: Text(ringgit(unitPrice * quantity), style: theme.textTheme.titleSmall),
+                  child: Text(ringgit(unitPrice * quantity),
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
                 ),
               ],
             ),
+            if (alternative != null && saved > .005)
+              TextButton.icon(
+                key: ValueKey('swap-${item.id}'),
+                style: TextButton.styleFrom(alignment: Alignment.centerLeft),
+                onPressed: () => swap(alternative),
+                icon: const Icon(Icons.savings_outlined, size: 19),
+                label: Text(strings.shelfSwap(translate(context, alternative.name), ringgit(saved))),
+              ),
           ],
         ),
       ),
@@ -988,7 +1064,9 @@ class ShopScreenState extends State<ShopScreen> {
     var submitted = false;
     var quantity = 1;
     final canChooseQuantity = item.canAddToBasket;
-    await showModalBottomSheet<void>(
+    final options = comparisonOptions(originalItem,
+        ShopScreen.catalogForAge(widget.controller.player!.age), widget.controller.pricedItem);
+    final compare = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -1017,7 +1095,19 @@ class ShopScreenState extends State<ShopScreen> {
                   Text(appStrings(context).shopChoicePrice(ringgit(item.price), ringgit(originalItem.price))),
                 if (ShoppingSituation.outing.itemIds.contains(item.id))
                   Text(appStrings(context).afterOuting(ringgit(_afterOuting(item.price * quantity)))),
-                if (item.id == 'rice' || item.id == 'value_rice') Text('${ringgit(item.price / 5)} / kg', style: Theme.of(context).textTheme.titleMedium),
+                if (item.benefit != noChange) ...[
+                  const SizedBox(height: 10),
+                  Text(appStrings(context).townBenefits, style: Theme.of(context).textTheme.titleSmall),
+                  MeterChanges(item.benefit),
+                  Text(widget.controller.player!.keptItems.followedBy(_basketIds).contains(item.id)
+                      ? appStrings(context).townKept : appStrings(context).townLimit,
+                      style: Theme.of(context).textTheme.bodySmall),
+                ],
+                if (isLaptopSolution(item.id) && widget.controller.player!.dueEffect.canResolveInShop)
+                  Text(appStrings(context).townAvoid, style: Theme.of(context).textTheme.titleSmall),
+                if (Quest.comparisonItems(false).contains(item.id) && !widget.controller.player!.isMinor)
+                  Text('${appStrings(context).townCredit} · ${ringgit(widget.controller.player!.cpiPrice(28, '01'))}'),
+                if (Quest.comparisonItems(false).contains(item.id)) Text('${ringgit(item.price / 5)} / kg', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 18),
                 if (canChooseQuantity)
                   Row(children: [
@@ -1046,12 +1136,7 @@ class ShopScreenState extends State<ShopScreen> {
                           if (submitted) return;
                           submitted = true;
                           if (item.canAddToBasket) {
-                            this.setState(() => _basket.update(
-                                  originalItem,
-                                  (count) => count + quantity,
-                                  ifAbsent: () => quantity,
-                                ));
-                            _reportStage();
+                            _addToBasket(originalItem, quantity);
                             Navigator.pop(context);
                             return;
                           }
@@ -1073,12 +1158,18 @@ class ShopScreenState extends State<ShopScreen> {
                       )),
                     ),
                   ),
+                if (options.isNotEmpty)
+                  Center(child: TextButton.icon(
+                    onPressed: () => Navigator.pop(context, true),
+                    icon: const Icon(Icons.compare_arrows_rounded),
+                    label: Text(appStrings(context).shelfVersus))),
               ],
             ),
           ),
         ),
       ),
     );
+    if (mounted && compare == true) await _compare(originalItem, options);
   }
 
   String _planLabel(ShopItem item, PaymentPlan plan, int quantity) =>
@@ -1094,14 +1185,14 @@ class ShopScreenState extends State<ShopScreen> {
           appStrings(context).buy(ringgit(item.price * quantity)),
       };
 
-  Widget _itemImage(ShopItem item) => ClipRRect(
+  Widget _itemImage(ShopItem item, {int cacheWidth = 384}) => ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Image.asset(
           item.imageAsset,
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.contain,
-          cacheWidth: 384,
+          cacheWidth: cacheWidth,
           semanticLabel: translate(context, item.name),
           errorBuilder: (context, error, stackTrace) => _imagePlaceholder(item),
         ),

@@ -151,32 +151,34 @@ class NeighbourhoodScene extends CustomPainter {
           circle(x-16,128,17,const Color(0xff38866e));
         }
       }
-    } else for (var i = 0; i < wallColors.length; i++) {
-      final x = 138.0 + i * 108;
-      final roofline = i == 1 ? 82.0 : 94.0;
-      rectangle(x, roofline, 106, 172 - roofline, wallColors[i], 2);
-      shape(
-        Path()
-          ..moveTo(x - 8, roofline + 5)
-          ..lineTo(x + 4, roofline - 11)
-          ..lineTo(x + 101, roofline - 11)
-          ..lineTo(x + 114, roofline + 5)
-          ..close(),
-        roofs[i],
-      );
-      rectangle(x - 6, roofline + 4, 118, 4, const Color(0xff684e4b), 1);
-      for (final dx in [16.0, 62.0]) {
-        rectangle(x + dx, roofline + 18, 28, 20, trim, 3);
-        rectangle(x + dx + 3, roofline + 21, 22, 14, window, 1);
-        rectangle(x + dx + 13, roofline + 21, 2, 14, trim);
-      }
-      rectangle(x + 13, 147, 59, 20, window, 2);
-      rectangle(x + 38, 150, 3, 17, trim);
-      rectangle(x + 78, 144, 19, 28, roofs[i], 2);
-      circle(x + 92, 159, 1.5, trim);
-      for (var stripe = 0; stripe < 8; stripe++) {
-        rectangle(
-            x + 10 + stripe * 8, 139, 8, 8, stripe.isEven ? roofs[i] : trim, 1);
+    } else {
+      for (var i = 0; i < wallColors.length; i++) {
+        final x = 138.0 + i * 108;
+        final roofline = i == 1 ? 82.0 : 94.0;
+        rectangle(x, roofline, 106, 172 - roofline, wallColors[i], 2);
+        shape(
+          Path()
+            ..moveTo(x - 8, roofline + 5)
+            ..lineTo(x + 4, roofline - 11)
+            ..lineTo(x + 101, roofline - 11)
+            ..lineTo(x + 114, roofline + 5)
+            ..close(),
+          roofs[i],
+        );
+        rectangle(x - 6, roofline + 4, 118, 4, const Color(0xff684e4b), 1);
+        for (final dx in [16.0, 62.0]) {
+          rectangle(x + dx, roofline + 18, 28, 20, trim, 3);
+          rectangle(x + dx + 3, roofline + 21, 22, 14, window, 1);
+          rectangle(x + dx + 13, roofline + 21, 2, 14, trim);
+        }
+        rectangle(x + 13, 147, 59, 20, window, 2);
+        rectangle(x + 38, 150, 3, 17, trim);
+        rectangle(x + 78, 144, 19, 28, roofs[i], 2);
+        circle(x + 92, 159, 1.5, trim);
+        for (var stripe = 0; stripe < 8; stripe++) {
+          rectangle(
+              x + 10 + stripe * 8, 139, 8, 8, stripe.isEven ? roofs[i] : trim, 1);
+        }
       }
     }
 

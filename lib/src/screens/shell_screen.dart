@@ -6,6 +6,7 @@ import '../models.dart';
 import '../widgets/achievement_board.dart';
 import '../widgets/common.dart';
 import '../widgets/month_recap.dart';
+import '../widgets/shopping_impact.dart';
 import '../widgets/household_wellbeing.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'assets_screen.dart';
@@ -224,14 +225,14 @@ class _ShellScreenState extends State<ShellScreen> {
   }
 
   Future<int?> _chooseScenario(BuildContext context, LifeEvent event,
-          {double? practiceNetBeforeEvent}) =>
+          {required double projectedNet}) =>
       showDialog<int>(
         context: context,
         barrierDismissible: false,
         builder: (context) => PopScope(
-          canPop: practiceNetBeforeEvent != null,
+          canPop: widget.practiceEvent != null,
           child: AlertDialog(
-            icon: const Icon(Icons.casino_rounded),
+            icon: Icon(event.icon == 'laptop' ? Icons.laptop_mac_rounded : Icons.event_rounded),
             title: AppText(event.title),
             scrollable: true,
             content: Column(
@@ -239,30 +240,35 @@ class _ShellScreenState extends State<ShellScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppText(event.description),
-                if (practiceNetBeforeEvent != null) ...[
-                  const SizedBox(height: 8),
-                  Text(appStrings(context)
-                      .practiceNetBeforeEvent(ringgit(practiceNetBeforeEvent))),
-                ],
+                const SizedBox(height: 8),
+                Text(appStrings(context).practiceNetBeforeEvent(ringgit(projectedNet)),
+                    style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 16),
                 for (final (index, choice) in event.choices.indexed)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: OutlinedButton(
                       key: ValueKey('scenario-choice-$index'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
                       onPressed: () => Navigator.of(context).pop(index),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            AppText(choice.label, textAlign: TextAlign.center),
+                            AppText(choice.label, textAlign: TextAlign.center,
+                              style: const TextStyle(fontWeight: FontWeight.bold)),
                             Text(ringgit(choice.cost)),
-                            if (practiceNetBeforeEvent != null)
-                              Text(
-                                appStrings(context).practiceNetAfterChoice(
-                                    ringgit(practiceNetBeforeEvent - choice.cost)),
-                                textAlign: TextAlign.center,
-                              ),
+                            Text(
+                              appStrings(context).practiceNetAfterChoice(
+                                  ringgit(projectedNet - choice.cost)),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  color: projectedNet < choice.cost
+                                      ? Theme.of(context).colorScheme.error : null),
+                            ),
                             Wrap(
                               alignment: WrapAlignment.center,
                               spacing: 10,
@@ -276,6 +282,8 @@ class _ShellScreenState extends State<ShellScreen> {
                                     Text('${translate(context, label)} ${signedPoints(delta)}'),
                               ],
                             ),
+                            if (choice.followUp != FollowUp.none)
+                              EventReminder(choice.followUp, appStrings(context).townNext),
                           ],
                         ),
                       ),
@@ -283,7 +291,7 @@ class _ShellScreenState extends State<ShellScreen> {
                   ),
               ],
             ),
-            actions: practiceNetBeforeEvent == null
+            actions: widget.practiceEvent == null
                 ? null
                 : [
                     TextButton(
@@ -423,9 +431,7 @@ class _ShellScreenState extends State<ShellScreen> {
     LifeEvent resolvedEvent = event;
     if (event.choices.isNotEmpty) {
       final choice = await _chooseScenario(context, event,
-          practiceNetBeforeEvent: widget.practiceEvent == null
-              ? null
-              : controller.engine.projectedShoppingNet(player));
+          projectedNet: controller.engine.projectedShoppingNet(player));
       if (choice == null ||
           !context.mounted ||
           !identical(controller.player, player)) {
@@ -527,10 +533,21 @@ class _ShellScreenState extends State<ShellScreen> {
                 RecapPanel(tint: const Color(0xffa24858), icon: Icons.event_note_rounded,
                   label: translate(context, result.event.title), child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      if (player.dueEffect != FollowUp.none) ...[
+                        EventReminder(player.dueEffect, appStrings(context).townPrior, completed: true),
+                        const SizedBox(height: 8),
+                      ],
                       AppText(result.event.description),
                       if (result.event.cost != 0) Text(ringgit(result.event.cost),
                         style: const TextStyle(fontWeight: FontWeight.w900)),
+                      if (result.event.followUp != FollowUp.none)
+                        EventReminder(result.event.followUp, appStrings(context).townNext),
                   ])),
+                if (player.shopEffect != noChange) ...[
+                  const SizedBox(height: 10),
+                  Text(appStrings(context).townBenefits),
+                  MeterChanges(player.shopEffect),
+                ],
                 if (result.tierMessage != null) ...[
                   const SizedBox(height: 10),
                   AppText(

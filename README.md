@@ -10,6 +10,47 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 15 December 2026
+
+### Update 3.0 - The Home scene
+
+- The balance card shows the current home, including homes from randomised starts and the practice month. Each of the nine housing options has its own illustration. Living with family and having no stable housing have separate scenes.
+- The most recently acquired car appears outside. Selling it reveals the previous car if the household still owns one. The scene uses the existing asset list, so older saves need no migration.
+- Tap the lighting icon to preview **Daytime**, **Sunset** or **Night**. **Follow device time** switches at 06:00, 18:00 and 20:00 local time. A manual preview lasts while the dashboard is open and leaves game time, scores and account data unchanged. All controls are available in English and Bahasa Melayu.
+- Moving home changes the illustration when you return to Home. Clouds, palms and birds move briefly on arrival. The animation stops after seven seconds, pauses off the Home tab and respects reduced motion. Tap the balance or projected monthly net to open the monthly plan.
+
+### Update 4.0C - Stability and regression checks
+
+- Password recovery tests now use isolated preferences and local economic data fixtures. They exercise the existing password validation and recovery flow.
+- Home draws the street separately from the animated sky. Small basket thumbnails request a smaller image decode. The image test opens each bundled storefront and product illustration.
+- Save tests cover older household data, moving between rentals, vehicle sales, queued saves and restoring both household slots. The Supabase client test uses simulated HTTP responses. Live account access, database permissions and delivery of recovery emails still need a separate deployment check.
+- All 221 automated tests passed, Dart analysis reported no issues and the Flutter web release build succeeded. Dashboard previews were checked at 320, 390 and 1280 pixels wide.
+
+### Updates 2.1 and 2.3 — Shopping street and checkout
+
+- **Storefronts.** Eight shops now have distinct Malaysian building designs and a Jalur Gemilang outside each one. Look for the timber warung at Warung Sudut Kita, the canopy stalls at Bazar Pelangi and the Peranakan shophouse at Kedai Kitar. Stesen Merpati, Hospital Seri Bayu and Motor Kenari keep their original artwork. Open **All shops** beside the map kiosk to browse the directory.
+- **Product cards.** The layout adapts to the available width and text size. Use the cart button to add one item and see the quantity change. Tap the product for details and quantity controls. The existing product artwork stays in place for Update 2.2.
+- **Compare.** On supported products, compare two options side by side and change the second option from the list. Prices use the household's current CPI snapshot. Basket items show the projected monthly net and extra wellbeing points for adding one unit. Rice also shows the price per kilogram. Viewing the comparison counts towards relevant quests.
+- **Checkout.** The basket offers a cheaper swap when available for rice or a school backpack. It preserves quantity and recalculates costs, essentials and wellbeing before payment. The checkout preview shows remaining cash, projected monthly net and progress towards the savings goal.
+
+### Update 2 — Financial decision-making
+
+**Phase 5 · Product choices.** Seri Pagi now stocks instant noodles, fragrant rice, frozen chicken rice, local fruit, tofu and rolled oats. All three 5 kg rice packs cover the same grocery need. Compare the price per kilogram of any two to earn the adult comparison reward. The premium pack adds 1 Joy.
+
+**Phase 7 · Three new destinations.** Use the storefront icon on **Shop** to open **All shops**. The 12 new items across the town have individual illustrations and CPI-adjusted prices.
+
+| Destination | What to try |
+| --- | --- |
+| Bengkel Maju | Compare laptop and shoe repairs with replacement costs. Phone and home repairs are here too. |
+| Kedai Kitar | Browse a used laptop, a second-hand backpack and a denim jacket. The backpack counts towards the school supplies quest. |
+| Ria Arena | Compare karaoke, roller skating, bowling, cinema and other outings. Check the cost and wellbeing changes before booking. |
+
+Product cards show the price and any wellbeing effects. Tap **+** on the basket icon to add one item, or open the item for details and quantity controls. The basket previews the combined shopping effects at month-end. Each distinct product counts once, with a maximum gain of 4 Health and 4 Joy and a maximum reduction of 4 Stress per month. Refunding the last unit removes its effect. Financial pressure and workload still influence the final scores.
+
+**Phase 9 · Life events across months.** Check the projected monthly net for each choice before deciding. A laptop breakdown lets adults repair, buy used, buy new with a warranty or borrow a laptop for one month. Postponing schedules a RM240 callout and a wellbeing penalty, with extra Stress for students. Keep a laptop repair or used laptop purchase through the following month-end to avoid both. The fridge event also carries over to the next month, with less Stress after an urgent repair or an extra trip after waiting.
+
+Home shows any pending consequence. Its cost is included in the monthly plan, basket forecast and spending history. Each consequence applies once, survives reloading and can be followed by another event. Older saves start with no pending consequence.
+
 ## Update - 14 December 2026
 
 ### Home, utility receipts and tutorial (Phases 1–3)
@@ -44,19 +85,13 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 
 ## Planned updates
 
-The remaining phases are grouped by release priority. These are proposed features with no scheduled release dates.
+**Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.
 
-### Update 2 — Financial decision-making
+A food court, fitness centre and bookstore remain possible additions after the first three new shops.
 
-| Phase | Planned work | Decision for the player |
-| --- | --- | --- |
-| 5 | Expand grocery choices with basic, standard, nutritious and premium options. Keep affordable staples viable. | Weigh price and wellbeing benefits while covering essentials. |
-| 7 | Add a repair workshop, thrift store and entertainment centre first. Consider a food court, fitness centre and bookstore later. | Compare repair costs with second-hand purchases, or decide how much to spend on an outing for Joy and Stress relief. |
-| 9 | Give life events consequences that carry into later months. | When a laptop breaks, repair it, buy a new or used replacement, or postpone the expense and risk disruption to study. |
+### Further Home improvements
 
-### Update 3 — Visual immersion
-
-- **Phase 6** will build on the illustrated Home dashboard. Planned details include parked vehicles that reflect ownership, day and night lighting, moving clouds, avatar expressions linked to wellbeing and an animation when the household moves home.
+Avatar expressions linked to wellbeing remain planned for a later update.
 
 ## Update - 9 December 2026
 
@@ -107,7 +142,7 @@ The remaining phases are grouped by release priority. These are proposed feature
 - Budget Score, XP, levels, class promotion and demotion
 - Color-coded Household Wellbeing meters for Health, Stress and Joy
 - Custom or weighted random household setup, with an optional, replayable practice month
-- Compact shop pages with up to nine items in three columns and category filters
+- Responsive shop pages with up to nine items, category filters, a shop directory and basket previews
 - Illustrated shop items and an age-appropriate student catalogue
 - Interactive home/car assets: settle financing, sell, or end tenancy
 - Custom Ringgit Savvy logo on the welcome screen, in the game header, in the browser tab and on web app install icons
@@ -480,6 +515,7 @@ lib/
   main.dart                  Supabase bootstrapping
   src/app.dart               Theme and game controller
   src/game_engine.dart       Scoring, income, quests and month simulation
+  src/shopping_effects.dart   New products, wellbeing bonuses and event follow-ups
   src/monthly_quests.dart    Monthly quest selection and household eligibility
   src/milestones.dart        Saved achievement progress and one-time XP rewards
   src/cpi_pricing.dart       CPI validation, category ratios and monthly snapshots

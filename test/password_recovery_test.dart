@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/auth_screen.dart';
@@ -49,6 +50,12 @@ class RecoveryRepository extends GameRepository {
   }
 
   @override
+  Future<List<Map<String, dynamic>>> loadCpiRows() async => [];
+
+  @override
+  Future<List<Map<String, dynamic>>> loadIncomePercentiles() async => [];
+
+  @override
   Future<List<SpendingMonth>> loadHistory() async => [];
 
   @override
@@ -69,6 +76,7 @@ void main() {
   late GameController controller;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(

@@ -4594,4 +4594,284 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get missionDebtHelp =>
       'Buka Lihat pinjaman di Perbelanjaan untuk menyemak bayaran balik hutang anda.';
+
+  @override
+  String get townWorkshop => 'Bengkel pembaikan';
+
+  @override
+  String get townThrift => 'Kedai barangan terpakai';
+
+  @override
+  String get townFun => 'Pusat hiburan';
+
+  @override
+  String get townDirectory => 'Semua kedai';
+
+  @override
+  String get townBenefits => 'Kesan belanja pada hujung bulan';
+
+  @override
+  String get townLimit =>
+      'Setiap jenis barang dikira sekali sebulan. Belanja boleh mengubah setiap meter sehingga 4 mata.';
+
+  @override
+  String get townPrior => 'Peristiwa lalu';
+
+  @override
+  String get townNext => 'Bulan depan';
+
+  @override
+  String get townLater => 'Bulan ini';
+
+  @override
+  String get townSolved =>
+      'Urusan komputer riba selesai di Kedai. Tiada caj lawatan.';
+
+  @override
+  String get townFixed => 'Komputer riba yang dibaiki boleh digunakan semula.';
+
+  @override
+  String get townBattery =>
+      'Bateri komputer riba terpakai anda perlu diservis.';
+
+  @override
+  String get townWarranty =>
+      'Komputer riba baharu anda disertakan bantuan persediaan.';
+
+  @override
+  String get townDelay =>
+      'Lawatan juruteknik dijadualkan. Baiki atau beli komputer riba terpakai di Kedai untuk mengelakkan caj dan gangguan.';
+
+  @override
+  String get townFridge =>
+      'Peti sejuk yang berfungsi memudahkan perancangan makanan.';
+
+  @override
+  String get townTrip =>
+      'Perlu satu lagi perjalanan untuk mengambil barang dapur yang disimpan.';
+
+  @override
+  String get townLaptop => 'Komputer riba rosak';
+
+  @override
+  String get townStudy =>
+      'Komputer riba anda tidak boleh dicas ketika ada tugasan. Bagaimana anda akan meneruskan pembelajaran?';
+
+  @override
+  String get townWork =>
+      'Komputer riba anda tidak boleh dicas pada minggu yang sibuk. Apa tindakan anda?';
+
+  @override
+  String get townPort => 'Baiki port pengecasan';
+
+  @override
+  String get townService =>
+      'Bengkel membaiki komputer riba anda dalam dua hari.';
+
+  @override
+  String get townBuyUsed => 'Beli komputer riba terpakai';
+
+  @override
+  String get townUsed =>
+      'Anda menyambung kerja hari ini dengan komputer riba terpakai.';
+
+  @override
+  String get townBuyNew => 'Beli yang baharu dengan waranti';
+
+  @override
+  String get townBought =>
+      'Anda memilih komputer riba baharu dengan khidmat sokongan.';
+
+  @override
+  String get townBorrow => 'Pinjam komputer riba dan tangguhkan pembaikan';
+
+  @override
+  String get townBorrowed =>
+      'Anda meminjam komputer riba untuk bulan ini. Pergi ke bengkel atau kedai barangan terpakai bulan depan untuk mengelakkan caj lawatan.';
+
+  @override
+  String get townCredit => 'Keperluan dapur dipenuhi';
+
+  @override
+  String get townAlternative => 'Bandingkan pilihan komputer riba';
+
+  @override
+  String get townKept => 'Sudah dikira bulan ini';
+
+  @override
+  String get townSingle => '1 unit';
+
+  @override
+  String get townAdd => 'Tambah ke bakul';
+
+  @override
+  String get townVisit => '1 sesi';
+
+  @override
+  String get townTime => '1 jam';
+
+  @override
+  String get townInstantNoodles => 'Mi segera';
+
+  @override
+  String get townInstantNoodlesInfo =>
+      'Lima hidangan ringkas apabila bajet terhad.';
+
+  @override
+  String get townPremiumRice => 'Beras wangi premium';
+
+  @override
+  String get townPremiumRiceInfo =>
+      'Beras beraroma. Memenuhi keperluan yang sama seperti beras 5 kg lain.';
+
+  @override
+  String get townFrozenMeal => 'Nasi ayam sejuk beku';
+
+  @override
+  String get townFrozenMealInfo =>
+      'Hidangan siap untuk waktu petang yang sibuk.';
+
+  @override
+  String get townFreshFruit => 'Bakul buah tempatan';
+
+  @override
+  String get townFreshFruitInfo => 'Pisang, mangga dan epal untuk dikongsi.';
+
+  @override
+  String get townTofu => 'Tauhu segar';
+
+  @override
+  String get townTofuInfo => 'Pilihan murah untuk masakan di rumah.';
+
+  @override
+  String get townRolledOats => 'Oat keping';
+
+  @override
+  String get townRolledOatsInfo => 'Sediakan beberapa sarapan di rumah.';
+
+  @override
+  String get townLaptopRepair => 'Baiki komputer riba';
+
+  @override
+  String get townLaptopRepairInfo =>
+      'Baiki port pengecasan dan terus gunakan komputer riba anda.';
+
+  @override
+  String get townShoeRepair => 'Baiki kasut';
+
+  @override
+  String get townShoeRepairInfo =>
+      'Baiki sepasang kasut lama untuk terus dipakai.';
+
+  @override
+  String get townUsedLaptop => 'Komputer riba terpakai';
+
+  @override
+  String get townUsedLaptopInfo =>
+      'Komputer riba terpakai yang telah diuji untuk belajar atau bekerja.';
+
+  @override
+  String get townUsedBackpack => 'Beg galas terpakai';
+
+  @override
+  String get townUsedBackpackInfo =>
+      'Beg bertampal yang kukuh. Dikira sebagai keperluan sekolah.';
+
+  @override
+  String get townKaraoke => 'Sesi karaoke';
+
+  @override
+  String get townKaraokeInfo => 'Menyanyi bersama rakan selama sejam.';
+
+  @override
+  String get townRollerSkating => 'Luncur roda';
+
+  @override
+  String get townRollerSkatingInfo =>
+      'Sejam di gelanggang termasuk sewa kasut roda.';
+
+  @override
+  String get townStudyDelay =>
+      'Akses komputer yang terhad mengganggu pelajaran. Baiki atau beli komputer riba terpakai di Kedai untuk mengelakkan caj lawatan dan tugasan tertunggak.';
+
+  @override
+  String get townAvoid =>
+      'Simpan pembelian ini hingga hujung bulan untuk mengelakkan caj lawatan dan gangguan.';
+
+  @override
+  String get townCalled =>
+      'Caj lawatan dikenakan kerana komputer riba masih perlu dibaiki.';
+
+  @override
+  String get shelfCompare => 'Bandingkan';
+
+  @override
+  String get shelfVersus => 'Bandingkan pilihan';
+
+  @override
+  String get shelfOther => 'Bandingkan dengan';
+
+  @override
+  String get shelfLowest => 'Harga terendah';
+
+  @override
+  String shelfLess(String item, String amount) {
+    return '$item lebih murah sebanyak $amount.';
+  }
+
+  @override
+  String get shelfSame => 'Harga kedua-dua pilihan sama.';
+
+  @override
+  String get shelfNet => 'Baki bulanan jika tambah satu';
+
+  @override
+  String shelfSwap(String item, String amount) {
+    return 'Tukar kepada $item dan jimat $amount';
+  }
+
+  @override
+  String get shelfRice =>
+      'Ketiga-tiga pek 5 kg memenuhi keperluan dapur yang sama.';
+
+  @override
+  String shelfAdded(String item) {
+    return '$item ditambah ke dalam bakul';
+  }
+
+  @override
+  String get shelfDetails => 'Butiran';
+
+  @override
+  String get shelfHousing => 'Sewa bulanan';
+
+  @override
+  String get shelfUpfront => 'Harga penuh';
+
+  @override
+  String get shelfWellbeing => 'Mata tambahan pada hujung bulan';
+
+  @override
+  String get shelfNoChange => 'Tiada perubahan';
+
+  @override
+  String get homeLight => 'Pencahayaan suasana';
+
+  @override
+  String get homeClock => 'Ikut waktu peranti';
+
+  @override
+  String get homeDay => 'Siang';
+
+  @override
+  String get homeDusk => 'Senja';
+
+  @override
+  String get homeNight => 'Malam';
+
+  @override
+  String get homeUnsettled => 'Tiada kediaman tetap';
+
+  @override
+  String get homeFamily => 'Rumah keluarga';
 }

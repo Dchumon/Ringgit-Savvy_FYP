@@ -679,7 +679,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Row(children: [
                     Expanded(child: AppText(level.label)),
                     const SizedBox(width: 12),
-                    Text(chance.toString() + '%',
+                    Text('$chance%',
                         style: const TextStyle(fontWeight: FontWeight.bold)),
                   ]),
                   const SizedBox(height: 6),
@@ -714,7 +714,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       Wrap(spacing:16,runSpacing:6,children:[
         for(final t in tiers) Text.rich(TextSpan(children:[
           TextSpan(text:'● ',style:TextStyle(color:t.$3)),
-          TextSpan(text:t.$1 + ' · ' + t.$2.toString() + '% ',style:const TextStyle(fontWeight:FontWeight.bold)),
+          TextSpan(text:'${t.$1} · ${t.$2}% ',style:const TextStyle(fontWeight:FontWeight.bold)),
           TextSpan(text:t.$4),
         ])),
       ]),

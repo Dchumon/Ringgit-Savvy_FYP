@@ -6,8 +6,9 @@ import '../models.dart';
 import '../screens/glossary_screen.dart';
 import 'avatar_picker.dart';
 import 'common.dart';
-import 'household_neighbourhood.dart';
+import 'residence_scene.dart';
 import 'tutorial_pointer.dart';
+import 'shopping_impact.dart';
 
 class HomeDashboard extends StatelessWidget {
   const HomeDashboard(
@@ -93,11 +94,13 @@ class HomeDashboard extends StatelessWidget {
       TutorialPointer(
           active: TutorialTargets.pointsTo(context, TutorialTarget.balance),
           child: _BalanceScene(
+              active: controller.selectedTab == 0,
               player: p,
               net: controller.engine.projectedShoppingNet(p),
               onTap: onBalance)),
       const SizedBox(height: 4),
       shortcuts,
+      if (p.dueEffect != FollowUp.none) EventReminder(p.dueEffect, s.townLater),
     ]);
     final wide = MediaQuery.sizeOf(context).width >= 832;
     final summary = Card(
@@ -379,129 +382,116 @@ class _TaskRow extends StatelessWidget {
 
 class _BalanceScene extends StatelessWidget {
   const _BalanceScene(
-      {required this.player, required this.net, required this.onTap});
+      {required this.player,
+      required this.active,
+      required this.net,
+      required this.onTap});
   final PlayerState player;
+  final bool active;
   final double net;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     final s = appStrings(context);
-    final id = player.currentHome?.id ?? '';
-    final art = const [
-      'rental_room',
-      'studio_apartment',
-      'affordable_apartment',
-      'semi_detached_house',
-      'kampung_home',
-      'flat_home',
-      'terrace_home',
-      'condo_rent',
-      'bungalow'
-    ].firstWhere((name) => id.startsWith(name), orElse: () => '');
-    final scale = MediaQuery.textScalerOf(context).scale(14);
-    return Semantics(
-        button: true,
-        child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Stack(children: [
-              Positioned.fill(
-                  child: ColoredBox(
-                      color: const Color(0xff9edac4),
-                      child: Align(
-                          alignment: Alignment.centerRight,
-                          child: FractionallySizedBox(
-                              widthFactor: .60,
-                              heightFactor: 1,
-                              child: art.isEmpty
-                                  ? FittedBox(
-                                      fit: BoxFit.cover,
-                                      child: CustomPaint(
-                                          size: const Size(600, 200),
-                                          painter: NeighbourhoodScene(
-                                              Theme.of(context).brightness ==
-                                                  Brightness.dark,
-                                              player.tier)))
-                                  : Image.asset('assets/images/shop/$art.png',
-                                      fit: BoxFit.cover,
-                                      cacheWidth: 720,
-                                      excludeFromSemantics: true))))),
-              Positioned.fill(
-                  child: DecoratedBox(
+    final wide = MediaQuery.sizeOf(context).width >= 832;
+    final allowance = player.isMinor ||
+        player.education.fullTimeStudent && player.partTimeJob == null;
+    final details = Padding(
+        padding: EdgeInsets.only(left: wide ? 22 : 14, top: 14, bottom: 14),
+        child: DefaultTextStyle(
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.bANKBALANCE,
+                      style: const TextStyle(
+                          letterSpacing: 1.2,
+                          fontSize: 12,
+                          color: Color(0xffc6f7e6))),
+                  const SizedBox(height: 3),
+                  FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(ringgit(player.bankBalance),
+                          style: const TextStyle(
+                              fontSize: 34, fontWeight: FontWeight.w900))),
+                  const SizedBox(height: 4),
+                  FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                          '${allowance ? s.allowance : s.income}  ${ringgit(player.monthlyIncome)}')),
+                  SizedBox(height: wide ? 22 : 14),
+                  DecoratedBox(
                       decoration: BoxDecoration(
-                          gradient: LinearGradient(colors: const [
-                Color(0xff084d42),
-                Color(0xff0b604e),
-                Color(0x000b604e)
-              ], stops: [
-                0,
-                .42,
-                scale > 18 ? 1 : .86
-              ])))),
-              Padding(
-                  padding: EdgeInsets.all(
-                      MediaQuery.sizeOf(context).width >= 832 ? 24 : 14),
-                  child: DefaultTextStyle(
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(children: [
-                              Expanded(
-                                  child: Text(s.bANKBALANCE,
-                                      style:
-                                          const TextStyle(letterSpacing: 1.3))),
-                              const CircleAvatar(
-                                  radius: 15,
-                                  backgroundColor: Color(0xff084d42),
-                                  child: Icon(Icons.arrow_outward_rounded,
-                                      color: Colors.white, size: 18))
-                            ]),
-                            FractionallySizedBox(
-                                widthFactor: .65,
-                                child: FittedBox(
-                                    alignment: Alignment.centerLeft,
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(ringgit(player.bankBalance),
-                                        style: const TextStyle(
-                                            fontSize: 34,
-                                            fontWeight: FontWeight.w900)))),
-                            const SizedBox(height: 6),
-                            Text(
-                                '${player.isMinor || player.education.fullTimeStudent && player.partTimeJob == null ? s.allowance : s.income}  ${ringgit(player.monthlyIncome)}'),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).width >= 832
-                                    ? 46
-                                    : 12),
-                            DecoratedBox(
-                                decoration: BoxDecoration(
-                                    color: const Color(0xe0064137),
-                                    borderRadius: BorderRadius.circular(14)),
-                                child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 10),
-                                    child: Row(children: [
-                                      Expanded(child: Text(s.dashNet)),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                          child: Text(ringgit(net),
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w900,
-                                                  color: net < 0
-                                                      ? const Color(0xffffc3ba)
-                                                      : const Color(
-                                                          0xffadffd3))))
-                                    ]))),
+                          color: const Color(0x50002128),
+                          borderRadius: BorderRadius.circular(12)),
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 9, vertical: 6),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Icon(
+                                player.lacksShelter
+                                    ? Icons.location_on_outlined
+                                    : Icons.home_rounded,
+                                size: 16,
+                                color: const Color(0xffffe399)),
+                            const SizedBox(width: 5),
+                            Flexible(
+                                child: Text(residenceLabel(context, player),
+                                    style: const TextStyle(fontSize: 12))),
                           ]))),
-              Positioned.fill(
-                  child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                          key: const ValueKey('monthly-plan'), onTap: onTap))),
-            ])));
+                ])));
+    return Material(
+        borderRadius: BorderRadius.circular(24),
+        clipBehavior: Clip.antiAlias,
+        color: const Color(0xff073e39),
+        child: DefaultTextStyle(
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ResidenceScene(
+                      player: player,
+                      active: active,
+                      child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                              key: const ValueKey('monthly-plan'),
+                              onTap: onTap,
+                              child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                      minHeight: wide ? 194 : 154),
+                                  child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: FractionallySizedBox(
+                                          widthFactor: .50,
+                                          child: details)))))),
+                  InkWell(
+                      onTap: onTap,
+                      child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: wide ? 22 : 14, vertical: 12),
+                          child: Row(children: [
+                            Expanded(flex: 5, child: Text(s.dashNet)),
+                            const SizedBox(width: 8),
+                            Expanded(
+                                flex: 4,
+                                child: Text(ringgit(net),
+                                    textAlign: TextAlign.end,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w900,
+                                        color: net < 0
+                                            ? const Color(0xffffc3ba)
+                                            : const Color(0xffadffd3)))),
+                            const SizedBox(width: 5),
+                            const Icon(Icons.arrow_outward_rounded,
+                                size: 17, color: Colors.white)
+                          ])))
+                ])));
   }
 }
 
@@ -532,6 +522,7 @@ class MonthlyPlan extends StatelessWidget {
           ),
         if (p.loanPaymentDue + p.education.repayment > 0)
           (s.loanRepayments, -p.loanPaymentDue - p.education.repayment),
+        if (p.dueEffect.cost > 0) (s.townPrior, -p.dueEffect.cost),
         (s.spentThisMonth, -p.purchaseTotal),
         if (!p.isMinor) (s.dashDue, -controller.utilityBillOutstanding),
         (s.dashNet, controller.engine.projectedShoppingNet(p)),
@@ -545,6 +536,11 @@ class MonthlyPlan extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w800)))
             ])),
       const Divider(),
+      if (p.shopEffect != noChange) ...[
+        Text(s.townBenefits),
+        MeterChanges(p.shopEffect),
+        const SizedBox(height: 8),
+      ],
       Text(s.dashScoreHelp),
     ]);
   }

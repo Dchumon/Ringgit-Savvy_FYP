@@ -7826,6 +7826,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open View loans in Spending to review your debt payments.'**
   String get missionDebtHelp;
+
+  /// No description provided for @townWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair workshop'**
+  String get townWorkshop;
+
+  /// No description provided for @townThrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Thrift store'**
+  String get townThrift;
+
+  /// No description provided for @townFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment centre'**
+  String get townFun;
+
+  /// No description provided for @townDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'All shops'**
+  String get townDirectory;
+
+  /// No description provided for @townBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping effects at month-end'**
+  String get townBenefits;
+
+  /// No description provided for @townLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Each different item counts once per month. Shopping can change each meter by up to 4 points.'**
+  String get townLimit;
+
+  /// No description provided for @townPrior.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous event'**
+  String get townPrior;
+
+  /// No description provided for @townNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get townNext;
+
+  /// No description provided for @townLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Due this month'**
+  String get townLater;
+
+  /// No description provided for @townSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'You sorted out the laptop in the Shop. No callout fee.'**
+  String get townSolved;
+
+  /// No description provided for @townFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to work with your repaired laptop.'**
+  String get townFixed;
+
+  /// No description provided for @townBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Your used laptop needs a battery service.'**
+  String get townBattery;
+
+  /// No description provided for @townWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new laptop comes with setup support.'**
+  String get townWarranty;
+
+  /// No description provided for @townDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop callout due. Repair or buy used in the Shop to avoid the fee and disruption.'**
+  String get townDelay;
+
+  /// No description provided for @townFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'A working fridge makes meal planning easier.'**
+  String get townFridge;
+
+  /// No description provided for @townTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Collecting the stored groceries takes an extra trip.'**
+  String get townTrip;
+
+  /// No description provided for @townLaptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop breakdown'**
+  String get townLaptop;
+
+  /// No description provided for @townStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your laptop has stopped charging before an assignment. How will you keep studying?'**
+  String get townStudy;
+
+  /// No description provided for @townWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your laptop stops charging during a busy week. What will you do?'**
+  String get townWork;
+
+  /// No description provided for @townPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair the charging port'**
+  String get townPort;
+
+  /// No description provided for @townService.
+  ///
+  /// In en, this message translates to:
+  /// **'The workshop fixed your laptop in two days.'**
+  String get townService;
+
+  /// No description provided for @townBuyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a used laptop'**
+  String get townBuyUsed;
+
+  /// No description provided for @townUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You got back to work today with a second-hand laptop.'**
+  String get townUsed;
+
+  /// No description provided for @townBuyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy new with a warranty'**
+  String get townBuyNew;
+
+  /// No description provided for @townBought.
+  ///
+  /// In en, this message translates to:
+  /// **'You chose a new laptop with support included.'**
+  String get townBought;
+
+  /// No description provided for @townBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow a laptop and postpone the repair'**
+  String get townBorrow;
+
+  /// No description provided for @townBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You borrowed a laptop for this month. Visit the workshop or thrift store next month to avoid a callout.'**
+  String get townBorrowed;
+
+  /// No description provided for @townCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery coverage'**
+  String get townCredit;
+
+  /// No description provided for @townAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare laptop options'**
+  String get townAlternative;
+
+  /// No description provided for @townKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Already included this month'**
+  String get townKept;
+
+  /// No description provided for @townSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'1 unit'**
+  String get townSingle;
+
+  /// No description provided for @townAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to basket'**
+  String get townAdd;
+
+  /// No description provided for @townVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'1 session'**
+  String get townVisit;
+
+  /// No description provided for @townTime.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get townTime;
+
+  /// No description provided for @townInstantNoodles.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant noodles'**
+  String get townInstantNoodles;
+
+  /// No description provided for @townInstantNoodlesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Five quick portions for a tight week.'**
+  String get townInstantNoodlesInfo;
+
+  /// No description provided for @townPremiumRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium fragrant rice'**
+  String get townPremiumRice;
+
+  /// No description provided for @townPremiumRiceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Aromatic grains. Covers the same grocery needs as the other 5 kg bags.'**
+  String get townPremiumRiceInfo;
+
+  /// No description provided for @townFrozenMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen chicken rice'**
+  String get townFrozenMeal;
+
+  /// No description provided for @townFrozenMealInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready meal for a busy evening.'**
+  String get townFrozenMealInfo;
+
+  /// No description provided for @townFreshFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Local fruit basket'**
+  String get townFreshFruit;
+
+  /// No description provided for @townFreshFruitInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bananas, mangoes and apples to share.'**
+  String get townFreshFruitInfo;
+
+  /// No description provided for @townTofu.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh tofu'**
+  String get townTofu;
+
+  /// No description provided for @townTofuInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'An affordable centrepiece for a home-cooked meal.'**
+  String get townTofuInfo;
+
+  /// No description provided for @townRolledOats.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolled oats'**
+  String get townRolledOats;
+
+  /// No description provided for @townRolledOatsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare several breakfasts at home.'**
+  String get townRolledOatsInfo;
+
+  /// No description provided for @townLaptopRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop repair'**
+  String get townLaptopRepair;
+
+  /// No description provided for @townLaptopRepairInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the faulty charging port and keep your laptop.'**
+  String get townLaptopRepairInfo;
+
+  /// No description provided for @townShoeRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoe repair'**
+  String get townShoeRepair;
+
+  /// No description provided for @townShoeRepairInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Mend a worn pair instead of buying new shoes.'**
+  String get townShoeRepairInfo;
+
+  /// No description provided for @townUsedLaptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Used laptop'**
+  String get townUsedLaptop;
+
+  /// No description provided for @townUsedLaptopInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A tested second-hand laptop for study or work.'**
+  String get townUsedLaptopInfo;
+
+  /// No description provided for @townUsedBackpack.
+  ///
+  /// In en, this message translates to:
+  /// **'Used backpack'**
+  String get townUsedBackpack;
+
+  /// No description provided for @townUsedBackpackInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A sturdy patched bag. Counts towards school supplies.'**
+  String get townUsedBackpackInfo;
+
+  /// No description provided for @townKaraoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Karaoke session'**
+  String get townKaraoke;
+
+  /// No description provided for @townKaraokeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-hour singalong with friends.'**
+  String get townKaraokeInfo;
+
+  /// No description provided for @townRollerSkating.
+  ///
+  /// In en, this message translates to:
+  /// **'Roller skating'**
+  String get townRollerSkating;
+
+  /// No description provided for @townRollerSkatingInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'An active hour at the rink, including skate hire.'**
+  String get townRollerSkatingInfo;
+
+  /// No description provided for @townStudyDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited computer access disrupts study. Repair or buy used in the Shop to avoid the callout and catch-up work.'**
+  String get townStudyDelay;
+
+  /// No description provided for @townAvoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this purchase through month-end to avoid the laptop callout and disruption.'**
+  String get townAvoid;
+
+  /// No description provided for @townCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'The callout fee was charged because the laptop still needed a repair.'**
+  String get townCalled;
+
+  /// No description provided for @shelfCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get shelfCompare;
+
+  /// No description provided for @shelfVersus.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare options'**
+  String get shelfVersus;
+
+  /// No description provided for @shelfOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with'**
+  String get shelfOther;
+
+  /// No description provided for @shelfLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get shelfLowest;
+
+  /// No description provided for @shelfLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} costs {amount} less.'**
+  String shelfLess(String item, String amount);
+
+  /// No description provided for @shelfSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Both options cost the same.'**
+  String get shelfSame;
+
+  /// No description provided for @shelfNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net with one more'**
+  String get shelfNet;
+
+  /// No description provided for @shelfSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {item} and save {amount}'**
+  String shelfSwap(String item, String amount);
+
+  /// No description provided for @shelfRice.
+  ///
+  /// In en, this message translates to:
+  /// **'All three 5 kg packs cover the same grocery needs.'**
+  String get shelfRice;
+
+  /// No description provided for @shelfAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {item} to your basket'**
+  String shelfAdded(String item);
+
+  /// No description provided for @shelfDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get shelfDetails;
+
+  /// No description provided for @shelfHousing.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly rent'**
+  String get shelfHousing;
+
+  /// No description provided for @shelfUpfront.
+  ///
+  /// In en, this message translates to:
+  /// **'Full price'**
+  String get shelfUpfront;
+
+  /// No description provided for @shelfWellbeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra points at month-end'**
+  String get shelfWellbeing;
+
+  /// No description provided for @shelfNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get shelfNoChange;
+
+  /// No description provided for @homeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene lighting'**
+  String get homeLight;
+
+  /// No description provided for @homeClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow device time'**
+  String get homeClock;
+
+  /// No description provided for @homeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime'**
+  String get homeDay;
+
+  /// No description provided for @homeDusk.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get homeDusk;
+
+  /// No description provided for @homeNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get homeNight;
+
+  /// No description provided for @homeUnsettled.
+  ///
+  /// In en, this message translates to:
+  /// **'No stable housing'**
+  String get homeUnsettled;
+
+  /// No description provided for @homeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family home'**
+  String get homeFamily;
 }
 
 class _AppLocalizationsDelegate

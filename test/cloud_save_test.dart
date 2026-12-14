@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rumah_ku_game/src/app.dart';
+import 'package:rumah_ku_game/src/widgets/residence_scene.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
@@ -239,6 +240,36 @@ void main() {
     expect(comparison().progress, 0);
     reloaded.recordCatalogView(items.first);
     expect(comparison().progress, 1);
+  });
+
+  test('a new rental and vehicle sale survive a cloud save and reload', () async {
+    final repository = savedRepository();
+    ShopItem item(String id) =>
+        ShopScreenState.catalog.firstWhere((entry) => entry.id == id);
+    final original = OwnedAsset.fullyPaid(item('compact'));
+    repository.stored = repository.stored!
+        .copyWith(assets: [original], bankBalance: 150000);
+    final controller = GameController(repository);
+    final reloaded = GameController(repository);
+    addTearDown(controller.dispose);
+    addTearDown(reloaded.dispose);
+    await controller.initialize();
+    expect(controller.buy(item('rental_room'), PaymentPlan.rent), isNull);
+    expect(controller.buy(item('studio_apartment'), PaymentPlan.rent), isNull);
+    expect(controller.buy(item('used_compact_car'), PaymentPlan.full), isNull);
+    expect(sceneView(controller.player!).car, 'used_compact_car');
+    await controller.retryCloudSave();
+
+    await reloaded.initialize();
+    expect(sceneView(reloaded.player!).home, 'studio_apartment');
+    expect(sceneView(reloaded.player!).car, 'used_compact_car');
+    reloaded.sellAsset(reloaded.player!.assets.last.id);
+    expect(sceneView(reloaded.player!).car, 'compact');
+    reloaded.sellAsset(original.id);
+    await reloaded.retryCloudSave();
+    final saved = await repository.initialize();
+    expect(sceneView(saved!).car, isNull);
+    expect(sceneView(saved).home, 'studio_apartment');
   });
 
   test('itemized purchases reload and refund the selected quantity once',

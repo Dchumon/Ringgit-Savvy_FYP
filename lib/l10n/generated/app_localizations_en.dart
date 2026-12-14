@@ -4559,4 +4559,276 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get missionDebtHelp =>
       'Open View loans in Spending to review your debt payments.';
+
+  @override
+  String get townWorkshop => 'Repair workshop';
+
+  @override
+  String get townThrift => 'Thrift store';
+
+  @override
+  String get townFun => 'Entertainment centre';
+
+  @override
+  String get townDirectory => 'All shops';
+
+  @override
+  String get townBenefits => 'Shopping effects at month-end';
+
+  @override
+  String get townLimit =>
+      'Each different item counts once per month. Shopping can change each meter by up to 4 points.';
+
+  @override
+  String get townPrior => 'Previous event';
+
+  @override
+  String get townNext => 'Next month';
+
+  @override
+  String get townLater => 'Due this month';
+
+  @override
+  String get townSolved =>
+      'You sorted out the laptop in the Shop. No callout fee.';
+
+  @override
+  String get townFixed => 'Back to work with your repaired laptop.';
+
+  @override
+  String get townBattery => 'Your used laptop needs a battery service.';
+
+  @override
+  String get townWarranty => 'Your new laptop comes with setup support.';
+
+  @override
+  String get townDelay =>
+      'Laptop callout due. Repair or buy used in the Shop to avoid the fee and disruption.';
+
+  @override
+  String get townFridge => 'A working fridge makes meal planning easier.';
+
+  @override
+  String get townTrip => 'Collecting the stored groceries takes an extra trip.';
+
+  @override
+  String get townLaptop => 'Laptop breakdown';
+
+  @override
+  String get townStudy =>
+      'Your laptop has stopped charging before an assignment. How will you keep studying?';
+
+  @override
+  String get townWork =>
+      'Your laptop stops charging during a busy week. What will you do?';
+
+  @override
+  String get townPort => 'Repair the charging port';
+
+  @override
+  String get townService => 'The workshop fixed your laptop in two days.';
+
+  @override
+  String get townBuyUsed => 'Buy a used laptop';
+
+  @override
+  String get townUsed =>
+      'You got back to work today with a second-hand laptop.';
+
+  @override
+  String get townBuyNew => 'Buy new with a warranty';
+
+  @override
+  String get townBought => 'You chose a new laptop with support included.';
+
+  @override
+  String get townBorrow => 'Borrow a laptop and postpone the repair';
+
+  @override
+  String get townBorrowed =>
+      'You borrowed a laptop for this month. Visit the workshop or thrift store next month to avoid a callout.';
+
+  @override
+  String get townCredit => 'Grocery coverage';
+
+  @override
+  String get townAlternative => 'Compare laptop options';
+
+  @override
+  String get townKept => 'Already included this month';
+
+  @override
+  String get townSingle => '1 unit';
+
+  @override
+  String get townAdd => 'Add to basket';
+
+  @override
+  String get townVisit => '1 session';
+
+  @override
+  String get townTime => '1 hour';
+
+  @override
+  String get townInstantNoodles => 'Instant noodles';
+
+  @override
+  String get townInstantNoodlesInfo => 'Five quick portions for a tight week.';
+
+  @override
+  String get townPremiumRice => 'Premium fragrant rice';
+
+  @override
+  String get townPremiumRiceInfo =>
+      'Aromatic grains. Covers the same grocery needs as the other 5 kg bags.';
+
+  @override
+  String get townFrozenMeal => 'Frozen chicken rice';
+
+  @override
+  String get townFrozenMealInfo => 'A ready meal for a busy evening.';
+
+  @override
+  String get townFreshFruit => 'Local fruit basket';
+
+  @override
+  String get townFreshFruitInfo => 'Bananas, mangoes and apples to share.';
+
+  @override
+  String get townTofu => 'Fresh tofu';
+
+  @override
+  String get townTofuInfo =>
+      'An affordable centrepiece for a home-cooked meal.';
+
+  @override
+  String get townRolledOats => 'Rolled oats';
+
+  @override
+  String get townRolledOatsInfo => 'Prepare several breakfasts at home.';
+
+  @override
+  String get townLaptopRepair => 'Laptop repair';
+
+  @override
+  String get townLaptopRepairInfo =>
+      'Fix the faulty charging port and keep your laptop.';
+
+  @override
+  String get townShoeRepair => 'Shoe repair';
+
+  @override
+  String get townShoeRepairInfo =>
+      'Mend a worn pair instead of buying new shoes.';
+
+  @override
+  String get townUsedLaptop => 'Used laptop';
+
+  @override
+  String get townUsedLaptopInfo =>
+      'A tested second-hand laptop for study or work.';
+
+  @override
+  String get townUsedBackpack => 'Used backpack';
+
+  @override
+  String get townUsedBackpackInfo =>
+      'A sturdy patched bag. Counts towards school supplies.';
+
+  @override
+  String get townKaraoke => 'Karaoke session';
+
+  @override
+  String get townKaraokeInfo => 'A one-hour singalong with friends.';
+
+  @override
+  String get townRollerSkating => 'Roller skating';
+
+  @override
+  String get townRollerSkatingInfo =>
+      'An active hour at the rink, including skate hire.';
+
+  @override
+  String get townStudyDelay =>
+      'Limited computer access disrupts study. Repair or buy used in the Shop to avoid the callout and catch-up work.';
+
+  @override
+  String get townAvoid =>
+      'Keep this purchase through month-end to avoid the laptop callout and disruption.';
+
+  @override
+  String get townCalled =>
+      'The callout fee was charged because the laptop still needed a repair.';
+
+  @override
+  String get shelfCompare => 'Compare';
+
+  @override
+  String get shelfVersus => 'Compare options';
+
+  @override
+  String get shelfOther => 'Compare with';
+
+  @override
+  String get shelfLowest => 'Lowest price';
+
+  @override
+  String shelfLess(String item, String amount) {
+    return '$item costs $amount less.';
+  }
+
+  @override
+  String get shelfSame => 'Both options cost the same.';
+
+  @override
+  String get shelfNet => 'Monthly net with one more';
+
+  @override
+  String shelfSwap(String item, String amount) {
+    return 'Switch to $item and save $amount';
+  }
+
+  @override
+  String get shelfRice => 'All three 5 kg packs cover the same grocery needs.';
+
+  @override
+  String shelfAdded(String item) {
+    return 'Added $item to your basket';
+  }
+
+  @override
+  String get shelfDetails => 'Details';
+
+  @override
+  String get shelfHousing => 'Monthly rent';
+
+  @override
+  String get shelfUpfront => 'Full price';
+
+  @override
+  String get shelfWellbeing => 'Extra points at month-end';
+
+  @override
+  String get shelfNoChange => 'No change';
+
+  @override
+  String get homeLight => 'Scene lighting';
+
+  @override
+  String get homeClock => 'Follow device time';
+
+  @override
+  String get homeDay => 'Daytime';
+
+  @override
+  String get homeDusk => 'Sunset';
+
+  @override
+  String get homeNight => 'Night';
+
+  @override
+  String get homeUnsettled => 'No stable housing';
+
+  @override
+  String get homeFamily => 'Family home';
 }

@@ -354,9 +354,9 @@ class GameEngine {
                 ProductType.utilities: player.utilityTotal,
             };
 
-  // Both five-kilogram rice packs supply the same amount of pantry food.
+  // All five-kilogram rice packs supply the same amount of pantry food.
   double groceryCreditBonus(PlayerState player, String id, double price, int quantity) =>
-      id == 'value_rice' ? (player.cpiPrice(28, '01') - price) * quantity : 0;
+      (id == 'value_rice' || id == 'premium_rice') ? (player.cpiPrice(28, '01') - price) * quantity : 0;
 
   double essentialCredit(PlayerState player, ProductType type) =>
       (player.purchaseSpending[type.label] ?? 0) +
@@ -389,8 +389,8 @@ class GameEngine {
               HouseholdTier.T20 => .25,
             });
 
-  double projectedShoppingNet(PlayerState player, {double basketTotal = 0}) =>
-      _cashFlowAtClose(player, assetPaymentsFor(player)) -
+  double projectedShoppingNet(PlayerState player, {double basketTotal = 0, Iterable<String> basketIds = const []}) =>
+      _cashFlowAtClose(player, assetPaymentsFor(player), basketIds: basketIds) -
       player.purchaseTotal -
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0);
@@ -424,14 +424,16 @@ class GameEngine {
   double assetPaymentsFor(PlayerState player) => player.assets.fold<double>(
       0, (sum, asset) => sum + _assetPaymentDue(asset, player.month));
 
-  double _cashFlowAtClose(PlayerState player, double assetPayments) {
+  double _cashFlowAtClose(PlayerState player, double assetPayments,
+      {Iterable<String> basketIds = const []}) {
     final education = player.education;
     return player.monthlyIncome +
         education.refundDue -
         assetPayments -
         player.loanPaymentDue -
         education.payable(player.age) -
-        education.repayment;
+        education.repayment -
+        player.followUpWith(basketIds).cost;
   }
 
   ({PlayerState player, String? error}) takeLoan(
@@ -524,7 +526,7 @@ class GameEngine {
     return player.quests.map((quest) {
       if (quest.id == 'school_ready' || quest.id == 'school_lunch') {
         final items = quest.id == 'school_ready'
-            ? const {'school_stationery', 'school_shoes', 'school_backpack'}
+            ? const {'school_stationery', 'school_shoes', 'school_backpack', 'used_backpack'}
             : const {'snack_pack', 'lunch_ingredients'};
         return quest.copyWith(
             progress:
@@ -698,6 +700,7 @@ class GameEngine {
             label: 'Buy new supplies',
             outcome: 'You bought a full set of new supplies.',
             cost: costBase * .12,
+            followUp: FollowUp.none,
             wellbeing: (health: 0, stress: -2, joy: 1),
           ),
           (
@@ -705,6 +708,7 @@ class GameEngine {
             outcome:
                 'You reused materials and paid for the missing supplies.',
             cost: costBase * .04,
+            followUp: FollowUp.none,
             wellbeing: (health: 0, stress: 3, joy: 1),
           ),
         ]);
@@ -720,6 +724,7 @@ class GameEngine {
             outcome:
                 'You covered the food and supplies for the gathering.',
             cost: costBase * .15,
+            followUp: FollowUp.none,
             wellbeing: (health: 0, stress: 2, joy: 10),
           ),
           (
@@ -727,9 +732,56 @@ class GameEngine {
             outcome:
                 'Guests brought dishes and you covered the basics.',
             cost: costBase * .06,
+            followUp: FollowUp.none,
             wellbeing: (health: 0, stress: 0, joy: 6),
           ),
         ]);
+
+  LifeEvent laptopEvent(PlayerState player) {
+    double quote(String id) {
+      final item = townProducts.singleWhere((item) => item.id == id);
+      return player.cpiPrice(item.price, item.cpiDivision);
+    }
+
+    final repair = quote('laptop_repair');
+    return LifeEvent(
+      'Laptop breakdown',
+      player.education.studying
+          ? 'Your laptop has stopped charging before an assignment. How will you keep studying?'
+          : 'Your laptop stops charging during a busy week. What will you do?',
+      repair, 'laptop',
+      choices: [
+        (
+          label: 'Repair the charging port',
+          outcome: 'The workshop fixed your laptop in two days.',
+          cost: repair,
+          wellbeing: (health: 0, stress: 2, joy: 0),
+          followUp: FollowUp.repaired,
+        ),
+        (
+          label: 'Buy a used laptop',
+          outcome: 'You got back to work today with a second-hand laptop.',
+          cost: quote('used_laptop'),
+          wellbeing: (health: 0, stress: -1, joy: 2),
+          followUp: FollowUp.secondHand,
+        ),
+        (
+          label: 'Buy new with a warranty',
+          outcome: 'You chose a new laptop with support included.',
+          cost: player.cpiPrice(1800, '08'),
+          wellbeing: (health: 0, stress: -3, joy: 4),
+          followUp: FollowUp.warranty,
+        ),
+        (
+          label: 'Borrow a laptop and postpone the repair',
+          outcome: 'You borrowed a laptop for this month. Visit the workshop or thrift store next month to avoid a callout.',
+          cost: 0.0,
+          wellbeing: (health: 0, stress: 3, joy: -1),
+          followUp: player.education.studying ? FollowUp.studyDelay : FollowUp.postponed,
+        ),
+      ],
+    );
+  }
 
   LifeEvent rollEvent(PlayerState player) {
     if (player.wellbeing.needsRecovery) return _recoveryEvent(player);
@@ -746,16 +798,22 @@ class GameEngine {
           outcome:
               'Your household took a quiet break and had time to recharge.',
           cost: 0,
+          followUp: FollowUp.none,
           wellbeing: (health: 0, stress: -5, joy: 0),
         ),
         (
           label: 'Plan a free family outing',
           outcome: 'Your household spent time together without spending money.',
           cost: 0,
+          followUp: FollowUp.none,
           wellbeing: (health: 0, stress: 0, joy: 5),
         ),
       ],
     );
+    final canBreakLaptop = !player.isMinor &&
+        (player.education.studying || !player.employment.seekingWork) &&
+        !player.keptItems.any(isLaptopSolution) &&
+        player.pendingEffect == FollowUp.none;
     final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
             _schoolProject(costBase),
@@ -766,6 +824,7 @@ class GameEngine {
                     label: 'Buy a gift yourself',
                     outcome: 'You covered the full cost of your gift.',
                     cost: costBase * .08,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: 0, joy: 6),
                   ),
                   (
@@ -773,6 +832,7 @@ class GameEngine {
                     outcome:
                         'You split the cost of a shared gift with friends.',
                     cost: costBase * .03,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: -2, joy: 6),
                   ),
                 ]),
@@ -784,6 +844,7 @@ class GameEngine {
                     outcome:
                         'You paid for a same-day repair and got your phone back immediately.',
                     cost: costBase * .25,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: -3, joy: 1),
                   ),
                   (
@@ -791,6 +852,7 @@ class GameEngine {
                     outcome:
                         'You borrowed a spare phone and booked a cheaper repair slot.',
                     cost: costBase * .15,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: 4, joy: 0),
                   ),
                 ]),
@@ -808,6 +870,7 @@ class GameEngine {
                       outcome:
                           'You paid for priority service to get the car back sooner.',
                       cost: costBase * .18,
+                      followUp: FollowUp.none,
                       wellbeing: (health: 0, stress: -2, joy: 0),
                     ),
                     (
@@ -815,6 +878,7 @@ class GameEngine {
                       outcome:
                           'You paid for a standard repair and temporary transit fares.',
                       cost: costBase * .12,
+                      followUp: FollowUp.none,
                       wellbeing: (health: 0, stress: 5, joy: 0),
                     ),
                   ])
@@ -830,6 +894,7 @@ class GameEngine {
                       outcome:
                           'You paid for direct rides and kept your usual departure time.',
                       cost: costBase * .18,
+                      followUp: FollowUp.none,
                       wellbeing: (health: 0, stress: 0, joy: 0),
                     ),
                     (
@@ -837,6 +902,7 @@ class GameEngine {
                       outcome:
                           'You paid lower fares and spent more time commuting.',
                       cost: costBase * .05,
+                      followUp: FollowUp.none,
                       wellbeing: (health: 0, stress: 6, joy: -1),
                     ),
                   ]),
@@ -849,6 +915,7 @@ class GameEngine {
                     outcome:
                         'You paid the urgent callout rate to get the fridge running sooner.',
                     cost: costBase * .10,
+                    followUp: FollowUp.fridgeFixed,
                     wellbeing: (health: 2, stress: -3, joy: 0),
                   ),
                   (
@@ -856,6 +923,7 @@ class GameEngine {
                     outcome:
                         'A neighbour stored your groceries until your standard repair appointment.',
                     cost: costBase * .06,
+                    followUp: FollowUp.fridgeWait,
                     wellbeing: (health: 0, stress: 3, joy: 1),
                   ),
                 ]),
@@ -866,17 +934,20 @@ class GameEngine {
                     label: 'Cover the full amount',
                     outcome: 'You covered the shortfall yourself.',
                     cost: costBase * .08,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: -1, joy: 5),
                   ),
                   (
                     label: 'Split the contribution with family',
                     outcome: 'Other family members helped cover the shortfall.',
                     cost: costBase * .04,
+                    followUp: FollowUp.none,
                     wellbeing: (health: 0, stress: -2, joy: 4),
                   ),
                 ]),
             quietMonth,
           ];
+    if (canBreakLaptop) events.add(laptopEvent(player));
     return events[_random.nextInt(events.length)];
   }
 
@@ -896,12 +967,14 @@ class GameEngine {
           label: 'Take time to rest at home',
           outcome: 'Your household took a quiet break and had time to recharge.',
           cost: 0,
+          followUp: FollowUp.none,
           wellbeing: (health: health + 4, stress: stress - 3, joy: joy),
         ),
         (
           label: 'Plan a free family outing',
           outcome: 'Your household spent time together without spending money.',
           cost: 0,
+          followUp: FollowUp.none,
           wellbeing: (health: health, stress: stress, joy: joy + 5),
         ),
         if (wellbeing.health == 0 && !player.isMinor && player.bankBalance >= clinicCost)
@@ -909,6 +982,7 @@ class GameEngine {
             label: 'Get extra care',
             outcome: 'Your household paid for extra care and took time to recover.',
             cost: clinicCost,
+            followUp: FollowUp.none,
             wellbeing: (health: health + 12, stress: stress - 3, joy: joy),
           ),
       ],
@@ -953,6 +1027,8 @@ class GameEngine {
         ) /
         essentialTargets.length;
     final effect = event.wellbeing;
+    final shopping = player.shopEffect;
+    final previous = player.dueEffect;
     final monthlyEffects = player.wellbeing.monthlyEffects;
     final joyDrift = (player.wellbeing.joy - 50).abs() < 3
         ? 0
@@ -963,7 +1039,7 @@ class GameEngine {
     final baseStress = (player.lacksShelter ? 14 : 0) +
         (player.lacksTransport ? 5 : 0) +
         (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
-        effect.stress +
+        shopping.stress + previous.stress + effect.stress +
         monthlyEffects.stress;
     final evaluatedQuests = currentQuests(player).map((quest) {
       final requirements = questRequirements(
@@ -1024,13 +1100,13 @@ class GameEngine {
               ? (player.monthsWithoutShelter > 0 ? -10 : -5)
               : 0) +
           (essentialCoverage * 12 - 8).round() +
-          effect.health +
+          shopping.health + effect.health +
           monthlyEffects.health,
       stress: stressBeforeWork + player.workloadStress,
       joy: (player.lacksShelter ? -10 : 0) +
           (player.lacksTransport ? -3 : 0) +
           joyDrift +
-          effect.joy +
+          shopping.joy + previous.joy + effect.joy +
           monthlyEffects.joy,
     );
     final seekingWork = employment.seekingWork || dismissed;
@@ -1171,6 +1247,7 @@ class GameEngine {
       quests: const [],
       viewedCatalogItems: const {},
       lastEvent: event,
+      pendingEffect: event.followUp,
     );
     final rewarded = player.milestones.closeMonth(player, updated,
         net: netChange,
@@ -1196,6 +1273,7 @@ class GameEngine {
         event: event,
         actualExpenses: {
           ...actual,
+          if (previous.cost > 0) 'Previous event': previous.cost,
           if (education.payable(player.age) > 0)
             'Tuition': education.payable(player.age),
           if (education.repayment > 0) 'PTPTN repayment': education.repayment,
