@@ -349,14 +349,18 @@ class HomeScreen extends StatelessWidget {
                       controller: controller,
                       onCareer: () => details(strings.dashCareer, _career,
                           topic: FeatureGuide.work),
-                      onStudy: () => details(strings.education, _study,
-                          topic: player.isMinor ? null : FeatureGuide.study),
+                      onStudy: () {
+                        controller.recordQuestAction('study_check');
+                        details(strings.education, _study,
+                            topic: player.isMinor ? null : FeatureGuide.study);
+                      },
                       onBills: bills,
                       onHistory: () => Navigator.of(context).push(
                           MaterialPageRoute(
                               builder: (_) =>
                                   HistoryScreen(controller: controller))),
                       onBalance: () async {
+                        controller.recordQuestAction('review_plan');
                         await details(strings.dashFinance,
                             (_, p) => MonthlyPlan(controller: controller));
                         if (context.mounted) {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../models.dart';
+import '../widgets/achievement_board.dart';
 import '../widgets/common.dart';
 import '../widgets/month_recap.dart';
 import '../widgets/household_wellbeing.dart';
@@ -465,6 +466,7 @@ class _ShellScreenState extends State<ShellScreen> {
               Padding(padding: const EdgeInsets.all(14), child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 RecapTotals(result: result),
+                if (result.newMilestones.isNotEmpty) AchievementRecap(result.newMilestones),
                 if (result.wellbeingXpAdjustment != 0)
                   _ResultRow('Wellbeing XP adjustment', '${signedPoints(result.wellbeingXpAdjustment)} XP'),
                 if (result.unmetEssentials.isNotEmpty) ...[

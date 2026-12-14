@@ -10,6 +10,54 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 14 December 2026
+
+### Home, utility receipts and tutorial (Phases 1–3)
+
+- **Home** now uses a compact layout on phones and two columns on wider screens. The illustrated dashboard separates the current **Bank balance** from **Monthly net before event**. Open **Monthly plan** to see how income, spending and bills affect that projection. Budget Score, Health, Stress, Joy and outstanding needs are visible alongside shortcuts to Career, Education, Bills and History.
+- **Utility receipts** now resemble printed bills, with serrated edges, dot-matrix lettering and amounts, dotted dividers, a barcode and a paid stamp. Itemised charges and credits for earlier utility purchases explain the remaining amount due.
+- **Practice month** advances as players use the controls. A pointer and **Show me** help them find the next action. Players tap their bank balance to review the plan, compare prices, check out, review purchases, check wellbeing, complete a quest and respond to a life event. They can also try a refund. Adults practise paying a utility bill. Younger players work with an allowance.
+- **Feature guides** explain how to compare part-time pay and workload, check study funding, review loan repayments and understand the monthly cost of an asset.
+- Players can go back, skip a step, exit at any time or select **Replay tutorial** in Settings or Help. Retrying the same event lets them compare how different decisions affect their balance, Budget Score and wellbeing without changing their saved household.
+
+### Update 1 — Gameplay engagement (Phases 4 and 8)
+
+- **Monthly Quests** draws five distinct goals each month from 40 possible objectives. Three reflect the household's circumstances, including age, income, education, employment and debt. The other two are a Shop price comparison and a rotating shopping lesson.
+- Comparing rice packs or school lunches earns XP immediately. Other rewards are settled at month-end. Progress updates as players act, and refunding an item can undo progress on a purchase goal. Practice challenges let players compare baskets, study funding gaps and total repayments without spending money.
+- **Achievements** tracks eight milestones across months. Each awards bonus XP once per household. Older saves start with empty achievement progress. The month-end recap highlights new unlocks.
+- **Workload Stress** now applies once after the minimum Stress increase for a poor month or dismissal. A stress-relieving event can no longer erase the extra pressure of juggling commitments in those months.
+
+| Achievement | How to unlock | Bonus XP |
+| --- | --- | ---: |
+| First Thousand | Build RM1,000 in savings from completed months | 100 |
+| Five figures | Build RM10,000 in savings from completed months | 300 |
+| Debt Free | Pay off the last outstanding loan, asset instalment or PTPTN balance | 150 |
+| Graduate | Complete a tertiary programme during play | 200 |
+| Climbing the Ladder | Accept a promotion | 150 |
+| Balanced Life | Finish three consecutive months with Health and Joy each at least 60 and Stress at most 40 | 150 |
+| Financial Survivor | Get hired while looking for work after losing a job | 120 |
+| Emergency Ready | Hold three months of current essentials in both tracked savings and available bank balance | 200 |
+
+Savings progress grows by the monthly surplus only when all essentials are covered. Deficits reduce progress to a minimum of RM0. Starting cash, borrowing and asset sales do not count towards savings milestones.
+
+**Test coverage.** Quest tests simulate 900 household-months across B40, M40 and T20 profiles, check that all 40 objectives can appear and verify that reloading preserves the five assigned quests. Widget tests cover English and Bahasa Melayu on phone and desktop layouts.
+
+## Planned updates
+
+The remaining phases are grouped by release priority. These are proposed features with no scheduled release dates.
+
+### Update 2 — Financial decision-making
+
+| Phase | Planned work | Decision for the player |
+| --- | --- | --- |
+| 5 | Expand grocery choices with basic, standard, nutritious and premium options. Keep affordable staples viable. | Weigh price and wellbeing benefits while covering essentials. |
+| 7 | Add a repair workshop, thrift store and entertainment centre first. Consider a food court, fitness centre and bookstore later. | Compare repair costs with second-hand purchases, or decide how much to spend on an outing for Joy and Stress relief. |
+| 9 | Give life events consequences that carry into later months. | When a laptop breaks, repair it, buy a new or used replacement, or postpone the expense and risk disruption to study. |
+
+### Update 3 — Visual immersion
+
+- **Phase 6** will build on the illustrated Home dashboard. Planned details include parked vehicles that reflect ownership, day and night lighting, moving clouds, avatar expressions linked to wellbeing and an animation when the household moves home.
+
 ## Update - 9 December 2026
 
 ### Quests redesign
@@ -58,13 +106,13 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 - Interactive life events and scheduled asset payments at month end
 - Budget Score, XP, levels, class promotion and demotion
 - Color-coded Household Wellbeing meters for Health, Stress and Joy
-- Custom or weighted random household setup, with an optional interactive tutorial
+- Custom or weighted random household setup, with an optional, replayable practice month
 - Compact shop pages with up to nine items in three columns and category filters
 - Illustrated shop items and an age-appropriate student catalogue
 - Interactive home/car assets: settle financing, sell, or end tenancy
 - Custom Ringgit Savvy logo on the welcome screen, in the game header, in the browser tab and on web app install icons
 - Selectable yellow, green, blue, red and black themes, compact dashboard tiles and light/dark mode
-- Automatic quest tracking from catalog views, purchases, asset actions and month-end results
+- Five monthly quests drawn from 40 objectives and eight persistent household achievements
 - Positive/negative month sound effects, dark mode and game-over guidance
 - Supabase JSON save state plus normalized monthly history and RLS
 - Guest play, email/password registration and login, and Google sign-in
@@ -432,6 +480,8 @@ lib/
   main.dart                  Supabase bootstrapping
   src/app.dart               Theme and game controller
   src/game_engine.dart       Scoring, income, quests and month simulation
+  src/monthly_quests.dart    Monthly quest selection and household eligibility
+  src/milestones.dart        Saved achievement progress and one-time XP rewards
   src/cpi_pricing.dart       CPI validation, category ratios and monthly snapshots
   src/models.dart            Serializable game models
   src/screens/               User-facing pages

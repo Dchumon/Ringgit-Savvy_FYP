@@ -3,6 +3,8 @@ import 'loans.dart';
 import 'education.dart';
 export 'education.dart';
 
+part 'milestones.dart';
+
 enum HouseholdTier {
   B40,
   M40,
@@ -141,9 +143,18 @@ class Quest {
   );
 
   bool get checkedAtMonthEnd => switch (id) {
-        'minor_budget' || 'minor_save' || 'budget_all' || 'save5' || 'save15' || 'save25' => true,
+        'minor_budget' || 'minor_save' || 'budget_all' || 'save5' || 'save15' || 'save25' || 'save10' || 'emergency' || 'calm_month' => true,
         _ => false,
       };
+
+  ProductType? get essentialCategory => switch (id) {
+    'pay_bills' => ProductType.utilities,
+    'groceries' => ProductType.groceries,
+    'health_ready' => ProductType.healthcare,
+    _ => null,
+  };
+
+  bool get practiceChallenge => const {'basket_swap','funding','repayments'}.contains(id);
 
   Quest copyWith({int? progress}) => Quest(
         id: id,
@@ -412,6 +423,7 @@ class MonthResult {
     required this.tierMessage,
     this.unmetEssentials = const [],
     this.unfinishedQuests = const [],
+    this.newMilestones = const [],
     this.loanPayments = 0,
     this.wellbeingXpAdjustment = 0,
     this.employmentNotice,
@@ -428,6 +440,7 @@ class MonthResult {
   final String? tierMessage;
   final List<String> unmetEssentials;
   final List<String> unfinishedQuests;
+  final List<Milestone> newMilestones;
   final double loanPayments;
   final int wellbeingXpAdjustment;
   final EmploymentNotice? employmentNotice;
@@ -648,6 +661,7 @@ class PlayerState {
     this.purchases = const [],
     required this.assets,
     required this.quests,
+    this.milestones = const MilestoneProgress(),
     this.viewedCatalogItems = const {},
     this.householdSize = 1,
     this.staysWithFamily = true,
@@ -716,6 +730,7 @@ class PlayerState {
   final List<PurchaseLine> purchases;
   final List<OwnedAsset> assets;
   final List<Quest> quests;
+  final MilestoneProgress milestones;
   final int householdSize;
   final bool staysWithFamily;
   final bool walkableCommute;
@@ -847,6 +862,7 @@ class PlayerState {
     List<PurchaseLine>? purchases,
     List<OwnedAsset>? assets,
     List<Quest>? quests,
+    MilestoneProgress? milestones,
     int? householdSize,
     bool? staysWithFamily,
     bool? walkableCommute,
@@ -888,6 +904,7 @@ class PlayerState {
         purchases: purchases ?? this.purchases,
         assets: assets ?? this.assets,
         quests: quests ?? this.quests,
+        milestones: milestones ?? this.milestones,
         householdSize: householdSize ?? this.householdSize,
         staysWithFamily: staysWithFamily ?? this.staysWithFamily,
         walkableCommute: walkableCommute ?? this.walkableCommute,
@@ -927,6 +944,7 @@ class PlayerState {
         'purchaseSpending': purchaseSpending,
         'purchases': purchases.map((purchase) => purchase.toJson()).toList(),
         'assets': assets.map((asset) => asset.toJson()).toList(),
+        'milestones': milestones.toJson(),
         'quests': quests.map((quest) => quest.toJson()).toList(),
         'householdSize': householdSize,
         'staysWithFamily': staysWithFamily,
@@ -988,6 +1006,7 @@ class PlayerState {
                 legacyRentPaidThroughMonth: json['month'] as int,
               ))
           .toList(),
+      milestones: MilestoneProgress.fromJson(json['milestones'] as Map<String,dynamic>?),
       quests: (json['quests'] as List<dynamic>? ?? []).map((item) => Quest.fromJson(item as Map<String, dynamic>)).toList(),
       householdSize: (json['householdSize'] as int? ?? 1).clamp(1, 8),
       staysWithFamily: json['staysWithFamily'] as bool? ?? true,

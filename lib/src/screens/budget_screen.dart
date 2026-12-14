@@ -96,8 +96,11 @@ class BudgetScreen extends StatelessWidget {
                 const AppText('Loans are unavailable to players under 18.')
               else
                 OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => LoansScreen(controller: controller))),
+                  onPressed: () {
+                    controller.recordQuestAction('debt_check');
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => LoansScreen(controller: controller)));
+                  },
                   icon: const Icon(Icons.account_balance_wallet_outlined),
                   label: const AppText('View loans'),
                 ),

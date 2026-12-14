@@ -4334,4 +4334,264 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get guideSale =>
       'Sebelum menjual atau menamatkan sewaan, semak pilihan rumah dan pengangkutan. Menukar rumah boleh mengubah bil utiliti.';
+
+  @override
+  String get monthlyGoals => 'Misi Bulanan';
+
+  @override
+  String get badgeCollection => 'Pencapaian';
+
+  @override
+  String get badgeHelp =>
+      'Setiap lencana hanya boleh diperoleh sekali bagi setiap isi rumah. Simpanan mengambil kira lebihan selepas keperluan asas dan menolak defisit. Wang permulaan dan pinjaman tidak dikira.';
+
+  @override
+  String get badgeEarned => 'Dibuka pada bulan';
+
+  @override
+  String get badgeProgress => 'Dalam proses';
+
+  @override
+  String get badgeLater => 'Tersedia mulai umur 18 tahun';
+
+  @override
+  String get badgeNew => 'Pencapaian baharu';
+
+  @override
+  String get questTiming =>
+      'Perbandingan harga beras atau makan tengah hari memberi XP serta-merta. XP misi lain diberi pada akhir bulan.';
+
+  @override
+  String get questLoanA => 'RM50 × 24';
+
+  @override
+  String get questLoanB => 'RM75 × 15';
+
+  @override
+  String get questPractice => 'Cuba cabaran ini';
+
+  @override
+  String get questPracticeInfo =>
+      'Latihan sahaja. Tiada wang akan dibelanjakan.';
+
+  @override
+  String get questSwapQ =>
+      'Bakul anda mengandungi 5 kg beras berharga RM28. Pilihan mana mengekalkan sekurang-kurangnya 5 kg dengan kos lebih rendah?';
+
+  @override
+  String get questSwapWhy =>
+      'Pek 5 kg menjimatkan RM5 dengan kuantiti yang sama.';
+
+  @override
+  String get questStudyQ =>
+      'Yuran ialah RM500. Pelan mana meninggalkan baki bayaran yang lebih kecil bulan ini?';
+
+  @override
+  String get questStudyA => 'Geran RM200 + bantuan keluarga RM150';
+
+  @override
+  String get questStudyB => 'Biasiswa RM300';
+
+  @override
+  String get questStudyWhy =>
+      'Bantuan gabungan meninggalkan baki RM150. Biasiswa sahaja meninggalkan baki RM200.';
+
+  @override
+  String get questLoanQ =>
+      'Dua tawaran memberi jumlah yang sama. Yang mana lebih murah secara keseluruhan?';
+
+  @override
+  String get questLoanWhy =>
+      'RM50 × 24 ialah RM1,200. RM75 × 15 ialah RM1,125, menjimatkan RM75.';
+
+  @override
+  String get questCostNote => 'Simpanan bulanan sebelum peristiwa';
+
+  @override
+  String get questDue => 'Ganjaran pada akhir bulan';
+
+  @override
+  String get questAgeHint => 'Had perbelanjaan membeli-belah';
+
+  @override
+  String get questPaid => 'XP diberikan';
+
+  @override
+  String get questBenefit => 'Semak pilihan anda dan cuba lagi.';
+
+  @override
+  String get missionSave10 => 'Penyimpan konsisten';
+
+  @override
+  String get missionSave10Help =>
+      'Penuhi keperluan asas dan simpan sekurang-kurangnya 10% pendapatan selepas peristiwa.';
+
+  @override
+  String get missionPayBills => 'Bil terurus';
+
+  @override
+  String get missionPayBillsHelp =>
+      'Jelaskan keseluruhan bil utiliti rumah semasa.';
+
+  @override
+  String get missionInterview => 'Kembali mencari kerja';
+
+  @override
+  String get missionInterviewHelp =>
+      'Lengkapkan temu duga kerja dari Utama. Kedua-dua keputusan diterima.';
+
+  @override
+  String get missionCalmMonth => 'Ruang untuk bertenang';
+
+  @override
+  String get missionCalmMonthHelp =>
+      'Penuhi keperluan asas, berbelanja mengikut pendapatan dan kurangkan Stres pada akhir bulan.';
+
+  @override
+  String get missionEmergency => 'Sedia menghadapi kejutan';
+
+  @override
+  String get missionEmergencyHelp =>
+      'Penuhi keperluan asas dan pastikan baki bulanan tidak negatif selepas peristiwa.';
+
+  @override
+  String get missionBasketSwap => 'Bakul lebih murah';
+
+  @override
+  String get missionBasketSwapHelp =>
+      'Tukar barang dalam bakul latihan untuk mengurangkan kos tanpa mengurangkan kuantiti.';
+
+  @override
+  String get missionFunding => 'Biayai pengajian';
+
+  @override
+  String get missionFundingHelp =>
+      'Bandingkan dua pelan pembiayaan pengajian dan cari kekurangan yang lebih kecil.';
+
+  @override
+  String get missionRepayments => 'Teliti jumlah bayaran';
+
+  @override
+  String get missionRepaymentsHelp =>
+      'Bandingkan jumlah bayaran balik bagi dua tawaran tanpa mengambil pinjaman.';
+
+  @override
+  String get missionSchoolLunchHelp =>
+      'Beli bahan bekal atau pek snek sekolah dan simpan sehingga akhir bulan.';
+
+  @override
+  String get missionSchoolReadyHelp =>
+      'Pilih satu barang sekolah bulan ini. Alat tulis, kasut atau beg sekolah diterima.';
+
+  @override
+  String get missionDayOutHelp =>
+      'Buka dua pilihan hiburan berbeza untuk membandingkan kos bersiar-siar.';
+
+  @override
+  String get missionFaresHelp =>
+      'Semak dua tambang berbeza daripada pilihan bas, tren dan e-panggilan.';
+
+  @override
+  String get missionCarePrices => 'Semak kos kesihatan';
+
+  @override
+  String get missionCarePricesHelp =>
+      'Buka dua barang penjagaan kesihatan untuk membandingkan kos.';
+
+  @override
+  String get missionSubscriptions => 'Semak kos berulang';
+
+  @override
+  String get missionSubscriptionsHelp =>
+      'Semak dua harga langganan berbeza di Kedai.';
+
+  @override
+  String get missionTechPrices => 'Teknologi mengikut bajet';
+
+  @override
+  String get missionTechPricesHelp =>
+      'Semak harga tiga barang teknologi berbeza.';
+
+  @override
+  String get missionMealCost => 'Makan di rumah atau pesan';
+
+  @override
+  String get missionMealCostHelp =>
+      'Buka satu pilihan makanan dan satu pilihan penghantaran untuk membandingkan kos.';
+
+  @override
+  String get missionReviewPlan => 'Kenali bajet anda';
+
+  @override
+  String get missionReviewPlanHelp =>
+      'Tekan baki bank di Utama dan semak pelan bulanan.';
+
+  @override
+  String get missionStudyCheck => 'Semak kos pendidikan';
+
+  @override
+  String get missionStudyCheckHelp =>
+      'Buka Pendidikan di Utama untuk menyemak yuran dan pembiayaan.';
+
+  @override
+  String get medalFirstThousand => 'Seribu Pertama';
+
+  @override
+  String get medalFirstThousandHelp =>
+      'Kumpul simpanan RM1,000 daripada bulan yang selesai.';
+
+  @override
+  String get medalTenThousand => 'Lima angka';
+
+  @override
+  String get medalTenThousandHelp =>
+      'Kumpul simpanan RM10,000 daripada bulan yang selesai.';
+
+  @override
+  String get medalDebtFree => 'Bebas Hutang';
+
+  @override
+  String get medalDebtFreeHelp =>
+      'Langsaikan baki pinjaman, ansuran atau PTPTN terakhir.';
+
+  @override
+  String get medalGraduate => 'Graduan';
+
+  @override
+  String get medalGraduateHelp =>
+      'Tamatkan program pengajian tinggi semasa bermain.';
+
+  @override
+  String get medalPromotion => 'Mendaki Tangga Kerjaya';
+
+  @override
+  String get medalPromotionHelp => 'Terima kenaikan pangkat.';
+
+  @override
+  String get medalBalanced => 'Hidup Seimbang';
+
+  @override
+  String get medalBalancedHelp =>
+      'Akhiri tiga bulan berturut-turut dengan Kesihatan dan Kegembiraan sekurang-kurangnya 60 dan Stres tidak melebihi 40.';
+
+  @override
+  String get medalRecovery => 'Bangkit Semula';
+
+  @override
+  String get medalRecoveryHelp =>
+      'Dapatkan kerja semasa mencari pekerjaan selepas kehilangan kerja.';
+
+  @override
+  String get medalReserve => 'Sedia Menghadapi Kecemasan';
+
+  @override
+  String get medalReserveHelp =>
+      'Kumpul simpanan untuk tiga bulan keperluan asas isi rumah semasa.';
+
+  @override
+  String get missionDebt => 'Semak bayaran balik';
+
+  @override
+  String get missionDebtHelp =>
+      'Buka Lihat pinjaman di Perbelanjaan untuk menyemak bayaran balik hutang anda.';
 }

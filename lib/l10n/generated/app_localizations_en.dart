@@ -4301,4 +4301,262 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideSale =>
       'Before selling or ending a tenancy, check your housing and transport options. A different home can change your utility bill.';
+
+  @override
+  String get monthlyGoals => 'Monthly Quests';
+
+  @override
+  String get badgeCollection => 'Achievements';
+
+  @override
+  String get badgeHelp =>
+      'Earn each badge once per household. Savings count monthly surpluses after essentials and subtract deficits. Starting cash and loan proceeds are excluded.';
+
+  @override
+  String get badgeEarned => 'Unlocked in month';
+
+  @override
+  String get badgeProgress => 'In progress';
+
+  @override
+  String get badgeLater => 'Available from age 18';
+
+  @override
+  String get badgeNew => 'New achievements';
+
+  @override
+  String get questTiming =>
+      'The rice or lunch price comparison pays immediately. Other quest XP is awarded at month-end.';
+
+  @override
+  String get questLoanA => 'RM50 × 24';
+
+  @override
+  String get questLoanB => 'RM75 × 15';
+
+  @override
+  String get questPractice => 'Try this challenge';
+
+  @override
+  String get questPracticeInfo => 'Practice only. No money will be spent.';
+
+  @override
+  String get questSwapQ =>
+      'Your basket has 5 kg of rice for RM28. Which swap keeps at least 5 kg and costs less?';
+
+  @override
+  String get questSwapWhy =>
+      'The 5 kg pack saves RM5 and keeps the same quantity.';
+
+  @override
+  String get questStudyQ =>
+      'Tuition costs RM500. Which plan leaves less for you to cover this month?';
+
+  @override
+  String get questStudyA => 'RM200 grant + RM150 family support';
+
+  @override
+  String get questStudyB => 'RM300 scholarship';
+
+  @override
+  String get questStudyWhy =>
+      'The combined support leaves RM150 to pay. The scholarship alone leaves RM200.';
+
+  @override
+  String get questLoanQ =>
+      'Two offers provide the same amount. Which costs less in total?';
+
+  @override
+  String get questLoanWhy =>
+      'RM50 × 24 is RM1,200. RM75 × 15 is RM1,125, saving RM75.';
+
+  @override
+  String get questCostNote => 'Monthly savings before the event';
+
+  @override
+  String get questDue => 'Reward at month-end';
+
+  @override
+  String get questAgeHint => 'Keep shopping within this limit';
+
+  @override
+  String get questPaid => 'XP awarded';
+
+  @override
+  String get questBenefit => 'Review your choice and try again.';
+
+  @override
+  String get missionSave10 => 'Steady saver';
+
+  @override
+  String get missionSave10Help =>
+      'Cover essentials and save at least 10% of income after the event.';
+
+  @override
+  String get missionPayBills => 'Bills in order';
+
+  @override
+  String get missionPayBillsHelp =>
+      'Settle the full utility bill for your current home.';
+
+  @override
+  String get missionInterview => 'Back in the running';
+
+  @override
+  String get missionInterviewHelp =>
+      'Finish a job interview from Home. Both outcomes count.';
+
+  @override
+  String get missionCalmMonth => 'Room to breathe';
+
+  @override
+  String get missionCalmMonthHelp =>
+      'Cover essentials, stay within income and finish with less Stress.';
+
+  @override
+  String get missionEmergency => 'Ready for surprises';
+
+  @override
+  String get missionEmergencyHelp =>
+      'Cover essentials and keep the monthly net at zero or above after the life event.';
+
+  @override
+  String get missionBasketSwap => 'The cheaper basket';
+
+  @override
+  String get missionBasketSwapHelp =>
+      'Swap an item in a practice basket to cut the total without losing quantity.';
+
+  @override
+  String get missionFunding => 'Fund your studies';
+
+  @override
+  String get missionFundingHelp =>
+      'Compare two study funding plans and find the smaller shortfall.';
+
+  @override
+  String get missionRepayments => 'Look beyond instalments';
+
+  @override
+  String get missionRepaymentsHelp =>
+      'Compare total repayments for two offers without taking out a loan.';
+
+  @override
+  String get missionSchoolLunchHelp =>
+      'Get Packed Lunch Ingredients or a School Snack Pack and keep it through month-end.';
+
+  @override
+  String get missionSchoolReadyHelp =>
+      'Choose one school item to keep this month. Stationery, shoes or a backpack count.';
+
+  @override
+  String get missionDayOutHelp =>
+      'Open two different entertainment items to compare outing costs.';
+
+  @override
+  String get missionFaresHelp =>
+      'Check two different fares from the bus, train and ride-hailing options.';
+
+  @override
+  String get missionCarePrices => 'Price a care kit';
+
+  @override
+  String get missionCarePricesHelp =>
+      'Open two healthcare items to compare costs.';
+
+  @override
+  String get missionSubscriptions => 'Check recurring costs';
+
+  @override
+  String get missionSubscriptionsHelp =>
+      'Inspect two different subscription prices in the Shop.';
+
+  @override
+  String get missionTechPrices => 'Tech on a budget';
+
+  @override
+  String get missionTechPricesHelp =>
+      'Check the prices of three different tech items.';
+
+  @override
+  String get missionMealCost => 'Eat in or order out';
+
+  @override
+  String get missionMealCostHelp =>
+      'Open one food item and one delivery item to compare costs.';
+
+  @override
+  String get missionReviewPlan => 'Know your numbers';
+
+  @override
+  String get missionReviewPlanHelp =>
+      'Tap your bank balance on Home and review the monthly plan.';
+
+  @override
+  String get missionStudyCheck => 'Check your education costs';
+
+  @override
+  String get missionStudyCheckHelp =>
+      'Open Education on Home to review your tuition and funding.';
+
+  @override
+  String get medalFirstThousand => 'First Thousand';
+
+  @override
+  String get medalFirstThousandHelp =>
+      'Build RM1,000 in savings from completed months.';
+
+  @override
+  String get medalTenThousand => 'Five figures';
+
+  @override
+  String get medalTenThousandHelp =>
+      'Build RM10,000 in savings from completed months.';
+
+  @override
+  String get medalDebtFree => 'Debt Free';
+
+  @override
+  String get medalDebtFreeHelp =>
+      'Pay off your last outstanding loan, instalment or PTPTN balance.';
+
+  @override
+  String get medalGraduate => 'Graduate';
+
+  @override
+  String get medalGraduateHelp => 'Complete a tertiary programme during play.';
+
+  @override
+  String get medalPromotion => 'Climbing the Ladder';
+
+  @override
+  String get medalPromotionHelp => 'Accept a career promotion.';
+
+  @override
+  String get medalBalanced => 'Balanced Life';
+
+  @override
+  String get medalBalancedHelp =>
+      'Finish three months in a row with Health and Joy at 60 or more and Stress at 40 or less.';
+
+  @override
+  String get medalRecovery => 'Financial Survivor';
+
+  @override
+  String get medalRecoveryHelp =>
+      'Get hired while searching for work after job loss.';
+
+  @override
+  String get medalReserve => 'Emergency Ready';
+
+  @override
+  String get medalReserveHelp =>
+      'Build savings worth three months of your current household essentials.';
+
+  @override
+  String get missionDebt => 'Check your repayments';
+
+  @override
+  String get missionDebtHelp =>
+      'Open View loans in Spending to review your debt payments.';
 }

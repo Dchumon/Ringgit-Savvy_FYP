@@ -5,6 +5,7 @@ import '../localization.dart';
 import '../models.dart';
 import '../services/repository.dart';
 import '../shopping_lessons.dart';
+import '../widgets/achievement_board.dart';
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import '../widgets/month_recap.dart';
@@ -88,6 +89,7 @@ class _PracticeRecap extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               RecapTotals(result: result),
+              if (result.newMilestones.isNotEmpty) AchievementRecap(result.newMilestones),
               if (before.workloadStress > 0) WorkloadRecap(before),
               const SizedBox(height: 10),
               RecapPanel(

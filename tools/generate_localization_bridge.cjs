@@ -4,8 +4,16 @@ const fs = require('fs');
 const en = JSON.parse(fs.readFileSync('lib/l10n/app_en.arb', 'utf8'));
 const sourceText = value => value.replace(/''/g, "'").replace(/\{arg(\d+)\}/g, '{$1}');
 const literal = value => JSON.stringify(value).replace(/\$/g, '\\$');
+// Several UI labels share English text. Keep the first saved-text mapping.
+const seen = new Set();
 const cases = Object.entries(en)
   .filter(([key]) => !key.startsWith('@') && !en['@' + key]?.placeholders)
+  .filter(([, value]) => {
+    const text = sourceText(value);
+    if (seen.has(text)) return false;
+    seen.add(text);
+    return true;
+  })
   .map(([key, value]) => `    ${literal(sourceText(value))} => strings.${key},`);
 fs.mkdirSync('lib/l10n/generated', {recursive: true});
 const output =

@@ -605,7 +605,7 @@ class GameController extends ChangeNotifier {
         bankBalance: engine.incomeForMinor(17, tier) * 2,
       );
     }
-    player = cpiData!.snapshot(player!);
+    player = engine.startQuestMonth(cpiData!.snapshot(player!));
     notifyListeners();
     await _save();
   }
@@ -675,7 +675,7 @@ class GameController extends ChangeNotifier {
     final outcome =
         engine.applyForJob(state, career, correctAnswers: correctAnswers);
     if (outcome.hired == null) return null;
-    player = outcome.player;
+    player = _incrementQuests(outcome.player, {'interview'});
     notifyListeners();
     _save();
     return outcome.hired;
@@ -696,6 +696,7 @@ class GameController extends ChangeNotifier {
         parents: parents, scholarship: scholarship, ptptn: ptptn);
     if (identical(updated, player)) return;
     player = studyJob != null && updated.education.fullTimeStudent ? engine.setPartTime(updated, studyJob) : updated;
+    player = engine.startQuestMonth(player!);
     notifyListeners();
     _save();
   }
@@ -726,14 +727,47 @@ class GameController extends ChangeNotifier {
     unawaited(_save());
   }
 
+  void recordQuestAction(String id, {PlayerState? expected}) {
+    final state = player;
+    if (state == null || (expected != null && !identical(state, expected))) {
+      return;
+    }
+    final quest =
+        state.quests.where((q) => q.id == id && !q.complete).firstOrNull;
+    if (quest == null ||
+        !(quest.practiceChallenge ||
+            id == 'review_plan' ||
+            id == 'study_check' ||
+            id == 'debt_check')) {
+      return;
+    }
+    player = _incrementQuests(state, {id});
+    notifyListeners();
+    unawaited(_save());
+  }
+
   void recordCatalogView(ShopItem item) {
     final state = player!;
     final comparison = Quest.priceComparison(state.isMinor);
     final comparisonKey = 'price:${item.id}';
     final freshView = !state.viewedCatalogItems.contains(item.id);
-    final newComparison = Quest.comparisonItems(state.isMinor).contains(item.id) &&
-        !state.viewedCatalogItems.contains(comparisonKey);
+    final newComparison =
+        Quest.comparisonItems(state.isMinor).contains(item.id) &&
+            !state.viewedCatalogItems.contains(comparisonKey);
+    final categoryKey = 'category:${item.type.name}';
+    final freshCategory = !state.viewedCatalogItems.contains(categoryKey);
     final ids = {
+      if (freshView && item.type == ProductType.tech) 'tech_prices',
+      if (freshView && item.type == ProductType.healthcare) 'care_prices',
+      if (freshView && item.type == ProductType.entertainment) 'day_out',
+      if (freshView && item.type == ProductType.subscription) 'subscriptions',
+      if (freshView &&
+          const {'train_fare', 'bus_ticket', 'ride_hailing_trip'}
+              .contains(item.id))
+        'fares',
+      if (freshCategory &&
+          (item.type == ProductType.food || item.type == ProductType.delivery))
+        'meal_cost',
       if (freshView) ...{'compare', 'minor_compare'},
       if (newComparison) comparison.id,
     };
@@ -743,6 +777,7 @@ class GameController extends ChangeNotifier {
           ...state.viewedCatalogItems,
           item.id,
           if (newComparison) comparisonKey,
+          if (ids.contains('meal_cost')) categoryKey,
         }),
         ids);
     final before = state.quests.where((q) => q.id == comparison.id).firstOrNull;
@@ -948,11 +983,14 @@ class GameController extends ChangeNotifier {
         .map((item) =>
             item.id == assetId ? item.copyWith(remainingBalance: 0) : item)
         .toList();
-    player = state.copyWith(
-      bankBalance: max(0.0, state.bankBalance - amount),
-      purchaseSpending: state.recordExpense(earlyDebtSettlementsLabel, amount),
-      assets: updated,
-    );
+    player = MilestoneProgress.afterPayment(
+        state,
+        state.copyWith(
+          bankBalance: max(0.0, state.bankBalance - amount),
+          purchaseSpending:
+              state.recordExpense(earlyDebtSettlementsLabel, amount),
+          assets: updated,
+        ));
     await saveLoanProgress();
     return null;
   }

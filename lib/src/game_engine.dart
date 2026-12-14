@@ -5,6 +5,8 @@ import 'loans.dart';
 import 'income_data.dart';
 import 'shopping_lessons.dart';
 
+part 'monthly_quests.dart';
+
 class GameEngine {
   GameEngine({Random? random, this.incomeData}) : _random = random ?? Random();
   final Random _random;
@@ -268,12 +270,16 @@ class GameEngine {
   PlayerState respondToPromotion(PlayerState player, TierPromotionOffer offer,
       {required bool accept}) {
     if (!identical(player.availablePromotion, offer)) return player;
-    return player.copyWith(
+    final next = player.copyWith(
       clearTierPromotion: true,
       careerLevel: accept ? offer.level : null,
-      monthlyIncome: accept ? offer.salary + (player.sideJob?.monthlyPay ?? 0) : null,
+      monthlyIncome:
+          accept ? offer.salary + (player.sideJob?.monthlyPay ?? 0) : null,
       monthsInRole: accept ? 0 : null,
     );
+    return accept
+        ? MilestoneProgress.award(next, [Milestone.promotion], player.month)
+        : next;
   }
 
   ({PlayerState player, bool? hired}) applyForJob(
@@ -284,9 +290,12 @@ class GameEngine {
     if (player.isMinor ||
         player.education.fullTimeStudent ||
         player.education.needsChoice ||
-        (player.education.studying && player.partTimeJob != null) || employment.lastApplicationMonth == player.month ||
+        (player.education.studying && player.partTimeJob != null) ||
+        employment.lastApplicationMonth == player.month ||
         (employment.reapplyMonths[role] ?? 0) > player.month ||
-        (player.partTimeJob == null && !employment.seekingWork && player.careerPath == career)) {
+        (player.partTimeJob == null &&
+            !employment.seekingWork &&
+            player.careerPath == career)) {
       return (player: player, hired: null);
     }
     final hired = correctAnswers == Employment.interviewQuestionCount &&
@@ -296,33 +305,38 @@ class GameEngine {
     final changingEmployer =
         hired && !employment.seekingWork && education.workStudy;
     const employerRequests = {'sponsorship', 'reimbursement'};
-    return (
-      player: player.copyWith(
-        clearPartTime: hired, sideJob: hired ? player.activeShifts : null,
-        careerPath: hired ? career : player.careerPath,
-        monthsInRole: hired ? 0 : player.monthsInRole,
-        monthlyIncome: hired
-            ? incomeForRole(career, player.careerLevel) + (player.activeShifts?.monthlyPay ?? 0)
-            : player.monthlyIncome,
-        education: changingEmployer
-            ? education.copyWith(
-                employer: EmployerAid.none,
-                applications: education.applications
-                    .where((request) => !employerRequests.contains(request))
-                    .toList(),
-              )
-            : education,
-        employment: Employment(
-          seekingWork: !hired && employment.seekingWork,
-          poorMonthStreak: hired ? 0 : employment.poorMonthStreak,
-          lastApplicationMonth: player.month,
-          recentMonths: employment.recentMonths,
-          reapplyMonths: {
-            ...employment.reapplyMonths,
-            if (!hired) role: player.month + Employment.rejectionMonths + 1,
-          },
-        ),
+    final next = player.copyWith(
+      clearPartTime: hired,
+      sideJob: hired ? player.activeShifts : null,
+      careerPath: hired ? career : player.careerPath,
+      monthsInRole: hired ? 0 : player.monthsInRole,
+      monthlyIncome: hired
+          ? incomeForRole(career, player.careerLevel) +
+              (player.activeShifts?.monthlyPay ?? 0)
+          : player.monthlyIncome,
+      education: changingEmployer
+          ? education.copyWith(
+              employer: EmployerAid.none,
+              applications: education.applications
+                  .where((request) => !employerRequests.contains(request))
+                  .toList(),
+            )
+          : education,
+      employment: Employment(
+        seekingWork: !hired && employment.seekingWork,
+        poorMonthStreak: hired ? 0 : employment.poorMonthStreak,
+        lastApplicationMonth: player.month,
+        recentMonths: employment.recentMonths,
+        reapplyMonths: {
+          ...employment.reapplyMonths,
+          if (!hired) role: player.month + Employment.rejectionMonths + 1,
+        },
       ),
+    );
+    return (
+      player: hired && employment.seekingWork
+          ? MilestoneProgress.award(next, [Milestone.recovery], player.month)
+          : next,
       hired: hired,
     );
   }
@@ -381,14 +395,25 @@ class GameEngine {
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0);
 
-  ({Map<ProductType,double> gaps, double shortfall, bool needsIncome})? questRequirements(
-      PlayerState player, String id, double routineNet) {
+  ({Map<ProductType, double> gaps, double shortfall, bool needsIncome})?
+      questRequirements(PlayerState player, String id, double routineNet) {
     final rate = switch (id) {
-      'budget_all' => 0.0, 'save5' => .05, 'save15' => .15, 'save25' => .25, _ => null,
+      'budget_all' || 'emergency' || 'calm_month' => 0.0,
+      'save10' => .10,
+      'save5' => .05,
+      'save15' => .15,
+      'save25' => .25,
+      _ => null,
     };
     if (rate == null) return null;
     final gaps = essentialGapsFor(player)..removeWhere((type, gap) => gap == 0);
-    return (gaps: gaps, needsIncome: rate > 0 && player.monthlyIncome <= 0, shortfall: max(0, ((player.monthlyIncome * rate - routineNet) * 100).round()) / 100);
+    return (
+      gaps: gaps,
+      needsIncome: rate > 0 && player.monthlyIncome <= 0,
+      shortfall:
+          max(0, ((player.monthlyIncome * rate - routineNet) * 100).round()) /
+              100
+    );
   }
 
   double _assetPaymentDue(OwnedAsset asset, int month) =>
@@ -466,44 +491,71 @@ class GameEngine {
       );
     }
     return (
-      player: player.copyWith(
-        bankBalance: max(0.0, player.bankBalance - amount),
-        purchaseSpending: player.recordExpense(earlyDebtSettlementsLabel, amount),
-        loans: [
-          for (final item in player.loans) item.id == loanId ? loan.settled() : item,
-        ],
-      ),
+      player: MilestoneProgress.afterPayment(
+          player,
+          player.copyWith(
+            bankBalance: max(0.0, player.bankBalance - amount),
+            purchaseSpending:
+                player.recordExpense(earlyDebtSettlementsLabel, amount),
+            loans: [
+              for (final item in player.loans)
+                item.id == loanId ? loan.settled() : item,
+            ],
+          )),
       error: null,
     );
   }
 
-  List<Quest> generateQuests(HouseholdTier tier, int age, {int month = 1}) {
-    final pool = _questPool(tier, age);
-    return [
-      ...(age < 18 ? pool : _pick(pool, 3)),
-      Quest.priceComparison(age < 18),
-      ShoppingLesson.forMonth(month, minor: age < 18).quest,
-    ];
-  }
+  List<Quest> generateQuests(HouseholdTier tier, int age, {int month = 1}) =>
+      _selectMonthly(tier, age, month, null, const {});
+
+  PlayerState startQuestMonth(PlayerState p,
+          {Set<String> previous = const {}}) =>
+      p.copyWith(quests: _selectMonthly(p.tier, p.age, p.month, p, previous));
+
+  int reserveGoalCents(PlayerState player) =>
+      (essentialTargetsFor(player).values.fold<double>(0, (a, b) => a + b) *
+              100)
+          .round() *
+      3;
 
   List<Quest> currentQuests(PlayerState player) {
     final targets = essentialTargetsFor(player);
     return player.quests.map((quest) {
-      final category = switch (quest.id) {
-        'groceries' => ProductType.groceries,
-        'health_ready' => ProductType.healthcare,
-        _ => null,
-      };
+      if (quest.id == 'school_ready' || quest.id == 'school_lunch') {
+        final items = quest.id == 'school_ready'
+            ? const {'school_stationery', 'school_shoes', 'school_backpack'}
+            : const {'snack_pack', 'lunch_ingredients'};
+        return quest.copyWith(
+            progress:
+                player.purchases.any((p) => items.contains(p.itemId)) ? 1 : 0);
+      }
+      final category = quest.essentialCategory;
       if (category == null) return quest;
       final spent = essentialCredit(player, category);
-      final target = targets[category]!;
+      final target = targets[category] ?? 0;
       return quest.copyWith(
-          progress: spent + 1e-8 >= target ? quest.target : 0);
+          progress: target > 0 && spent + 1e-8 >= target ? quest.target : 0);
     }).toList();
   }
 
   List<Quest> restoreQuests(PlayerState player) {
-    final pool = _questPool(player.tier, player.age);
+    final pool = [
+      ..._questPool(player.tier, player.age),
+      ..._extraQuests.where((q) => player.isMinor
+          ? !const {
+              'save10',
+              'pay_bills',
+              'interview',
+              'calm_month',
+              'emergency',
+              'funding',
+              'repayments',
+              'debt_check',
+              'care_prices'
+            }.contains(q.id)
+          : !const {'school_lunch', 'school_ready'}.contains(q.id))
+    ];
     final templates = {for (final quest in pool) quest.id: quest};
     final restored = <Quest>[];
     for (final saved in player.quests) {
@@ -516,14 +568,16 @@ class GameEngine {
       final isComparison = saved.id == 'compare' || saved.id == 'minor_compare';
       // Older saves did not keep the item IDs behind partial comparisons.
       final progress = isComparison && !saved.complete
-          ? player.viewedCatalogItems.where((id) => !id.startsWith('price:')).length
+          ? player.viewedCatalogItems.where((id) => !id.contains(':')).length
           : saved.progress;
       restored.add(template.copyWith(progress: min(template.target, progress)));
     }
     final comparison = Quest.priceComparison(player.isMinor);
-    final savedComparison = player.quests.where((q) => q.id == comparison.id).firstOrNull;
+    final savedComparison =
+        player.quests.where((q) => q.id == comparison.id).firstOrNull;
     final lesson = ShoppingLesson.forPlayer(player).quest;
-    final savedLesson = player.quests.where((quest) => quest.id == lesson.id).firstOrNull;
+    final savedLesson =
+        player.quests.where((quest) => quest.id == lesson.id).firstOrNull;
     return [
       ...[...restored, ...templates.values].take(3),
       comparison.copyWith(progress: savedComparison?.progress ?? 0),
@@ -903,16 +957,34 @@ class GameEngine {
     final joyDrift = (player.wellbeing.joy - 50).abs() < 3
         ? 0
         : (player.wellbeing.joy < 50 ? 2 : -2);
+    // With full coverage and non-negative net, the score already exceeds
+    // the job warning threshold without quest points. Stress can therefore
+    // be checked here without making score and stress depend on each other.
+    final baseStress = (player.lacksShelter ? 14 : 0) +
+        (player.lacksTransport ? 5 : 0) +
+        (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
+        effect.stress +
+        monthlyEffects.stress;
     final evaluatedQuests = currentQuests(player).map((quest) {
-      final requirements = questRequirements(player, quest.id, change);
-      final completedAtMonthEnd = requirements != null ? !requirements.needsIncome && requirements.gaps.isEmpty && requirements.shortfall == 0 : switch (quest.id) {
-        'minor_save' => savingsRate >= .20,
-        'minor_budget' => player.purchaseTotal <= player.monthlyIncome * .70,
-        'utility_budget' => player.utilityTotal > 0 &&
-            (actual[ProductType.utilities.label] ?? 0) >= player.utilityTotal &&
-            change >= 0,
-        _ => false,
-      };
+      final requirements = questRequirements(
+          player, quest.id, quest.id == 'emergency' ? netChange : change);
+      final completedAtMonthEnd = requirements != null
+          ? !requirements.needsIncome &&
+              requirements.gaps.isEmpty &&
+              requirements.shortfall == 0 &&
+              (quest.id != 'calm_month' ||
+                  (player.wellbeing.stress > 0 &&
+                      baseStress + player.workloadStress - 3 < 0))
+          : switch (quest.id) {
+              'minor_save' => savingsRate >= .20,
+              'minor_budget' =>
+                player.purchaseTotal <= player.monthlyIncome * .70,
+              'utility_budget' => player.utilityTotal > 0 &&
+                  (actual[ProductType.utilities.label] ?? 0) >=
+                      player.utilityTotal &&
+                  change >= 0,
+              _ => false,
+            };
       return completedAtMonthEnd
           ? quest.copyWith(progress: quest.target)
           : quest;
@@ -932,13 +1004,34 @@ class GameEngine {
     final poor = budgetScore < Employment.minimumBudgetScore;
     final poorMonths = working && poor ? employment.poorMonthStreak + 1 : 0;
     final dismissed = poorMonths >= 4;
-    final stressChange = (player.lacksShelter ? 14 : 0) + (player.lacksTransport ? 5 : 0) + (change < 0 ? 7 : poor ? 0 : -3) +
-          (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
-          effect.stress + monthlyEffects.stress + player.workloadStress + (poor ? 2 : 0) + (dismissed ? 6 : 0);
+    final stressChange = baseStress +
+        (change < 0
+            ? 7
+            : poor
+                ? 0
+                : -3) +
+        (poor ? 2 : 0) +
+        (dismissed ? 6 : 0);
+    // The poor-month minimum applies to financial pressure. Workload
+    // is an independent commitment and contributes exactly once.
+    final stressBeforeWork = dismissed
+        ? max(8, stressChange)
+        : poor && player.wellbeing.stress < 100
+            ? max(2, stressChange)
+            : stressChange;
     final wellbeing = player.wellbeing.adjust(
-      health: (player.lacksShelter ? (player.monthsWithoutShelter > 0 ? -10 : -5) : 0) + (essentialCoverage * 12 - 8).round() + effect.health + monthlyEffects.health,
-      stress: dismissed ? max(8, stressChange) : poor && player.wellbeing.stress < 100 ? max(2, stressChange) : stressChange,
-      joy: (player.lacksShelter ? -10 : 0) + (player.lacksTransport ? -3 : 0) + joyDrift + effect.joy + monthlyEffects.joy,
+      health: (player.lacksShelter
+              ? (player.monthsWithoutShelter > 0 ? -10 : -5)
+              : 0) +
+          (essentialCoverage * 12 - 8).round() +
+          effect.health +
+          monthlyEffects.health,
+      stress: stressBeforeWork + player.workloadStress,
+      joy: (player.lacksShelter ? -10 : 0) +
+          (player.lacksTransport ? -3 : 0) +
+          joyDrift +
+          effect.joy +
+          monthlyEffects.joy,
     );
     final seekingWork = employment.seekingWork || dismissed;
     final employmentNotice = dismissed
@@ -1075,15 +1168,26 @@ class GameEngine {
       lowScoreStreak: low,
       assets: paidAssets,
       loans: player.loans.map((loan) => loan.afterMonth(player.month)).toList(),
-      quests: generateQuests(tier, nextAge, month: player.month + 1),
+      quests: const [],
       viewedCatalogItems: const {},
       lastEvent: event,
     );
+    final rewarded = player.milestones.closeMonth(player, updated,
+        net: netChange,
+        needsCovered: unmetEssentials.isEmpty,
+        graduated: finished,
+        reserveGoalCents: reserveGoalCents(player));
     return (
-      player: updated,
+      player: startQuestMonth(rewarded,
+          previous: player.quests.map((q) => q.id).toSet()),
       result: MonthResult(
+        newMilestones: [
+          for (final badge in Milestone.values)
+            if (!player.milestones.has(badge) && rewarded.milestones.has(badge))
+              badge
+        ],
         score: budgetScore,
-        xpGained: xpGained,
+        xpGained: rewarded.xp - player.xp,
         questsCompleted: completed,
         unfinishedQuests: [
           for (final quest in evaluatedQuests)
@@ -1106,6 +1210,7 @@ class GameEngine {
         careerPromotion: false,
       ),
     );
+
   }
 
   static ({double min, double max}) allowanceRange(
@@ -1131,10 +1236,6 @@ class GameEngine {
     return _between(range.min, range.max);
   }
 
-  List<T> _pick<T>(List<T> values, int count) {
-    values.shuffle(_random);
-    return values.take(count).toList();
-  }
 
   double _between(num min, num max) =>
       min.toDouble() + _random.nextDouble() * (max.toDouble() - min.toDouble());

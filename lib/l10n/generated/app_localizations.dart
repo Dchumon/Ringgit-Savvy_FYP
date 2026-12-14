@@ -7376,6 +7376,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Before selling or ending a tenancy, check your housing and transport options. A different home can change your utility bill.'**
   String get guideSale;
+
+  /// No description provided for @monthlyGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Quests'**
+  String get monthlyGoals;
+
+  /// No description provided for @badgeCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get badgeCollection;
+
+  /// No description provided for @badgeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn each badge once per household. Savings count monthly surpluses after essentials and subtract deficits. Starting cash and loan proceeds are excluded.'**
+  String get badgeHelp;
+
+  /// No description provided for @badgeEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked in month'**
+  String get badgeEarned;
+
+  /// No description provided for @badgeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get badgeProgress;
+
+  /// No description provided for @badgeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Available from age 18'**
+  String get badgeLater;
+
+  /// No description provided for @badgeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New achievements'**
+  String get badgeNew;
+
+  /// No description provided for @questTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'The rice or lunch price comparison pays immediately. Other quest XP is awarded at month-end.'**
+  String get questTiming;
+
+  /// No description provided for @questLoanA.
+  ///
+  /// In en, this message translates to:
+  /// **'RM50 × 24'**
+  String get questLoanA;
+
+  /// No description provided for @questLoanB.
+  ///
+  /// In en, this message translates to:
+  /// **'RM75 × 15'**
+  String get questLoanB;
+
+  /// No description provided for @questPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this challenge'**
+  String get questPractice;
+
+  /// No description provided for @questPracticeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice only. No money will be spent.'**
+  String get questPracticeInfo;
+
+  /// No description provided for @questSwapQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Your basket has 5 kg of rice for RM28. Which swap keeps at least 5 kg and costs less?'**
+  String get questSwapQ;
+
+  /// No description provided for @questSwapWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The 5 kg pack saves RM5 and keeps the same quantity.'**
+  String get questSwapWhy;
+
+  /// No description provided for @questStudyQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition costs RM500. Which plan leaves less for you to cover this month?'**
+  String get questStudyQ;
+
+  /// No description provided for @questStudyA.
+  ///
+  /// In en, this message translates to:
+  /// **'RM200 grant + RM150 family support'**
+  String get questStudyA;
+
+  /// No description provided for @questStudyB.
+  ///
+  /// In en, this message translates to:
+  /// **'RM300 scholarship'**
+  String get questStudyB;
+
+  /// No description provided for @questStudyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The combined support leaves RM150 to pay. The scholarship alone leaves RM200.'**
+  String get questStudyWhy;
+
+  /// No description provided for @questLoanQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Two offers provide the same amount. Which costs less in total?'**
+  String get questLoanQ;
+
+  /// No description provided for @questLoanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'RM50 × 24 is RM1,200. RM75 × 15 is RM1,125, saving RM75.'**
+  String get questLoanWhy;
+
+  /// No description provided for @questCostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly savings before the event'**
+  String get questCostNote;
+
+  /// No description provided for @questDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward at month-end'**
+  String get questDue;
+
+  /// No description provided for @questAgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep shopping within this limit'**
+  String get questAgeHint;
+
+  /// No description provided for @questPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'XP awarded'**
+  String get questPaid;
+
+  /// No description provided for @questBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your choice and try again.'**
+  String get questBenefit;
+
+  /// No description provided for @missionSave10.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady saver'**
+  String get missionSave10;
+
+  /// No description provided for @missionSave10Help.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and save at least 10% of income after the event.'**
+  String get missionSave10Help;
+
+  /// No description provided for @missionPayBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills in order'**
+  String get missionPayBills;
+
+  /// No description provided for @missionPayBillsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle the full utility bill for your current home.'**
+  String get missionPayBillsHelp;
+
+  /// No description provided for @missionInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in the running'**
+  String get missionInterview;
+
+  /// No description provided for @missionInterviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a job interview from Home. Both outcomes count.'**
+  String get missionInterviewHelp;
+
+  /// No description provided for @missionCalmMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Room to breathe'**
+  String get missionCalmMonth;
+
+  /// No description provided for @missionCalmMonthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials, stay within income and finish with less Stress.'**
+  String get missionCalmMonthHelp;
+
+  /// No description provided for @missionEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for surprises'**
+  String get missionEmergency;
+
+  /// No description provided for @missionEmergencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials and keep the monthly net at zero or above after the life event.'**
+  String get missionEmergencyHelp;
+
+  /// No description provided for @missionBasketSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'The cheaper basket'**
+  String get missionBasketSwap;
+
+  /// No description provided for @missionBasketSwapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap an item in a practice basket to cut the total without losing quantity.'**
+  String get missionBasketSwapHelp;
+
+  /// No description provided for @missionFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund your studies'**
+  String get missionFunding;
+
+  /// No description provided for @missionFundingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two study funding plans and find the smaller shortfall.'**
+  String get missionFundingHelp;
+
+  /// No description provided for @missionRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Look beyond instalments'**
+  String get missionRepayments;
+
+  /// No description provided for @missionRepaymentsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare total repayments for two offers without taking out a loan.'**
+  String get missionRepaymentsHelp;
+
+  /// No description provided for @missionSchoolLunchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Packed Lunch Ingredients or a School Snack Pack and keep it through month-end.'**
+  String get missionSchoolLunchHelp;
+
+  /// No description provided for @missionSchoolReadyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one school item to keep this month. Stationery, shoes or a backpack count.'**
+  String get missionSchoolReadyHelp;
+
+  /// No description provided for @missionDayOutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open two different entertainment items to compare outing costs.'**
+  String get missionDayOutHelp;
+
+  /// No description provided for @missionFaresHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check two different fares from the bus, train and ride-hailing options.'**
+  String get missionFaresHelp;
+
+  /// No description provided for @missionCarePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Price a care kit'**
+  String get missionCarePrices;
+
+  /// No description provided for @missionCarePricesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open two healthcare items to compare costs.'**
+  String get missionCarePricesHelp;
+
+  /// No description provided for @missionSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Check recurring costs'**
+  String get missionSubscriptions;
+
+  /// No description provided for @missionSubscriptionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect two different subscription prices in the Shop.'**
+  String get missionSubscriptionsHelp;
+
+  /// No description provided for @missionTechPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech on a budget'**
+  String get missionTechPrices;
+
+  /// No description provided for @missionTechPricesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the prices of three different tech items.'**
+  String get missionTechPricesHelp;
+
+  /// No description provided for @missionMealCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat in or order out'**
+  String get missionMealCost;
+
+  /// No description provided for @missionMealCostHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open one food item and one delivery item to compare costs.'**
+  String get missionMealCostHelp;
+
+  /// No description provided for @missionReviewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Know your numbers'**
+  String get missionReviewPlan;
+
+  /// No description provided for @missionReviewPlanHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your bank balance on Home and review the monthly plan.'**
+  String get missionReviewPlanHelp;
+
+  /// No description provided for @missionStudyCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your education costs'**
+  String get missionStudyCheck;
+
+  /// No description provided for @missionStudyCheckHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Education on Home to review your tuition and funding.'**
+  String get missionStudyCheckHelp;
+
+  /// No description provided for @medalFirstThousand.
+  ///
+  /// In en, this message translates to:
+  /// **'First Thousand'**
+  String get medalFirstThousand;
+
+  /// No description provided for @medalFirstThousandHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Build RM1,000 in savings from completed months.'**
+  String get medalFirstThousandHelp;
+
+  /// No description provided for @medalTenThousand.
+  ///
+  /// In en, this message translates to:
+  /// **'Five figures'**
+  String get medalTenThousand;
+
+  /// No description provided for @medalTenThousandHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Build RM10,000 in savings from completed months.'**
+  String get medalTenThousandHelp;
+
+  /// No description provided for @medalDebtFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt Free'**
+  String get medalDebtFree;
+
+  /// No description provided for @medalDebtFreeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay off your last outstanding loan, instalment or PTPTN balance.'**
+  String get medalDebtFreeHelp;
+
+  /// No description provided for @medalGraduate.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduate'**
+  String get medalGraduate;
+
+  /// No description provided for @medalGraduateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a tertiary programme during play.'**
+  String get medalGraduateHelp;
+
+  /// No description provided for @medalPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Climbing the Ladder'**
+  String get medalPromotion;
+
+  /// No description provided for @medalPromotionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept a career promotion.'**
+  String get medalPromotionHelp;
+
+  /// No description provided for @medalBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced Life'**
+  String get medalBalanced;
+
+  /// No description provided for @medalBalancedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish three months in a row with Health and Joy at 60 or more and Stress at 40 or less.'**
+  String get medalBalancedHelp;
+
+  /// No description provided for @medalRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Survivor'**
+  String get medalRecovery;
+
+  /// No description provided for @medalRecoveryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get hired while searching for work after job loss.'**
+  String get medalRecoveryHelp;
+
+  /// No description provided for @medalReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Ready'**
+  String get medalReserve;
+
+  /// No description provided for @medalReserveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Build savings worth three months of your current household essentials.'**
+  String get medalReserveHelp;
+
+  /// No description provided for @missionDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your repayments'**
+  String get missionDebt;
+
+  /// No description provided for @missionDebtHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open View loans in Spending to review your debt payments.'**
+  String get missionDebtHelp;
 }
 
 class _AppLocalizationsDelegate

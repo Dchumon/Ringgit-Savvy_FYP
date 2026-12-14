@@ -1,11 +1,13 @@
-import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
+import '../localization.dart';
 import '../models.dart';
 import '../shopping_lessons.dart';
+import '../widgets/achievement_board.dart';
 import '../widgets/common.dart';
 import '../widgets/tutorial_pointer.dart';
+import 'quest_challenge.dart';
 import 'shop_screen.dart';
 import 'shopping_lesson_dialog.dart';
 
@@ -15,21 +17,57 @@ class QuestsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final guiding = TutorialTargets.pointsTo(context, TutorialTarget.quest);
+    return DefaultTabController(
+        key: ValueKey(guiding),
+        length: 2,
+        child: Column(children: [
+          Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: TabBar(
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                      tabs: [
+                        Tab(text: s.monthlyGoals),
+                        Tab(text: s.badgeCollection)
+                      ]))),
+          Expanded(
+              child: TabBarView(children: [
+            _MonthlyBoard(controller: controller),
+            AchievementBoard(controller: controller)
+          ]))
+        ]));
+  }
+}
+
+class _MonthlyBoard extends StatelessWidget {
+  const _MonthlyBoard({required this.controller});
+  final GameController controller;
+  @override
+  Widget build(BuildContext context) {
     final player = controller.player!;
     final lessonId = ShoppingLesson.forPlayer(player).id;
     final quests = controller.engine.currentQuests(player);
-    final guideQuestIndex =
-        TutorialTargets.pointsTo(context, TutorialTarget.quest)
-            ? quests.indexWhere(
-                (quest) => quest.id == lessonId && !quest.complete)
-            : -1;
+    final guideQuestIndex = TutorialTargets.pointsTo(
+            context, TutorialTarget.quest)
+        ? quests.indexWhere((quest) => quest.id == lessonId && !quest.complete)
+        : -1;
     final strings = appStrings(context);
     final done = quests.where((quest) => quest.complete).length;
     final routineNet = controller.engine.projectedShoppingNet(player) +
         player.earlyDebtSettlements;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final targets = controller.engine.essentialTargetsFor(player);
+    (double, double)? coverage(Quest q) {
+      final type = q.essentialCategory;
+      if (type == null || (targets[type] ?? 0) <= 0) return null;
+      return (controller.engine.essentialCredit(player, type), targets[type]!);
+    }
+
     return ListView(
+      key: const PageStorageKey('monthly-goals'),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       children: [
         Center(
@@ -80,7 +118,10 @@ class QuestsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(strings.questTiming,
+                        style: theme.textTheme.bodySmall)),
                 LayoutBuilder(builder: (context, constraints) {
                   const gap = 12.0;
                   final columns = constraints.maxWidth >= 720 ? 2 : 1;
@@ -94,22 +135,31 @@ class QuestsScreen extends StatelessWidget {
                         SizedBox(
                           width: width,
                           child: _QuestCard(
+                            quest: quest,
+                            coverage: coverage(quest),
+                            isLesson: quest.id == lessonId,
+                            guide: index == guideQuestIndex,
+                            budgetHint: QuestBudgetHint(
+                              controller: controller,
+                              player: player,
                               quest: quest,
-                              isLesson: quest.id == lessonId,
-                              guide: index == guideQuestIndex,
-                              budgetHint: QuestBudgetHint(
-                                controller: controller,
-                                player: player,
-                                quest: quest,
-                                routineNet: routineNet,
-                              ),
-                              onLesson: () async {
-                                await showShoppingLesson(context,controller,ShopScreen.catalogForAge(player.age));
-                                if(context.mounted && controller.player!.quests.any((q)=>q.id==lessonId && q.complete)){
-                                  TutorialTargets.report(context,TutorialTarget.quest);
-                                }
-                              },
+                              routineNet: quest.id == 'emergency'
+                                  ? routineNet - player.earlyDebtSettlements
+                                  : routineNet,
                             ),
+                            onChallenge: () =>
+                                showQuestChallenge(context, controller, quest),
+                            onLesson: () async {
+                              await showShoppingLesson(context, controller,
+                                  ShopScreen.catalogForAge(player.age));
+                              if (context.mounted &&
+                                  controller.player!.quests.any(
+                                      (q) => q.id == lessonId && q.complete)) {
+                                TutorialTargets.report(
+                                    context, TutorialTarget.quest);
+                              }
+                            },
+                          ),
                         ),
                     ],
                   );
@@ -126,30 +176,52 @@ class QuestsScreen extends StatelessWidget {
 class _QuestCard extends StatelessWidget {
   const _QuestCard({
     required this.quest,
+    required this.coverage,
     required this.isLesson,
     required this.guide,
     required this.budgetHint,
     required this.onLesson,
+    required this.onChallenge,
   });
 
   final Quest quest;
+  final (double, double)? coverage;
   final bool isLesson;
   final bool guide;
   final Widget budgetHint;
-  final VoidCallback onLesson;
+  final VoidCallback onLesson, onChallenge;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final strings = appStrings(context);
-    final (icon, tint, ink, accent) =
-        switch ((quest.complete, quest.checkedAtMonthEnd, isLesson)) {
+    final (icon, tint, ink, accent) = switch ((
+      quest.complete,
+      quest.checkedAtMonthEnd,
+      isLesson || quest.practiceChallenge
+    )) {
       (true, _, _) => (
           Icons.check_rounded,
           colors.primaryContainer,
           colors.onPrimaryContainer,
           colors.primary
+        ),
+      _ when quest.id == 'calm_month' && !quest.complete => (
+          Icons.spa_rounded,
+          colors.tertiaryContainer,
+          colors.onTertiaryContainer,
+          colors.tertiary
+        ),
+      _
+          when !quest.complete &&
+              const {'interview', 'study_check', 'funding'}
+                  .contains(quest.id) =>
+        (
+          quest.id == 'interview' ? Icons.work_rounded : Icons.school_rounded,
+          colors.tertiaryContainer,
+          colors.onTertiaryContainer,
+          colors.tertiary
         ),
       (_, true, _) => (
           Icons.account_balance_wallet_outlined,
@@ -170,13 +242,19 @@ class _QuestCard extends StatelessWidget {
           colors.primary
         ),
     };
+    final (amount, target) =
+        coverage ?? (quest.progress.toDouble(), quest.target.toDouble());
     final status = quest.complete
         ? isLesson
             ? strings.lessonComplete
-            : translate(context, 'Completed automatically')
+            : quest.paidOnCompletion
+                ? strings.questPaid
+                : strings.questDue
         : quest.checkedAtMonthEnd
             ? translate(context, 'Checked at month-end')
-            : '${quest.progress} / ${quest.target}';
+            : coverage == null
+                ? '${quest.progress} / ${quest.target}'
+                : '${ringgit(amount)} / ${ringgit(target)}';
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
@@ -231,9 +309,8 @@ class _QuestCard extends StatelessWidget {
                 const SizedBox(height: 14),
                 if (!quest.checkedAtMonthEnd) ...[
                   LinearProgressIndicator(
-                    value: quest.complete
-                        ? 1
-                        : (quest.progress / quest.target).clamp(0.0, 1.0),
+                    value:
+                        quest.complete ? 1 : (amount / target).clamp(0.0, 1.0),
                     minHeight: 8,
                     color: accent,
                     borderRadius: BorderRadius.circular(8),
@@ -256,13 +333,20 @@ class _QuestCard extends StatelessWidget {
                           style: theme.textTheme.labelLarge
                               ?.copyWith(color: accent))),
                 ]),
+                if (quest.practiceChallenge && !quest.complete)
+                  FilledButton.tonalIcon(
+                      onPressed: onChallenge,
+                      icon: const Icon(Icons.psychology_alt_rounded),
+                      label: Text(strings.questPractice)),
                 if (isLesson && !quest.complete) ...[
                   const SizedBox(height: 12),
-                  TutorialPointer(active:guide,child:FilledButton.tonalIcon(
-                    onPressed: onLesson,
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(strings.lessonOpen),
-                  )),
+                  TutorialPointer(
+                      active: guide,
+                      child: FilledButton.tonalIcon(
+                        onPressed: onLesson,
+                        icon: const Icon(Icons.play_arrow_rounded),
+                        label: Text(strings.lessonOpen),
+                      )),
                 ],
               ],
             ),
@@ -289,8 +373,16 @@ class QuestBudgetHint extends StatelessWidget {
   Widget build(BuildContext context) {
     final rule =
         controller.engine.questRequirements(player, quest.id, routineNet);
-    if (rule == null) return const SizedBox.shrink();
     final strings = appStrings(context);
+    if (quest.id == 'minor_budget') {
+      return Text(
+          '${strings.questAgeHint} · ${ringgit(player.monthlyIncome * .7)}');
+    }
+    if (quest.id == 'minor_save') {
+      return Text(
+          '${strings.questCostNote} · ${ringgit(routineNet)} / ${ringgit(player.monthlyIncome * .2)}');
+    }
+    if (rule == null) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       for (final entry in rule.gaps.entries)
         Text(strings.shopNeedRemaining(
@@ -299,7 +391,9 @@ class QuestBudgetHint extends StatelessWidget {
         Text(strings.netShortfall(ringgit(rule.shortfall))),
       if (rule.needsIncome)
         const AppText('Monthly income is needed for this savings goal.'),
-      if (!rule.needsIncome && rule.shortfall == 0 && rule.gaps.isEmpty)
+      if (quest.id == 'calm_month')
+        Text('${strings.wellbeingStress} · ${player.wellbeing.stress}')
+      else if (!rule.needsIncome && rule.shortfall == 0 && rule.gaps.isEmpty)
         const AppText('On track before surprise expenses'),
     ]);
   }
