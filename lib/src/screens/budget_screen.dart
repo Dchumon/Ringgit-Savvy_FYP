@@ -53,10 +53,12 @@ class BudgetScreen extends StatelessWidget {
                   leading: const Icon(Icons.receipt_long_outlined),
                   title: Text(appStrings(context).monthlyPurchasesTitle),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => PurchasesScreen(
-                        controller: controller, guideRefund: guidePurchases),
-                  )),
+                  onTap: () async {
+                    await Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => PurchasesScreen(controller: controller, guideRefund: guidePurchases),
+                    ));
+                    if(context.mounted) TutorialTargets.report(context, TutorialTarget.purchases);
+                  },
                 ),
               ),
             ],

@@ -162,6 +162,38 @@ void main() {
     }
   }
 
+  testWidgets('dashboard and bill fit narrow and wide windows', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    controller.guestMode = true;
+    controller.player = controller.engine.createPlayer('Amira', 25, HouseholdTier.B40).copyWith(assets: [
+      const OwnedAsset(id:'terrace_home_1',name:'Rumah Teres',type:ProductType.home,purchasePrice:0,resaleValue:0,remainingBalance:0,monthlyPayment:450,paymentPlan:PaymentPlan.rent,icon:'condo')
+    ]);
+    for(final (width,height,locale) in [(1280,800,'en'),(390,844,'en'),(320,640,'ms')]){
+      tester.view.physicalSize=Size(width.toDouble(),height.toDouble());
+      await tester.pumpWidget(app(locale:locale,dark:locale=='ms',child:ShellScreen(controller:controller)));
+      await tester.pumpAndSettle();
+      final strings=appStrings(tester.element(find.byType(HomeScreen)));
+      expect(find.text(strings.dashDue),findsOneWidget);
+      expect(find.text(strings.dashCareer),findsOneWidget);
+      if(_writePreviews){
+        await tester.runAsync(()=> Future<void>.delayed(const Duration(milliseconds:400)));
+        await tester.pumpAndSettle();
+      }
+      await capture(tester,'dashboard-$width');
+      await tapAndSettle(tester,find.text(strings.dashCareer));
+      await tapAndSettle(tester,find.byTooltip('${strings.howToPlay} · ${strings.dashCareer}'));
+      expect(find.text(strings.guideShifts),findsOneWidget);
+      await tapAndSettle(tester,find.text(strings.closeCareerPopup));
+      await tapAndSettle(tester,find.byType(CloseButton));
+      await tapAndSettle(tester,find.text(strings.dashBills));
+      await capture(tester,'receipt-$width');
+      await tapAndSettle(tester,find.byType(CloseButton));
+      expect(tester.takeException(),isNull);
+    }
+  });
+
   testWidgets('exiting the optional tutorial starts the real household',
       (tester) async {
     final onboarding = _OnboardingController();
@@ -196,7 +228,7 @@ void main() {
     await tester.ensureVisible(start);
     await tester.tap(start);
     await tester.pumpAndSettle();
-    expect(find.text('Step 1 of 6'), findsOneWidget);
+    expect(find.textContaining('Step 1 of 8'), findsOneWidget);
     expect(onboarding.householdRequest, isNull);
 
     await tester.tap(find.text('Exit tutorial'));
@@ -323,7 +355,7 @@ void main() {
     expect(practice.player!.age, 16);
     expect(practice.player!.month, 1);
     final title = find.text('Plan your month');
-    final balance = find.text('Projected balance before the event');
+    final balance = find.textContaining('Monthly net before event ·');
     expect(tester.getTopLeft(balance).dx,
         greaterThan(tester.getTopRight(title).dx));
     expect(find.text('Go to Home'), findsNothing);
@@ -339,7 +371,7 @@ void main() {
     await tapAndSettle(tester, find.text('Go to Home'));
     expect(practice.selectedTab, 0);
     expect(find.text('Go to Home'), findsNothing);
-    await tapAndSettle(tester, find.text('Next step'));
+    await tapAndSettle(tester, find.text('Skip step'));
     expect(find.text('Shop with your allowance'), findsOneWidget);
     await tapAndSettle(tester, find.text('Back'));
     expect(title, findsOneWidget);
@@ -364,14 +396,20 @@ void main() {
     await tester.tap(find.text('Replay tutorial'));
     await tester.pumpAndSettle();
 
-    final next = find.text('Next step');
-    Future<void> advance() async {
-      await tester.tap(next);
-      await tester.pumpAndSettle();
-    }
+    final next = find.text('Skip step');
 
-    await advance();
-    expect(find.text('Step 2 of 6'), findsOneWidget);
+
+    await capture(tester,'coach-mobile');
+    await tapAndSettle(tester,find.byKey(const ValueKey('monthly-plan')));
+    expect(find.text('Monthly plan'), findsOneWidget);
+    await tapAndSettle(tester,find.byType(CloseButton));
+    expect(find.text('Step 2 of 8'), findsOneWidget);
+    await capture(tester,'coach-bills');
+    await tapAndSettle(tester,find.text('Utilities due'));
+    await tapAndSettle(tester,find.text('Pay RM 60.00'));
+    expect(find.text('PAID'), findsOneWidget);
+    await tapAndSettle(tester,find.text('Continue'));
+    expect(find.text('Step 3 of 8'), findsOneWidget);
     expect(find.text('Cover essentials'), findsOneWidget);
     expect(find.textContaining('Still needed'), findsOneWidget);
     final groceries = find.text('Seri Pagi');
@@ -392,6 +430,7 @@ void main() {
     expect(hand, findsOneWidget);
     await tester.tap(groceries);
     await tester.pumpAndSettle();
+    await capture(tester,'coach-shop');
     final rice = find.text('Rice');
     await tester.scrollUntilVisible(rice, 140, scrollable: shopScroll);
     await tester.pumpAndSettle();
@@ -412,8 +451,7 @@ void main() {
     ScaffoldMessenger.of(tester.element(next)).hideCurrentSnackBar();
     await tester.pumpAndSettle();
 
-    await advance();
-    expect(find.text('Step 3 of 6'), findsOneWidget);
+    expect(find.text('Step 4 of 8'), findsOneWidget);
     final purchases = find.text("This month's purchases");
     await Scrollable.ensureVisible(tester.element(purchases), alignment: .5);
     await tester.pumpAndSettle();
@@ -425,10 +463,16 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
 
-    await advance();
-    expect(find.text('Step 4 of 6'), findsOneWidget);
-    await advance();
-    expect(find.text('Step 5 of 6'), findsOneWidget);
+    expect(find.text('Step 5 of 8'), findsOneWidget);
+    await tapAndSettle(tester,find.text('Lower stress is better.'));
+    await tapAndSettle(tester,find.byType(CloseButton));
+    expect(find.text('Step 6 of 8'), findsOneWidget);
+    await tapAndSettle(tester,find.text('Try shopping quest'));
+    await tapAndSettle(tester,find.byType(ChoiceChip).last);
+    await tapAndSettle(tester,find.text('Check answer'));
+    expect(find.text('Correct'),findsOneWidget);
+    await tapAndSettle(tester,find.text('Close'));
+    expect(find.text('Step 7 of 8'), findsOneWidget);
     final practiceCar = find.text('Used Compact Car');
     await Scrollable.ensureVisible(tester.element(practiceCar), alignment: .5);
     await tester.pumpAndSettle();
@@ -437,8 +481,7 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
 
-    await advance();
-    expect(find.text('Step 6 of 6'), findsOneWidget);
+    expect(find.text('Step 8 of 8'), findsOneWidget);
     final practice =
         tester.widget<ShellScreen>(find.byType(ShellScreen)).controller;
     final income = practice.player!.monthlyIncome;
@@ -479,6 +522,8 @@ void main() {
     final riceItem = ShopScreenState.catalog.singleWhere((item) => item.id == 'value_rice');
     final clinic = ShopScreenState.catalog.singleWhere((item) => item.id == 'clinic');
     expect(practice.buyBasket({riceItem: 5, clinic: 1}), isNull);
+    await tester.pumpAndSettle();
+    practice.payUtilityReceipt();
     await tester.pumpAndSettle();
     await finishMonth(1);
     expect(find.text('Change from your last attempt'), findsOneWidget);

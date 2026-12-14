@@ -1,5 +1,6 @@
 import '../localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
 import '../app.dart';
 import '../models.dart';
@@ -53,6 +54,10 @@ class ShopScreenState extends State<ShopScreen> {
   Set<String>? _featuredIds;
   ProductType? filter;
 
+  void _reportStage(){
+    TutorialTargets.shopping(context,_basket.isNotEmpty?ShopStage.basket:_browsing?ShopStage.items:ShopStage.street);
+  }
+
   void _enter(StreetShop? shop, {Set<String>? ids}) => setState(() {
     _shop = shop;
     _browsing = true;
@@ -60,6 +65,7 @@ class ShopScreenState extends State<ShopScreen> {
     filter = shop?.types.length == 1 ? shop!.types.single : null;
     page = 0;
     _search.clear();
+    _reportStage();
   });
 
   void _leave() => setState(() {
@@ -69,6 +75,7 @@ class ShopScreenState extends State<ShopScreen> {
     filter = null;
     _search.clear();
     page = 0;
+    _reportStage();
   });
   int page = 0;
   static const pageSize = 9;
@@ -287,7 +294,7 @@ class ShopScreenState extends State<ShopScreen> {
                       children: [
                           ShopStreet(
                               shops: shops,
-                              guide: guideShopping,
+                              guide: guideShopping && _basket.isEmpty,
                               onEnter: _enter,
                               onSearch: () => _enter(null)),
                           Padding(
@@ -318,6 +325,7 @@ class ShopScreenState extends State<ShopScreen> {
                         ])
                   : CustomScrollView(
                       key: const ValueKey('shelves'),
+                      scrollCacheExtent: guideShopping ? const ScrollCacheExtent.pixels(1200) : null,
                       slivers: [
                         SliverToBoxAdapter(
                             child: Padding(
@@ -760,6 +768,7 @@ class ShopScreenState extends State<ShopScreen> {
                 _basket[item] = quantity;
               }
             });
+            _reportStage();
             refresh(() {});
           }
 
@@ -811,6 +820,7 @@ class ShopScreenState extends State<ShopScreen> {
                                 _basket.update(item, (n) => n + 1, ifAbsent: () => 1);
                               }
                             });
+                            _reportStage();
                             refresh(() {});
                           },
                         )),
@@ -898,6 +908,8 @@ class ShopScreenState extends State<ShopScreen> {
                                   }
                                   setState(_basket.clear);
                                   Navigator.pop(context);
+                                  _reportStage();
+                                  TutorialTargets.report(this.context,TutorialTarget.shop);
                                   showMessage(this.context, strings.shopBasketPurchased(ringgit(total), ringgit(net)));
                                 },
                           icon: const Icon(Icons.payments_outlined),
@@ -1039,6 +1051,7 @@ class ShopScreenState extends State<ShopScreen> {
                                   (count) => count + quantity,
                                   ifAbsent: () => quantity,
                                 ));
+                            _reportStage();
                             Navigator.pop(context);
                             return;
                           }

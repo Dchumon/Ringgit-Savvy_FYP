@@ -1,3 +1,4 @@
+import '../widgets/feature_guide.dart';
 import '../localization.dart';
 import '../glossary.dart';
 import 'glossary_screen.dart';
@@ -36,7 +37,7 @@ class LoansScreen extends StatelessWidget {
             (asset) => asset.paymentPlan == PaymentPlan.instalment,
           );
           return Scaffold(
-            appBar: AppBar(title: const AppText('Personal loans')),
+            appBar: AppBar(title: const AppText('Personal loans'), actions: [if (player != null && !player.isMinor) const FeatureGuideButton(FeatureGuide.loans)]),
             body: player == null
                 ? const Center(
                     child: AppText('Start or load a household to view loans.'))

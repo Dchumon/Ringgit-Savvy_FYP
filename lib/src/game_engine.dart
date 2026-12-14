@@ -376,7 +376,7 @@ class GameEngine {
             });
 
   double projectedShoppingNet(PlayerState player, {double basketTotal = 0}) =>
-      _cashFlowAtClose(player, _assetPaymentsFor(player)) -
+      _cashFlowAtClose(player, assetPaymentsFor(player)) -
       player.purchaseTotal -
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0);
@@ -396,7 +396,7 @@ class GameEngine {
           ? (asset.rentPaidThroughMonth < month ? asset.monthlyPayment : 0)
           : min(asset.remainingBalance, asset.monthlyPayment);
 
-  double _assetPaymentsFor(PlayerState player) => player.assets.fold<double>(
+  double assetPaymentsFor(PlayerState player) => player.assets.fold<double>(
       0, (sum, asset) => sum + _assetPaymentDue(asset, player.month));
 
   double _cashFlowAtClose(PlayerState player, double assetPayments) {
@@ -871,7 +871,7 @@ class GameEngine {
     final actual = player.purchaseSpending;
     double paymentDue(OwnedAsset asset) =>
         _assetPaymentDue(asset, player.month);
-    final debtPayments = _assetPaymentsFor(player);
+    final debtPayments = assetPaymentsFor(player);
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
     final closeoutChange = _cashFlowAtClose(player, debtPayments) - event.cost;

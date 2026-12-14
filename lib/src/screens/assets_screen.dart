@@ -1,3 +1,4 @@
+import '../widgets/feature_guide.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -57,12 +58,15 @@ class AssetsScreen extends StatelessWidget {
           ...assets.map((asset) => Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: TutorialPointer(
-                  active: asset.id == 'tutorial_car' &&
+                  active: asset == assets.first &&
                       TutorialTargets.pointsTo(context, TutorialTarget.asset),
                   child: Card(
                   child: InkWell(
                     borderRadius: BorderRadius.circular(22),
-                    onTap: () => _manage(context, asset),
+                    onTap: () async {
+                      await _manage(context, asset);
+                      if(context.mounted) TutorialTargets.report(context, TutorialTarget.asset);
+                    },
                     child: Padding(
                       padding: const EdgeInsets.all(18),
                       child: Row(children: [
@@ -92,7 +96,7 @@ class AssetsScreen extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            AppText(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+            Row(children: [Expanded(child: AppText(asset.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900))), const FeatureGuideButton(FeatureGuide.assets)]),
             const SizedBox(height: 6),
             AppText(asset.paymentPlan == PaymentPlan.rent ? appStrings(context).currentMonthlyRent(translate(context, (ringgit(asset.monthlyPayment)).toString())) : appStrings(context).estimatedResaleValue(translate(context, (ringgit(asset.resaleValue)).toString()))),
             if (asset.remainingBalance > 0)

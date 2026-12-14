@@ -4174,4 +4174,164 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get glossaryWellbeingGame =>
       'Keperluan asas, tekanan kewangan dan pilihan senario mempengaruhi meter ini. Semak ringkasan akhir bulan untuk memahami perubahan.';
+
+  @override
+  String get dashCareer => 'Kerjaya';
+
+  @override
+  String get dashBills => 'Bil';
+
+  @override
+  String get dashHistory => 'Sejarah';
+
+  @override
+  String get dashEdit => 'Ubah penampilan';
+
+  @override
+  String get dashNet => 'Baki bulanan sebelum peristiwa';
+
+  @override
+  String get dashNext => 'Bulan ini';
+
+  @override
+  String get dashLeft => 'Masih diperlukan';
+
+  @override
+  String get dashClear => 'Keperluan asas dipenuhi';
+
+  @override
+  String get dashQuest => 'Lihat misi anda';
+
+  @override
+  String get dashDue => 'Bil utiliti tertunggak';
+
+  @override
+  String get dashLevel => 'Tahap';
+
+  @override
+  String get dashFinance => 'Pelan bulanan';
+
+  @override
+  String get dashNetHelp =>
+      'Baki bank ialah wang anda sekarang. Baki bulanan menganggarkan lebihan atau kekurangan selepas pendapatan, pembelian, bil dan bayaran balik, sebelum peristiwa mengejut.';
+
+  @override
+  String get dashScoreHelp =>
+      'Penuhi keperluan asas, berbelanja mengikut pendapatan dan selesaikan misi untuk meningkatkan skor pada akhir bulan.';
+
+  @override
+  String get dashPromotion =>
+      'Tiga skor berturut-turut sebanyak 80 atau lebih boleh menaikkan kumpulan anda. Tiga skor di bawah 35 boleh menurunkannya.';
+
+  @override
+  String get dashWorkHelp =>
+      'Bandingkan gaji dan beban kerja sebelum menerima syif. Belajar sambil bekerja atau membuat dua kerja menambah Stres pada akhir bulan.';
+
+  @override
+  String get dashStudyHelp =>
+      'Semak yuran dan pembiayaan sebelum mendaftar. Pinjaman PTPTN masih perlu dibayar jika anda menarik diri.';
+
+  @override
+  String get coachSkip => 'Langkau langkah';
+
+  @override
+  String get coachShow => 'Tunjukkan';
+
+  @override
+  String get coachPlan =>
+      'Tekan baki bank, bandingkan dengan unjuran baki bulanan dan tutup pelan. Simpan sedikit untuk kecemasan.';
+
+  @override
+  String get coachBillTitle => 'Jelaskan bil anda';
+
+  @override
+  String get coachBill =>
+      'Buka Bil, bayar baki tertunggak dan tekan Teruskan. Unjuran sudah merangkumi bil ini.';
+
+  @override
+  String get coachStore =>
+      'Buka Seri Pagi untuk membeli barang dapur. Utamakan makanan dan kesihatan untuk menjaga Skor Bajet dan Kesihatan.';
+
+  @override
+  String get coachTeen =>
+      'Buka Seri Pagi. Keluarga anda membayar bil, jadi tentukan jumlah elaun yang ingin disimpan.';
+
+  @override
+  String get coachCompare =>
+      'Bandingkan harga dua barang. Tekan barang yang anda mampu beli dan tambah ke bakul.';
+
+  @override
+  String get coachBasket =>
+      'Semak bakul anda. Lihat unjuran baki dan keperluan yang belum dipenuhi, kemudian ubah kuantiti atau bayar.';
+
+  @override
+  String get coachPurchases =>
+      'Buka pembelian bulan ini. Semak perbelanjaan dan cuba bayaran balik jika mahu. Kembali ke sini selepas selesai.';
+
+  @override
+  String get coachWellbeing =>
+      'Tekan meter. Buka panduan skor untuk melihat kaitan antara Kesihatan, Stres dan Kegembiraan. Tutup panel untuk meneruskan.';
+
+  @override
+  String get coachQuest =>
+      'Tekan misi membeli-belah yang ditunjukkan dan selesaikannya untuk XP. Cuba jawapan lain jika tersilap.';
+
+  @override
+  String get coachAsset =>
+      'Buka aset yang ditunjukkan. Semak kos bulanannya sebelum menentukan kemampuan anda. Tutup butiran untuk meneruskan.';
+
+  @override
+  String get coachEnd =>
+      'Anda masih boleh membeli-belah atau melaras perbelanjaan. Tamatkan bulan, bandingkan pilihan peristiwa dan cuba lagi untuk melihat perubahan skor.';
+
+  @override
+  String get coachPaid => 'Bil dijelaskan';
+
+  @override
+  String get coachSpent => 'Pembelian setakat ini';
+
+  @override
+  String get coachEarned => 'Misi selesai';
+
+  @override
+  String get coachNeeds => 'Masih diperlukan';
+
+  @override
+  String get coachHint =>
+      'Latihan sahaja. Isi rumah yang disimpan tidak berubah.';
+
+  @override
+  String get dashBillZero => 'Tiada bil utiliti';
+
+  @override
+  String get guideJob =>
+      'Buka profil kerjaya untuk menyemak kemajuan kenaikan pangkat. Untuk bertukar kerja, pilih pekerjaan dan jawab soalan temu duga.';
+
+  @override
+  String get guideShifts =>
+      'Semak tawaran kerja sambilan dan gaji bulanan. Berhenti kerja sambilan jika Stres tambahan melebihi manfaat pendapatan.';
+
+  @override
+  String get guideStudy =>
+      'Pilih kelayakan dan institusi. Ijazah sarjana memerlukan ijazah pertama yang lengkap.';
+
+  @override
+  String get guideStudyCost =>
+      'Bandingkan yuran bulanan dengan unjuran anda. Semak jumlah pembiayaan yang diluluskan sebelum mengesahkan.';
+
+  @override
+  String get guideQuote =>
+      'Buka tawaran yang layak dan masukkan jumlah. Ubah tempoh untuk membandingkan bayaran bulanan dan jumlah faedah.';
+
+  @override
+  String get guideLoan =>
+      'Semak bulan bayaran pertama dan baki bajet. Anda boleh menutup sebut harga tanpa membuat pinjaman.';
+
+  @override
+  String get guideAsset =>
+      'Semak sama ada anda menyewa, memiliki sepenuhnya atau masih membayar ansuran. Bayaran bulanan mengurangkan baki untuk keperluan lain.';
+
+  @override
+  String get guideSale =>
+      'Sebelum menjual atau menamatkan sewaan, semak pilihan rumah dan pengangkutan. Menukar rumah boleh mengubah bil utiliti.';
 }

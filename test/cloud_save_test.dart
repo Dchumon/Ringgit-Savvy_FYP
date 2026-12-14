@@ -392,6 +392,7 @@ void main() {
       await tester.tap(target);
       await tester.pumpAndSettle();
     }
+    await tapLabel('Education');
     await tapLabel('Pursue tertiary studies');
     final masters = tester.widget<ChoiceChip>(
         find.widgetWithText(ChoiceChip, 'Master’s degree'));

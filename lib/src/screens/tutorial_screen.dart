@@ -4,6 +4,7 @@ import '../app.dart';
 import '../localization.dart';
 import '../models.dart';
 import '../services/repository.dart';
+import '../shopping_lessons.dart';
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import '../widgets/month_recap.dart';
@@ -16,7 +17,8 @@ class TutorialScreen extends StatefulWidget {
     super.key,
     required this.age,
     this.avatarId = 'malay_male',
-    this.partTimeJob, this.startingProfile,
+    this.partTimeJob,
+    this.startingProfile,
     required this.tier,
     required this.career,
     required this.careerLevel,
@@ -25,7 +27,8 @@ class TutorialScreen extends StatefulWidget {
   });
 
   final int age;
-  final PlayerState? startingProfile; final PartTimeJob? partTimeJob;
+  final PlayerState? startingProfile;
+  final PartTimeJob? partTimeJob;
   final String avatarId;
   final HouseholdTier tier;
   final CareerPath career;
@@ -84,7 +87,8 @@ class _PracticeRecap extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              RecapTotals(result: result), if (before.workloadStress > 0) WorkloadRecap(before),
+              RecapTotals(result: result),
+              if (before.workloadStress > 0) WorkloadRecap(before),
               const SizedBox(height: 10),
               RecapPanel(
                 tint: const Color(0xff137353),
@@ -201,8 +205,10 @@ class _PracticeRecap extends StatelessWidget {
 
 enum _TutorialStep {
   home(0, 'Home', TutorialTarget.balance),
+  bills(0, 'Home', TutorialTarget.bill),
   shop(2, 'Shop', TutorialTarget.shop),
   spending(1, 'Spending', TutorialTarget.purchases),
+  wellbeing(0, 'Home', TutorialTarget.wellbeing),
   quests(3, 'Quests', TutorialTarget.quest),
   assets(4, 'Assets', TutorialTarget.asset),
   endMonth(0, 'Home', TutorialTarget.endMonth);
@@ -224,6 +230,9 @@ class _TutorialScreenState extends State<TutorialScreen> {
   _TutorialStep _step = _TutorialStep.home;
   _Attempt? _previousAttempt;
   int _attempt = 1;
+  int _focusId = 0;
+  ShopStage _stage = ShopStage.street;
+  late final List<_TutorialStep> _steps;
 
   @override
   void initState() {
@@ -263,9 +272,41 @@ class _TutorialScreenState extends State<TutorialScreen> {
         ),
       ],
     );
-    _startingPlayer = widget.startingProfile?.copyWith(avatarId: widget.avatarId) ?? (widget.partTimeJob == null
-        ? player
-        : _practice.engine.setPartTime(player, widget.partTimeJob, primary: true));
+    final profile =
+        widget.startingProfile?.copyWith(avatarId: widget.avatarId) ??
+            (widget.partTimeJob == null
+                ? player
+                : _practice.engine
+                    .setPartTime(player, widget.partTimeJob, primary: true));
+
+    // Only the sandbox needs a residence to demonstrate a real, payable bill.
+    _startingPlayer = !minor && profile.currentHome == null
+        ? profile.copyWith(assets: [
+            ...profile.assets,
+            const OwnedAsset(
+                id: 'rental_room_practice',
+                name: 'Rental Room',
+                type: ProductType.home,
+                purchasePrice: 0,
+                resaleValue: 0,
+                remainingBalance: 0,
+                monthlyPayment: 450,
+                paymentPlan: PaymentPlan.rent,
+                icon: 'condo')
+          ])
+        : profile;
+    _steps = [
+      _TutorialStep.home,
+      if (_startingPlayer.utilityTotal > 0) _TutorialStep.bills,
+      _TutorialStep.shop,
+      _TutorialStep.spending,
+      _TutorialStep.wellbeing,
+      if (_startingPlayer.quests.any((q) =>
+          q.id == ShoppingLesson.forPlayer(_startingPlayer).id && !q.complete))
+        _TutorialStep.quests,
+      if (_startingPlayer.assets.isNotEmpty) _TutorialStep.assets,
+      _TutorialStep.endMonth,
+    ];
     _event = _practice.engine.practiceMonthEvent(_startingPlayer);
     _practice.player = _startingPlayer;
   }
@@ -283,21 +324,25 @@ class _TutorialScreenState extends State<TutorialScreen> {
 
   void _exit() => Navigator.of(context).pop();
 
-  String _instruction(BuildContext context, PlayerState player) {
-    final strings = appStrings(context);
-    return switch (_step) {
-      _TutorialStep.home =>
-        player.isMinor ? strings.practicePlanTeen : strings.practicePlanAdult,
-      _TutorialStep.shop =>
-        player.isMinor ? strings.practiceShopTeen : strings.practiceShopAdult,
-      _TutorialStep.spending => strings.practiceReviewSpending,
-      _TutorialStep.quests => strings.practiceChooseQuest(
-          ringgit(_practice.engine.shoppingSavingsGoal(player))),
-      _TutorialStep.assets => player.isMinor
-          ? strings.practiceAssetsTeen
-          : strings.practiceAssetsAdult,
-      _TutorialStep.endMonth => strings.practiceReady,
-    };
+  void _move(int direction) {
+    final p = _practice.player!;
+    for (var i = _steps.indexOf(_step) + direction;
+        i >= 0 && i < _steps.length;
+        i += direction) {
+      final next = _steps[i];
+      if (next == _TutorialStep.bills &&
+          _practice.utilityBillOutstanding <= 0) {
+        continue;
+      }
+      if (next == _TutorialStep.assets && p.assets.isEmpty) continue;
+      if (next == _TutorialStep.quests &&
+          !p.quests.any(
+              (q) => q.id == ShoppingLesson.forPlayer(p).id && !q.complete)) {
+        continue;
+      }
+      _goToStep(next);
+      return;
+    }
   }
 
   Future<void> _showRecap(PlayerState before, MonthResult result) async {
@@ -340,83 +385,112 @@ class _TutorialScreenState extends State<TutorialScreen> {
     _practice.spendingHistory = [];
     _previousAttempt = attempt;
     _attempt++;
+    _stage = ShopStage.street;
     _goToStep(_TutorialStep.home);
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: _practice,
-        builder: (context, _) {
-          final onStepTab = _practice.selectedTab == _step.tab;
-          final strings = appStrings(context);
-          final player = _practice.player!;
-          final engine = _practice.engine;
-          final gaps = engine
-              .essentialGapsFor(player)
-              .entries
-              .where((entry) => entry.value > 0);
-          final title = switch (_step) {
-            _TutorialStep.home => strings.practicePlanTitle,
-            _TutorialStep.shop => player.isMinor
-                ? strings.practiceYouthShopTitle
-                : strings.practiceShopTitle,
-            _TutorialStep.spending => strings.practiceSpendingTitle,
-            _TutorialStep.quests => strings.practiceQuestsTitle,
-            _TutorialStep.assets => strings.practiceAssetsTitle,
-            _TutorialStep.endMonth => strings.practiceEndTitle,
-          };
-          final ({String label, String? value, bool isAmount})? feedback =
-              switch (_step) {
-            _TutorialStep.shop when gaps.isNotEmpty => (
-                label: strings.practiceNeedsTitle,
-                value: gaps
-                    .map((entry) => '${translate(context, entry.key.label)} '
-                        '${ringgit(entry.value)}')
-                    .join(' · '),
-                isAmount: false,
-              ),
-            _TutorialStep.shop when !player.isMinor => (
-                label: strings.practiceNeedsMet,
-                value: null,
-                isAmount: false,
-              ),
-            _TutorialStep.home ||
-            _TutorialStep.spending ||
-            _TutorialStep.endMonth =>
-              (
-                label: strings.practiceProjectedBalance,
-                value: ringgit(engine.projectedShoppingNet(player)),
-                isAmount: true,
-              ),
-            _ => null,
-          };
-          final steps = _TutorialStep.values;
-          final index = _step.index;
-          return TutorialTargets(
-            target: onStepTab ? _step.target : null,
-            child: ShellScreen(
-              key: ValueKey(_attempt),
-              controller: _practice,
-              tutorialTab: onStepTab ? null : _step.tab,
-              onTutorialExit: _exit,
-              practiceEvent: _event,
-              onPracticeMonthEnded: _showRecap,
-              tutorialGuide: TutorialGuideCard(
-                step: index + 1,
-                stepCount: steps.length,
-                title: title,
-                instruction: _instruction(context, player),
-                feedback: feedback,
-                onExit: _exit,
-                onBack: index == 0 ? null : () => _goToStep(steps[index - 1]),
-                onNext: index == steps.length - 1
-                    ? null
-                    : () => _goToStep(steps[index + 1]),
-                tabLabel: onStepTab ? null : translate(context, _step.label),
-                onOpenTab: onStepTab ? null : () => _practice.setTab(_step.tab),
-              ),
+      listenable: _practice,
+      builder: (context, _) {
+        final s = appStrings(context);
+        final player = _practice.player!;
+        final index = _steps.indexOf(_step);
+        final onTab = _practice.selectedTab == _step.tab;
+        final engine = _practice.engine;
+        final due = _practice.utilityBillOutstanding;
+        final finalBill = _step == _TutorialStep.endMonth && due > 0;
+        final target = finalBill ? TutorialTarget.bill : _step.target;
+        final net = ringgit(engine.projectedShoppingNet(player));
+        final gaps = engine
+            .essentialGapsFor(player)
+            .entries
+            .where((e) => e.value > 0)
+            .map(
+                (e) => '${translate(context, e.key.label)} ${ringgit(e.value)}')
+            .join(' · ');
+        final forecast = '${s.dashNet} · $net';
+        final needs = gaps.isEmpty ? forecast : '${s.coachNeeds} · $gaps';
+        final (title, instruction, feedback) = switch (target) {
+          TutorialTarget.balance => (
+              s.practicePlanTitle,
+              s.coachPlan,
+              '${s.practiceMonth} · $forecast'
             ),
-          );
-        },
-      );
+          TutorialTarget.bill => (
+              s.coachBillTitle,
+              s.coachBill,
+              '${s.dashDue} · ${ringgit(due)}'
+            ),
+          TutorialTarget.shop => (
+              player.isMinor ? s.practiceYouthShopTitle : s.practiceShopTitle,
+              switch (_stage) {
+                ShopStage.street => player.isMinor ? s.coachTeen : s.coachStore,
+                ShopStage.items => s.coachCompare,
+                ShopStage.basket => s.coachBasket,
+              },
+              _stage == ShopStage.street && !player.isMinor && due <= 0
+                  ? '${s.coachPaid} · $needs'
+                  : needs
+            ),
+          TutorialTarget.purchases => (
+              s.practiceSpendingTitle,
+              s.coachPurchases,
+              '${s.coachSpent} · ${ringgit(player.purchaseTotal)}   ·   $forecast'
+            ),
+          TutorialTarget.wellbeing => (
+              s.wellbeingHousehold,
+              s.coachWellbeing,
+              needs
+            ),
+          TutorialTarget.quest => (
+              s.practiceQuestsTitle,
+              '${s.lessonOpen} · ${s.coachQuest}',
+              s.practiceRecapQuests
+            ),
+          TutorialTarget.asset => (
+              s.practiceAssetsTitle,
+              player.isMinor ? s.practiceAssetsTeen : s.coachAsset,
+              player.quests.any((q) =>
+                      q.id == ShoppingLesson.forPlayer(player).id && q.complete)
+                  ? '${s.coachEarned} · $forecast'
+                  : forecast
+            ),
+          TutorialTarget.endMonth => (s.practiceEndTitle, s.coachEnd, needs),
+        };
+        return TutorialTargets(
+          target: onTab ? target : null,
+          focusId: _focusId,
+          onShopStage: (stage) {
+            if (stage != _stage) setState(() => _stage = stage);
+          },
+          onAction: (action) {
+            if (action == _step.target) _move(1);
+          },
+          child: ShellScreen(
+            key: ValueKey(_attempt),
+            controller: _practice,
+            tutorialTab: onTab ? null : _step.tab,
+            onTutorialExit: _exit,
+            practiceEvent: _event,
+            onPracticeMonthEnded: _showRecap,
+            tutorialGuide: TutorialGuideCard(
+              step: index + 1,
+              stepCount: _steps.length,
+              title: title,
+              avatarId: player.avatarId,
+              instruction: instruction,
+              feedback: feedback,
+              onExit: _exit,
+              onBack: index == 0 ? null : () => _move(-1),
+              onSkip: index == _steps.length - 1 ? null : () => _move(1),
+              tabLabel: onTab ? null : translate(context, _step.label),
+              onShow: () {
+                if (!onTab) _practice.setTab(_step.tab);
+                setState(() => _focusId++);
+              },
+            ),
+          ),
+        );
+      });
 }

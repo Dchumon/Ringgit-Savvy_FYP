@@ -7106,6 +7106,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Essentials, financial pressure and scenario choices affect these meters. Check the month-end recap to understand changes.'**
   String get glossaryWellbeingGame;
+
+  /// No description provided for @dashCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get dashCareer;
+
+  /// No description provided for @dashBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get dashBills;
+
+  /// No description provided for @dashHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get dashHistory;
+
+  /// No description provided for @dashEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit appearance'**
+  String get dashEdit;
+
+  /// No description provided for @dashNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net before event'**
+  String get dashNet;
+
+  /// No description provided for @dashNext.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get dashNext;
+
+  /// No description provided for @dashLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to cover'**
+  String get dashLeft;
+
+  /// No description provided for @dashClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials covered'**
+  String get dashClear;
+
+  /// No description provided for @dashQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore your quests'**
+  String get dashQuest;
+
+  /// No description provided for @dashDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities due'**
+  String get dashDue;
+
+  /// No description provided for @dashLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get dashLevel;
+
+  /// No description provided for @dashFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get dashFinance;
+
+  /// No description provided for @dashNetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank balance is cash you have now. Monthly net estimates how much you will gain or lose after income, purchases, bills and repayments, before the surprise event.'**
+  String get dashNetHelp;
+
+  /// No description provided for @dashScoreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover essentials, stay within income and finish quests to improve your score at month-end.'**
+  String get dashScoreHelp;
+
+  /// No description provided for @dashPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Three scores of 80 or more in a row can raise your tier. Three below 35 can lower it.'**
+  String get dashPromotion;
+
+  /// No description provided for @dashWorkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare pay and workload before accepting shifts. Combining work with study or a second job adds Stress at month-end.'**
+  String get dashWorkHelp;
+
+  /// No description provided for @dashStudyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check tuition and funding before enrolling. PTPTN funding creates a debt that remains if you withdraw.'**
+  String get dashStudyHelp;
+
+  /// No description provided for @coachSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip step'**
+  String get coachSkip;
+
+  /// No description provided for @coachShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get coachShow;
+
+  /// No description provided for @coachPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your bank balance, compare it with the projected monthly net, then close the plan. Leave room for surprises.'**
+  String get coachPlan;
+
+  /// No description provided for @coachBillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle your bills'**
+  String get coachBillTitle;
+
+  /// No description provided for @coachBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Bills, pay the outstanding amount, then tap Continue. The forecast already includes this bill.'**
+  String get coachBill;
+
+  /// No description provided for @coachStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Seri Pagi for groceries. Cover food and healthcare first to protect your Budget Score and Health.'**
+  String get coachStore;
+
+  /// No description provided for @coachTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Seri Pagi. Your family covers the bills, so decide how much allowance to keep for later.'**
+  String get coachTeen;
+
+  /// No description provided for @coachCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the prices of two items. Tap one you can afford and add it to your basket.'**
+  String get coachCompare;
+
+  /// No description provided for @coachBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your basket. Check the projected net and any missing essentials, then adjust quantities or check out.'**
+  String get coachBasket;
+
+  /// No description provided for @coachPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this month’s purchases. Check what you spent and try a refund if you want. Return here when done.'**
+  String get coachPurchases;
+
+  /// No description provided for @coachWellbeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the meters. Open “What affects these scores?” to see how Health, Stress and Joy affect each other. Close the panel to continue.'**
+  String get coachWellbeing;
+
+  /// No description provided for @coachQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the highlighted shopping quest and solve it for XP. You can try another answer if you miss it.'**
+  String get coachQuest;
+
+  /// No description provided for @coachAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the highlighted asset. Check its monthly cost before you decide what else you can afford. Close the details to continue.'**
+  String get coachAsset;
+
+  /// No description provided for @coachEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still shop or adjust spending. End the month, compare the event choices and try again to see how your scores change.'**
+  String get coachEnd;
+
+  /// No description provided for @coachPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill settled'**
+  String get coachPaid;
+
+  /// No description provided for @coachSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases so far'**
+  String get coachSpent;
+
+  /// No description provided for @coachEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest complete'**
+  String get coachEarned;
+
+  /// No description provided for @coachNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get coachNeeds;
+
+  /// No description provided for @coachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice only. Your saved household stays unchanged.'**
+  String get coachHint;
+
+  /// No description provided for @dashBillZero.
+  ///
+  /// In en, this message translates to:
+  /// **'No utility bill'**
+  String get dashBillZero;
+
+  /// No description provided for @guideJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your career profile to check promotion progress. To switch roles, choose a job and answer the interview questions.'**
+  String get guideJob;
+
+  /// No description provided for @guideShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Review part-time offers and their monthly pay. Leave the shifts if the extra Stress outweighs the income.'**
+  String get guideShifts;
+
+  /// No description provided for @guideStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a qualification and institution. A master’s degree requires a completed degree.'**
+  String get guideStudy;
+
+  /// No description provided for @guideStudyCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare monthly fees with your forecast. Check how much each approved funding source covers before confirming.'**
+  String get guideStudyCost;
+
+  /// No description provided for @guideQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an eligible offer and enter an amount. Change the term to compare monthly repayments and total interest.'**
+  String get guideQuote;
+
+  /// No description provided for @guideLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the first payment month and your remaining budget. You can close the quote without borrowing.'**
+  String get guideLoan;
+
+  /// No description provided for @guideAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Check whether you rent, own outright or still owe instalments. Monthly payments reduce the money left for other needs.'**
+  String get guideAsset;
+
+  /// No description provided for @guideSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Before selling or ending a tenancy, check your housing and transport options. A different home can change your utility bill.'**
+  String get guideSale;
 }
 
 class _AppLocalizationsDelegate

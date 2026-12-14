@@ -45,6 +45,7 @@ class _ShellScreenState extends State<ShellScreen> {
   var _shopKey = GlobalKey<ShopScreenState>();
   int? _basketMonth;
   bool _endingMonth = false;
+  int? _lastTab;
 
   GameController get controller => widget.controller;
   Widget? get tutorialGuide => widget.tutorialGuide;
@@ -63,6 +64,13 @@ class _ShellScreenState extends State<ShellScreen> {
   @override
   Widget build(BuildContext context) {
     final player = controller.player!;
+    // A checkout message from the Shop must not cover Home's fixed action.
+    if (_lastTab != null && _lastTab != controller.selectedTab) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ScaffoldMessenger.of(context).removeCurrentSnackBar();
+      });
+    }
+    _lastTab = controller.selectedTab;
     if (_basketMonth != player.month) {
       _basketMonth = player.month;
       _shopKey = GlobalKey<ShopScreenState>();
@@ -169,10 +177,15 @@ class _ShellScreenState extends State<ShellScreen> {
       body: tutorialGuide == null
           ? gamePages
           : LayoutBuilder(
-              builder: (context, constraints) => Column(children: [
+              builder: (context, constraints) => constraints.maxHeight < 360 && constraints.maxWidth >= 650
+                  ? Row(children: [
+                      Expanded(flex: 2, child: SingleChildScrollView(primary: false, child: tutorialGuide!)),
+                      Expanded(flex: 3, child: gamePages),
+                    ])
+                  : Column(children: [
                 ConstrainedBox(
                   constraints:
-                      BoxConstraints(maxHeight: constraints.maxHeight * 2 / 3),
+                      BoxConstraints(maxHeight: constraints.maxHeight * .5),
                   child: SingleChildScrollView(
                     primary: false,
                     child: tutorialGuide!,

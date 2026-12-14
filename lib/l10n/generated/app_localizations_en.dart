@@ -4141,4 +4141,164 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get glossaryWellbeingGame =>
       'Essentials, financial pressure and scenario choices affect these meters. Check the month-end recap to understand changes.';
+
+  @override
+  String get dashCareer => 'Career';
+
+  @override
+  String get dashBills => 'Bills';
+
+  @override
+  String get dashHistory => 'History';
+
+  @override
+  String get dashEdit => 'Edit appearance';
+
+  @override
+  String get dashNet => 'Monthly net before event';
+
+  @override
+  String get dashNext => 'This month';
+
+  @override
+  String get dashLeft => 'Still to cover';
+
+  @override
+  String get dashClear => 'Essentials covered';
+
+  @override
+  String get dashQuest => 'Explore your quests';
+
+  @override
+  String get dashDue => 'Utilities due';
+
+  @override
+  String get dashLevel => 'Level';
+
+  @override
+  String get dashFinance => 'Monthly plan';
+
+  @override
+  String get dashNetHelp =>
+      'Your bank balance is cash you have now. Monthly net estimates how much you will gain or lose after income, purchases, bills and repayments, before the surprise event.';
+
+  @override
+  String get dashScoreHelp =>
+      'Cover essentials, stay within income and finish quests to improve your score at month-end.';
+
+  @override
+  String get dashPromotion =>
+      'Three scores of 80 or more in a row can raise your tier. Three below 35 can lower it.';
+
+  @override
+  String get dashWorkHelp =>
+      'Compare pay and workload before accepting shifts. Combining work with study or a second job adds Stress at month-end.';
+
+  @override
+  String get dashStudyHelp =>
+      'Check tuition and funding before enrolling. PTPTN funding creates a debt that remains if you withdraw.';
+
+  @override
+  String get coachSkip => 'Skip step';
+
+  @override
+  String get coachShow => 'Show me';
+
+  @override
+  String get coachPlan =>
+      'Tap your bank balance, compare it with the projected monthly net, then close the plan. Leave room for surprises.';
+
+  @override
+  String get coachBillTitle => 'Settle your bills';
+
+  @override
+  String get coachBill =>
+      'Open Bills, pay the outstanding amount, then tap Continue. The forecast already includes this bill.';
+
+  @override
+  String get coachStore =>
+      'Open Seri Pagi for groceries. Cover food and healthcare first to protect your Budget Score and Health.';
+
+  @override
+  String get coachTeen =>
+      'Open Seri Pagi. Your family covers the bills, so decide how much allowance to keep for later.';
+
+  @override
+  String get coachCompare =>
+      'Compare the prices of two items. Tap one you can afford and add it to your basket.';
+
+  @override
+  String get coachBasket =>
+      'Review your basket. Check the projected net and any missing essentials, then adjust quantities or check out.';
+
+  @override
+  String get coachPurchases =>
+      'Open this month’s purchases. Check what you spent and try a refund if you want. Return here when done.';
+
+  @override
+  String get coachWellbeing =>
+      'Tap the meters. Open “What affects these scores?” to see how Health, Stress and Joy affect each other. Close the panel to continue.';
+
+  @override
+  String get coachQuest =>
+      'Tap the highlighted shopping quest and solve it for XP. You can try another answer if you miss it.';
+
+  @override
+  String get coachAsset =>
+      'Open the highlighted asset. Check its monthly cost before you decide what else you can afford. Close the details to continue.';
+
+  @override
+  String get coachEnd =>
+      'You can still shop or adjust spending. End the month, compare the event choices and try again to see how your scores change.';
+
+  @override
+  String get coachPaid => 'Bill settled';
+
+  @override
+  String get coachSpent => 'Purchases so far';
+
+  @override
+  String get coachEarned => 'Quest complete';
+
+  @override
+  String get coachNeeds => 'Still needed';
+
+  @override
+  String get coachHint =>
+      'Practice only. Your saved household stays unchanged.';
+
+  @override
+  String get dashBillZero => 'No utility bill';
+
+  @override
+  String get guideJob =>
+      'Open your career profile to check promotion progress. To switch roles, choose a job and answer the interview questions.';
+
+  @override
+  String get guideShifts =>
+      'Review part-time offers and their monthly pay. Leave the shifts if the extra Stress outweighs the income.';
+
+  @override
+  String get guideStudy =>
+      'Choose a qualification and institution. A master’s degree requires a completed degree.';
+
+  @override
+  String get guideStudyCost =>
+      'Compare monthly fees with your forecast. Check how much each approved funding source covers before confirming.';
+
+  @override
+  String get guideQuote =>
+      'Open an eligible offer and enter an amount. Change the term to compare monthly repayments and total interest.';
+
+  @override
+  String get guideLoan =>
+      'Check the first payment month and your remaining budget. You can close the quote without borrowing.';
+
+  @override
+  String get guideAsset =>
+      'Check whether you rent, own outright or still owe instalments. Monthly payments reduce the money left for other needs.';
+
+  @override
+  String get guideSale =>
+      'Before selling or ending a tenancy, check your housing and transport options. A different home can change your utility bill.';
 }

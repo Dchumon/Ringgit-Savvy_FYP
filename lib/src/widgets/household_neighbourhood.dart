@@ -21,7 +21,7 @@ class HouseholdNeighbourhood extends StatelessWidget {
           AspectRatio(
             aspectRatio: 3,
             child: CustomPaint(
-              painter: _NeighbourhoodScene(theme.brightness == Brightness.dark, tier),
+              painter: NeighbourhoodScene(theme.brightness == Brightness.dark, tier),
             ),
           ),
           if (footer != null) footer!,
@@ -39,8 +39,8 @@ class HouseholdNeighbourhood extends StatelessWidget {
   }
 }
 
-class _NeighbourhoodScene extends CustomPainter {
-  const _NeighbourhoodScene(this.dark, this.tier);
+class NeighbourhoodScene extends CustomPainter {
+  const NeighbourhoodScene(this.dark, this.tier);
   final HouseholdTier? tier;
 
   final bool dark;
@@ -211,6 +211,6 @@ class _NeighbourhoodScene extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _NeighbourhoodScene oldDelegate) =>
+  bool shouldRepaint(covariant NeighbourhoodScene oldDelegate) =>
       dark != oldDelegate.dark || tier != oldDelegate.tier;
 }

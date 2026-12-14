@@ -21,7 +21,7 @@ class QuestsScreen extends StatelessWidget {
     final guideQuestIndex =
         TutorialTargets.pointsTo(context, TutorialTarget.quest)
             ? quests.indexWhere(
-                (quest) => quest.checkedAtMonthEnd && !quest.complete)
+                (quest) => quest.id == lessonId && !quest.complete)
             : -1;
     final strings = appStrings(context);
     final done = quests.where((quest) => quest.complete).length;
@@ -93,23 +93,23 @@ class QuestsScreen extends StatelessWidget {
                       for (final (index, quest) in quests.indexed)
                         SizedBox(
                           width: width,
-                          child: TutorialPointer(
-                            active: index == guideQuestIndex,
-                            child: _QuestCard(
+                          child: _QuestCard(
                               quest: quest,
                               isLesson: quest.id == lessonId,
+                              guide: index == guideQuestIndex,
                               budgetHint: QuestBudgetHint(
                                 controller: controller,
                                 player: player,
                                 quest: quest,
                                 routineNet: routineNet,
                               ),
-                              onLesson: () => showShoppingLesson(
-                                  context,
-                                  controller,
-                                  ShopScreen.catalogForAge(player.age)),
+                              onLesson: () async {
+                                await showShoppingLesson(context,controller,ShopScreen.catalogForAge(player.age));
+                                if(context.mounted && controller.player!.quests.any((q)=>q.id==lessonId && q.complete)){
+                                  TutorialTargets.report(context,TutorialTarget.quest);
+                                }
+                              },
                             ),
-                          ),
                         ),
                     ],
                   );
@@ -127,12 +127,14 @@ class _QuestCard extends StatelessWidget {
   const _QuestCard({
     required this.quest,
     required this.isLesson,
+    required this.guide,
     required this.budgetHint,
     required this.onLesson,
   });
 
   final Quest quest;
   final bool isLesson;
+  final bool guide;
   final Widget budgetHint;
   final VoidCallback onLesson;
 
@@ -256,11 +258,11 @@ class _QuestCard extends StatelessWidget {
                 ]),
                 if (isLesson && !quest.complete) ...[
                   const SizedBox(height: 12),
-                  FilledButton.tonalIcon(
+                  TutorialPointer(active:guide,child:FilledButton.tonalIcon(
                     onPressed: onLesson,
                     icon: const Icon(Icons.play_arrow_rounded),
                     label: Text(strings.lessonOpen),
-                  ),
+                  )),
                 ],
               ],
             ),
