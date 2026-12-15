@@ -150,21 +150,29 @@ WellbeingDelta productBenefit(String id) => switch (id) {
           joy: 2
         ),
       'museum_entry' => (health: 0, stress: -1, joy: 1),
-      _ => noChange,
+      _ => switch (Restaurant.forId(id)) {
+        Restaurant.warung => (health: 1, stress: -1, joy: 1),
+        Restaurant.express => (health: -1, stress: -1, joy: 2),
+        Restaurant.seri => (health: 0, stress: -2, joy: 3),
+        null => noChange,
+      },
     };
 
 // Derive bonuses from retained purchases, so refunds and reloads cannot
 // duplicate a benefit. Cap each meter independently across the whole month.
 WellbeingDelta shoppingBenefits(Iterable<String> ids) {
   int health = 0, stress = 0, joy = 0;
+  final visited = <Restaurant>{};
   for (final id in ids.toSet()) {
+    final venue = Restaurant.forId(id);
+    if (venue != null && !visited.add(venue)) continue;
     final d = productBenefit(id);
     health += d.health;
     stress += d.stress;
     joy += d.joy;
   }
   return (
-    health: health.clamp(0, 4),
+    health: health.clamp(-1, 4),
     stress: stress.clamp(-4, 0),
     joy: joy.clamp(0, 4)
   );

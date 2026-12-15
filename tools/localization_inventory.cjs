@@ -65,7 +65,11 @@ if (require.main === module) {
       'RinggitSavvy', 'Rumah Kampung', 'Rumah Papan', 'Rumah Teres', 'PTPTN',
       'Sedan Keluarga', 'Semi-D Harmoni', 'SUPABASE_ANON_KEY', 'SUPABASE_URL',
       'Duplicate CPI observation: {0}/{1}', 'Missing CPI base month',
-      'No complete CPI month',
+      'No complete CPI month', 'Household setup failed: {0}\n{1}',
+      'Ayam Express', 'Dapur Seri', 'Bengkel Maju', 'Kedai Kitar', 'Ria Arena',
+      'B40', 'M40', 'T20',
+      // The receipt prints RM and the brand with a bitmap glyph for each letter.
+      'RINGGIT SAVVY', ...'RM', ...'RINGGITSAVVY',
     ]);
     const missing = inventory().filter(s => /^[A-Z]|^\{\d+\}.*[a-z]/.test(s) && !/^RM[\d\s,.]+(?:[–-](?:RM)?[\d\s,.]+)?$/.test(s) && !keys.has(s) && !unchanged.has(s));
     if (missing.length) {

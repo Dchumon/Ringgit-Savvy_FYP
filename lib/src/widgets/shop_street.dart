@@ -11,6 +11,8 @@ enum StreetShop {
   dealer('Motor Kenari', 'Cars', [ProductType.car]),
   cafe('Warung Sudut Kita', 'Food & Snacks',
       [ProductType.food, ProductType.delivery]),
+  express('Ayam Express', 'Fast food', [ProductType.food]),
+  seri('Dapur Seri', 'Casual dining', [ProductType.food]),
   pharmacy('Farmasi Bunga Raya', 'Beauty & Skincare', [ProductType.beauty]),
   bazaar('Bazar Pelangi', 'Leisure & lifestyle', [
     ProductType.entertainment,
@@ -31,6 +33,14 @@ enum StreetShop {
   final List<ProductType> types;
   // Keep the catalogue searchable as a whole, with one home for each item.
   bool stocks(ShopItem item) {
+    if (item.type == ProductType.food) {
+      return this ==
+          switch (item.restaurant) {
+            Restaurant.express => express,
+            Restaurant.seri => seri,
+            _ => cafe,
+          };
+    }
     final specialist = switch (item.id) {
       'laptop_repair' ||
       'shoe_repair' ||
@@ -215,7 +225,7 @@ class _DirectoryIcon extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
       borderRadius: BorderRadius.circular(9),
       child:
-          Image.asset(path, width: 34, height: 34, excludeFromSemantics: true));
+          Image.asset(path, width: 34, height: 34, cacheWidth: 102, excludeFromSemantics: true));
 }
 
 class _Storefront extends StatelessWidget {
@@ -243,7 +253,7 @@ class _Storefront extends StatelessWidget {
                   AspectRatio(
                       aspectRatio: 1,
                       child: Stack(fit: StackFit.expand, children: [
-                        Image.asset(shop.image,
+                        Image.asset(shop.image, cacheWidth: 512,
                             fit: BoxFit.cover, excludeFromSemantics: true),
                         if (street &&
                             const {

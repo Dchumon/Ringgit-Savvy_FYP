@@ -36,7 +36,7 @@ extension _CompareProducts on ShopScreenState {
                   joy: total.joy - baseline.joy
                 );
                 final net = controller.engine.projectedShoppingNet(player,
-                    basketTotal: _basketTotal + item.price,
+                    basketTotal: _basketTotal + item.checkoutPrice,
                     basketIds: [..._basketIds, item.id]);
                 final best = diff.abs() > .005 && cheap.id == item.id;
                 return DecoratedBox(

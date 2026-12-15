@@ -231,17 +231,25 @@ class HouseholdReview extends StatelessWidget {
     final low = rolled ? p.monthlyIncome : job?.monthlyPay ?? offer(1 - spread);
     final high = rolled ? low : job?.monthlyPay ?? offer(1 + spread);
     final range = low != high;
-    final available =
-        engine.afterEssentialTargets(p.copyWith(monthlyIncome: low));
-    final upper = range
-        ? engine.afterEssentialTargets(p.copyWith(monthlyIncome: high))
-        : available;
+    final lowProfile = p.copyWith(monthlyIncome: low, partTimeJob: job);
+    final upperProfile = p.copyWith(monthlyIncome: high, partTimeJob: job);
+    final available = engine.afterEssentialTargets(lowProfile);
+    final upper =
+        range ? engine.afterEssentialTargets(upperProfile) : available;
     final accent = available < 0 ? scheme.error : scheme.primary;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _heading(context, Icons.account_balance_wallet_rounded, s.reviewMoney),
       _fact(context, range ? s.reviewRange : s.reviewIncome,
           range ? '${ringgit(low)} – ${ringgit(high)}' : ringgit(low),
           strong: true),
+      if (range)
+        _fact(context, s.payOffer,
+            '${ringgit(lowProfile.takeHome)} – ${ringgit(upperProfile.takeHome)}',
+            strong: true)
+      else if (lowProfile.payslip.deductions > 0) ...[
+        _fact(context, s.payDeduct, ringgit(-lowProfile.payslip.deductions)),
+        _fact(context, s.payIncome, ringgit(lowProfile.takeHome), strong: true),
+      ],
       for (final entry in targets.entries)
         _fact(
             context, translate(context, entry.key.label), ringgit(entry.value)),

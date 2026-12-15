@@ -11,7 +11,7 @@ class WorkloadRecap extends StatelessWidget {
   final PlayerState player;
   @override
   Widget build(BuildContext context) => Text(
-      "${appStrings(context).localeName == 'ms' ? 'Beban kerja' : 'Workload'} · +${player.workloadStress} ${translate(context, 'Stress')}${player.activeShifts == null ? '' : ' · ${translate(context, player.activeShifts!.label)} +${ringgit(player.activeShifts!.monthlyPay)}'}");
+      "${appStrings(context).workLoadLabel} · +${player.workloadStress} ${translate(context, 'Stress')}${player.activeShifts == null ? '' : ' · ${translate(context, player.activeShifts!.label)} +${ringgit(player.activeShifts!.monthlyPay)}'}");
 }
 
 class RecapHeader extends StatelessWidget {

@@ -16,11 +16,21 @@ const _groups = [
     'nasi_lemak',
     'sandwiches',
     'chicken_rice',
+    'roti_canai',
+    'mee_goreng',
+    'chicken_combo',
+    'chicken_burger',
+    'chicken_wrap',
+    'nasi_kerabu',
+    'chicken_chop',
+    'fish_chips',
+    'grilled_salmon',
+    'mushroom_pasta',
     'casual_dining_set'
   },
   {'basket', 'bulk'},
-  {'kuih', 'fruit_cup', 'viral_dessert_cup'},
-  {'milk', 'specialty_coffee', 'bubble_tea'},
+  {'kuih', 'fruit_cup', 'viral_dessert_cup', 'lava_cake', 'fries'},
+  {'milk', 'specialty_coffee', 'bubble_tea', 'teh_tarik', 'lemon_tea', 'soda'},
   {'tofu', 'chicken', 'eggs'},
   {'frozen_meal', 'instant_noodles', 'rolled_oats'},
   {'delivered_breakfast', 'delivered_meal', 'vegetarian_lunch', 'dinner_set'},
@@ -45,7 +55,7 @@ const _groups = [
 ];
 
 double shelfPrice(ShopItem item) =>
-    item.price == 0 ? item.monthlyPayment : item.price;
+    item.price == 0 ? item.monthlyPayment : item.checkoutPrice;
 
 List<ShopItem> comparisonOptions(ShopItem original, List<ShopItem> catalog,
     ShopItem Function(ShopItem) price) {
@@ -113,7 +123,9 @@ class ShopProductCard extends StatelessWidget {
                             DecoratedBox(
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: colors.surfaceContainerLow),
+                                    color: item.restaurant == null
+                                        ? colors.surfaceContainerLow
+                                        : const Color(0xfffce9d4)),
                                 child: image),
                             if (lowest)
                               Align(
@@ -155,7 +167,7 @@ class ShopProductCard extends StatelessWidget {
                               child: Text(
                                   item.price == 0
                                       ? s.mo(ringgit(item.monthlyPayment))
-                                      : ringgit(item.price),
+                                      : ringgit(item.checkoutPrice),
                                   style: theme.textTheme.titleMedium?.copyWith(
                                       fontWeight: FontWeight.w900,
                                       color: colors.primary))),

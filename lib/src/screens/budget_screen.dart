@@ -42,7 +42,7 @@ class BudgetScreen extends StatelessWidget {
               ListTile(
                 title: const AppText('Monthly income less spending so far'),
                 trailing:
-                    AppText(ringgit(player.monthlyIncome - player.purchaseTotal)),
+                    AppText(ringgit(player.takeHome - player.purchaseTotal)),
               ),
               if (player.education.studying)
                 ListTile(title: const AppText('Monthly tuition you pay'),
@@ -89,8 +89,12 @@ class BudgetScreen extends StatelessWidget {
               const SizedBox(height: 12),
               AppText(appStrings(context).dueAtMonthEnd(translate(context, (ringgit(player.loanPaymentDue + player.education.repayment)).toString())),
                   style: Theme.of(context).textTheme.titleMedium),
-              AppText(
-                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.monthlyIncome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment)).toString()))),
+              if (player.premiums > 0) ...[
+                Text('${appStrings(context).coverBills} · ${ringgit(player.premiums)}'),
+                Text('${appStrings(context).coverSpend} · ${ringgit(player.takeHome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment - player.premiums)}'),
+              ] else
+                AppText(
+                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.takeHome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment)).toString()))),
               const SizedBox(height: 8),
               if (player.isMinor)
                 const AppText('Loans are unavailable to players under 18.')
@@ -111,9 +115,10 @@ class BudgetScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final columns = constraints.maxWidth >= 900
+              final unit = MediaQuery.textScalerOf(context).scale(14) / 14;
+              final columns = constraints.maxWidth >= 900 * unit
                   ? 3
-                  : constraints.maxWidth >= 600
+                  : constraints.maxWidth >= 600 * unit
                       ? 2
                       : 1;
               final width =

@@ -22,6 +22,7 @@ class SaveRepository extends GameRepository {
   PlayerState? stored;
   bool failLoad = false;
   bool failSave = false;
+  bool conflict = false;
   int loads = 0;
   int saves = 0;
   Completer<void>? loadBarrier;
@@ -43,6 +44,7 @@ class SaveRepository extends GameRepository {
 
   @override
   Future<void> save(PlayerState state) async {
+    if (conflict) throw SaveConflict();
     if (failSave) throw StateError('Offline');
     saves++;
     stored = PlayerState.fromJson(state.toJson());
@@ -52,7 +54,7 @@ class SaveRepository extends GameRepository {
   Future<List<SpendingMonth>> loadHistory() async => [];
 
   @override
-  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained) async {
+  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained, {required String createdAt}) async {
     await historyBarrier?.future;
     if (failHistory) throw StateError('History unavailable');
   }
@@ -90,7 +92,7 @@ class ProfileRepository extends SaveRepository {
       List.of(histories[slot] ?? []);
 
   @override
-  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained) async {
+  Future<void> recordMonth(SpendingMonth month, HouseholdTier tier, int xpGained, {required String createdAt}) async {
     (histories[activeHousehold] ??= []).insert(0, month);
   }
 }
@@ -114,6 +116,32 @@ void main() {
   SaveRepository savedRepository() => SaveRepository()
     ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
         .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('a stale cloud save explains why retry cannot replace it', () async {
+    final repository = savedRepository()..conflict = true;
+    final controller = GameController(repository)..player = repository.stored;
+    addTearDown(controller.dispose);
+    await controller.retryCloudSave();
+    expect(controller.saveError, contains('Reload'));
+    expect(controller.canRetrySave, isFalse);
+    expect(repository.saves, 0);
+  });
+
+  test('a late history error cannot follow a player into guest mode', () async {
+    final repository = savedRepository()
+      ..historyBarrier = Completer<void>()
+      ..failHistory = true;
+    final controller = GameController(repository)..player = repository.stored;
+    addTearDown(controller.dispose);
+    await controller.endMonth();
+    await controller.leaveSession();
+    controller.playAsGuest();
+    repository.historyBarrier!.complete();
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.historyError, isNull);
+    expect(controller.canRetrySave, isFalse);
+    expect(controller.saving, isFalse);
+  });
 
   test('a sign-in palette survives an auth redirect and updates the restored save', () async {
     const key = 'ringgit_savvy_pending_color_theme';
@@ -678,6 +706,11 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(controller.historyError, contains('could not sync'));
+    expect(repository.historyPending, isTrue);
+    repository.failHistory = false;
+    await controller.retryCloudSave();
+    expect(controller.historyError, isNull);
+    expect(repository.historyPending, isFalse);
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

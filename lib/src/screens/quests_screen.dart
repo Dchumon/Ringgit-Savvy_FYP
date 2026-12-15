@@ -124,7 +124,8 @@ class _MonthlyBoard extends StatelessWidget {
                         style: theme.textTheme.bodySmall)),
                 LayoutBuilder(builder: (context, constraints) {
                   const gap = 12.0;
-                  final columns = constraints.maxWidth >= 720 ? 2 : 1;
+                  final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+                  final columns = constraints.maxWidth >= 720 * textScale ? 2 : 1;
                   final width =
                       (constraints.maxWidth - gap * (columns - 1)) / columns;
                   return Wrap(
@@ -206,6 +207,16 @@ class _QuestCard extends StatelessWidget {
           colors.primaryContainer,
           colors.onPrimaryContainer,
           colors.primary
+        ),
+      _ when const {'read_payslip', 'compare_menus', 'cover_quiz'}.contains(quest.id) => (
+          switch (quest.id) {
+            'read_payslip' => Icons.receipt_long_rounded,
+            'compare_menus' => Icons.restaurant_rounded,
+            _ => Icons.shield_outlined,
+          },
+          colors.tertiaryContainer,
+          colors.onTertiaryContainer,
+          colors.tertiary
         ),
       _ when quest.id == 'calm_month' && !quest.complete => (
           Icons.spa_rounded,

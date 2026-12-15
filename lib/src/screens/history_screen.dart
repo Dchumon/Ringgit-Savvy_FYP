@@ -26,7 +26,9 @@ class HistoryScreen extends StatelessWidget {
               ),
             )
           : ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.symmetric(
+                  horizontal: (MediaQuery.sizeOf(context).width - 860).clamp(32.0, double.infinity) / 2,
+                  vertical: 16),
               itemCount: months.length,
               itemBuilder: (context, index) => _MonthCard(month: months[index]),
             ),
@@ -105,8 +107,8 @@ class _AmountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(children: [
-          Expanded(child: AppText(label)),
+        child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: 8, children: [
+          AppText(label),
           AppText(ringgit(amount),
               style: const TextStyle(fontWeight: FontWeight.w700)),
         ]),

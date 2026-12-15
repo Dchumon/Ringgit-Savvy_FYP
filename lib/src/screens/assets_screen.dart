@@ -1,4 +1,5 @@
 import '../widgets/feature_guide.dart';
+import '../widgets/insurance_sheet.dart';
 import '../localization.dart';
 import 'package:flutter/material.dart';
 
@@ -19,6 +20,7 @@ class AssetsScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 30),
       children: [
         SectionTitle('Your assets', subtitle: 'Tap a home or car to manage its financing or sell it.'),
+        if (!controller.player!.isMinor) InsuranceTile(controller: controller),
         if (!controller.player!.isMinor)
           Card(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

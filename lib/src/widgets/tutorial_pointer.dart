@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 enum TutorialTarget {
   balance,
+  payslip,
+  insurance,
   bill,
   wellbeing,
   shop,

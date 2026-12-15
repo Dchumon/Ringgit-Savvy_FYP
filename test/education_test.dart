@@ -84,7 +84,7 @@ void main() {
     expect(
         next.result.balanceChange,
         closeTo(
-            paused.monthlyIncome + 533.34 - next.result.event.cost - 150, .001));
+            paused.takeHome + 533.34 - next.result.event.cost - 150, .001));
     final resumed = next.player
         .copyWith(education: next.player.education.copyWith(paused: false));
     expect(engine.endMonth(resumed).player.education.monthsStudied, 2);

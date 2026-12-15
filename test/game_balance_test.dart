@@ -48,7 +48,7 @@ void main() {
       expect(p.utilityLines, p.copyWith(assets: [bought]).utilityLines,
           reason: home.id);
       if (home.id == 'kampung_home') expect(p.utilityTotal, 121);
-      final expected = 2000 - 215 - p.utilityTotal;
+      final expected = 1766.35 - 215 - p.utilityTotal;
       expect(engine.afterEssentialTargets(p), closeTo(expected, .001));
       expect(engine.afterEssentialTargets(cover(p)), closeTo(expected, .001));
       expect(
@@ -80,14 +80,14 @@ void main() {
       () {
     final p = cover(adult);
     final even = p.copyWith(
-        monthlyIncome: 215.10,
+        monthlyIncome: 245.85,
         purchaseSpending: {...p.purchaseSpending, 'Other': .10});
     final result = engine.endMonth(even, resolvedEvent: quiet);
     expect(result.result.balanceChange, 0);
     expect(result.result.score, 70);
     expect(result.player.wellbeing.stress, lessThan(30));
     final shallow =
-        engine.endMonth(p.copyWith(monthlyIncome: 165), resolvedEvent: quiet);
+        engine.endMonth(p.copyWith(monthlyIncome: 195), resolvedEvent: quiet);
     final deep =
         engine.endMonth(p.copyWith(monthlyIncome: 130), resolvedEvent: quiet);
     expect(deep.result.score, lessThan(shallow.result.score));

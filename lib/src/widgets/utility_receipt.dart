@@ -1,9 +1,14 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../app.dart';
+import '../models.dart';
+import '../glossary.dart';
+import '../screens/glossary_screen.dart';
 import '../localization.dart';
 import 'common.dart';
 import 'tutorial_pointer.dart';
+
+part 'dining_receipt.dart';
 
 Future<void> showUtilityBill(BuildContext context, GameController controller) {
   final guide = TutorialTargets.pointsTo(context, TutorialTarget.bill);

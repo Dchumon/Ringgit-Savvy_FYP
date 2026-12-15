@@ -101,7 +101,22 @@ class _ShellScreenState extends State<ShellScreen> {
       AssetsScreen(controller: controller),
     ];
     final gamePages =
-        IndexedStack(index: controller.selectedTab, children: pages);
+        IndexedStack(index: controller.selectedTab, children: [
+          for (final (index, page) in pages.indexed)
+            TickerMode(
+                enabled: index == controller.selectedTab,
+                child: Align(
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                            maxWidth: switch (index) {
+                              1 => 1080,
+                              2 => 1180,
+                              4 => 840,
+                              _ => double.infinity,
+                            }),
+                        child: page))),
+        ]);
     Widget tabIcon(int index, IconData icon) => TutorialPointer(
           active: tutorialTab == index,
           child: Icon(icon),
@@ -226,8 +241,12 @@ class _ShellScreenState extends State<ShellScreen> {
   }
 
   Future<int?> _chooseScenario(BuildContext context, LifeEvent event,
-          {required double projectedNet}) =>
-      showDialog<int>(
+          {required double projectedNet}) {
+    final options = [
+      for (final (index, choice) in event.choices.indexed)
+        (index, choice, controller.player!.settleEvent(event.resolve(index))),
+    ];
+    return showDialog<int>(
         context: context,
         barrierDismissible: false,
         builder: (context) => PopScope(
@@ -245,7 +264,7 @@ class _ShellScreenState extends State<ShellScreen> {
                 Text(appStrings(context).practiceNetBeforeEvent(ringgit(projectedNet)),
                     style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 16),
-                for (final (index, choice) in event.choices.indexed)
+                for (final (index, choice, preview) in options)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: OutlinedButton(
@@ -261,13 +280,19 @@ class _ShellScreenState extends State<ShellScreen> {
                           children: [
                             AppText(choice.label, textAlign: TextAlign.center,
                               style: const TextStyle(fontWeight: FontWeight.bold)),
-                            Text(ringgit(choice.cost)),
+                            if (preview.covered > 0) ...[
+                              Text(appStrings(context).coverBefore(ringgit(money(preview.cost + preview.covered)), ringgit(preview.covered)),
+                                  textAlign: TextAlign.center),
+                              Text(appStrings(context).coverChoice(ringgit(preview.cost)),
+                                  style: const TextStyle(fontWeight: FontWeight.bold)),
+                            ] else
+                              Text(ringgit(preview.cost)),
                             Text(
                               appStrings(context).practiceNetAfterChoice(
-                                  ringgit(projectedNet - choice.cost)),
+                                  ringgit(projectedNet - preview.cost)),
                               textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: projectedNet < choice.cost
+                                  color: projectedNet < preview.cost
                                       ? Theme.of(context).colorScheme.error : null),
                             ),
                             Wrap(
@@ -304,6 +329,7 @@ class _ShellScreenState extends State<ShellScreen> {
           ),
         ),
       );
+  }
 
   Widget _exitPracticeButton(BuildContext dialog) => TextButton(
         onPressed: () {
@@ -351,8 +377,9 @@ class _ShellScreenState extends State<ShellScreen> {
             ],
             AppText(offer.occupation),
             Text(strings.tierPromotionPay(
-              ringgit(player.monthlyIncome), ringgit(offer.salary),
+              ringgit(player.mainIncome), ringgit(offer.salary),
             )),
+            Text('${strings.payAfter} · ${ringgit(player.takeHome)} → ${ringgit(player.takeHomeWithOffer(offer))}'),
           ],
         ),
         actions: [
@@ -511,13 +538,19 @@ class _ShellScreenState extends State<ShellScreen> {
                   ],
                 )),
                 const SizedBox(height: 10),
-                for (final label in ['Tuition', 'PTPTN repayment'])
+                for (final label in ['Tuition', 'PTPTN repayment', 'Insurance premiums'])
                   if (result.actualExpenses.containsKey(label))
                     _ResultRow(label, ringgit(result.actualExpenses[label]!)),
                 if (result.loanPayments > 0)
                   _ResultRow('Loan repayments', ringgit(result.loanPayments)),
                 if (player.earlyDebtSettlements > 0)
                   _ResultRow(earlyDebtSettlementsLabel, ringgit(player.earlyDebtSettlements)),
+                if (player.payslip.deductions > 0) ...[
+                  _ResultRow(appStrings(context).payDeduct, ringgit(-player.payslip.deductions)),
+                  _ResultRow(appStrings(context).payIncome, ringgit(player.takeHome)),
+                ],
+                if (player.diningCharges > 0)
+                  _ResultRow(appStrings(context).recapDining, ringgit(player.diningCharges)),
                 if (player.purchaseTotal > 0 || player.monthlyIncome > 0) ...[
                   const SizedBox(height: 10),
                   Text(appStrings(context)
@@ -544,8 +577,18 @@ class _ShellScreenState extends State<ShellScreen> {
                         const SizedBox(height: 8),
                       ],
                       AppText(result.event.description),
-                      if (result.event.cost != 0) Text(ringgit(result.event.cost),
-                        style: const TextStyle(fontWeight: FontWeight.w900)),
+                      if (result.event.covered > 0) ...[
+                        _ResultRow(appStrings(context).coverBill, ringgit(result.event.cost + result.event.covered)),
+                        _ResultRow(appStrings(context).coverPaid, ringgit(result.event.covered)),
+                        _ResultRow(appStrings(context).coverShare, ringgit(result.event.cost)),
+                      ] else ...[
+                        if (result.event.cost != 0) Text(ringgit(result.event.cost),
+                          style: const TextStyle(fontWeight: FontWeight.w900)),
+                        if (result.event.risk != null && result.event.cost > 0)
+                          Text(appStrings(context).coverUninsured)
+                        else if (player.premiums > 0)
+                          Text(appStrings(context).coverNone),
+                      ],
                       if (result.event.followUp != FollowUp.none)
                         EventReminder(result.event.followUp, appStrings(context).townNext),
                   ])),
@@ -565,7 +608,7 @@ class _ShellScreenState extends State<ShellScreen> {
                   const AppText('Career promotion'),
                   AppText(controller.player!.occupation),
                   _ResultRow('New monthly salary',
-                      ringgit(controller.player!.monthlyIncome)),
+                      ringgit(controller.player!.mainIncome)),
                 ],
                 if (result.employmentNotice != null) ...[
                   const SizedBox(height: 12),
@@ -625,7 +668,8 @@ class _ResultRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(children: [
           Expanded(child: AppText(label)),
-          AppText(value, style: const TextStyle(fontWeight: FontWeight.w900))
+          const SizedBox(width: 8),
+          Flexible(child: Text(value, textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w900)))
         ]),
       );
 }

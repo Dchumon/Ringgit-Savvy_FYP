@@ -13,6 +13,21 @@ Widget host(Widget child, String language) => MaterialApp(
 
 void main() {
   for (final language in ['en', 'ms']) {
+    test('$language financial terms support both languages and acronyms', () {
+      final entries = glossaryEntries(lookupAppLocalizations(Locale(language)));
+      for (final (term, query) in [
+        (GlossaryTerm.sst, 'SST'),
+        (GlossaryTerm.pcb, 'PCB'),
+        (GlossaryTerm.socso, 'PERKESO'),
+        (GlossaryTerm.eis, 'EIS'),
+        (GlossaryTerm.insurance, 'insurans'),
+        (GlossaryTerm.insurance, 'premium'),
+      ]) {
+        expect(
+            entries.singleWhere((e) => e.term == term).matches(query), isTrue);
+      }
+    });
+
     testWidgets('$language search, empty state and clear on mobile',
         (tester) async {
       tester.view.physicalSize = const Size(360, 740);

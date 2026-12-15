@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:rumah_ku_game/src/widgets/shop_product.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -9,9 +8,11 @@ import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'package:rumah_ku_game/src/screens/purchases_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/widgets/shop_product.dart';
 import 'package:rumah_ku_game/src/widgets/shop_street.dart';
 
 void main() {
@@ -53,6 +54,133 @@ void main() {
       ..player = p;
   });
   tearDown(() => c.dispose());
+
+  test('a half-sen deposit and the financed amount add up to the car price', () {
+    const car = ShopItem(
+      id: 'fractional_car',
+      name: 'Test car',
+      type: ProductType.car,
+      price: 100.05,
+      monthlyPayment: 10,
+      description: '',
+      icon: 'car',
+      allowedPlans: [PaymentPlan.instalment],
+    );
+    expect(c.buy(car, PaymentPlan.instalment), isNull);
+    final saved = reload(c.player!);
+    expect(saved.purchases.single.unitPaid, 10.01);
+    expect(saved.bankBalance, 4989.99);
+    expect(saved.assets.single.remainingBalance, 90.04);
+  });
+
+  test('venue fees, CPI, mixed baskets, partial refunds and saves reconcile',
+      () {
+    final set = item('casual_dining_set');
+    final express = item('chicken_burger');
+    final warung = item('roti_canai');
+    expect(diningMenu, hasLength(16));
+    expect(set.mealPrice!.serviceSen, 280);
+    expect(set.mealPrice!.taxSen, 168);
+    expect(set.checkoutPrice, 32.48);
+    expect(express.checkoutPrice, 12.72);
+    expect(warung.checkoutPrice, 3);
+    c.player = p.copyWith(bankBalance: 32);
+    expect(c.buyBasket({warung: 1, set: 1}), isNotNull);
+    expect(c.player!.bankBalance, 32);
+    expect(c.player!.purchases, isEmpty);
+    c.player = p.copyWith(bankBalance: 100, purchaseSpending: const {});
+    expect(c.buyBasket({warung: 1, set: 2, express: 1}), isNull);
+    expect(c.player!.bankBalance, closeTo(19.32, .001));
+    expect(c.player!.purchaseTotal, closeTo(80.68, .001));
+    expect(c.player!.diningCharges, 9.68);
+    c.player = reload(c.player!);
+    final order =
+        c.player!.purchases.singleWhere((line) => line.itemId == set.id);
+    expect(order.menuPrice, 28);
+    expect(c.removePurchase(order, 1), isNull);
+    expect(c.player!.bankBalance, closeTo(51.80, .001));
+    expect(c.player!.purchaseTotal, closeTo(48.20, .001));
+    expect(c.player!.diningCharges, 5.20);
+    expect(PurchaseLine.fromJson(order.toJson()..remove('menuPrice')).menuPrice,
+        isNull);
+    c.player = p.copyWith(cpiFactors: const {'11': 1.05});
+    expect(c.pricedItem(set).checkoutPrice, 34.1);
+    expect(c.buy(set, PaymentPlan.once), isNull);
+    expect(c.player!.purchases.single.unitPaid, 34.10);
+    expect(shoppingBenefits(['chicken_combo', 'fries', 'fries']),
+        (health: -1, stress: -1, joy: 2));
+    expect(shoppingBenefits(['nasi_kerabu', 'lava_cake']),
+        (health: 0, stress: -2, joy: 3));
+  });
+
+  for (final (width, locale) in [
+    (320.0, 'ms'),
+    (390.0, 'en'),
+    (1040.0, 'en')
+  ]) {
+    testWidgets('restaurant menu and payslip at $width', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 800);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      Widget app(Widget child) => MaterialApp(
+          locale: Locale(locale),
+          theme: locale == 'ms' ? ThemeData.dark() : ThemeData.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: child);
+      Future<void> tap(Finder button) async {
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+
+      await tester.pumpWidget(app(Scaffold(body: ShopScreen(controller: c))));
+      await tester.pumpAndSettle();
+      final s = appStrings(tester.element(find.byType(ShopScreen)));
+      await tap(find.byTooltip(s.townDirectory));
+      await tap(find.text('Ayam Express').last);
+      expect(find.text('RM 20.14'), findsOneWidget);
+      await tap(find.byKey(const ValueKey('add-chicken_combo')));
+      await tap(find.text(s.shopReviewBasket('RM 20.14')));
+      expect(find.text(s.dineTax), findsOneWidget);
+      expect(find.text(s.dineService), findsNothing);
+      await tap(find.text(s.shopCheckout('RM 20.14')));
+      expect(c.player!.bankBalance, closeTo(4979.86, .001));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(app(Scaffold(body: ShopScreen(controller: c))));
+      await tester.pumpAndSettle();
+      await tap(find.byTooltip(s.townDirectory));
+      await tap(find.text('Dapur Seri').last);
+      await tap(find.byKey(const ValueKey('add-chicken_chop')));
+      await tap(find.text(s.shopReviewBasket('RM 25.52')));
+      expect(find.text(s.dineTax), findsOneWidget);
+      expect(find.text(s.dineService), findsOneWidget);
+      await tap(find.text(s.shopCheckout('RM 25.52')));
+      expect(c.player!.bankBalance, closeTo(4954.34, .001));
+      await tester.pumpWidget(const SizedBox.shrink());
+      c.player = reload(c.player!);
+      await tester.pumpWidget(app(PurchasesScreen(controller: c)));
+      await tester.pumpAndSettle();
+      await tap(find.text(s.dineCheck).first);
+      expect(find.text('DAPUR SERI'), findsOneWidget);
+      expect(find.text(s.dineService), findsOneWidget);
+      expect(find.text(s.dineTax), findsOneWidget);
+      expect(c.player!.bankBalance, closeTo(4954.34, .001));
+      await tester.pumpWidget(const SizedBox.shrink());
+      c.player =
+          engine.setPartTime(p.copyWith(monthlyIncome: 5000), PartTimeJob.cafe);
+      await tester.pumpWidget(app(ShellScreen(controller: c)));
+      await tester.pumpAndSettle();
+      await tap(find.byKey(const ValueKey('home-payslip')));
+      expect(find.widgetWithText(BottomSheet, s.paySlip), findsOneWidget);
+      expect(find.text('-RM 160.29'), findsOneWidget);
+      await tap(find.text(s.payMore));
+      expect(find.text('RM 53,850.00'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets(
       'compare CPI prices on phone and tablet, swap both bags and pay once',
@@ -239,7 +367,7 @@ void main() {
       expect(closed.result.balanceChange,
           closeTo(engine.projectedShoppingNet(next), .01));
       expect(closed.player.bankBalance,
-          closeTo(next.bankBalance + next.monthlyIncome - effect.cost, .01));
+          closeTo(next.bankBalance + next.takeHome - effect.cost, .01));
       final history = SpendingMonth.fromResult(next, closed.result);
       expect(history.expenses['Previous event'] ?? 0, effect.cost);
       expect(closed.player.pendingEffect, FollowUp.none);
@@ -263,7 +391,7 @@ void main() {
         engine.laptopEvent(student).resolve(3).followUp, FollowUp.studyDelay);
     for (final id in ['used_laptop', 'laptop_repair']) {
       c.player = p.copyWith(pendingEffect: FollowUp.studyDelay);
-      expect(engine.projectedShoppingNet(c.player!), 3000 - 215 - 240);
+      expect(engine.projectedShoppingNet(c.player!), p.takeHome - 215 - 240);
       final forecast = engine.projectedShoppingNet(c.player!,
           basketIds: [id], basketTotal: item(id).price);
       c.buyBasket({item(id): 1});
@@ -273,7 +401,7 @@ void main() {
           engine.endMonth(c.player!, resolvedEvent: quiet).result.balanceChange,
           forecast);
       c.removePurchase(c.player!.purchases.single, 1);
-      expect(engine.projectedShoppingNet(c.player!), 3000 - 215 - 240);
+      expect(engine.projectedShoppingNet(c.player!), p.takeHome - 215 - 240);
       expect(c.player!.dueEffect, FollowUp.studyDelay);
     }
   });
@@ -288,7 +416,8 @@ void main() {
     final close = engine.endMonth(before, resolvedEvent: event.resolve(1));
     expect(close.result.actualExpenses['Previous event'], 60);
     expect(close.player.pendingEffect, FollowUp.fridgeWait);
-    expect(engine.projectedShoppingNet(close.player), 2982);
+    expect(
+        engine.projectedShoppingNet(close.player), close.player.takeHome - 18);
   });
 
   testWidgets(
@@ -334,6 +463,41 @@ void main() {
       expect(c.player!.bankBalance, 4820);
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('repair preview matches the insured choice and history',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.binding.setSurfaceSize(const Size(320, 740));
+    c.player = p.copyWith(assets: [
+      OwnedAsset.fullyPaid(item('used_compact_car'))
+    ]).withCover({Cover.vehicle});
+    final before = c.player!;
+    final breakdown = Iterable.generate(200, (_) => engine.rollEvent(before))
+        .firstWhere((event) => event.risk == Cover.vehicle);
+    await tester.pumpWidget(MaterialApp(
+        home: ShellScreen(
+            controller: c,
+            practiceEvent: breakdown,
+            onPracticeMonthEnded: (_, result) async {})));
+    await tester.pumpAndSettle();
+    final end = find.text('End month & calculate results');
+    await tester.ensureVisible(end);
+    await tester.tap(end);
+    await tester.pumpAndSettle();
+    expect(find.text('You pay RM 216.00'), findsOneWidget);
+    expect(find.text('You pay RM 144.00'), findsOneWidget);
+    final option = find.byKey(const ValueKey('scenario-choice-1'));
+    await tester.ensureVisible(option);
+    await tester.pumpAndSettle();
+    await tester.tap(option);
+    await tester.pumpAndSettle();
+    final history = c.spendingHistory.single;
+    expect(history.expenses['Insurance premiums'], 25);
+    expect(history.expenses['Life event'], 144);
+    expect(history.balanceChange,
+        closeTo(engine.projectedShoppingNet(before) - 144, .001));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

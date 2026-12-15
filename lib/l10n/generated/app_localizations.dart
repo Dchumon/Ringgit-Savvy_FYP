@@ -8690,6 +8690,786 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Indigenous East Malaysian female'**
   String get avatarIndigenousF;
+
+  /// No description provided for @dineInclusive.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges included'**
+  String get dineInclusive;
+
+  /// No description provided for @dineFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast food'**
+  String get dineFast;
+
+  /// No description provided for @dineCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual dining'**
+  String get dineCasual;
+
+  /// No description provided for @dineMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu subtotal'**
+  String get dineMenu;
+
+  /// No description provided for @dineService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service charge (10%)'**
+  String get dineService;
+
+  /// No description provided for @dineTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Service tax (6%)'**
+  String get dineTax;
+
+  /// No description provided for @dineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No service charge or SST'**
+  String get dineNone;
+
+  /// No description provided for @dineFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total payable'**
+  String get dineFinal;
+
+  /// No description provided for @dineCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'View receipt'**
+  String get dineCheck;
+
+  /// No description provided for @dineRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Both charges use the menu price. Service tax excludes the service charge.'**
+  String get dineRates;
+
+  /// No description provided for @dineOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Each restaurant affects wellbeing once per month, even with repeat orders.'**
+  String get dineOnce;
+
+  /// No description provided for @netPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Take-home pay'**
+  String get netPay;
+
+  /// No description provided for @paySlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payslip'**
+  String get paySlip;
+
+  /// No description provided for @payIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Available income'**
+  String get payIncome;
+
+  /// No description provided for @payGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross wages'**
+  String get payGross;
+
+  /// No description provided for @payShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Part-time wages'**
+  String get payShift;
+
+  /// No description provided for @payEpf.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee EPF'**
+  String get payEpf;
+
+  /// No description provided for @paySocso.
+  ///
+  /// In en, this message translates to:
+  /// **'SOCSO'**
+  String get paySocso;
+
+  /// No description provided for @payEis.
+  ///
+  /// In en, this message translates to:
+  /// **'EIS'**
+  String get payEis;
+
+  /// No description provided for @payPcb.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated tax (PCB)'**
+  String get payPcb;
+
+  /// No description provided for @payTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total deductions'**
+  String get payTotal;
+
+  /// No description provided for @payEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer EPF'**
+  String get payEmployer;
+
+  /// No description provided for @paySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'EPF savings'**
+  String get paySaved;
+
+  /// No description provided for @payRetirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Retirement savings'**
+  String get payRetirement;
+
+  /// No description provided for @payEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education balance'**
+  String get payEducation;
+
+  /// No description provided for @payCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Added this month'**
+  String get payCredit;
+
+  /// No description provided for @payRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated annual taxable income'**
+  String get payRelief;
+
+  /// No description provided for @payMore.
+  ///
+  /// In en, this message translates to:
+  /// **'How is this calculated?'**
+  String get payMore;
+
+  /// No description provided for @payNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Game estimate for a Malaysian resident using 2025 tax bands. We project 12 months of current wages from all jobs, deduct personal, EPF and social security reliefs, apply progressive rates and the individual rebate, then divide by 12. Allowances are excluded. Actual payroll deductions may differ.'**
+  String get payNote;
+
+  /// No description provided for @payFundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances are from previous months. At month-end both EPF shares are credited once. In this game, 3% of wages goes to education savings and the rest to retirement. Employer contributions do not reduce your pay.'**
+  String get payFundNote;
+
+  /// No description provided for @payOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated take-home range'**
+  String get payOffer;
+
+  /// No description provided for @payAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After deductions'**
+  String get payAfter;
+
+  /// No description provided for @payAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'No payroll deductions on your allowance.'**
+  String get payAllowance;
+
+  /// No description provided for @payChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in take-home pay'**
+  String get payChange;
+
+  /// No description provided for @payForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated take-home'**
+  String get payForecast;
+
+  /// No description provided for @payDeduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll deductions'**
+  String get payDeduct;
+
+  /// No description provided for @payStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance and net pay'**
+  String get payStudy;
+
+  /// No description provided for @dishRotiCanai.
+  ///
+  /// In en, this message translates to:
+  /// **'Roti Canai'**
+  String get dishRotiCanai;
+
+  /// No description provided for @dishRotiCanaiDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaky flatbread with a bowl of dhal.'**
+  String get dishRotiCanaiDetails;
+
+  /// No description provided for @dishMeeGoreng.
+  ///
+  /// In en, this message translates to:
+  /// **'Mee Goreng'**
+  String get dishMeeGoreng;
+
+  /// No description provided for @dishMeeGorengDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Wok-fried noodles with a sunny-side-up egg.'**
+  String get dishMeeGorengDetails;
+
+  /// No description provided for @dishTehTarik.
+  ///
+  /// In en, this message translates to:
+  /// **'Teh Tarik'**
+  String get dishTehTarik;
+
+  /// No description provided for @dishTehTarikDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Freshly pulled milk tea with a frothy top.'**
+  String get dishTehTarikDetails;
+
+  /// No description provided for @dishChickenCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fried Chicken Combo'**
+  String get dishChickenCombo;
+
+  /// No description provided for @dishChickenComboDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Crispy fried chicken, fries and a drink.'**
+  String get dishChickenComboDetails;
+
+  /// No description provided for @dishChickenBurger.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken Burger'**
+  String get dishChickenBurger;
+
+  /// No description provided for @dishChickenBurgerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Crispy chicken, tomato and lettuce in a toasted bun.'**
+  String get dishChickenBurgerDetails;
+
+  /// No description provided for @dishChickenWrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Grilled Chicken Wrap'**
+  String get dishChickenWrap;
+
+  /// No description provided for @dishChickenWrapDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Grilled chicken and crunchy vegetables in a tortilla.'**
+  String get dishChickenWrapDetails;
+
+  /// No description provided for @dishFries.
+  ///
+  /// In en, this message translates to:
+  /// **'French Fries'**
+  String get dishFries;
+
+  /// No description provided for @dishFriesDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'A small carton of golden fries.'**
+  String get dishFriesDetails;
+
+  /// No description provided for @dishSoda.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft Drink'**
+  String get dishSoda;
+
+  /// No description provided for @dishSodaDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'A chilled fizzy drink with ice.'**
+  String get dishSodaDetails;
+
+  /// No description provided for @dishFamilyBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Chicken Bucket'**
+  String get dishFamilyBucket;
+
+  /// No description provided for @dishFamilyBucketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'A bucket of fried chicken to share.'**
+  String get dishFamilyBucketDetails;
+
+  /// No description provided for @dishChickenChop.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken Chop'**
+  String get dishChickenChop;
+
+  /// No description provided for @dishChickenChopDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Grilled chicken with black pepper sauce and salad.'**
+  String get dishChickenChopDetails;
+
+  /// No description provided for @dishFishChips.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish and Chips'**
+  String get dishFishChips;
+
+  /// No description provided for @dishFishChipsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Battered fish, fries and a lemon wedge.'**
+  String get dishFishChipsDetails;
+
+  /// No description provided for @dishNasiKerabu.
+  ///
+  /// In en, this message translates to:
+  /// **'Nasi Kerabu'**
+  String get dishNasiKerabu;
+
+  /// No description provided for @dishNasiKerabuDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Butterfly pea rice with chicken, herbs and crackers.'**
+  String get dishNasiKerabuDetails;
+
+  /// No description provided for @dishGrilledSalmon.
+  ///
+  /// In en, this message translates to:
+  /// **'Grilled Salmon'**
+  String get dishGrilledSalmon;
+
+  /// No description provided for @dishGrilledSalmonDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Grilled salmon with broccoli and roasted vegetables.'**
+  String get dishGrilledSalmonDetails;
+
+  /// No description provided for @dishMushroomPasta.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushroom Carbonara'**
+  String get dishMushroomPasta;
+
+  /// No description provided for @dishMushroomPastaDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaghetti tossed in creamy mushroom sauce.'**
+  String get dishMushroomPastaDetails;
+
+  /// No description provided for @dishLavaCake.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocolate Lava Cake'**
+  String get dishLavaCake;
+
+  /// No description provided for @dishLavaCakeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm chocolate cake with a melting centre.'**
+  String get dishLavaCakeDetails;
+
+  /// No description provided for @dishLemonTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Iced Lemon Tea'**
+  String get dishLemonTea;
+
+  /// No description provided for @dishLemonTeaDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Black tea over ice with fresh lemon slices.'**
+  String get dishLemonTeaDetails;
+
+  /// No description provided for @expressRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include 6% service tax (SST).'**
+  String get expressRates;
+
+  /// No description provided for @seriRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include a 10% service charge and 6% service tax (SST).'**
+  String get seriRates;
+
+  /// No description provided for @coverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get coverTitle;
+
+  /// No description provided for @coverBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance premiums'**
+  String get coverBills;
+
+  /// No description provided for @coverOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover selected'**
+  String get coverOff;
+
+  /// No description provided for @coverMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical cover'**
+  String get coverMedical;
+
+  /// No description provided for @coverVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle cover'**
+  String get coverVehicle;
+
+  /// No description provided for @coverStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose before you end the month. Your selection renews each month until you change it. You pay the premium even in a quiet month.'**
+  String get coverStart;
+
+  /// No description provided for @coverHealthOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the unexpected clinic visit counts. Shop purchases and routine healthcare are excluded.'**
+  String get coverHealthOnly;
+
+  /// No description provided for @coverVehicleOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers the car breakdown event, whichever repair you choose. Excludes instalments and other transport costs. Ends when you sell your last car.'**
+  String get coverVehicleOnly;
+
+  /// No description provided for @coverNeedCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Available when your household owns a car.'**
+  String get coverNeedCar;
+
+  /// No description provided for @coverRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays {rate}% up to {limit} per event'**
+  String coverRate(String rate, String limit);
+
+  /// No description provided for @coverExample.
+  ///
+  /// In en, this message translates to:
+  /// **'If the bill is {bill}, you pay {share} plus the premium.'**
+  String coverExample(String bill, String share);
+
+  /// No description provided for @coverForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net before an event'**
+  String get coverForecast;
+
+  /// No description provided for @coverConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save selection'**
+  String get coverConfirm;
+
+  /// No description provided for @coverGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Ringgit Savvy sets the premiums, coverage percentages and payout limits for this simulation. No insurer supplied these figures.'**
+  String get coverGame;
+
+  /// No description provided for @coverBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Original bill'**
+  String get coverBill;
+
+  /// No description provided for @coverPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance paid'**
+  String get coverPaid;
+
+  /// No description provided for @coverShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share'**
+  String get coverShare;
+
+  /// No description provided for @coverNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No covered bill this month. Your premium still applies.'**
+  String get coverNone;
+
+  /// No description provided for @coverUninsured.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid the full bill. Compare optional cover in Assets for future months.'**
+  String get coverUninsured;
+
+  /// No description provided for @coverBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {bill} · Insurance pays {paid}'**
+  String coverBefore(String bill, String paid);
+
+  /// No description provided for @coverChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay {amount}'**
+  String coverChoice(String amount);
+
+  /// No description provided for @coachWages.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your take-home pay'**
+  String get coachWages;
+
+  /// No description provided for @coachSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the payslip under your bank balance. Compare gross wages with available income, then close it. Use available income for your budget.'**
+  String get coachSlip;
+
+  /// No description provided for @coachCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is cover worth the cost?'**
+  String get coachCoverTitle;
+
+  /// No description provided for @coachCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Insurance and try medical cover. Watch the monthly net change. Save your choice or close to continue.'**
+  String get coachCover;
+
+  /// No description provided for @questMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare restaurant bills'**
+  String get questMenuTitle;
+
+  /// No description provided for @questMenuHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a dish at each of two different restaurants. Compare the final prices, including charges.'**
+  String get questMenuHint;
+
+  /// No description provided for @questWagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your payslip'**
+  String get questWagesTitle;
+
+  /// No description provided for @questWagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your payslip on Home to check how much of your wages you can spend.'**
+  String get questWagesHint;
+
+  /// No description provided for @questCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What will the clinic cost?'**
+  String get questCoverTitle;
+
+  /// No description provided for @questCoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise adding the premium to your share of a medical bill.'**
+  String get questCoverHint;
+
+  /// No description provided for @questCoverQ.
+  ///
+  /// In en, this message translates to:
+  /// **'A clinic visit costs RM200. Your plan pays 80% and costs RM30 a month. How much do you spend this month including the premium?'**
+  String get questCoverQ;
+
+  /// No description provided for @questCoverWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan pays RM160. You pay RM40 for the visit and RM30 for the premium. In a quiet month you still pay RM30.'**
+  String get questCoverWhy;
+
+  /// No description provided for @recapDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant charges included in spending'**
+  String get recapDining;
+
+  /// No description provided for @coverCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'With this selection'**
+  String get coverCompare;
+
+  /// No description provided for @coverNoPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Without cover'**
+  String get coverNoPlan;
+
+  /// No description provided for @coverSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'After purchases, loans and premiums'**
+  String get coverSpend;
+
+  /// No description provided for @glossSstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SST / Service tax'**
+  String get glossSstTitle;
+
+  /// No description provided for @glossSstMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Service tax is a tax on certain services. A restaurant’s service charge is a separate fee.'**
+  String get glossSstMeaning;
+
+  /// No description provided for @glossSstGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayam Express adds 6% tax. Dapur Seri also adds a 10% fee. Both use the menu price. Compare the final price on each card.'**
+  String get glossSstGame;
+
+  /// No description provided for @glossPcbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PCB / Monthly tax deduction'**
+  String get glossPcbTitle;
+
+  /// No description provided for @glossPcbMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'An employer deducts estimated income tax from wages each month.'**
+  String get glossPcbMeaning;
+
+  /// No description provided for @glossPcbGame.
+  ///
+  /// In en, this message translates to:
+  /// **'The game combines job earnings for the estimate and excludes allowances. Open your payslip on Home to see the calculation.'**
+  String get glossPcbGame;
+
+  /// No description provided for @glossSocsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOCSO / PERKESO'**
+  String get glossSocsoTitle;
+
+  /// No description provided for @glossSocsoMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Social security contributions help protect workers against employment injuries and invalidity.'**
+  String get glossSocsoMeaning;
+
+  /// No description provided for @glossSocsoGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payslip shows the employee contribution. Optional clinic cover in Assets is separate.'**
+  String get glossSocsoGame;
+
+  /// No description provided for @glossEisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EIS / Employment Insurance System'**
+  String get glossEisTitle;
+
+  /// No description provided for @glossEisMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment insurance supports eligible workers who lose their jobs.'**
+  String get glossEisMeaning;
+
+  /// No description provided for @glossEisGame.
+  ///
+  /// In en, this message translates to:
+  /// **'The payslip includes the contribution. Losing a job in the game does not trigger an EIS payout.'**
+  String get glossEisGame;
+
+  /// No description provided for @glossInsuranceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance and premiums'**
+  String get glossInsuranceTitle;
+
+  /// No description provided for @glossInsuranceMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A premium is the price of cover. The policy pays part of an eligible bill up to a limit. You pay the rest.'**
+  String get glossInsuranceMeaning;
+
+  /// No description provided for @glossInsuranceGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the monthly premium with your share of a surprise bill in Assets. Cover renews until you change it. No bill means no payout. Ringgit Savvy uses fictional insurance rates for budgeting practice.'**
+  String get glossInsuranceGame;
+
+  /// No description provided for @workMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get workMonth;
+
+  /// No description provided for @workLoadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Workload'**
+  String get workLoadLabel;
+
+  /// No description provided for @workLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have two active commitments.'**
+  String get workLimit;
+
+  /// No description provided for @workStudyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your side job before starting or resuming studies.'**
+  String get workStudyLimit;
+
+  /// No description provided for @cloudSaveConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer save exists. Reload to use the cloud version. Unsynced changes will be lost.'**
+  String get cloudSaveConflict;
+
+  /// No description provided for @accountChangedLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Account changed while loading.'**
+  String get accountChangedLoading;
+
+  /// No description provided for @historyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'History is unavailable.'**
+  String get historyUnavailable;
 }
 
 class _AppLocalizationsDelegate

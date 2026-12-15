@@ -9,6 +9,12 @@ Future<void> showQuestChallenge(
   final expected = controller.player!;
   final s = appStrings(context);
   final (prompt, options, correct, why) = switch (quest.id) {
+    'cover_quiz' => (
+        s.questCoverQ,
+        ['RM 40', 'RM 70', 'RM 230'],
+        1,
+        s.questCoverWhy
+      ),
     'basket_swap' => (
         s.questSwapQ,
         ['4 kg · RM20', '5 kg · RM23', '5 kg · RM30'],

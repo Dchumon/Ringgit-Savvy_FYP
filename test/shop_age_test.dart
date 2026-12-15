@@ -190,7 +190,7 @@ void main() {
     expect(find.text('Groceries covered'), findsOneWidget);
     expect(find.text('Healthcare covered'), findsOneWidget);
     final forecast =
-        find.text('Projected monthly net after scheduled bills: RM 172.00');
+        find.text('Projected monthly net after scheduled bills: RM 125.55');
     final basketScroll = find.descendant(
       of: find.byType(BottomSheet),
       matching: find.byType(Scrollable),

@@ -275,7 +275,7 @@ void main() {
     await tester.ensureVisible(start);
     await tester.tap(start);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Step 1 of 8'), findsOneWidget);
+    expect(find.textContaining('Step 1 of 10'), findsOneWidget);
     expect(onboarding.householdRequest, isNull);
 
     await tester.tap(find.text('Exit tutorial'));
@@ -450,13 +450,17 @@ void main() {
     await tapAndSettle(tester,find.byKey(const ValueKey('monthly-plan')));
     expect(find.text('Monthly plan'), findsOneWidget);
     await tapAndSettle(tester,find.byType(CloseButton));
-    expect(find.text('Step 2 of 8'), findsOneWidget);
+    expect(find.text('Step 2 of 10'), findsOneWidget);
+    await tapAndSettle(tester,find.byKey(const ValueKey('home-payslip')));
+    expect(find.text('Available income'), findsOneWidget);
+    await tapAndSettle(tester,find.byType(CloseButton));
+    expect(find.text('Step 3 of 10'), findsOneWidget);
     await capture(tester,'coach-bills');
     await tapAndSettle(tester,find.text('Utilities due'));
     await tapAndSettle(tester,find.text('Pay RM 60.00'));
     expect(find.text('PAID'), findsOneWidget);
     await tapAndSettle(tester,find.text('Continue'));
-    expect(find.text('Step 3 of 8'), findsOneWidget);
+    expect(find.text('Step 4 of 10'), findsOneWidget);
     expect(find.text('Cover essentials'), findsOneWidget);
     expect(find.textContaining('Still needed'), findsOneWidget);
     final groceries = find.text('Seri Pagi');
@@ -498,7 +502,7 @@ void main() {
     ScaffoldMessenger.of(tester.element(next)).hideCurrentSnackBar();
     await tester.pumpAndSettle();
 
-    expect(find.text('Step 4 of 8'), findsOneWidget);
+    expect(find.text('Step 5 of 10'), findsOneWidget);
     final purchases = find.text("This month's purchases");
     await Scrollable.ensureVisible(tester.element(purchases), alignment: .5);
     await tester.pumpAndSettle();
@@ -510,16 +514,16 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
 
-    expect(find.text('Step 5 of 8'), findsOneWidget);
+    expect(find.text('Step 6 of 10'), findsOneWidget);
     await tapAndSettle(tester,find.text('Lower stress is better.'));
     await tapAndSettle(tester,find.byType(CloseButton));
-    expect(find.text('Step 6 of 8'), findsOneWidget);
+    expect(find.text('Step 7 of 10'), findsOneWidget);
     await tapAndSettle(tester,find.text('Try shopping quest'));
     await tapAndSettle(tester,find.byType(ChoiceChip).last);
     await tapAndSettle(tester,find.text('Check answer'));
     expect(find.text('Correct'),findsOneWidget);
     await tapAndSettle(tester,find.text('Close'));
-    expect(find.text('Step 7 of 8'), findsOneWidget);
+    expect(find.text('Step 8 of 10'), findsOneWidget);
     final practiceCar = find.text('Used Compact Car');
     await Scrollable.ensureVisible(tester.element(practiceCar), alignment: .5);
     await tester.pumpAndSettle();
@@ -528,9 +532,14 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator)).pop();
     await tester.pumpAndSettle();
 
-    expect(find.text('Step 8 of 8'), findsOneWidget);
+    expect(find.text('Step 9 of 10'), findsOneWidget);
+    await tapAndSettle(tester,find.byKey(const ValueKey('manage-cover')));
+    await tapAndSettle(tester,find.byKey(const ValueKey('cover-medical')));
+    await tapAndSettle(tester,find.byKey(const ValueKey('save-cover')));
+    expect(find.text('Step 10 of 10'), findsOneWidget);
     final practice =
         tester.widget<ShellScreen>(find.byType(ShellScreen)).controller;
+    expect(practice.player!.premiums, 30);
     final income = practice.player!.monthlyIncome;
     expect(practice.player!.purchases, isEmpty);
     Future<void> finishMonth(int choice) async {
@@ -562,6 +571,7 @@ void main() {
     await tapAndSettle(tester, find.text('Try again'));
     expect(practice.player!.month, 1);
     expect(practice.player!.monthlyIncome, income);
+    expect(practice.player!.premiums, 0);
     expect(practice.player!.bankBalance, 2000);
     expect(practice.player!.purchases, isEmpty);
     expect(practice.spendingHistory, isEmpty);
@@ -619,8 +629,8 @@ void main() {
       expect(find.text(strings.reviewRange), findsOneWidget);
       expect(find.text(strings.reviewAvailable), findsOneWidget);
       expect(find.text(strings.reviewStarting), findsNothing);
-      expect(find.textContaining('RM 1,735.00'), findsOneWidget);
-      expect(find.textContaining('RM 2,175.00'), findsOneWidget);
+      expect(find.textContaining('RM 1,503.35'), findsOneWidget);
+      expect(find.textContaining('RM 1,890.85'), findsOneWidget);
       await capture(tester, 'setup-$locale');
       expect(tester.takeException(), isNull);
     });

@@ -12,6 +12,89 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 15 December 2026
 
+### Update 5.5 - Long-term gameplay, cloud saves and screen checks
+
+**Batch A · Household budgets**
+
+The game rounds bank transactions, instalment deposits, outstanding principal and event costs to the nearest sen. The deposit preview uses the same calculation as checkout. The payslip simulation also corrects low-wage SOCSO and EIS bands. The payroll assumptions and limitations in 5.2 still apply.
+
+All 54 scripted households finished ten years. The table counts months when spending exceeded income. Each cell covers three runs of 120 months each.
+
+| Household tier | Careful | Typical | Frequent overspending | Frugal | Work and study | Job search |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B40 | 0 | 6 | 178 | 0 | 2 | 10 |
+| M40 | 0 | 1 | 199 | 0 | 0 | 6 |
+| T20 | 0 | 0 | 200 | 0 | 0 | 7 |
+
+The simulation uses fixed random seeds, households of one to three people, a paid-off home, 3% annual price growth for selected categories and automatic acceptance of promotions. It checks balances, forecasts, spending history, EPF savings and save restoration every month. The 6,480 months included 162 promotions, 9 returns to work, 9 graduations and 1,253 events with an insurance payout. A separate 120-month renter scenario checks dismissal, unemployment, rehiring and loan payoff.
+
+Careful households had no shortfalls. Frequent overspenders had shortfalls in 577 of 1,080 months. Budget Score thresholds and insurance premiums remain unchanged pending player feedback. These scenarios measure game behaviour under scripted choices and do not predict real household outcomes.
+
+**Batch B · Saves and performance**
+
+- Each household slot checks the cloud version before writing. A stale session warns the player before reloading would discard local changes. Rapid saves for the same slot share the latest waiting snapshot.
+- Monthly results travel with the household save until spending history catches up. If the history request fails or its response is lost, the game checks for the original record before retrying. Older saves can load without these extra fields.
+- Save and history writes remain separate. Reloading before the household save succeeds can still lose unsynced progress. Tests use a simulated Supabase service for both household slots. Live permissions and simultaneous device testing remain in 4.0D.
+- The town screen waits for a shop to open before pricing its products. Across 40 town rebuilds, product price requests fell from 5,320 to zero. Opening a shop and changing CPI still refresh prices. Inactive tabs pause animations.
+
+**Batch C · Layout and language**
+
+Home scores wrap on narrow screens. Wider screens keep spending, shopping, assets and history within readable widths. Widget tests cover all five tabs, a restaurant menu, Settings and 120 months of history at 320, 390, 430, 768, 1024, 1366 and 1920 logical pixels. They use English in light mode and Bahasa Melayu in dark mode with 30% larger text.
+
+Run `flutter test test/long_run_test.dart -r expanded` for the simulation table. Run `flutter test test/shop_performance_test.dart test/screen_sizes_test.dart test/supabase_save_test.dart` for focused performance, layout and cloud checks.
+
+**Verification for 5.5** - All 277 tests passed. Dart analysis found no issues, the translation audit passed for 1,552 bundled entries and the local release web build succeeded. The uncompressed main JavaScript file grew from 4,246,214 to 4,255,261 bytes. The shop measurement counts work avoided during play and does not measure device frame rates or download speed.
+
+### Update 5.4 - Financial literacy in everyday decisions
+
+- The adult tutorial now highlights the payslip when the practice household has wages. Players can compare gross wages and available income, then try insurance in Assets and watch the budget change. Both steps can be skipped. Retrying restores the practice household without changing the real save.
+- Three new rotating XP quests bring the pool to 43. Compare final prices at two different restaurants, open a payslip or solve a clinic bill that includes the premium. None requires buying a product or signing up for cover. Eligible quests still rotate across five slots each month.
+- The searchable English and Bahasa Melayu glossary now explains SST, PCB, SOCSO/PERKESO, EIS/SIP and insurance premiums. Open the explanations from restaurant receipts, the payslip calculation or the insurance screen.
+- The monthly recap identifies restaurant charges already included in spending. When insurance pays, players see the original event bill, the amount covered and their share. The preview for each repair option uses the same calculation as the final bill.
+
+### Update 5.3 - Optional household insurance
+
+Adult players can open **Assets → Insurance** to compare monthly net with and without cover. Select a plan and save before ending the month. Both plans start off, including on older saves. Closing the sheet discards unconfirmed changes.
+
+| Fictional plan | Monthly premium | Covered event | Maximum payment per event |
+| --- | --- | --- | --- |
+| Medical | RM 30 | 80% of an unexpected clinic bill | RM 500 |
+| Vehicle | RM 25 | 60% of either car breakdown option | RM 750 |
+
+Premiums are deducted once at month-end, even in quiet months. The selection renews until changed. Vehicle cover requires a car and ends when the household sells its last car. Adult students can also encounter these events. Routine healthcare, shopping and other transport events are excluded.
+
+For a RM 200 clinic visit, medical cover pays RM 160. Spending history records the remaining RM 40 as the life event and RM 30 as the premium. Buying a policy does not count towards a healthcare target.
+
+**Source of insurance figures** — Ringgit Savvy uses fictional premiums, coverage percentages and payout limits chosen for playtesting. The values are defined in the `Cover` enum in `lib/src/insurance.dart`. They do not come from insurer quotes, official rate tables or the monthly CPI data. Players can see this explanation in **Assets → Insurance** and the glossary.
+
+**Verification for 5.3 and 5.4** - All 263 tests passed and Dart analysis found no issues. The translation audit passed for 1,549 bundled entries. Checks covered monthly charges, cancellation, payout caps, older saves, selling the last vehicle, repair previews and spending history, tutorial retries, 43 reachable quests, and the insurance screen at 320, 390 and 1040 pixels. The local release web build passed. Live account checks and production deployment remain in 4.0D.
+
+### Update 5.2 - Monthly payslip and take-home pay
+
+- Tap the income amount on **Home** or open the payslip from the monthly plan. Players can see their main salary, part-time wages, allowance, employee EPF, SOCSO, EIS and estimated income tax (PCB). Expand the calculation to see how the game estimates tax.
+- The monthly budget, spending history, savings quests and Budget Score use take-home pay. Job offers, career earnings and income eligibility for loans still use gross pay. An offer or change of shifts previews how much the player could spend.
+- The game estimates contributions for each job separately. It combines wages for tax and excludes school and student allowances. At month-end, both EPF shares go into savings. The existing education allocation of 3% of wages comes from that total, with the remainder going to retirement. Older saves start with zero in the new retirement balance and keep their existing education balance.
+- The estimate annualises the current month's wages and uses YA 2025 resident bands, individual relief, capped EPF and social security relief, and the individual rebate. It omits year-to-date adjustments, bonuses and household-specific reliefs. Actual payroll deductions can differ.
+
+Reference material for the simulation includes [HASiL tax rates](https://www.hasil.gov.my/en/individu/kadar-cukai/), [tax reliefs](https://www.hasil.gov.my/en/individu/pelepasan-cukai/), [KWSP contributions](https://www.kwsp.gov.my/en/member/overview/contribution) and [PERKESO contributions](https://www.perkeso.gov.my/en/uncategorised/778-contributions.html).
+
+### Update 5.1 - Malaysian restaurants and itemised receipts
+
+The town has two new illustrated storefronts and 16 new food and drink illustrations across three menus. The menus use the existing product cards, comparison tools and basket controls. Each card shows the final price including applicable charges.
+
+| Restaurant | Charges in the game | Monthly effect before shopping caps |
+| --- | --- | --- |
+| Warung Sudut Kita | Menu price only | +1 Health, −1 Stress, +1 Joy |
+| Ayam Express | 6% service tax | −1 Health, −1 Stress, +2 Joy |
+| Dapur Seri | 10% service charge and 6% service tax | −2 Stress, +3 Joy |
+
+- Each restaurant affects wellbeing once per month when the player keeps at least one item from it. Buying more portions still costs money.
+- Both percentages use the CPI-adjusted menu price. Each charge rounds to the nearest sen per item. A RM 28.00 meal at Dapur Seri costs RM 32.48, including RM 2.80 in service charge and RM 1.68 in service tax. The tax excludes the service charge. See the [Royal Malaysian Customs service tax FAQ](https://mysst.customs.gov.my/faq-services-tax/).
+- Dish details and the basket show paper-style receipts with dot-matrix amounts. A mixed basket separates the receipts by restaurant. Players can reopen individual receipts in **Monthly purchases** and refund quantities at the amount actually paid. Older purchases keep their original prices.
+- Both updates support English and Bahasa Melayu.
+
+**Verification for 5.1 and 5.2** - All 250 tests passed, Dart analysis found no issues and the release web build included all 18 new images. Checks covered mixed baskets, partial refunds, receipts after reloading a save, deductions, EPF balances and 12 quiet months per household tier. Layout checks covered 320, 390 and 1040 pixel widths in English light mode and Malay dark mode.
+
 ### Update 4.0B - Household setup and review
 
 - **Review your household** shows the first month's income, essential costs, tuition where applicable and the amount left or short. Starting savings appear separately. The estimate uses current game prices when available and excludes optional purchases and life events.
@@ -120,6 +203,8 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 **Test coverage.** Quest tests simulate 900 household-months across B40, M40 and T20 profiles, check that all 40 objectives can appear and verify that reloading preserves the five assigned quests. Widget tests cover English and Bahasa Melayu on phone and desktop layouts.
 
 ## Planned updates
+
+- **Update 4.0D** — Complete final user acceptance testing, collect tester feedback, document results, verify live Supabase access and prepare the production deployment.
 
 **Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.
 

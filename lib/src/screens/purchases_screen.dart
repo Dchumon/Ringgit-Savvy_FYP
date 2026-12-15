@@ -4,6 +4,7 @@ import '../app.dart';
 import '../localization.dart';
 import '../models.dart';
 import '../widgets/common.dart';
+import '../widgets/utility_receipt.dart';
 import '../widgets/tutorial_pointer.dart';
 
 class PurchasesScreen extends StatelessWidget {
@@ -44,12 +45,18 @@ class PurchasesScreen extends StatelessWidget {
                     child: ListTile(
                       leading: Icon(purchase.type.categoryIcon),
                       title: AppText(purchase.name),
-                      subtitle: Text(purchase.canRemove
+                      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
+                        Text(purchase.canRemove
                           ? strings.purchaseLineDetails(
                               purchase.quantity.toString(),
                               ringgit(purchase.unitPaid),
                               ringgit(purchase.total))
                           : strings.assetPurchaseDetails),
+                        if (purchase.menuPrice != null && Restaurant.forId(purchase.itemId) != null)
+                          TextButton.icon(onPressed: () => DiningReceipt.showPaid(context,purchase),
+                            icon: const Icon(Icons.receipt_long_outlined,size:18),
+                            label: Text(strings.dineCheck)),
+                      ]),
                       trailing: purchase.canRemove
                           ? IconButton(
                               tooltip: strings.removePurchaseQuantity,

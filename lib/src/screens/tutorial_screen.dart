@@ -207,12 +207,14 @@ class _PracticeRecap extends StatelessWidget {
 
 enum _TutorialStep {
   home(0, 'Home', TutorialTarget.balance),
+  payslip(0, 'Home', TutorialTarget.payslip),
   bills(0, 'Home', TutorialTarget.bill),
   shop(2, 'Shop', TutorialTarget.shop),
   spending(1, 'Spending', TutorialTarget.purchases),
   wellbeing(0, 'Home', TutorialTarget.wellbeing),
   quests(3, 'Quests', TutorialTarget.quest),
   assets(4, 'Assets', TutorialTarget.asset),
+  insurance(4, 'Assets', TutorialTarget.insurance),
   endMonth(0, 'Home', TutorialTarget.endMonth);
 
   const _TutorialStep(this.tab, this.label, this.target);
@@ -299,6 +301,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
         : profile;
     _steps = [
       _TutorialStep.home,
+      if (!minor && _startingPlayer.payslip.wages > 0) _TutorialStep.payslip,
       if (_startingPlayer.utilityTotal > 0) _TutorialStep.bills,
       _TutorialStep.shop,
       _TutorialStep.spending,
@@ -307,6 +310,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
           q.id == ShoppingLesson.forPlayer(_startingPlayer).id && !q.complete))
         _TutorialStep.quests,
       if (_startingPlayer.assets.isNotEmpty) _TutorialStep.assets,
+      if (!minor) _TutorialStep.insurance,
       _TutorialStep.endMonth,
     ];
     _event = _practice.engine.practiceMonthEvent(_startingPlayer);
@@ -418,6 +422,16 @@ class _TutorialScreenState extends State<TutorialScreen> {
               s.practicePlanTitle,
               s.coachPlan,
               '${s.practiceMonth} · $forecast'
+            ),
+          TutorialTarget.payslip => (
+              s.coachWages,
+              s.coachSlip,
+              '${s.payIncome} · ${ringgit(player.takeHome)}'
+            ),
+          TutorialTarget.insurance => (
+              s.coachCoverTitle,
+              s.coachCover,
+              forecast
             ),
           TutorialTarget.bill => (
               s.coachBillTitle,

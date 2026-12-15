@@ -136,15 +136,20 @@ class SettingsScreen extends StatelessWidget {
                         onSwitched: () => Navigator.pop(context),
                       ),
                     ),
-                  if (controller.saveError != null)
+                  if (controller.canRetrySave || controller.saveConflict)
                     ListTile(
-                      title: AppText(controller.saveError!),
-                      trailing: TextButton(
-                        onPressed: controller.saving || busy
-                            ? null
-                            : controller.retryCloudSave,
-                        child: const AppText('Retry cloud save'),
-                      ),
+                      title: AppText(controller.saveError ?? controller.historyError ?? controller.cloudSaveStatus),
+                      subtitle: controller.saveConflict
+                          ? null
+                          : Align(
+                              alignment: Alignment.centerLeft,
+                              child: TextButton(
+                                onPressed: controller.saving || busy
+                                    ? null
+                                    : controller.retryCloudSave,
+                                child: const AppText('Retry cloud save'),
+                              ),
+                            ),
                     ),
                   if (player != null) ...[
                     const SizedBox(height: 20),

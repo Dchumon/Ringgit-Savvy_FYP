@@ -50,7 +50,7 @@ void main() {
     final before = household(age: 18);
     final outcome = engine.takeLoan(before, 'cimb', 5000, 2);
     expect(outcome.error, isNull);
-    expect(outcome.player.bankBalance, before.bankBalance + 5000);
+    expect(outcome.player.bankBalance, money(before.bankBalance + 5000));
     expect(outcome.player.monthlyIncome, before.monthlyIncome);
     expect(outcome.player.purchaseTotal, before.purchaseTotal);
     final duplicate = engine.takeLoan(outcome.player, 'maybank', 5000, 2);
@@ -99,7 +99,7 @@ void main() {
     expect(engine.settleLoan(settled, loan.id).player, same(settled));
     final closed = engine.endMonth(settled);
     expect(closed.result.loanPayments, 0);
-    expect(closed.player.bankBalance, closeTo(settled.bankBalance + settled.monthlyIncome, .001));
+    expect(closed.player.bankBalance, closeTo(settled.bankBalance + settled.takeHome, .001));
     final history = SpendingMonth.fromResult(settled, closed.result);
     expect(history.expenses[earlyDebtSettlementsLabel], loan.remainingBalance);
     expect(history.balanceChange, closeTo(history.income - history.totalSpent, .001));
@@ -133,8 +133,8 @@ void main() {
     final due = first.player.loanPaymentDue;
     final next = engine.endMonth(first.player);
     expect(next.result.loanPayments, due);
-    expect(next.result.balanceChange, first.player.monthlyIncome - due);
-    expect(next.player.bankBalance, closeTo(first.player.bankBalance + first.player.monthlyIncome - due, .001));
+    expect(next.result.balanceChange, first.player.takeHome - due);
+    expect(next.player.bankBalance, closeTo(first.player.bankBalance + first.player.takeHome - due, .001));
     expect(next.player.loans.single.remainingMonths, 23);
     expect(next.player.loans.single.remainingBalance, closeTo(borrowed.loans.single.totalRepayment - due, .001));
     final history = SpendingMonth.fromResult(first.player, next.result);
@@ -163,7 +163,7 @@ void main() {
     final history = SpendingMonth.fromResult(base, outcome.result);
     expect(outcome.result.assetPayments, 100);
     expect(history.totalSpent, base.purchaseTotal + 100 + base.loanPaymentDue);
-    expect(outcome.result.balanceChange, base.monthlyIncome - history.totalSpent);
+    expect(outcome.result.balanceChange, base.takeHome - history.totalSpent);
     expect(outcome.player.loans.single.remainingMonths, 23);
   });
 

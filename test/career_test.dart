@@ -24,7 +24,7 @@ void main() {
     expect(progress.totalEarnings, 53456.78);
     expect(outcome.player.progressFor(CareerPath.service).completedJobs, 0);
     expect(
-        outcome.player.bankBalance, player.bankBalance + player.monthlyIncome);
+        outcome.player.bankBalance, money(player.bankBalance + player.takeHome));
     final restored = PlayerState.fromJson(outcome.player.toJson());
     expect(restored.progressFor(CareerPath.technical).totalEarnings,
         progress.totalEarnings);

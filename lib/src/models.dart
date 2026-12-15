@@ -1,10 +1,19 @@
 import 'avatars.dart';
+import 'payroll.dart';
 import 'loans.dart';
 import 'education.dart';
+export 'payroll.dart';
 export 'education.dart';
 
 part 'milestones.dart';
+part 'dining.dart';
+part 'insurance.dart';
 part 'shopping_effects.dart';
+
+/// Round at transaction boundaries. The small tolerance handles binary
+/// representations just below a half-sen, including negative refunds.
+double money(double amount) =>
+    (amount * 100 + amount.sign * 1e-8).round() / 100;
 
 /// The enum names are also the tier codes stored in household and history JSON.
 enum HouseholdTier {
@@ -156,7 +165,7 @@ class Quest {
     _ => null,
   };
 
-  bool get practiceChallenge => const {'basket_swap','funding','repayments'}.contains(id);
+  bool get practiceChallenge => const {'basket_swap','funding','repayments','cover_quiz'}.contains(id);
 
   Quest copyWith({int? progress}) => Quest(
         id: id,
@@ -220,7 +229,7 @@ class OwnedAsset {
 
   factory OwnedAsset.fullyPaid(ShopItem item) => OwnedAsset(
     id: 'starting_${item.id}', name: item.name, type: item.type,
-    purchasePrice: item.price, resaleValue: item.price * .75,
+    purchasePrice: item.price, resaleValue: money(item.price * .75),
     remainingBalance: 0, monthlyPayment: 0, paymentPlan: PaymentPlan.full, icon: item.icon,
   );
 
@@ -301,6 +310,7 @@ class PurchaseLine {
     required this.type,
     required this.plan,
     required this.unitPaid,
+    this.menuPrice,
     required this.quantity,
   });
 
@@ -309,9 +319,11 @@ class PurchaseLine {
   final ProductType type;
   final PaymentPlan plan;
   final double unitPaid;
+  // Older purchases predate venue charges. Never recalculate them on restore.
+  final double? menuPrice;
   final int quantity;
 
-  double get total => unitPaid * quantity;
+  double get total => money(unitPaid * quantity);
   bool get canRemove => plan == PaymentPlan.once && type != ProductType.home && type != ProductType.car;
 
   PurchaseLine withQuantity(int quantity) => PurchaseLine(
@@ -319,6 +331,7 @@ class PurchaseLine {
         name: name,
         type: type,
         plan: plan,
+        menuPrice: menuPrice,
         unitPaid: unitPaid,
         quantity: quantity,
       );
@@ -328,6 +341,7 @@ class PurchaseLine {
         'name': name,
         'type': type.name,
         'plan': plan.name,
+        if (menuPrice != null) 'menuPrice': menuPrice,
         'unitPaid': unitPaid,
         'quantity': quantity,
       };
@@ -337,6 +351,7 @@ class PurchaseLine {
         name: json['name'] as String,
         type: ProductType.values.byName(json['type'] as String),
         plan: PaymentPlan.values.byName(json['plan'] as String),
+        menuPrice: (json['menuPrice'] as num?)?.toDouble(),
         unitPaid: (json['unitPaid'] as num).toDouble(),
         quantity: json['quantity'] as int,
       );
@@ -391,6 +406,8 @@ class HouseholdWellbeing {
 class LifeEvent {
   const LifeEvent(this.title, this.description, this.cost, this.icon,
       {this.choices = const [],
+      this.risk,
+      this.covered = 0,
       this.followUp = FollowUp.none,
       this.wellbeing = (
         health: 0,
@@ -401,6 +418,8 @@ class LifeEvent {
   final String description;
   final double cost;
   final String icon;
+  final Cover? risk;
+  final double covered;
   final WellbeingDelta wellbeing;
   final FollowUp followUp;
   final List<
@@ -412,10 +431,17 @@ class LifeEvent {
         WellbeingDelta wellbeing
       })> choices;
 
+  LifeEvent rounded() {
+    final amount = money(cost);
+    if (cost == amount) return this;
+    return LifeEvent(title, description, amount, icon, choices: choices,
+        risk: risk, covered: covered, wellbeing: wellbeing, followUp: followUp);
+  }
+
   LifeEvent resolve(int choiceIndex) {
     final choice = choices[choiceIndex];
-    return LifeEvent(title, choice.outcome, choice.cost, icon,
-        wellbeing: choice.wellbeing, followUp: choice.followUp);
+    return LifeEvent(title, choice.outcome, money(choice.cost), icon,
+        risk: risk, wellbeing: choice.wellbeing, followUp: choice.followUp);
   }
 }
 
@@ -480,12 +506,12 @@ class SpendingMonth {
   final String eventTitle;
   final Map<String, double> expenses;
 
-  double get totalSpent => expenses.values.fold(0, (sum, value) => sum + value);
+  double get totalSpent => money(expenses.values.fold<double>(0, (sum, value) => sum + value));
   bool get fullBreakdown => expenses.containsKey('Life event') && expenses.containsKey('Asset payments');
 
   factory SpendingMonth.fromResult(PlayerState before, MonthResult result) => SpendingMonth(
         month: before.month,
-        income: before.monthlyIncome + before.education.refundDue,
+        income: money(before.takeHome + before.education.refundDue),
         score: result.score,
         balanceChange: result.balanceChange,
         eventTitle: result.event.title,
@@ -662,6 +688,8 @@ class PlayerState {
     this.careerProgress = const {},
     this.employment = const Employment(),
     required this.monthlyIncome,
+    this.retirementSavings = 0,
+    this.insurance = const {},
     required this.bankBalance,
     required this.month,
     required this.xp,
@@ -730,7 +758,15 @@ class PlayerState {
           : employment.seekingWork
               ? 'Looking for work'
               : careerPath.occupationForLevel(careerLevel));
+  // Gross income is retained for job offers, eligibility and old saves.
   final double monthlyIncome;
+  final double retirementSavings;
+  final Set<Cover> insurance;
+  Payslip get payslip => Payslip.estimate(age: age, gross: monthlyIncome,
+      shiftPay: activeShifts?.monthlyPay ?? 0, student: education.fullTimeStudent);
+  double get takeHome => payslip.takeHome;
+  double takeHomeWithOffer(TierPromotionOffer offer) => copyWith(
+      monthlyIncome: offer.salary + (sideJob?.monthlyPay ?? 0)).takeHome;
   final double bankBalance;
   final int month;
   final int xp;
@@ -763,7 +799,7 @@ class PlayerState {
   final Map<String, double> cpiFactors;
   final Map<String, double> utilityReceiptLines;
 
-  double cpiPrice(double base, String? division) => (base * (cpiFactors[division] ?? 1) * 100).round() / 100;
+  double cpiPrice(double base, String? division) => money(base * (cpiFactors[division] ?? 1));
 
   // Illustrative monthly game costs, based on the current residence.
   // Use the frozen CPI factors rather than legacy fixed receipt amounts so
@@ -792,7 +828,7 @@ class PlayerState {
 
   double get loanPaymentDue => loans.fold(0.0, (sum, loan) => sum + loan.paymentDue(month));
 
-  double get purchaseTotal => purchaseSpending.values.fold(0.0, (sum, amount) => sum + amount);
+  double get purchaseTotal => money(purchaseSpending.values.fold<double>(0, (sum, amount) => sum + amount));
 
   double get earlyDebtSettlements =>
       purchaseSpending[earlyDebtSettlementsLabel] ?? 0;
@@ -802,7 +838,7 @@ class PlayerState {
 
   Map<String, double> recordExpense(String label, double amount) => {
         ...purchaseSpending,
-        label: (purchaseSpending[label] ?? 0) + amount,
+        label: money((purchaseSpending[label] ?? 0) + amount),
       };
 
   bool get isMinor => age < 18;
@@ -829,6 +865,8 @@ class PlayerState {
     Map<String, CareerProgress>? careerProgress,
     Employment? employment,
     double? monthlyIncome,
+    double? retirementSavings,
+    Set<Cover>? insurance,
     double? bankBalance,
     int? month,
     int? xp,
@@ -872,7 +910,9 @@ class PlayerState {
         careerProgress: careerProgress ?? this.careerProgress,
         employment: employment ?? this.employment,
         monthlyIncome: monthlyIncome ?? this.monthlyIncome,
-        bankBalance: bankBalance ?? this.bankBalance,
+        retirementSavings: retirementSavings ?? this.retirementSavings,
+        insurance: insurance ?? this.insurance,
+        bankBalance: money(bankBalance ?? this.bankBalance),
         month: month ?? this.month,
         xp: xp ?? this.xp,
         level: level ?? this.level,
@@ -914,6 +954,8 @@ class PlayerState {
         'employment': employment.toJson(),
         'careerProgress': careerProgress.map((key, value) => MapEntry(key, value.toJson())),
         'monthlyIncome': monthlyIncome,
+        'retirementSavings': retirementSavings,
+        'insurance': [for (final policy in activeCover) policy.name],
         'bankBalance': bankBalance,
         'month': month,
         'xp': xp,
@@ -971,8 +1013,13 @@ class PlayerState {
         if (formerOwner && (json['education'] as Map?)?['workStudy'] == true) 'paused': true,
       }),
       tier: HouseholdTier.values.byName((json['tier'] as String).toUpperCase()),
+      insurance: {
+        for (final policy in Cover.values)
+          if ((json['insurance'] as List?)?.contains(policy.name) ?? false) policy,
+      },
+      retirementSavings: (json['retirementSavings'] as num?)?.toDouble() ?? 0,
       monthlyIncome: formerOwner ? 0 : (json['monthlyIncome'] as num).toDouble(),
-      bankBalance: (json['bankBalance'] as num).toDouble(),
+      bankBalance: money((json['bankBalance'] as num).toDouble()),
       month: json['month'] as int,
       xp: json['xp'] as int,
       level: json['level'] as int,

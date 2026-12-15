@@ -164,11 +164,7 @@ class HomeScreen extends StatelessWidget {
                         : 'Pursue tertiary studies'),
                     onPressed: () {
                       if (player.sideJob != null) {
-                        showMessage(
-                            context,
-                            appStrings(context).localeName == 'ms'
-                                ? 'Lepaskan kerja sambilan sebelum belajar.'
-                                : 'Leave your side job before starting or resuming studies.');
+                        showMessage(context, appStrings(context).workStudyLimit);
                         return;
                       }
                       if (player.education.workStudy) {
@@ -198,7 +194,7 @@ class HomeScreen extends StatelessWidget {
                 leading: const Icon(Icons.schedule),
                 title: Text(appStrings(context).browsePartTime),
                 subtitle: Text(
-                    '${translate(context, 'Monthly income')} · ${ringgit(player.monthlyIncome)}'),
+                    '${appStrings(context).netPay} · ${ringgit(player.takeHome)}'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () async {
                   final job = await pickPartTime(context, player: player);
@@ -400,9 +396,10 @@ class HomeScreen extends StatelessWidget {
                                   const SizedBox(height: 6),
                                   AppText(offer.occupation),
                                   Text(appStrings(context).tierPromotionPay(
-                                    ringgit(player.monthlyIncome),
+                                    ringgit(player.mainIncome),
                                     ringgit(offer.salary),
                                   )),
+                                  Text('${appStrings(context).payAfter} · ${ringgit(player.takeHome)} → ${ringgit(player.takeHomeWithOffer(offer))}'),
                                   const SizedBox(height: 8),
                                   Wrap(
                                     spacing: 8,
@@ -487,7 +484,7 @@ class HomeScreen extends StatelessWidget {
                                 color: Theme.of(context)
                                     .colorScheme
                                     .onSurfaceVariant)),
-                    if (controller.saveError != null)
+                    if (controller.canRetrySave)
                       TextButton(
                           onPressed: controller.saving
                               ? null

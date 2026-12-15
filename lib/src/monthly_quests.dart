@@ -2,6 +2,24 @@ part of 'game_engine.dart';
 
 const _extraQuests = [
   Quest(
+      id: 'compare_menus',
+      title: 'Compare restaurant bills',
+      description: 'Open a dish at each of two different restaurants. Compare the final prices, including charges.',
+      target: 2,
+      rewardXp: 45),
+  Quest(
+      id: 'read_payslip',
+      title: 'Read your payslip',
+      description: 'Open your payslip on Home to check how much of your wages you can spend.',
+      target: 1,
+      rewardXp: 35),
+  Quest(
+      id: 'cover_quiz',
+      title: 'What will the clinic cost?',
+      description: 'Practise adding the premium to your share of a medical bill.',
+      target: 1,
+      rewardXp: 50),
+  Quest(
       id: 'debt_check',
       title: 'Check your repayments',
       description: 'Open View loans in Spending to review your debt payments.',
@@ -141,7 +159,7 @@ extension _MonthlyQuestRules on GameEngine {
         : player.bankBalance - player.utilityTotal;
     final margin =
         player == null ? double.infinity : afterEssentialTargets(player);
-    final income = player?.monthlyIncome ?? 1;
+    final income = player?.takeHome ?? 1;
     final needs = player == null
         ? 0.0
         : essentialTargetsFor(player)
@@ -221,7 +239,7 @@ extension _MonthlyQuestRules on GameEngine {
             'calm_month'
         ]);
       } else {
-        choose(['review_plan', 'basket_swap', 'repayments']);
+        choose(['review_plan', 'basket_swap', 'repayments', 'cover_quiz']);
       }
       if (player != null &&
           MilestoneProgress.hasDebt(player) &&
@@ -242,6 +260,7 @@ extension _MonthlyQuestRules on GameEngine {
           if (funds - needs >= 250) 'give',
           'basket_swap',
           'repayments',
+          'cover_quiz',
           'review_plan'
         ]);
       }
@@ -252,6 +271,8 @@ extension _MonthlyQuestRules on GameEngine {
         'subscriptions',
         'tech_prices',
         'meal_cost',
+        'compare_menus',
+        if (player != null && player.payslip.wages > 0) 'read_payslip',
         'compare'
       ]);
     }

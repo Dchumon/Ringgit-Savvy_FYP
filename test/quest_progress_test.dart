@@ -21,7 +21,7 @@ void main() {
   PlayerState reload(PlayerState p) =>
       PlayerState.fromJson(jsonDecode(jsonEncode(p.toJson())));
   test(
-      'five distinct and restorable slots, 40 reachable quests across profiles',
+      'five distinct and restorable slots, 43 reachable quests across profiles',
       () {
     final all = <String>{};
     final ms = AppLocalizationsMs();
@@ -51,6 +51,9 @@ void main() {
                   'funding',
                   'repayments',
                   'interview',
+                  'read_payslip',
+                  'cover_quiz',
+                  'compare_menus',
                   'debt_check'
                 }),
                 isEmpty);
@@ -83,7 +86,8 @@ void main() {
         }
       }
     }
-    expect(all, hasLength(40));
+    expect(all, containsAll(['read_payslip', 'cover_quiz', 'compare_menus']));
+    expect(all, hasLength(43));
     for (final b in Milestone.values) {
       expect(translateSavedText(ms, b.title), isNot(b.title));
       expect(translateSavedText(ms, b.description), isNot(b.description));
@@ -93,7 +97,9 @@ void main() {
       'starting wealth is excluded, savings survive reloads, badges and XP are issued once',
       () {
     final old = adult().toJson()..remove('milestones');
-    final first = PlayerState.fromJson(old);
+    // Net pay of RM1,215 leaves precisely RM1,000 after the targets.
+    final first = PlayerState.fromJson(old).copyWith(monthlyIncome: 1376.45);
+    expect(first.takeHome, 1215);
     expect(first.milestones.unlocked, isEmpty);
     expect(
         engine
@@ -110,7 +116,8 @@ void main() {
     final saved = reload(close.player);
     expect(saved.milestones.savedCents, 100000);
     expect(saved.milestones.unlocked['reserve'], 1);
-    final next = engine.endMonth(covered(saved.copyWith(monthlyIncome: 9215)),
+    final next = engine.endMonth(
+        covered(saved.copyWith(monthlyIncome: 11998.03)),
         resolvedEvent: quiet);
     expect(next.result.newMilestones, [Milestone.tenThousand]);
     expect(next.player.xp - saved.xp, next.result.xpGained);

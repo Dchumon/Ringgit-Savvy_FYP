@@ -4,6 +4,7 @@ import 'dart:math';
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart' hide PlayerState;
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -323,6 +324,11 @@ class GameController extends ChangeNotifier {
   String? loanSaveError;
   String? restoreError;
   String? saveError;
+  static const _conflictMessage =
+      'A newer save exists. Reload to use the cloud version. Unsynced changes will be lost.';
+  bool get saveConflict => saveError == _conflictMessage;
+  bool get canRetrySave => !saveConflict &&
+      (saveError != null || repository.historyPending);
   bool saving = false;
   bool switchingHousehold = false;
   int _saveRequests = 0;
@@ -350,7 +356,10 @@ class GameController extends ChangeNotifier {
     if (!canUseHouseholdProfiles || switchingHousehold || saving || loanSaving) {
       return 'Finish saving before switching households.';
     }
-    if (saveError != null) return 'Retry cloud save before switching households.';
+    if (saveConflict) return _conflictMessage;
+    if (saveError != null || repository.historyPending) {
+      return 'Retry cloud save before switching households.';
+    }
     final userId = repository.currentUser!.id;
     final target = householdSlot.other;
     switchingHousehold = true;
@@ -375,7 +384,7 @@ class GameController extends ChangeNotifier {
       selectedTab = 0;
       loanSaveError = null;
       spendingHistory = history;
-      historyError = historyLoadError;
+      historyError = historyLoadError ?? (repository.historyPending ? _historyWarning : null);
       return null;
     } catch (_) {
       return 'Could not open the other household.';
@@ -519,6 +528,9 @@ class GameController extends ChangeNotifier {
   Future<void> leaveSession() async {
     if (passwordRecovery || !guestMode) await repository.signOut();
     if (passwordRecovery) await repository.clearPasswordRecoveryRedirect();
+    // Late history responses belong to the account that just signed out.
+    _saveRequests++;
+    saving = false;
     player = null;
     repository.activeHousehold = HouseholdSlot.primary;
     spendingHistory = [];
@@ -737,6 +749,7 @@ class GameController extends ChangeNotifier {
     if (quest == null ||
         !(quest.practiceChallenge ||
             id == 'review_plan' ||
+            id == 'read_payslip' ||
             id == 'study_check' ||
             id == 'debt_check')) {
       return;
@@ -756,7 +769,11 @@ class GameController extends ChangeNotifier {
             !state.viewedCatalogItems.contains(comparisonKey);
     final categoryKey = 'category:${item.type.name}';
     final freshCategory = !state.viewedCatalogItems.contains(categoryKey);
+    final venue = item.restaurant;
+    final menuKey = venue == null ? null : 'menu:${venue.name}';
     final ids = {
+      if (menuKey != null && !state.viewedCatalogItems.contains(menuKey))
+        'compare_menus',
       if (freshView && item.type == ProductType.tech) 'tech_prices',
       if (freshView && item.type == ProductType.healthcare) 'care_prices',
       if (freshView && item.type == ProductType.entertainment) 'day_out',
@@ -777,6 +794,7 @@ class GameController extends ChangeNotifier {
           ...state.viewedCatalogItems,
           item.id,
           if (newComparison) comparisonKey,
+          if (menuKey != null) menuKey,
           if (ids.contains('meal_cost')) categoryKey,
         }),
         ids);
@@ -855,9 +873,10 @@ class GameController extends ChangeNotifier {
       name: item.name,
       type: item.type,
       plan: plan,
+      menuPrice: item.restaurant == null ? null : item.price,
       unitPaid: switch (plan) {
-        PaymentPlan.full || PaymentPlan.once => item.price,
-        PaymentPlan.instalment => item.price * .10,
+        PaymentPlan.full || PaymentPlan.once => item.checkoutPrice,
+        PaymentPlan.instalment => money(item.price * .10),
         PaymentPlan.rent => item.monthlyPayment,
       },
       quantity: quantity,
@@ -877,13 +896,13 @@ class GameController extends ChangeNotifier {
             asset.type == ProductType.home &&
             asset.paymentPlan == PaymentPlan.rent);
       }
-      final balance = plan == PaymentPlan.instalment ? item.price * .90 : 0.0;
+      final balance = plan == PaymentPlan.instalment ? money(item.price - upfront) : 0.0;
       assets.add(OwnedAsset(
         id: '${item.id}_${DateTime.now().millisecondsSinceEpoch}',
         name: item.name,
         type: item.type,
         purchasePrice: item.price,
-        resaleValue: item.price * .75,
+        resaleValue: money(item.price * .75),
         remainingBalance: balance,
         monthlyPayment: item.monthlyPayment,
         rentPaidThroughMonth: plan == PaymentPlan.rent ? p.month : 0,
@@ -897,6 +916,7 @@ class GameController extends ChangeNotifier {
             line.itemId == purchase.itemId &&
             line.type == purchase.type &&
             line.plan == purchase.plan &&
+            line.menuPrice == purchase.menuPrice &&
             line.unitPaid == purchase.unitPaid)
         : -1;
     if (matchingIndex < 0) {
@@ -995,14 +1015,27 @@ class GameController extends ChangeNotifier {
     return null;
   }
 
+  void updateCover(Set<Cover> selected) {
+    final state = player;
+    if (state == null || state.isMinor ||
+        selected.any((policy) => !policy.available(state))) {
+      return;
+    }
+    if (setEquals(selected, state.activeCover)) return;
+    player = state.withCover(selected);
+    notifyListeners();
+    unawaited(_save());
+  }
+
   void sellAsset(String assetId) {
     final asset = player!.assets.firstWhere((item) => item.id == assetId);
     final proceeds = max(0, asset.resaleValue - asset.remainingBalance);
     final updated = player!.assets.where((item) => item.id != assetId).toList();
-    player = player!.copyWith(
+    final afterSale = player!.copyWith(
       bankBalance: player!.bankBalance + proceeds,
       assets: updated,
     );
+    player = afterSale.withCover(player!.activeCover);
     notifyListeners();
     _save();
   }
@@ -1037,33 +1070,20 @@ class GameController extends ChangeNotifier {
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
     spendingHistory = [historyEntry, ...spendingHistory];
     player = outcome.player;
+    if (!guestMode) {
+      repository.queueMonth(historyEntry, before.tier, outcome.result.xpGained);
+    }
     notifyListeners();
-    // Results must not depend on the network or the browser's audio support.
+    // Persist the month with the save so history can be retried independently.
     if (!guestMode) {
       unawaited(_save());
-      unawaited(_recordMonthHistory(
-          historyEntry, before.tier, outcome.result.xpGained));
     }
     unawaited(_playMonthSound(outcome.result.positive));
     return outcome.result;
   }
 
-  Future<void> _recordMonthHistory(
-      SpendingMonth entry, HouseholdTier tier, int xp) async {
-    final slot = householdSlot;
-    final userId = repository.currentUser?.id;
-    bool currentHousehold() => householdSlot == slot && repository.currentUser?.id == userId;
-    try {
-      await repository.recordMonth(entry, tier, xp);
-      if (currentHousehold()) historyError = null;
-    } catch (_) {
-      if (currentHousehold()) {
-        historyError =
-            'Your monthly result is available in this session, but spending history could not sync to the cloud.';
-      }
-    }
-    if (!_disposed) notifyListeners();
-  }
+  static const _historyWarning =
+      'Your monthly result is available in this session, but spending history could not sync to the cloud.';
 
   Future<void> _playMonthSound(bool positive) async {
     try {
@@ -1091,9 +1111,20 @@ class GameController extends ChangeNotifier {
     saveError = null;
     notifyListeners();
     try {
-      await repository.save(state);
+      await repository.persist(state);
+      if (request == _saveRequests && !repository.historyPending &&
+          historyError == _historyWarning) {
+        historyError = null;
+      }
+    } on HistorySyncFailure {
+      if (request == _saveRequests) historyError = _historyWarning;
+    } on SaveConflict {
+      if (request == _saveRequests) {
+        saveError = _conflictMessage;
+      }
+      if (rethrowFailure) rethrow;
     } catch (_) {
-      if (identical(player, state) || request == _saveRequests) {
+      if (request == _saveRequests) {
         saveError = 'Cloud save failed · retry before reloading';
       }
       if (rethrowFailure) rethrow;
@@ -1106,7 +1137,7 @@ class GameController extends ChangeNotifier {
   Future<void> _loadHistory() async {
     try {
       spendingHistory = await repository.loadHistory();
-      historyError = null;
+      historyError = repository.historyPending ? _historyWarning : null;
     } catch (_) {
       spendingHistory = [];
       historyError = 'Could not load saved spending history.';

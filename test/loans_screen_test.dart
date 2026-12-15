@@ -62,7 +62,7 @@ void main() {
     await tester.ensureVisible(find.text('Take this loan'));
     await tester.tap(find.text('Take this loan'));
     await tester.pumpAndSettle();
-    expect(controller.player!.bankBalance, balance + 5000);
+    expect(controller.player!.bankBalance, money(balance + 5000));
     expect(controller.player!.loans.length, 1);
     expect(repository.saved!.loans.length, 1);
     expect(tester.takeException(), isNull);
@@ -126,7 +126,7 @@ void main() {
     expect(await controller.takeLoan('hlb', 5000, 2), isNotNull);
     repository.saveBarrier!.complete();
     expect(await first, isNull);
-    expect(controller.player!.bankBalance, balance + 5000);
+    expect(controller.player!.bankBalance, money(balance + 5000));
     expect(controller.player!.loans.length, 1);
   });
 
@@ -135,12 +135,12 @@ void main() {
     final balance = controller.player!.bankBalance;
     await controller.takeLoan('cimb', 5000, 2);
     expect(controller.loanSaveError, isNotNull);
-    expect(controller.player!.bankBalance, balance + 5000);
+    expect(controller.player!.bankBalance, money(balance + 5000));
     repository.failSave = false;
     await controller.saveLoanProgress();
     expect(controller.loanSaveError, isNull);
     expect(repository.saved!.loans.length, 1);
-    expect(repository.saved!.bankBalance, balance + 5000);
+    expect(repository.saved!.bankBalance, money(balance + 5000));
   });
 
   testWidgets('loan comparison wraps at a narrow screen width', (tester) async {

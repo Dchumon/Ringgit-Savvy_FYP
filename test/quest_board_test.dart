@@ -7,6 +7,8 @@ import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/shop_screen.dart';
 import 'package:rumah_ku_game/src/screens/quests_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/screens/assets_screen.dart';
+import 'package:rumah_ku_game/src/screens/quest_challenge.dart';
 import 'home_fixture.dart';
 
 void main() {
@@ -44,6 +46,93 @@ void main() {
       c.engine.currentQuests(c.player!).firstWhere((q) => q.id == id);
   ShopItem item(String id) =>
       ShopScreen.catalogForAge(c.player!.age).firstWhere((i) => i.id == id);
+  test('restaurant comparisons require two venues and survive reload', () {
+    assign(['compare_menus', 'read_payslip']);
+    c.recordCatalogView(item('roti_canai'));
+    c.recordCatalogView(item('mee_goreng'));
+    expect(status('compare_menus').progress, 1);
+    c.player = PlayerState.fromJson(c.player!.toJson());
+    c.recordCatalogView(item('roti_canai'));
+    expect(status('compare_menus').progress, 1);
+    c.recordCatalogView(item('chicken_chop'));
+    expect(status('compare_menus').complete, isTrue);
+    c.recordQuestAction('read_payslip');
+    expect(status('read_payslip').complete, isTrue);
+    expect(c.player!.purchases, isEmpty);
+  });
+
+  test('selling the last car ends vehicle cover without stopping medical cover',
+      () {
+    final car = OwnedAsset.fullyPaid(item('used_compact_car'));
+    c.player = c.player!.copyWith(assets: [car]);
+    c.updateCover(Cover.values.toSet());
+    expect(c.player!.premiums, 55);
+    c.sellAsset(car.id);
+    expect(c.player!.premiums, 30);
+    expect(c.player!.insurance, {Cover.medical});
+    c.player = c.player!.copyWith(assets: [car]);
+    expect(c.player!.premiums, 30);
+  });
+
+  for (final (width, language) in [
+    (320.0, 'ms'),
+    (390.0, 'en'),
+    (1040.0, 'en')
+  ]) {
+    testWidgets('cover preview, cancellation and quiz at $width',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 740);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final car = OwnedAsset.fullyPaid(item('used_compact_car'));
+      c.player = c.player!.copyWith(assets: [car]);
+      assign(['cover_quiz']);
+      final cash = c.player!.bankBalance;
+      await tester.pumpWidget(MaterialApp(
+          theme: language == 'ms' ? ThemeData.dark() : ThemeData.light(),
+          locale: Locale(language),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: AssetsScreen(controller: c))));
+      await tester.pumpAndSettle();
+      Future<void> tap(Finder target) async {
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      Finder key(String id) => find.byKey(ValueKey(id));
+      await tap(key('manage-cover'));
+      final strings = appStrings(tester.element(find.byType(AssetsScreen)));
+      expect(find.text(strings.coverGame).hitTestable(), findsOneWidget);
+      expect(strings.coverGame, contains('Ringgit Savvy'));
+      await tap(key('cover-medical'));
+      expect(find.text('RM 30.00'), findsOneWidget);
+      await tap(find.byType(CloseButton));
+      expect(c.player!.premiums, 0);
+      await tap(key('manage-cover'));
+      await tap(key('cover-medical'));
+      await tap(key('cover-vehicle'));
+      expect(find.text('RM 55.00'), findsOneWidget);
+      await tap(key('save-cover'));
+      expect(c.player!.premiums, 55);
+      expect(c.player!.bankBalance, cash);
+      final dialog = showQuestChallenge(
+          tester.element(find.byType(AssetsScreen)), c, status('cover_quiz'));
+      await tester.pumpAndSettle();
+      await tap(find.text('RM 40'));
+      expect(status('cover_quiz').complete, isFalse);
+      await tap(find.text('RM 70'));
+      expect(status('cover_quiz').complete, isTrue);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      await dialog;
+      expect(c.player!.bankBalance, cash);
+      expect(tester.takeException(), isNull);
+    });
+  }
   test(
       'unique views and food versus delivery keep partial progress after reload',
       () {

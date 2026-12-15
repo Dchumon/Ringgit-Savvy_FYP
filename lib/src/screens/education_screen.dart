@@ -469,7 +469,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
       icon: Icons.school_outlined,
       title: strings.adultStudyProgramme,
       children: [
-        Text(strings.adultStudySalary, style: supportingStyle), Text("+2 ${translate(context, 'Stress')} / ${translate(context, 'Month')}"),
+        Text(strings.adultStudySalary, style: supportingStyle), Text("+2 ${translate(context, 'Stress')} / ${strings.workMonth}"),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,

@@ -1,3 +1,4 @@
+import 'dart:ui' show Locale;
 import 'localization.dart';
 
 enum GlossaryTerm {
@@ -10,70 +11,107 @@ enum GlossaryTerm {
   interest,
   buffer,
   budget,
-  wellbeing
+  wellbeing,
+  sst,
+  pcb,
+  socso,
+  eis,
+  insurance,
 }
 
 class GlossaryEntry {
   const GlossaryEntry(
-      this.term, this.title, this.meaning, this.game, this.aliases);
+      this.term, this.title, this.meaning, this.game, this.aliases,
+      [this.keywords = '']);
   final GlossaryTerm term;
-  final String title, meaning, game, aliases;
-  bool matches(String query) => '$title $meaning $game $aliases'
+  final String title, meaning, game, aliases, keywords;
+  bool matches(String query) => '$title $meaning $game $aliases $keywords'
       .toLowerCase()
       .contains(query.trim().toLowerCase());
 }
 
-List<GlossaryEntry> glossaryEntries(AppLocalizations s) => [
-      GlossaryEntry(GlossaryTerm.ptptn, s.glossaryPtptnTitle,
-          s.glossaryPtptnMeaning, s.glossaryPtptnGame, 'PTPTN PTPTN'),
-      GlossaryEntry(GlossaryTerm.epf, s.glossaryEpfTitle, s.glossaryEpfMeaning,
-          s.glossaryEpfGame, 'KWSP / EPF KWSP / EPF'),
-      GlossaryEntry(
-          GlossaryTerm.tier,
-          s.glossaryTierTitle,
-          s.glossaryTierMeaning,
-          s.glossaryTierGame,
-          'B40 / M40 / T20 B40 / M40 / T20'),
-      GlossaryEntry(
-          GlossaryTerm.scholarship,
-          s.glossaryScholarshipTitle,
-          s.glossaryScholarshipMeaning,
-          s.glossaryScholarshipGame,
-          'Scholarship Biasiswa'),
-      GlossaryEntry(
-          GlossaryTerm.employer,
-          s.glossaryEmployerTitle,
-          s.glossaryEmployerMeaning,
-          s.glossaryEmployerGame,
-          'Employer sponsorship / reimbursement Tajaan / pembayaran balik majikan'),
-      GlossaryEntry(
-          GlossaryTerm.instalment,
-          s.glossaryInstalmentTitle,
-          s.glossaryInstalmentMeaning,
-          s.glossaryInstalmentGame,
-          'Instalment Ansuran'),
-      GlossaryEntry(
-          GlossaryTerm.interest,
-          s.glossaryInterestTitle,
-          s.glossaryInterestMeaning,
-          s.glossaryInterestGame,
-          'Interest / profit rate Kadar faedah / keuntungan'),
-      GlossaryEntry(
-          GlossaryTerm.buffer,
-          s.glossaryBufferTitle,
-          s.glossaryBufferMeaning,
-          s.glossaryBufferGame,
-          'Emergency fund Dana kecemasan'),
-      GlossaryEntry(
-          GlossaryTerm.budget,
-          s.glossaryBudgetTitle,
-          s.glossaryBudgetMeaning,
-          s.glossaryBudgetGame,
-          'Budget Score Skor Bajet'),
-      GlossaryEntry(
-          GlossaryTerm.wellbeing,
-          s.glossaryWellbeingTitle,
-          s.glossaryWellbeingMeaning,
-          s.glossaryWellbeingGame,
-          'Household wellbeing Kesejahteraan isi rumah'),
-    ];
+List<GlossaryEntry> glossaryEntries(AppLocalizations s) {
+  // Search the title in both languages, plus common acronyms and synonyms.
+  final other =
+      lookupAppLocalizations(Locale(s.localeName == 'ms' ? 'en' : 'ms'));
+  return [
+    GlossaryEntry(GlossaryTerm.ptptn, s.glossaryPtptnTitle,
+        s.glossaryPtptnMeaning, s.glossaryPtptnGame, other.glossaryPtptnTitle),
+    GlossaryEntry(GlossaryTerm.epf, s.glossaryEpfTitle, s.glossaryEpfMeaning,
+        s.glossaryEpfGame, other.glossaryEpfTitle),
+    GlossaryEntry(GlossaryTerm.tier, s.glossaryTierTitle, s.glossaryTierMeaning,
+        s.glossaryTierGame, other.glossaryTierTitle),
+    GlossaryEntry(
+        GlossaryTerm.scholarship,
+        s.glossaryScholarshipTitle,
+        s.glossaryScholarshipMeaning,
+        s.glossaryScholarshipGame,
+        other.glossaryScholarshipTitle),
+    GlossaryEntry(
+        GlossaryTerm.employer,
+        s.glossaryEmployerTitle,
+        s.glossaryEmployerMeaning,
+        s.glossaryEmployerGame,
+        other.glossaryEmployerTitle),
+    GlossaryEntry(
+        GlossaryTerm.instalment,
+        s.glossaryInstalmentTitle,
+        s.glossaryInstalmentMeaning,
+        s.glossaryInstalmentGame,
+        other.glossaryInstalmentTitle),
+    GlossaryEntry(
+        GlossaryTerm.interest,
+        s.glossaryInterestTitle,
+        s.glossaryInterestMeaning,
+        s.glossaryInterestGame,
+        other.glossaryInterestTitle),
+    GlossaryEntry(
+        GlossaryTerm.buffer,
+        s.glossaryBufferTitle,
+        s.glossaryBufferMeaning,
+        s.glossaryBufferGame,
+        other.glossaryBufferTitle),
+    GlossaryEntry(
+        GlossaryTerm.budget,
+        s.glossaryBudgetTitle,
+        s.glossaryBudgetMeaning,
+        s.glossaryBudgetGame,
+        other.glossaryBudgetTitle),
+    GlossaryEntry(
+        GlossaryTerm.wellbeing,
+        s.glossaryWellbeingTitle,
+        s.glossaryWellbeingMeaning,
+        s.glossaryWellbeingGame,
+        other.glossaryWellbeingTitle),
+    GlossaryEntry(
+        GlossaryTerm.sst,
+        s.glossSstTitle,
+        s.glossSstMeaning,
+        s.glossSstGame,
+        other.glossSstTitle,
+        'sst sales and service tax cukai jualan caj perkhidmatan'),
+    GlossaryEntry(
+        GlossaryTerm.pcb,
+        s.glossPcbTitle,
+        s.glossPcbMeaning,
+        s.glossPcbGame,
+        other.glossPcbTitle,
+        'mtd income tax pcb potongan cukai bulanan'),
+    GlossaryEntry(
+        GlossaryTerm.socso,
+        s.glossSocsoTitle,
+        s.glossSocsoMeaning,
+        s.glossSocsoGame,
+        other.glossSocsoTitle,
+        'socso perkeso social security organisation pertubuhan keselamatan sosial'),
+    GlossaryEntry(GlossaryTerm.eis, s.glossEisTitle, s.glossEisMeaning,
+        s.glossEisGame, other.glossEisTitle, 'eis sip unemployment job loss'),
+    GlossaryEntry(
+        GlossaryTerm.insurance,
+        s.glossInsuranceTitle,
+        s.glossInsuranceMeaning,
+        s.glossInsuranceGame,
+        other.glossInsuranceTitle,
+        'medical vehicle insurance cover claim policy premium perubatan kenderaan tuntutan polisi'),
+  ];
+}

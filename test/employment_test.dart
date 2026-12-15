@@ -172,7 +172,7 @@ void main() {
       final outcome = engine.endMonth(warned.copyWith(purchaseSpending: {
         'Groceries': 130,
         'Healthcare': 85,
-        'Transport': 2785 - monthlyNet,
+        'Transport': warned.takeHome - 215 - monthlyNet,
       }));
       expect(outcome.result.balanceChange, monthlyNet);
       expect(outcome.result.score, greaterThanOrEqualTo(35));

@@ -12,6 +12,7 @@ import 'shopping_plan.dart';
 import '../widgets/shop_street.dart';
 import '../widgets/shopping_impact.dart';
 import '../widgets/shop_product.dart';
+import '../widgets/utility_receipt.dart';
 
 part 'shop_comparison.dart';
 
@@ -81,6 +82,17 @@ class ShopScreenState extends State<ShopScreen> {
     page = 0;
     _reportStage();
   });
+  // Catalogue eligibility is independent of balances, quests and basket counts.
+  (bool, bool)? _catalogKey;
+  late List<ShopItem> _catalog;
+  late List<StreetShop> _shops;
+  final _categories = <StreetShop?,List<ProductType>>{};
+  Record? _shelfKey;
+  final _prices = <ShopItem,ShopItem>{};
+  Record? _priceKey;
+  List<({ShopItem original, ShopItem priced, String name})> _shelf = [];
+  ShopItem _price(ShopItem item) => _prices.putIfAbsent(item, () => widget.controller.pricedItem(item));
+
   int page = 0;
   static const pageSize = 9;
 
@@ -134,6 +146,7 @@ class ShopScreenState extends State<ShopScreen> {
     ShopItem(id: 'value_rice', cpiDivision: '01', name: 'Value rice', type: ProductType.groceries, price: 23, description: 'A budget 5 kg pack of rice for home cooking.', icon: ''),
     ShopItem(id: 'rice', cpiDivision: '01', name: 'Rice', type: ProductType.groceries, price: 28, description: 'A 5 kg bag of rice for home cooking.', icon: ''),
     ...townProducts,
+    ...diningMenu,
     ShopItem(id: 'eggs', cpiDivision: '01', name: 'Eggs', type: ProductType.groceries, price: 8, description: 'A pack of ten eggs.', icon: ''),
     ShopItem(id: 'bread', cpiDivision: '01', name: 'Bread', type: ProductType.groceries, price: 4, description: 'A loaf of sliced bread.', icon: ''),
     ShopItem(id: 'milk', cpiDivision: '01', name: 'Milk', type: ProductType.groceries, price: 7, description: 'A 1 litre carton of milk.', icon: ''),
@@ -232,53 +245,73 @@ class ShopScreenState extends State<ShopScreen> {
     final controller = widget.controller;
     final player = controller.player!;
     final strings = appStrings(context);
-    final ageCatalog = ShopScreen.catalogForAge(player.age)
-        .where((item) => item.type != ProductType.utilities || player.currentHome != null)
-        .toList();
+    final eligibility = (player.isMinor, player.currentHome != null);
+    if (_catalogKey != eligibility) {
+      _catalogKey = eligibility;
+      _categories.clear();
+      _catalog = ShopScreen.catalogForAge(player.age)
+          .where((item) => item.type != ProductType.utilities || eligibility.$2)
+          .toList();
+      _shops = StreetShop.values.where((shop) => _catalog.any(shop.stocks)).toList();
+    }
+    final ageCatalog = _catalog;
+    final prices = (controller, eligibility, player.cpiFactors,
+        player.utilityReceiptLines, player.currentHome?.catalogueId);
+    if (_priceKey != prices) {
+      _priceKey = prices;
+      _prices.clear();
+      _shelfKey = null;
+    }
     final situation = ShoppingSituation.forMonth(player);
     final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
     final essentialGaps = controller.engine.essentialGapsFor(player);
-    final shops = StreetShop.values
-        .where((shop) => ageCatalog.any(shop.stocks))
-        .toList();
-    final categories = (_shop?.types ?? ProductType.values)
-        .where((type) => ageCatalog.any((item) => item.type == type && (_shop?.stocks(item) ?? true)))
-        .toList();
+    final shops = _shops;
+    final categories = _categories.putIfAbsent(_shop, () =>
+        (_shop?.types ?? ProductType.values)
+            .where((type) => ageCatalog.any((item) =>
+                item.type == type && (_shop?.stocks(item) ?? true)))
+            .toList());
     final comparison = player.quests.where((q) => q.paidOnCompletion).firstOrNull;
     final lesson =
         player.quests.where((q) => q.id == ShoppingLesson.forPlayer(player).id).firstOrNull;
     final activeFilter = categories.contains(filter) ? filter : null;
     final guideShopping = TutorialTargets.pointsTo(context, TutorialTarget.shop);
     final query = _search.text.trim().toLowerCase();
-    final items = [
-      for (final item in ageCatalog)
-        if ((_shop?.stocks(item) ?? true) && categories.contains(item.type) &&
-            (_featuredIds?.contains(item.id) ?? true) &&
-            (activeFilter == null || item.type == activeFilter) &&
-            (query.isEmpty ||
-                [
-                  item.name,
-                  translate(context, item.name),
-                  translate(context, item.description),
-                  translate(context, item.type.label)
-                ].any((text) => text.toLowerCase().contains(query))))
-          (
-            original: item,
-            priced: controller.pricedItem(item),
-            name: translate(context, item.name).toLowerCase()
-          ),
-    ];
-    if (_sort != _ShopSort.featured) {
-      items.sort((a, b) {
-        final priceOrder = shelfPrice(a.priced).compareTo(shelfPrice(b.priced));
-        final order = switch (_sort) {
-          _ShopSort.priceAscending => priceOrder,
-          _ShopSort.priceDescending => -priceOrder,
-          _ => 0,
-        };
-        return order == 0 ? a.name.compareTo(b.name) : order;
-      });
+    final shelfKey = (_shop, _featuredIds, activeFilter, query, _sort, strings.localeName);
+    if (_browsing && _shelfKey != shelfKey) {
+      _shelfKey = shelfKey;
+      _shelf = [
+        for (final item in ageCatalog)
+          if ((_shop?.stocks(item) ?? true) && categories.contains(item.type) &&
+              (_featuredIds?.contains(item.id) ?? true) &&
+              (activeFilter == null || item.type == activeFilter) &&
+              (query.isEmpty ||
+                  [
+                    item.name,
+                    if (item.restaurant != null) item.restaurant!.title,
+                    translate(context, item.name),
+                    translate(context, item.description),
+                    translate(context, item.type.label)
+                  ].any((text) => text.toLowerCase().contains(query))))
+            (
+              original: item,
+              priced: _price(item),
+              name: translate(context, item.name).toLowerCase()
+            ),
+      ];
+      if (_sort != _ShopSort.featured) {
+        _shelf.sort((a, b) {
+          final priceOrder = shelfPrice(a.priced).compareTo(shelfPrice(b.priced));
+          final order = switch (_sort) {
+            _ShopSort.priceAscending => priceOrder,
+            _ShopSort.priceDescending => -priceOrder,
+            _ => 0,
+          };
+          return order == 0 ? a.name.compareTo(b.name) : order;
+        });
+      }
     }
+    final items = _shelf;
     final pageCount = (items.length + pageSize - 1) ~/ pageSize;
     if (page >= pageCount) page = pageCount > 0 ? pageCount - 1 : 0;
     final visibleItems = items.skip(page * pageSize).take(pageSize).toList();
@@ -354,7 +387,7 @@ class ShopScreenState extends State<ShopScreen> {
                                         child: ClipRRect(
                                             borderRadius: BorderRadius.circular(12),
                                             child: Image.asset(shop.image,
-                                                width: 64, height: 60, fit: BoxFit.cover))),
+                                                width: 64, height: 60, cacheWidth: 192, fit: BoxFit.cover))),
                                   Expanded(
                                       child: Text(_shop?.title ?? strings.shopSearchItems,
                                           style: Theme.of(context).textTheme.titleLarge)),
@@ -369,6 +402,12 @@ class ShopScreenState extends State<ShopScreen> {
                                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
                                 child: Text(pricingText(context, player.cpiMonth),
                                     style: Theme.of(context).textTheme.bodySmall))),
+                        if (_shop == StreetShop.express || _shop == StreetShop.seri)
+                          SliverToBoxAdapter(child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            child: Text(_shop == StreetShop.express ? strings.expressRates : strings.seriRates,
+                              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                color: Theme.of(context).colorScheme.primary)))),
                         if (comparison != null &&
                             (_shop == StreetShop.grocer || _featuredIds != null) &&
                             (_featuredIds == null ||
@@ -544,7 +583,7 @@ class ShopScreenState extends State<ShopScreen> {
                             itemBuilder: (context, index) {
                               final entry = visibleItems[index];
                               final item = entry.priced;
-                              final options = comparisonOptions(entry.original, ageCatalog, controller.pricedItem);
+                              final options = comparisonOptions(entry.original, ageCatalog, _price);
                               return TutorialPointer(
                                   active: guideShopping &&
                                       _basket.isEmpty &&
@@ -556,7 +595,7 @@ class ShopScreenState extends State<ShopScreen> {
                                     pack: _packLabel(context, item),
                                     count: _basket[entry.original] ?? 0,
                                     lowest: options.isNotEmpty &&
-                                        shelfPrice(item) < shelfPrice(controller.pricedItem(options.first)),
+                                        shelfPrice(item) < shelfPrice(_price(options.first)),
                                     onOpen: () => _openItem(entry.original),
                                     onAdd: () => _addToBasket(entry.original, 1),
                                     onCompare: options.isEmpty ? null : () => _compare(entry.original, options),
@@ -626,6 +665,7 @@ class ShopScreenState extends State<ShopScreen> {
 
   String _packLabel(BuildContext context, ShopItem item) {
     final s = appStrings(context);
+    if (item.restaurant case final venue?) return venue.taxRate > 0 ? s.dineInclusive : venue.title;
     if (!item.canAddToBasket) return item.price == 0 ? s.shelfHousing : s.shelfUpfront;
     if (item.packSize == '1 h') return s.townTime;
     if (item.packSize != null) return item.packSize!;
@@ -636,7 +676,7 @@ class ShopScreenState extends State<ShopScreen> {
   Map<ProductType, double> get _basketSpending {
     final totals = <ProductType, double>{};
     for (final entry in _basket.entries) {
-      final total = widget.controller.pricedItem(entry.key).price * entry.value;
+      final total = widget.controller.pricedItem(entry.key).checkoutPrice * entry.value;
       totals.update(entry.key.type, (amount) => amount + total,
           ifAbsent: () => total);
     }
@@ -813,6 +853,11 @@ class ShopScreenState extends State<ShopScreen> {
           final theme = Theme.of(context);
           final colors = theme.colorScheme;
           final total = _basketTotal;
+          final meals = [
+            for (final entry in _basket.entries)
+              if (controller.pricedItem(entry.key).mealPrice case final price?)
+                (name: entry.key.name, price: price, quantity: entry.value),
+          ];
           final gaps = controller.engine
               .essentialGapsFor(player, additions: _basketCoverage);
           final net = controller.engine
@@ -915,6 +960,9 @@ class ShopScreenState extends State<ShopScreen> {
                           _basketCard(context, entry.key, entry.value,
                               (quantity) => setQuantity(entry.key, quantity),
                               catalog, (other) => swap(entry.key, other)),
+                        if (meals.isNotEmpty) ...[
+                          DiningReceipt(lines: meals),
+                        ],
                         const SizedBox(height: 12),
                         if (player.dueEffect.canResolveInShop)
                           if (player.followUpWith(_basketIds) == FollowUp.settled)
@@ -925,7 +973,7 @@ class ShopScreenState extends State<ShopScreen> {
                           Text(strings.townBenefits, style: theme.textTheme.titleMedium),
                           const SizedBox(height: 5),
                           MeterChanges(benefits),
-                          Text(strings.townLimit, style: theme.textTheme.bodySmall),
+                          Text(meals.isEmpty ? strings.townLimit : strings.dineOnce, style: theme.textTheme.bodySmall),
                           const SizedBox(height: 12),
                         ],
                         Text(strings.shopNeedsAfterBasket, style: theme.textTheme.titleMedium),
@@ -935,7 +983,7 @@ class ShopScreenState extends State<ShopScreen> {
                         CheckoutForecast(
                           cash: player.bankBalance - total,
                           net: net,
-                          goal: player.monthlyIncome > 0
+                          goal: player.takeHome > 0
                               ? controller.engine.shoppingSavingsGoal(player) : null,
                         ),
                       ],
@@ -993,7 +1041,7 @@ class ShopScreenState extends State<ShopScreen> {
     final strings = appStrings(context);
     final theme = Theme.of(context);
     final price = widget.controller.pricedItem;
-    final unitPrice = price(item).price;
+    final unitPrice = price(item).checkoutPrice;
     // Only offer a direct substitution for the same pack size or school need.
     final alternative = const {'premium_rice', 'rice', 'school_backpack'}.contains(item.id)
         ? comparisonOptions(item, catalog, price).firstOrNull : null;
@@ -1091,15 +1139,18 @@ class ShopScreenState extends State<ShopScreen> {
                         ?.copyWith(fontWeight: FontWeight.w900)),
                 const SizedBox(height: 6),
                 AppText(item.description),
-                if (item.canAddToBasket && item.price != originalItem.price)
+                if (item.mealPrice case final price?) ...[
+                  DiningReceipt(lines: [(name: item.name, price: price, quantity: quantity)]),
+                ],
+                if (item.restaurant == null && item.canAddToBasket && item.price != originalItem.price)
                   Text(appStrings(context).shopChoicePrice(ringgit(item.price), ringgit(originalItem.price))),
                 if (ShoppingSituation.outing.itemIds.contains(item.id))
-                  Text(appStrings(context).afterOuting(ringgit(_afterOuting(item.price * quantity)))),
+                  Text(appStrings(context).afterOuting(ringgit(_afterOuting(item.checkoutPrice * quantity)))),
                 if (item.benefit != noChange) ...[
                   const SizedBox(height: 10),
                   Text(appStrings(context).townBenefits, style: Theme.of(context).textTheme.titleSmall),
                   MeterChanges(item.benefit),
-                  Text(widget.controller.player!.keptItems.followedBy(_basketIds).contains(item.id)
+                  Text(item.restaurant != null ? appStrings(context).dineOnce : widget.controller.player!.keptItems.followedBy(_basketIds).contains(item.id)
                       ? appStrings(context).townKept : appStrings(context).townLimit,
                       style: Theme.of(context).textTheme.bodySmall),
                 ],
@@ -1119,7 +1170,7 @@ class ShopScreenState extends State<ShopScreen> {
                       onDecrease: quantity > 1
                           ? () => setState(() => quantity--)
                           : null,
-                      onIncrease: (quantity + 1) * item.price <=
+                      onIncrease: (quantity + 1) * item.checkoutPrice <=
                               widget.controller.player!.bankBalance
                           ? () => setState(() => quantity++)
                           : null,
@@ -1152,7 +1203,7 @@ class ShopScreenState extends State<ShopScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           child: item.canAddToBasket
                               ? Text(appStrings(context).shopAddToBasket(
-                                  ringgit(item.price * quantity)))
+                                  ringgit(item.checkoutPrice * quantity)))
                               : AppText(_planLabel(item, plan, quantity)),
                         ),
                       )),
@@ -1177,12 +1228,12 @@ class ShopScreenState extends State<ShopScreen> {
         PaymentPlan.full => appStrings(context)
             .payInFull(translate(context, (ringgit(item.price)).toString())),
         PaymentPlan.instalment => appStrings(context).message10DepositMo(
-            translate(context, (ringgit(item.price * .1)).toString()),
+            translate(context, (ringgit(money(item.price * .1))).toString()),
             translate(context, (ringgit(item.monthlyPayment)).toString())),
         PaymentPlan.rent => appStrings(context).rentMo(
             translate(context, (ringgit(item.monthlyPayment)).toString())),
         PaymentPlan.once =>
-          appStrings(context).buy(ringgit(item.price * quantity)),
+          appStrings(context).buy(ringgit(item.checkoutPrice * quantity)),
       };
 
   Widget _itemImage(ShopItem item, {int cacheWidth = 384}) => ClipRRect(

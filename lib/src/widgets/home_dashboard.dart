@@ -8,6 +8,7 @@ import 'avatar_picker.dart';
 import '../avatar_mood.dart';
 import 'mood_portrait.dart';
 import 'common.dart';
+import 'payslip_sheet.dart';
 import 'residence_scene.dart';
 import 'tutorial_pointer.dart';
 import 'shopping_impact.dart';
@@ -97,6 +98,7 @@ class HomeDashboard extends StatelessWidget {
           active: TutorialTargets.pointsTo(context, TutorialTarget.balance),
           child: _BalanceScene(
               active: controller.selectedTab == 0,
+              onPayslip: () => controller.recordQuestAction('read_payslip'),
               player: p,
               net: controller.engine.projectedShoppingNet(p),
               onTap: onBalance)),
@@ -116,19 +118,21 @@ class HomeDashboard extends StatelessWidget {
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(children: [
-                    Expanded(
-                        child: Text(s.budgetScore,
-                            style: theme.textTheme.titleMedium)),
-                    Text('${p.healthScore}/100',
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w900)),
-                    const GlossaryInfoButton(GlossaryTerm.budget),
-                    TextButton.icon(
-                        onPressed: () => controller.setTab(3),
-                        icon: const Icon(Icons.flag_rounded, size: 17),
-                        label: Text('$completed/${quests.length}')),
-                  ]),
+                  Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6,
+                      children: [
+                        Text(s.budgetScore, style: theme.textTheme.titleMedium),
+                        Text('${p.healthScore}/100',
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w900)),
+                        const GlossaryInfoButton(GlossaryTerm.budget),
+                        TextButton.icon(
+                            onPressed: () => controller.setTab(3),
+                            icon: const Icon(Icons.flag_rounded, size: 17),
+                            label: Text('$completed/${quests.length}')),
+                      ]),
                   TutorialPointer(
                       active: TutorialTargets.pointsTo(
                           context, TutorialTarget.wellbeing),
@@ -387,8 +391,10 @@ class _TaskRow extends StatelessWidget {
 }
 
 class _BalanceScene extends StatelessWidget {
+  final VoidCallback onPayslip;
   const _BalanceScene(
-      {required this.player,
+      {required this.onPayslip,
+      required this.player,
       required this.active,
       required this.net,
       required this.onTap});
@@ -401,8 +407,6 @@ class _BalanceScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = appStrings(context);
     final wide = MediaQuery.sizeOf(context).width >= 832;
-    final allowance = player.isMinor ||
-        player.education.fullTimeStudent && player.partTimeJob == null;
     final details = Padding(
         padding: EdgeInsets.only(left: wide ? 22 : 14, top: 14, bottom: 14),
         child: DefaultTextStyle(
@@ -424,10 +428,57 @@ class _BalanceScene extends StatelessWidget {
                           style: const TextStyle(
                               fontSize: 34, fontWeight: FontWeight.w900))),
                   const SizedBox(height: 4),
-                  FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                          '${allowance ? s.allowance : s.income}  ${ringgit(player.monthlyIncome)}')),
+                  TutorialPointer(
+                      active: TutorialTargets.pointsTo(
+                          context, TutorialTarget.payslip),
+                      child: Tooltip(
+                          message: s.paySlip,
+                          child: InkWell(
+                              key: const ValueKey('home-payslip'),
+                              onTap: () async {
+                                onPayslip();
+                                await showPayslip(context, player);
+                                if (context.mounted) {
+                                  TutorialTargets.report(
+                                      context, TutorialTarget.payslip);
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(8),
+                              child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 7),
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              const Icon(
+                                                  Icons.receipt_long_rounded,
+                                                  size: 16,
+                                                  color: Color(0xffc6f7e6)),
+                                              const SizedBox(width: 4),
+                                              Flexible(
+                                                  child: Text(
+                                                      player.isMinor ||
+                                                              (player.education
+                                                                      .fullTimeStudent &&
+                                                                  player.partTimeJob ==
+                                                                      null)
+                                                          ? s.allowance
+                                                          : s.paySlip,
+                                                      style: const TextStyle(
+                                                          color: Color(
+                                                              0xffc6f7e6)))),
+                                            ]),
+                                        const SizedBox(height: 2),
+                                        Text(ringgit(player.takeHome),
+                                            style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w900)),
+                                      ]))))),
                   SizedBox(height: wide ? 22 : 14),
                   DecoratedBox(
                       decoration: BoxDecoration(
@@ -510,10 +561,17 @@ class MonthlyPlan extends StatelessWidget {
     final p = controller.player!;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(s.dashNetHelp),
+      TextButton.icon(
+          onPressed: () {
+            controller.recordQuestAction('read_payslip');
+            showPayslip(context, p);
+          },
+          icon: const Icon(Icons.receipt_long_outlined),
+          label: Text(s.paySlip)),
       const SizedBox(height: 12),
       for (final (label, amount) in [
         (s.bANKBALANCE, p.bankBalance),
-        (p.isMinor ? s.allowance : s.income, p.monthlyIncome),
+        (p.isMinor ? s.allowance : s.payIncome, p.takeHome),
         if (p.education.refundDue > 0)
           (
             translate(context, 'Employer reimbursement due this month'),
@@ -528,6 +586,7 @@ class MonthlyPlan extends StatelessWidget {
           ),
         if (p.loanPaymentDue + p.education.repayment > 0)
           (s.loanRepayments, -p.loanPaymentDue - p.education.repayment),
+        if (p.premiums > 0) (s.coverBills, -p.premiums),
         if (p.dueEffect.cost > 0) (s.townPrior, -p.dueEffect.cost),
         (s.spentThisMonth, -p.purchaseTotal),
         if (!p.isMinor) (s.dashDue, -controller.utilityBillOutstanding),

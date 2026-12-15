@@ -5026,4 +5026,443 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avatarIndigenousF => 'Indigenous East Malaysian female';
+
+  @override
+  String get dineInclusive => 'Charges included';
+
+  @override
+  String get dineFast => 'Fast food';
+
+  @override
+  String get dineCasual => 'Casual dining';
+
+  @override
+  String get dineMenu => 'Menu subtotal';
+
+  @override
+  String get dineService => 'Service charge (10%)';
+
+  @override
+  String get dineTax => 'Service tax (6%)';
+
+  @override
+  String get dineNone => 'No service charge or SST';
+
+  @override
+  String get dineFinal => 'Total payable';
+
+  @override
+  String get dineCheck => 'View receipt';
+
+  @override
+  String get dineRates =>
+      'Both charges use the menu price. Service tax excludes the service charge.';
+
+  @override
+  String get dineOnce =>
+      'Each restaurant affects wellbeing once per month, even with repeat orders.';
+
+  @override
+  String get netPay => 'Take-home pay';
+
+  @override
+  String get paySlip => 'Monthly payslip';
+
+  @override
+  String get payIncome => 'Available income';
+
+  @override
+  String get payGross => 'Gross wages';
+
+  @override
+  String get payShift => 'Part-time wages';
+
+  @override
+  String get payEpf => 'Employee EPF';
+
+  @override
+  String get paySocso => 'SOCSO';
+
+  @override
+  String get payEis => 'EIS';
+
+  @override
+  String get payPcb => 'Estimated tax (PCB)';
+
+  @override
+  String get payTotal => 'Total deductions';
+
+  @override
+  String get payEmployer => 'Employer EPF';
+
+  @override
+  String get paySaved => 'EPF savings';
+
+  @override
+  String get payRetirement => 'Retirement savings';
+
+  @override
+  String get payEducation => 'Education balance';
+
+  @override
+  String get payCredit => 'Added this month';
+
+  @override
+  String get payRelief => 'Estimated annual taxable income';
+
+  @override
+  String get payMore => 'How is this calculated?';
+
+  @override
+  String get payNote =>
+      'Game estimate for a Malaysian resident using 2025 tax bands. We project 12 months of current wages from all jobs, deduct personal, EPF and social security reliefs, apply progressive rates and the individual rebate, then divide by 12. Allowances are excluded. Actual payroll deductions may differ.';
+
+  @override
+  String get payFundNote =>
+      'Balances are from previous months. At month-end both EPF shares are credited once. In this game, 3% of wages goes to education savings and the rest to retirement. Employer contributions do not reduce your pay.';
+
+  @override
+  String get payOffer => 'Estimated take-home range';
+
+  @override
+  String get payAfter => 'After deductions';
+
+  @override
+  String get payAllowance => 'No payroll deductions on your allowance.';
+
+  @override
+  String get payChange => 'Change in take-home pay';
+
+  @override
+  String get payForecast => 'Estimated take-home';
+
+  @override
+  String get payDeduct => 'Payroll deductions';
+
+  @override
+  String get payStudy => 'Allowance and net pay';
+
+  @override
+  String get dishRotiCanai => 'Roti Canai';
+
+  @override
+  String get dishRotiCanaiDetails => 'Flaky flatbread with a bowl of dhal.';
+
+  @override
+  String get dishMeeGoreng => 'Mee Goreng';
+
+  @override
+  String get dishMeeGorengDetails =>
+      'Wok-fried noodles with a sunny-side-up egg.';
+
+  @override
+  String get dishTehTarik => 'Teh Tarik';
+
+  @override
+  String get dishTehTarikDetails =>
+      'Freshly pulled milk tea with a frothy top.';
+
+  @override
+  String get dishChickenCombo => 'Fried Chicken Combo';
+
+  @override
+  String get dishChickenComboDetails =>
+      'Crispy fried chicken, fries and a drink.';
+
+  @override
+  String get dishChickenBurger => 'Chicken Burger';
+
+  @override
+  String get dishChickenBurgerDetails =>
+      'Crispy chicken, tomato and lettuce in a toasted bun.';
+
+  @override
+  String get dishChickenWrap => 'Grilled Chicken Wrap';
+
+  @override
+  String get dishChickenWrapDetails =>
+      'Grilled chicken and crunchy vegetables in a tortilla.';
+
+  @override
+  String get dishFries => 'French Fries';
+
+  @override
+  String get dishFriesDetails => 'A small carton of golden fries.';
+
+  @override
+  String get dishSoda => 'Soft Drink';
+
+  @override
+  String get dishSodaDetails => 'A chilled fizzy drink with ice.';
+
+  @override
+  String get dishFamilyBucket => 'Family Chicken Bucket';
+
+  @override
+  String get dishFamilyBucketDetails => 'A bucket of fried chicken to share.';
+
+  @override
+  String get dishChickenChop => 'Chicken Chop';
+
+  @override
+  String get dishChickenChopDetails =>
+      'Grilled chicken with black pepper sauce and salad.';
+
+  @override
+  String get dishFishChips => 'Fish and Chips';
+
+  @override
+  String get dishFishChipsDetails => 'Battered fish, fries and a lemon wedge.';
+
+  @override
+  String get dishNasiKerabu => 'Nasi Kerabu';
+
+  @override
+  String get dishNasiKerabuDetails =>
+      'Butterfly pea rice with chicken, herbs and crackers.';
+
+  @override
+  String get dishGrilledSalmon => 'Grilled Salmon';
+
+  @override
+  String get dishGrilledSalmonDetails =>
+      'Grilled salmon with broccoli and roasted vegetables.';
+
+  @override
+  String get dishMushroomPasta => 'Mushroom Carbonara';
+
+  @override
+  String get dishMushroomPastaDetails =>
+      'Spaghetti tossed in creamy mushroom sauce.';
+
+  @override
+  String get dishLavaCake => 'Chocolate Lava Cake';
+
+  @override
+  String get dishLavaCakeDetails =>
+      'Warm chocolate cake with a melting centre.';
+
+  @override
+  String get dishLemonTea => 'Iced Lemon Tea';
+
+  @override
+  String get dishLemonTeaDetails =>
+      'Black tea over ice with fresh lemon slices.';
+
+  @override
+  String get expressRates => 'Prices include 6% service tax (SST).';
+
+  @override
+  String get seriRates =>
+      'Prices include a 10% service charge and 6% service tax (SST).';
+
+  @override
+  String get coverTitle => 'Insurance';
+
+  @override
+  String get coverBills => 'Insurance premiums';
+
+  @override
+  String get coverOff => 'No cover selected';
+
+  @override
+  String get coverMedical => 'Medical cover';
+
+  @override
+  String get coverVehicle => 'Vehicle cover';
+
+  @override
+  String get coverStart =>
+      'Choose before you end the month. Your selection renews each month until you change it. You pay the premium even in a quiet month.';
+
+  @override
+  String get coverHealthOnly =>
+      'Only the unexpected clinic visit counts. Shop purchases and routine healthcare are excluded.';
+
+  @override
+  String get coverVehicleOnly =>
+      'Covers the car breakdown event, whichever repair you choose. Excludes instalments and other transport costs. Ends when you sell your last car.';
+
+  @override
+  String get coverNeedCar => 'Available when your household owns a car.';
+
+  @override
+  String coverRate(String rate, String limit) {
+    return 'Pays $rate% up to $limit per event';
+  }
+
+  @override
+  String coverExample(String bill, String share) {
+    return 'If the bill is $bill, you pay $share plus the premium.';
+  }
+
+  @override
+  String get coverForecast => 'Monthly net before an event';
+
+  @override
+  String get coverConfirm => 'Save selection';
+
+  @override
+  String get coverGame =>
+      'Ringgit Savvy sets the premiums, coverage percentages and payout limits for this simulation. No insurer supplied these figures.';
+
+  @override
+  String get coverBill => 'Original bill';
+
+  @override
+  String get coverPaid => 'Insurance paid';
+
+  @override
+  String get coverShare => 'Your share';
+
+  @override
+  String get coverNone =>
+      'No covered bill this month. Your premium still applies.';
+
+  @override
+  String get coverUninsured =>
+      'You paid the full bill. Compare optional cover in Assets for future months.';
+
+  @override
+  String coverBefore(String bill, String paid) {
+    return 'Bill $bill · Insurance pays $paid';
+  }
+
+  @override
+  String coverChoice(String amount) {
+    return 'You pay $amount';
+  }
+
+  @override
+  String get coachWages => 'Find your take-home pay';
+
+  @override
+  String get coachSlip =>
+      'Tap the payslip under your bank balance. Compare gross wages with available income, then close it. Use available income for your budget.';
+
+  @override
+  String get coachCoverTitle => 'Is cover worth the cost?';
+
+  @override
+  String get coachCover =>
+      'Open Insurance and try medical cover. Watch the monthly net change. Save your choice or close to continue.';
+
+  @override
+  String get questMenuTitle => 'Compare restaurant bills';
+
+  @override
+  String get questMenuHint =>
+      'Open a dish at each of two different restaurants. Compare the final prices, including charges.';
+
+  @override
+  String get questWagesTitle => 'Read your payslip';
+
+  @override
+  String get questWagesHint =>
+      'Open your payslip on Home to check how much of your wages you can spend.';
+
+  @override
+  String get questCoverTitle => 'What will the clinic cost?';
+
+  @override
+  String get questCoverHint =>
+      'Practise adding the premium to your share of a medical bill.';
+
+  @override
+  String get questCoverQ =>
+      'A clinic visit costs RM200. Your plan pays 80% and costs RM30 a month. How much do you spend this month including the premium?';
+
+  @override
+  String get questCoverWhy =>
+      'The plan pays RM160. You pay RM40 for the visit and RM30 for the premium. In a quiet month you still pay RM30.';
+
+  @override
+  String get recapDining => 'Restaurant charges included in spending';
+
+  @override
+  String get coverCompare => 'With this selection';
+
+  @override
+  String get coverNoPlan => 'Without cover';
+
+  @override
+  String get coverSpend => 'After purchases, loans and premiums';
+
+  @override
+  String get glossSstTitle => 'SST / Service tax';
+
+  @override
+  String get glossSstMeaning =>
+      'Service tax is a tax on certain services. A restaurant’s service charge is a separate fee.';
+
+  @override
+  String get glossSstGame =>
+      'Ayam Express adds 6% tax. Dapur Seri also adds a 10% fee. Both use the menu price. Compare the final price on each card.';
+
+  @override
+  String get glossPcbTitle => 'PCB / Monthly tax deduction';
+
+  @override
+  String get glossPcbMeaning =>
+      'An employer deducts estimated income tax from wages each month.';
+
+  @override
+  String get glossPcbGame =>
+      'The game combines job earnings for the estimate and excludes allowances. Open your payslip on Home to see the calculation.';
+
+  @override
+  String get glossSocsoTitle => 'SOCSO / PERKESO';
+
+  @override
+  String get glossSocsoMeaning =>
+      'Social security contributions help protect workers against employment injuries and invalidity.';
+
+  @override
+  String get glossSocsoGame =>
+      'Your payslip shows the employee contribution. Optional clinic cover in Assets is separate.';
+
+  @override
+  String get glossEisTitle => 'EIS / Employment Insurance System';
+
+  @override
+  String get glossEisMeaning =>
+      'Employment insurance supports eligible workers who lose their jobs.';
+
+  @override
+  String get glossEisGame =>
+      'The payslip includes the contribution. Losing a job in the game does not trigger an EIS payout.';
+
+  @override
+  String get glossInsuranceTitle => 'Insurance and premiums';
+
+  @override
+  String get glossInsuranceMeaning =>
+      'A premium is the price of cover. The policy pays part of an eligible bill up to a limit. You pay the rest.';
+
+  @override
+  String get glossInsuranceGame =>
+      'Compare the monthly premium with your share of a surprise bill in Assets. Cover renews until you change it. No bill means no payout. Ringgit Savvy uses fictional insurance rates for budgeting practice.';
+
+  @override
+  String get workMonth => 'Month';
+
+  @override
+  String get workLoadLabel => 'Workload';
+
+  @override
+  String get workLimit => 'You already have two active commitments.';
+
+  @override
+  String get workStudyLimit =>
+      'Leave your side job before starting or resuming studies.';
+
+  @override
+  String get cloudSaveConflict =>
+      'A newer save exists. Reload to use the cloud version. Unsynced changes will be lost.';
+
+  @override
+  String get accountChangedLoading => 'Account changed while loading.';
+
+  @override
+  String get historyUnavailable => 'History is unavailable.';
 }

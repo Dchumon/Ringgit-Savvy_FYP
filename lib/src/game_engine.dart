@@ -391,7 +391,7 @@ class GameEngine {
   }
 
   double shoppingSavingsGoal(PlayerState player) =>
-      player.monthlyIncome *
+      player.takeHome *
       (player.isMinor
           ? .20
           : switch (player.tier) {
@@ -401,10 +401,10 @@ class GameEngine {
             });
 
   double projectedShoppingNet(PlayerState player, {double basketTotal = 0, Iterable<String> basketIds = const []}) =>
-      _cashFlowAtClose(player, assetPaymentsFor(player), basketIds: basketIds) -
+      money(_cashFlowAtClose(player, assetPaymentsFor(player), basketIds: basketIds) -
       player.purchaseTotal -
       basketTotal -
-      (essentialGapsFor(player)[ProductType.utilities] ?? 0);
+      (essentialGapsFor(player)[ProductType.utilities] ?? 0));
 
   /// Monthly spending room after outstanding bills and essential targets.
   /// Utility payments are already reserved in projectedShoppingNet.
@@ -429,9 +429,9 @@ class GameEngine {
     final gaps = essentialGapsFor(player)..removeWhere((type, gap) => gap == 0);
     return (
       gaps: gaps,
-      needsIncome: rate > 0 && player.monthlyIncome <= 0,
+      needsIncome: rate > 0 && player.takeHome <= 0,
       shortfall:
-          max(0, ((player.monthlyIncome * rate - routineNet) * 100).round()) /
+          max(0, ((player.takeHome * rate - routineNet) * 100).round()) /
               100
     );
   }
@@ -441,16 +441,17 @@ class GameEngine {
           ? (asset.rentPaidThroughMonth < month ? asset.monthlyPayment : 0)
           : min(asset.remainingBalance, asset.monthlyPayment);
 
-  double assetPaymentsFor(PlayerState player) => player.assets.fold<double>(
-      0, (sum, asset) => sum + _assetPaymentDue(asset, player.month));
+  double assetPaymentsFor(PlayerState player) => money(player.assets.fold<double>(
+      0, (sum, asset) => sum + _assetPaymentDue(asset, player.month)));
 
   double _cashFlowAtClose(PlayerState player, double assetPayments,
       {Iterable<String> basketIds = const []}) {
     final education = player.education;
-    return player.monthlyIncome +
+    return player.takeHome +
         education.refundDue -
         assetPayments -
         player.loanPaymentDue -
+        player.premiums -
         education.payable(player.age) -
         education.repayment -
         player.followUpWith(basketIds).cost;
@@ -574,6 +575,9 @@ class GameEngine {
               'funding',
               'repayments',
               'debt_check',
+              'compare_menus',
+              'read_payslip',
+              'cover_quiz',
               'care_prices'
             }.contains(q.id)
           : !const {'school_lunch', 'school_ready'}.contains(q.id))
@@ -834,9 +838,36 @@ class GameEngine {
         (player.education.studying || !player.employment.seekingWork) &&
         !player.keptItems.any(isLaptopSolution) &&
         player.pendingEffect == FollowUp.none;
+    final hasVehicle = player.assets.any((asset) => asset.type == ProductType.car);
+    final insurableEvents = <LifeEvent>[
+      LifeEvent('Clinic visit', 'An unexpected household medical bill.',
+          costBase * .12, 'medical', risk: Cover.medical),
+      if (hasVehicle)
+        LifeEvent('Car breakdown', 'A worn component needs replacement.',
+            costBase * .18, 'car', risk: Cover.vehicle,
+            choices: [
+              (
+                label: 'Pay for an express repair',
+                outcome:
+                    'You paid for priority service to get the car back sooner.',
+                cost: costBase * .18,
+                followUp: FollowUp.none,
+                wellbeing: (health: 0, stress: -2, joy: 0),
+              ),
+              (
+                label: 'Take transit while the garage repairs it',
+                outcome:
+                    'You paid for a standard repair and temporary transit fares.',
+                cost: costBase * .12,
+                followUp: FollowUp.none,
+                wellbeing: (health: 0, stress: 5, joy: 0),
+              ),
+            ])
+    ];
     final events = player.isMinor || player.education.fullTimeStudent
         ? <LifeEvent>[
             _schoolProject(costBase),
+            if (!player.isMinor) ...insurableEvents,
             LifeEvent('Birthday gift', 'A friend invited you to a party.',
                 costBase * .08, 'gift',
                 choices: [
@@ -879,30 +910,8 @@ class GameEngine {
             quietMonth,
           ]
         : <LifeEvent>[
-            LifeEvent('Clinic visit', 'An unexpected household medical bill.',
-                costBase * .12, 'medical'),
-            if (player.assets.any((asset) => asset.type == ProductType.car))
-              LifeEvent('Car breakdown', 'A worn component needs replacement.',
-                  costBase * .18, 'car',
-                  choices: [
-                    (
-                      label: 'Pay for an express repair',
-                      outcome:
-                          'You paid for priority service to get the car back sooner.',
-                      cost: costBase * .18,
-                      followUp: FollowUp.none,
-                      wellbeing: (health: 0, stress: -2, joy: 0),
-                    ),
-                    (
-                      label: 'Take transit while the garage repairs it',
-                      outcome:
-                          'You paid for a standard repair and temporary transit fares.',
-                      cost: costBase * .12,
-                      followUp: FollowUp.none,
-                      wellbeing: (health: 0, stress: 5, joy: 0),
-                    ),
-                  ])
-            else
+            ...insurableEvents,
+            if (!hasVehicle)
               LifeEvent(
                   'Transport disruption',
                   'Your usual route is unavailable for several days.',
@@ -1014,23 +1023,24 @@ class GameEngine {
     final education = player.education;
     if (education.needsChoice) throw StateError('Choose your next step first.');
     final rolledEvent = resolvedEvent ?? rollEvent(player);
-    final event =
-        rolledEvent.choices.isEmpty ? rolledEvent : rolledEvent.resolve(0);
+    final event = player.settleEvent(
+        rolledEvent.choices.isEmpty ? rolledEvent.rounded() : rolledEvent.resolve(0));
     final actual = player.purchaseSpending;
     double paymentDue(OwnedAsset asset) =>
         _assetPaymentDue(asset, player.month);
     final debtPayments = assetPaymentsFor(player);
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
-    final closeoutChange = _cashFlowAtClose(player, debtPayments) - event.cost;
+    final closeoutChange = money(_cashFlowAtClose(player, debtPayments) - event.cost);
     // Round at the ledger boundary so a rounding residue cannot turn a
     // break-even month into a shortfall.
-    final netChange = ((closeoutChange - player.purchaseTotal) * 100).round() / 100;
+    final netChange = money(closeoutChange - player.purchaseTotal);
     // A one-off payoff belongs in the cash report. Routine budget and job
     // checks measure whether the household can cover its regular expenses.
     final change = ((netChange + player.earlyDebtSettlements) * 100).round() / 100;
-    final savingsRate = player.monthlyIncome > 0
-        ? change / player.monthlyIncome
+    final slip = player.payslip;
+    final savingsRate = slip.takeHome > 0
+        ? change / slip.takeHome
         : (change < 0 ? -.30 : 0.0);
     final essentialTargets = essentialTargetsFor(player);
     final unmetEssentials = essentialGapsFor(player)
@@ -1173,7 +1183,7 @@ class GameEngine {
     final paidAssets = player.assets.map((asset) {
       if (asset.remainingBalance <= 0) return asset;
       return asset.copyWith(
-        remainingBalance: asset.remainingBalance - paymentDue(asset),
+        remainingBalance: money(asset.remainingBalance - paymentDue(asset)),
       );
     }).toList();
     final birthdayMonths = education.birthdayMonths + 1;
@@ -1209,7 +1219,7 @@ class GameEngine {
           : 0,
       epfBalance: ((education.epfBalance -
                       education.withdrawal(player.age) +
-                      (working ? player.mainIncome * .03 : 0)) *
+                      slip.educationCredit) *
                   100)
               .round() /
           100,
@@ -1263,6 +1273,7 @@ class GameEngine {
               : education.fullTimeStudent
                   ? player.monthlyIncome
                   : player.monthlyIncome,
+      retirementSavings: ((player.retirementSavings + slip.retirementCredit) * 100).round() / 100,
       bankBalance: player.bankBalance + closeoutChange,
       purchaseSpending: const {},
       purchases: const [],
@@ -1305,6 +1316,7 @@ class GameEngine {
         event: event,
         actualExpenses: {
           ...actual,
+          if (player.premiums > 0) 'Insurance premiums': player.premiums,
           if (previous.cost > 0) 'Previous event': previous.cost,
           if (education.payable(player.age) > 0)
             'Tuition': education.payable(player.age),

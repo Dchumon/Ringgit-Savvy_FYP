@@ -313,7 +313,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get wellbeingStressTip =>
-      'Semak anggaran baki bulanan sebelum membuat bayaran.';
+      'Semak anggaran baki bersih bulanan sebelum membuat bayaran.';
 
   @override
   String get wellbeingJoyTip =>
@@ -3913,7 +3913,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get practiceReviewSpending =>
-      'Semak bayaran anda. Cuba buang satu pembelian dan lihat perubahan pada baki bulanan.';
+      'Semak bayaran anda. Cuba buang satu pembelian dan lihat perubahan pada baki bersih bulanan.';
 
   @override
   String practiceChooseQuest(String amount) {
@@ -3943,12 +3943,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String practiceNetBeforeEvent(String amount) {
-    return 'Anggaran baki bulanan sebelum peristiwa · $amount';
+    return 'Anggaran baki bersih bulanan sebelum peristiwa · $amount';
   }
 
   @override
   String practiceNetAfterChoice(String amount) {
-    return 'Anggaran baki bulanan · $amount';
+    return 'Anggaran baki bersih bulanan · $amount';
   }
 
   @override
@@ -4188,7 +4188,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dashEdit => 'Ubah penampilan';
 
   @override
-  String get dashNet => 'Baki bulanan sebelum peristiwa';
+  String get dashNet => 'Baki bersih bulanan sebelum peristiwa';
 
   @override
   String get dashNext => 'Bulan ini';
@@ -4213,7 +4213,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dashNetHelp =>
-      'Baki bank ialah wang anda sekarang. Baki bulanan menganggarkan lebihan atau kekurangan selepas pendapatan, pembelian, bil dan bayaran balik, sebelum peristiwa mengejut.';
+      'Baki bank ialah wang anda sekarang. Baki bersih bulanan menganggarkan lebihan atau kekurangan selepas pendapatan, pembelian, bil dan bayaran balik, sebelum peristiwa mengejut.';
 
   @override
   String get dashScoreHelp =>
@@ -4239,7 +4239,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get coachPlan =>
-      'Tekan baki bank, bandingkan dengan unjuran baki bulanan dan tutup pelan. Simpan sedikit untuk kecemasan.';
+      'Tekan baki bank, bandingkan dengan unjuran baki bersih bulanan dan tutup pelan. Simpan sedikit untuk kecemasan.';
 
   @override
   String get coachBillTitle => 'Jelaskan bil anda';
@@ -4452,7 +4452,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get missionEmergencyHelp =>
-      'Penuhi keperluan asas dan pastikan baki bulanan tidak negatif selepas peristiwa.';
+      'Penuhi keperluan asas dan pastikan baki bersih bulanan tidak negatif selepas peristiwa.';
 
   @override
   String get missionBasketSwap => 'Bakul lebih murah';
@@ -4823,7 +4823,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get shelfSame => 'Harga kedua-dua pilihan sama.';
 
   @override
-  String get shelfNet => 'Baki bulanan jika tambah satu';
+  String get shelfNet => 'Baki bersih bulanan jika tambah satu';
 
   @override
   String shelfSwap(String item, String amount) {
@@ -5071,4 +5071,441 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get avatarIndigenousF => 'Wanita peribumi Malaysia Timur';
+
+  @override
+  String get dineInclusive => 'Termasuk caj';
+
+  @override
+  String get dineFast => 'Makanan segera';
+
+  @override
+  String get dineCasual => 'Restoran santai';
+
+  @override
+  String get dineMenu => 'Jumlah harga menu';
+
+  @override
+  String get dineService => 'Caj perkhidmatan (10%)';
+
+  @override
+  String get dineTax => 'Cukai perkhidmatan (6%)';
+
+  @override
+  String get dineNone => 'Tiada caj perkhidmatan atau SST';
+
+  @override
+  String get dineFinal => 'Jumlah perlu dibayar';
+
+  @override
+  String get dineCheck => 'Lihat resit';
+
+  @override
+  String get dineRates =>
+      'Kedua-dua caj berdasarkan harga menu. Cukai perkhidmatan tidak meliputi caj perkhidmatan.';
+
+  @override
+  String get dineOnce =>
+      'Setiap restoran mempengaruhi kesejahteraan sekali sebulan walaupun anda memesan berulang kali.';
+
+  @override
+  String get netPay => 'Gaji bersih';
+
+  @override
+  String get paySlip => 'Slip gaji bulanan';
+
+  @override
+  String get payIncome => 'Pendapatan bersih';
+
+  @override
+  String get payGross => 'Gaji kasar';
+
+  @override
+  String get payShift => 'Gaji sambilan';
+
+  @override
+  String get payEpf => 'KWSP pekerja';
+
+  @override
+  String get paySocso => 'PERKESO';
+
+  @override
+  String get payEis => 'SIP';
+
+  @override
+  String get payPcb => 'Anggaran cukai (PCB)';
+
+  @override
+  String get payTotal => 'Jumlah potongan';
+
+  @override
+  String get payEmployer => 'KWSP majikan';
+
+  @override
+  String get paySaved => 'Simpanan KWSP';
+
+  @override
+  String get payRetirement => 'Simpanan persaraan';
+
+  @override
+  String get payEducation => 'Baki pendidikan';
+
+  @override
+  String get payCredit => 'Caruman bulan ini';
+
+  @override
+  String get payRelief => 'Anggaran pendapatan bercukai tahunan';
+
+  @override
+  String get payMore => 'Bagaimana ini dikira?';
+
+  @override
+  String get payNote =>
+      'Anggaran permainan untuk pemastautin Malaysia mengikut kadar cukai 2025. Gaji semasa daripada semua pekerjaan diunjurkan untuk 12 bulan. Selepas pelepasan individu, KWSP dan keselamatan sosial, kadar progresif dan rebat individu digunakan. Cukai dibahagi 12. Elaun dikecualikan. Potongan sebenar mungkin berbeza.';
+
+  @override
+  String get payFundNote =>
+      'Baki daripada bulan sebelumnya. Pada akhir bulan, kedua-dua caruman KWSP dikreditkan sekali. Dalam permainan ini, 3% gaji masuk ke simpanan pendidikan dan selebihnya ke persaraan. Caruman majikan tidak mengurangkan gaji anda.';
+
+  @override
+  String get payOffer => 'Anggaran julat gaji bersih';
+
+  @override
+  String get payAfter => 'Selepas potongan';
+
+  @override
+  String get payAllowance => 'Tiada potongan gaji ke atas elaun anda.';
+
+  @override
+  String get payChange => 'Perubahan gaji bersih';
+
+  @override
+  String get payForecast => 'Anggaran pendapatan bersih';
+
+  @override
+  String get payDeduct => 'Potongan gaji';
+
+  @override
+  String get payStudy => 'Elaun dan gaji bersih';
+
+  @override
+  String get dishRotiCanai => 'Roti canai';
+
+  @override
+  String get dishRotiCanaiDetails => 'Roti rangup bersama semangkuk kuah dal.';
+
+  @override
+  String get dishMeeGoreng => 'Mi goreng';
+
+  @override
+  String get dishMeeGorengDetails => 'Mi goreng bersama telur mata.';
+
+  @override
+  String get dishTehTarik => 'Teh tarik';
+
+  @override
+  String get dishTehTarikDetails => 'Teh susu yang ditarik hingga berbuih.';
+
+  @override
+  String get dishChickenCombo => 'Kombo ayam goreng';
+
+  @override
+  String get dishChickenComboDetails =>
+      'Ayam goreng rangup, kentang goreng dan minuman.';
+
+  @override
+  String get dishChickenBurger => 'Burger ayam';
+
+  @override
+  String get dishChickenBurgerDetails =>
+      'Ayam rangup, tomato dan salad dalam roti bakar.';
+
+  @override
+  String get dishChickenWrap => 'Balutan ayam panggang';
+
+  @override
+  String get dishChickenWrapDetails =>
+      'Ayam panggang dan sayur segar dalam tortilla.';
+
+  @override
+  String get dishFries => 'Kentang goreng';
+
+  @override
+  String get dishFriesDetails => 'Sebungkus kentang goreng rangup.';
+
+  @override
+  String get dishSoda => 'Minuman berkarbonat';
+
+  @override
+  String get dishSodaDetails => 'Minuman berkarbonat dengan ais.';
+
+  @override
+  String get dishFamilyBucket => 'Set ayam keluarga';
+
+  @override
+  String get dishFamilyBucketDetails =>
+      'Satu baldi ayam goreng untuk dikongsi.';
+
+  @override
+  String get dishChickenChop => 'Ayam panggang sos lada hitam';
+
+  @override
+  String get dishChickenChopDetails =>
+      'Ayam panggang dengan sos lada hitam dan salad.';
+
+  @override
+  String get dishFishChips => 'Ikan dan kentang goreng';
+
+  @override
+  String get dishFishChipsDetails =>
+      'Ikan celup tepung, kentang goreng dan hirisan lemon.';
+
+  @override
+  String get dishNasiKerabu => 'Nasi kerabu';
+
+  @override
+  String get dishNasiKerabuDetails =>
+      'Nasi bunga telang dengan ayam, ulam dan keropok.';
+
+  @override
+  String get dishGrilledSalmon => 'Salmon panggang';
+
+  @override
+  String get dishGrilledSalmonDetails =>
+      'Salmon panggang dengan brokoli dan sayur panggang.';
+
+  @override
+  String get dishMushroomPasta => 'Karbonara cendawan';
+
+  @override
+  String get dishMushroomPastaDetails => 'Spageti dengan sos cendawan berkrim.';
+
+  @override
+  String get dishLavaCake => 'Kek lava coklat';
+
+  @override
+  String get dishLavaCakeDetails =>
+      'Kek coklat suam dengan coklat cair di tengah.';
+
+  @override
+  String get dishLemonTea => 'Teh lemon ais';
+
+  @override
+  String get dishLemonTeaDetails =>
+      'Teh hitam berais dengan hirisan lemon segar.';
+
+  @override
+  String get expressRates => 'Harga termasuk 6% cukai perkhidmatan (SST).';
+
+  @override
+  String get seriRates =>
+      'Harga termasuk 10% caj perkhidmatan dan 6% cukai perkhidmatan (SST).';
+
+  @override
+  String get coverTitle => 'Insurans';
+
+  @override
+  String get coverBills => 'Premium insurans';
+
+  @override
+  String get coverOff => 'Tiada perlindungan dipilih';
+
+  @override
+  String get coverMedical => 'Perlindungan perubatan';
+
+  @override
+  String get coverVehicle => 'Perlindungan kenderaan';
+
+  @override
+  String get coverStart =>
+      'Pilih sebelum tamat bulan. Pelan diperbaharui setiap bulan sehingga anda mengubahnya. Premium tetap dibayar walaupun tiada kejadian.';
+
+  @override
+  String get coverHealthOnly =>
+      'Hanya lawatan klinik yang tidak dijangka dilindungi. Pembelian di kedai dan penjagaan kesihatan rutin dikecualikan.';
+
+  @override
+  String get coverVehicleOnly =>
+      'Meliputi kejadian kerosakan kereta bagi kedua-dua pilihan pembaikan. Ansuran dan kos pengangkutan lain dikecualikan. Tamat apabila kereta terakhir dijual.';
+
+  @override
+  String get coverNeedCar => 'Tersedia apabila isi rumah anda memiliki kereta.';
+
+  @override
+  String coverRate(String rate, String limit) {
+    return 'Membayar $rate% sehingga $limit setiap kejadian';
+  }
+
+  @override
+  String coverExample(String bill, String share) {
+    return 'Jika bil ialah $bill, anda bayar $share serta premium.';
+  }
+
+  @override
+  String get coverForecast => 'Baki bersih bulanan sebelum peristiwa';
+
+  @override
+  String get coverConfirm => 'Simpan pilihan';
+
+  @override
+  String get coverGame =>
+      'Ringgit Savvy menetapkan premium, peratus perlindungan dan had bayaran untuk simulasi ini. Angka ini tidak diperoleh daripada syarikat insurans.';
+
+  @override
+  String get coverBill => 'Bil asal';
+
+  @override
+  String get coverPaid => 'Bayaran insurans';
+
+  @override
+  String get coverShare => 'Bahagian anda';
+
+  @override
+  String get coverNone =>
+      'Tiada bil yang dilindungi bulan ini. Premium masih dikenakan.';
+
+  @override
+  String get coverUninsured =>
+      'Anda membayar bil penuh. Bandingkan perlindungan pilihan dalam Aset untuk bulan seterusnya.';
+
+  @override
+  String coverBefore(String bill, String paid) {
+    return 'Bil $bill · Insurans membayar $paid';
+  }
+
+  @override
+  String coverChoice(String amount) {
+    return 'Anda bayar $amount';
+  }
+
+  @override
+  String get coachWages => 'Semak pendapatan bersih';
+
+  @override
+  String get coachSlip =>
+      'Tekan slip gaji di bawah baki bank. Bandingkan gaji kasar dengan pendapatan bersih, kemudian tutup slip. Gunakan jumlah bersih untuk bajet.';
+
+  @override
+  String get coachCoverTitle => 'Berbaloikah perlindungan ini?';
+
+  @override
+  String get coachCover =>
+      'Buka Insurans dan cuba perlindungan perubatan. Lihat perubahan baki bersih bulanan. Simpan pilihan atau tutup untuk teruskan.';
+
+  @override
+  String get questMenuTitle => 'Bandingkan bil restoran';
+
+  @override
+  String get questMenuHint =>
+      'Buka satu hidangan di dua restoran berbeza. Bandingkan harga akhir termasuk caj.';
+
+  @override
+  String get questWagesTitle => 'Baca slip gaji anda';
+
+  @override
+  String get questWagesHint =>
+      'Buka slip gaji di Utama untuk menyemak jumlah gaji yang boleh dibelanjakan.';
+
+  @override
+  String get questCoverTitle => 'Berapakah kos rawatan klinik?';
+
+  @override
+  String get questCoverHint =>
+      'Berlatih menjumlahkan premium dan bahagian bil perubatan anda.';
+
+  @override
+  String get questCoverQ =>
+      'Lawatan klinik berharga RM200. Pelan anda membayar 80% dan berharga RM30 sebulan. Berapakah perbelanjaan bulan ini termasuk premium?';
+
+  @override
+  String get questCoverWhy =>
+      'Pelan membayar RM160. Anda bayar RM40 untuk rawatan dan RM30 untuk premium. Jika tiada kejadian pun, anda masih bayar RM30.';
+
+  @override
+  String get recapDining => 'Caj restoran dalam perbelanjaan';
+
+  @override
+  String get coverCompare => 'Dengan pilihan ini';
+
+  @override
+  String get coverNoPlan => 'Tanpa perlindungan';
+
+  @override
+  String get coverSpend => 'Selepas pembelian, pinjaman dan premium';
+
+  @override
+  String get glossSstTitle => 'SST / Cukai perkhidmatan';
+
+  @override
+  String get glossSstMeaning =>
+      'Cukai perkhidmatan ialah cukai atas perkhidmatan tertentu. Caj perkhidmatan restoran ialah fi berasingan.';
+
+  @override
+  String get glossSstGame =>
+      'Ayam Express mengenakan cukai 6%. Dapur Seri turut mengenakan caj 10%. Kedua-duanya berdasarkan harga menu. Bandingkan harga akhir pada setiap kad.';
+
+  @override
+  String get glossPcbTitle => 'PCB / Potongan Cukai Bulanan';
+
+  @override
+  String get glossPcbMeaning =>
+      'Majikan memotong anggaran cukai pendapatan daripada gaji setiap bulan.';
+
+  @override
+  String get glossPcbGame =>
+      'Permainan menggabungkan gaji pekerjaan untuk anggaran ini dan mengecualikan elaun. Buka slip gaji di Utama untuk melihat pengiraan.';
+
+  @override
+  String get glossSocsoTitle => 'PERKESO / SOCSO';
+
+  @override
+  String get glossSocsoMeaning =>
+      'Caruman keselamatan sosial membantu melindungi pekerja daripada bencana pekerjaan dan keilatan.';
+
+  @override
+  String get glossSocsoGame =>
+      'Slip gaji menunjukkan caruman pekerja. Perlindungan klinik pilihan di Aset adalah berasingan.';
+
+  @override
+  String get glossEisTitle => 'SIP / Sistem Insurans Pekerjaan';
+
+  @override
+  String get glossEisMeaning =>
+      'Insurans pekerjaan membantu pekerja yang layak apabila kehilangan pekerjaan.';
+
+  @override
+  String get glossEisGame =>
+      'Slip gaji merangkumi caruman ini. Kehilangan pekerjaan dalam permainan tidak memberikan bayaran SIP.';
+
+  @override
+  String get glossInsuranceTitle => 'Insurans dan premium';
+
+  @override
+  String get glossInsuranceMeaning =>
+      'Premium ialah harga perlindungan. Polisi membayar sebahagian bil yang layak sehingga had tertentu. Anda membayar bakinya.';
+
+  @override
+  String get glossInsuranceGame =>
+      'Bandingkan premium bulanan dengan bahagian bil luar jangka dalam Aset. Perlindungan diperbaharui sehingga anda mengubahnya. Tiada bayaran jika tiada bil. Ringgit Savvy menggunakan kadar insurans rekaan untuk latihan belanjawan.';
+
+  @override
+  String get workMonth => 'Bulan';
+
+  @override
+  String get workLoadLabel => 'Beban kerja';
+
+  @override
+  String get workLimit => 'Dua komitmen sedang aktif.';
+
+  @override
+  String get workStudyLimit => 'Lepaskan kerja sambilan sebelum belajar.';
+
+  @override
+  String get cloudSaveConflict =>
+      'Simpanan yang lebih baharu wujud. Muat semula untuk menggunakan versi awan. Perubahan yang belum disegerakkan akan hilang.';
+
+  @override
+  String get accountChangedLoading => 'Akaun bertukar semasa data dimuatkan.';
+
+  @override
+  String get historyUnavailable => 'Sejarah tidak tersedia.';
 }

@@ -23,6 +23,11 @@ Future<PartTimeJob?> pickPartTime(BuildContext context,
             final total =
                 (player?.salaried == true ? player!.mainIncome : allowance) +
                     (job?.monthlyPay ?? 0);
+            final proposed = Payslip.estimate(
+                age: player?.age ?? 18,
+                gross: total,
+                shiftPay: job?.monthlyPay ?? 0,
+                student: student);
             final switching = player != null &&
                 !student &&
                 !player.education.needsChoice &&
@@ -93,6 +98,10 @@ Future<PartTimeJob?> pickPartTime(BuildContext context,
                                 ringgit(player.monthlyIncome), ringgit(total))),
                             Text(
                                 '${strings.monthlyChange}: ${ringgit(total - player.monthlyIncome)}'),
+                            Text(
+                                '${student ? strings.payStudy : strings.payIncome} · ${ringgit(proposed.takeHome)}'),
+                            Text(
+                                '${strings.payChange} · ${ringgit(proposed.takeHome - player.takeHome)}'),
                             if (student)
                               Text(
                                   '${strings.studyAllowance}: ${ringgit(allowance)}'),
@@ -100,9 +109,7 @@ Future<PartTimeJob?> pickPartTime(BuildContext context,
                                 switching ||
                                 player.education.studying)
                               Text(player.salaried && player.education.studying
-                                  ? (strings.localeName == 'ms'
-                                      ? 'Dua komitmen sedang aktif.'
-                                      : 'You already have two active commitments.')
+                                  ? strings.workLimit
                                   : '+${player.salaried ? 4 : 2} ${translate(context, 'Stress')}'),
                           ],
                         ])),
