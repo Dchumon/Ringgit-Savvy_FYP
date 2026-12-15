@@ -8324,6 +8324,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Family home'**
   String get homeFamily;
+
+  /// No description provided for @moodSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get moodSteady;
+
+  /// No description provided for @moodCheerful.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheerful'**
+  String get moodCheerful;
+
+  /// No description provided for @moodWorried.
+  ///
+  /// In en, this message translates to:
+  /// **'Worried'**
+  String get moodWorried;
+
+  /// No description provided for @moodTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get moodTired;
+
+  /// No description provided for @moodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling down'**
+  String get moodLow;
+
+  /// No description provided for @moodDisappointed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disappointed'**
+  String get moodDisappointed;
+
+  /// No description provided for @moodExcited.
+  ///
+  /// In en, this message translates to:
+  /// **'Excited'**
+  String get moodExcited;
+
+  /// No description provided for @moodProud.
+  ///
+  /// In en, this message translates to:
+  /// **'Proud'**
+  String get moodProud;
+
+  /// No description provided for @moodCelebrating.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrating'**
+  String get moodCelebrating;
+
+  /// No description provided for @moodSteadyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an eye on how your choices affect all three scores.'**
+  String get moodSteadyTip;
+
+  /// No description provided for @moodCheerfulTip.
+  ///
+  /// In en, this message translates to:
+  /// **'High Joy or a good balance across all three scores is lifting your spirits.'**
+  String get moodCheerfulTip;
+
+  /// No description provided for @moodWorriedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress is high. Check your workload and essential expenses.'**
+  String get moodWorriedTip;
+
+  /// No description provided for @moodTiredTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Health is low. Check whether you can cover groceries and healthcare.'**
+  String get moodTiredTip;
+
+  /// No description provided for @moodLowTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Joy is low. Look for an affordable activity that brings you Joy.'**
+  String get moodLowTip;
+
+  /// No description provided for @moodGraduation.
+  ///
+  /// In en, this message translates to:
+  /// **'You graduated!'**
+  String get moodGraduation;
+
+  /// No description provided for @moodPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted a promotion!'**
+  String get moodPromotion;
+
+  /// No description provided for @reviewWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work & education'**
+  String get reviewWork;
+
+  /// No description provided for @reviewMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'First month budget'**
+  String get reviewMoney;
+
+  /// No description provided for @reviewStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting savings'**
+  String get reviewStarting;
+
+  /// No description provided for @reviewIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly income'**
+  String get reviewIncome;
+
+  /// No description provided for @reviewAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Left after essentials'**
+  String get reviewAvailable;
+
+  /// No description provided for @reviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly shortfall'**
+  String get reviewShort;
+
+  /// No description provided for @reviewBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate before extra spending and life events.'**
+  String get reviewBefore;
+
+  /// No description provided for @reviewBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated at base prices. Actual costs may change.'**
+  String get reviewBase;
+
+  /// No description provided for @reviewAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Student allowance'**
+  String get reviewAllowance;
+
+  /// No description provided for @reviewSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Base salary'**
+  String get reviewSalary;
+
+  /// No description provided for @reviewFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition due'**
+  String get reviewFees;
+
+  /// No description provided for @reviewWorkload.
+  ///
+  /// In en, this message translates to:
+  /// **'Workload per month'**
+  String get reviewWorkload;
+
+  /// No description provided for @reviewIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift pay is included in monthly income.'**
+  String get reviewIncluded;
+
+  /// No description provided for @reviewStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently studying'**
+  String get reviewStudy;
+
+  /// No description provided for @reviewStudyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Months completed'**
+  String get reviewStudyProgress;
+
+  /// No description provided for @reviewSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholarship'**
+  String get reviewSupport;
+
+  /// No description provided for @reviewPTPTN.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN balance'**
+  String get reviewPTPTN;
+
+  /// No description provided for @reviewNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose work or further study when you start. Your income depends on that choice.'**
+  String get reviewNext;
+
+  /// No description provided for @reviewSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family covers school fees, groceries and healthcare. Plan how to spend and save your allowance.'**
+  String get reviewSchool;
+
+  /// No description provided for @reviewRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible monthly salary'**
+  String get reviewRange;
+
+  /// No description provided for @reviewOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your exact salary and savings will be set when you start.'**
+  String get reviewOffer;
+
+  /// No description provided for @reviewAgeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your starting point'**
+  String get reviewAgeStart;
+
+  /// No description provided for @reviewHousing.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get reviewHousing;
+
+  /// No description provided for @reviewVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get reviewVehicle;
+
+  /// No description provided for @reviewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get reviewYear;
+
+  /// No description provided for @reviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change avatar'**
+  String get reviewEdit;
+
+  /// No description provided for @reviewNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to start'**
+  String get reviewNew;
+
+  /// No description provided for @reviewBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting household…'**
+  String get reviewBegin;
+
+  /// No description provided for @balanceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover every essential to reach 80. Missing a target adds at least 1 Stress before recovery.'**
+  String get balanceMissing;
+
+  /// No description provided for @balanceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular shortfall raises Stress. Check next month’s fixed costs before buying extras.'**
+  String get balanceShort;
+
+  /// No description provided for @balanceWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'New promotion offers are paused during a job warning.'**
+  String get balanceWarning;
+
+  /// No description provided for @reviewNoCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'None recorded'**
+  String get reviewNoCredential;
+
+  /// No description provided for @reviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start this household. Your choices are still here. Try again.'**
+  String get reviewFailed;
+
+  /// No description provided for @avatarPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your avatar'**
+  String get avatarPick;
+
+  /// No description provided for @avatarRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomise avatar'**
+  String get avatarRandom;
+
+  /// No description provided for @avatarEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile appearance'**
+  String get avatarEdit;
+
+  /// No description provided for @avatarSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get avatarSave;
+
+  /// No description provided for @avatarMalayM.
+  ///
+  /// In en, this message translates to:
+  /// **'Malay male'**
+  String get avatarMalayM;
+
+  /// No description provided for @avatarMalayF.
+  ///
+  /// In en, this message translates to:
+  /// **'Malay female'**
+  String get avatarMalayF;
+
+  /// No description provided for @avatarChineseM.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese male'**
+  String get avatarChineseM;
+
+  /// No description provided for @avatarChineseF.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese female'**
+  String get avatarChineseF;
+
+  /// No description provided for @avatarIndianM.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian male'**
+  String get avatarIndianM;
+
+  /// No description provided for @avatarIndianF.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian female'**
+  String get avatarIndianF;
+
+  /// No description provided for @avatarIndigenousM.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigenous East Malaysian male'**
+  String get avatarIndigenousM;
+
+  /// No description provided for @avatarIndigenousF.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigenous East Malaysian female'**
+  String get avatarIndigenousF;
 }
 
 class _AppLocalizationsDelegate

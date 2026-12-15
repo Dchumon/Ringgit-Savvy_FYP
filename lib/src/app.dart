@@ -1032,10 +1032,11 @@ class GameController extends ChangeNotifier {
       throw StateError('Pay your utility receipt before ending the month.');
     }
     final before = player!;
-    final outcome = engine.endMonth(before, resolvedEvent: resolvedEvent);
+    final outcome = engine.endMonth(before,
+        resolvedEvent: resolvedEvent, nextPrices: cpiData?.snapshot);
     final historyEntry = SpendingMonth.fromResult(before, outcome.result);
     spendingHistory = [historyEntry, ...spendingHistory];
-    player = cpiData?.snapshot(outcome.player) ?? outcome.player;
+    player = outcome.player;
     notifyListeners();
     // Results must not depend on the network or the browser's audio support.
     if (!guestMode) {

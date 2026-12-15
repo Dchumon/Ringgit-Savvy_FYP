@@ -604,6 +604,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.player!.availablePromotion, isNull);
     expect(controller.player!.monthlyIncome, 6000);
+    expect(find.text('You accepted a promotion!'), findsOneWidget);
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.byIcon(Icons.trending_up_rounded)), findsOneWidget);
     expect(controller.player!.month, 1);
   });
 

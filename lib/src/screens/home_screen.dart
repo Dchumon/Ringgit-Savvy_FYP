@@ -1,4 +1,5 @@
 import '../widgets/feature_guide.dart';
+import '../widgets/career_reaction.dart';
 import 'career_picker.dart';
 import '../education.dart';
 import 'education_screen.dart';
@@ -10,7 +11,7 @@ import '../app.dart';
 import '../game_engine.dart';
 import '../widgets/part_time_picker.dart';
 import '../widgets/home_dashboard.dart';
-import '../models.dart' show CareerLevel, CareerPath, Employment, PlayerState;
+import '../models.dart' show CareerLevel, CareerPath, Employment, Milestone, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
@@ -57,7 +58,9 @@ class HomeScreen extends StatelessWidget {
     final hired = controller.applyForJob(career, correctAnswers: correct);
     if (hired == null) return;
     if (hired) {
-      showMessage(context, 'You got the job. Your salary starts this month.');
+      final next = controller.player!;
+      showCareerReaction(context, next, promoted:false,
+          unlocked:!player.milestones.has(Milestone.recovery) && next.milestones.has(Milestone.recovery));
       return;
     }
 
@@ -372,7 +375,7 @@ class HomeScreen extends StatelessWidget {
                         await details(
                             strings.wellbeingHousehold,
                             (_, p) => HouseholdWellbeingPanel(
-                                wellbeing: p.wellbeing));
+                                avatarId: p.avatarId, wellbeing: p.wellbeing));
                         if (context.mounted) {
                           TutorialTargets.report(
                               context, TutorialTarget.wellbeing);
@@ -406,8 +409,7 @@ class HomeScreen extends StatelessWidget {
                                     children: [
                                       FilledButton(
                                         onPressed: () =>
-                                            controller.respondToPromotion(offer,
-                                                accept: true),
+                                            acceptPromotion(context, controller, offer),
                                         child: Text(appStrings(context)
                                             .acceptTierPromotion),
                                       ),

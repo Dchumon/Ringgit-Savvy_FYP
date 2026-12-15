@@ -12,6 +12,42 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 15 December 2026
 
+### Update 4.0B - Household setup and review
+
+- **Review your household** shows the first month's income, essential costs, tuition where applicable and the amount left or short. Starting savings appear separately. The estimate uses current game prices when available and excludes optional purchases and life events.
+- Random households show the actual starting home, vehicle, job, qualifications and study progress. A second job shows its share of monthly income and its Stress cost. Tap the portrait to change avatars without rerolling. Expand the career chances section to see the odds.
+- Custom households show a salary range or the selected part-time pay. Younger players see their school and allowance, and 18-year-olds see the upcoming work or study decision.
+- The budget and background sit side by side on wider screens and stack on phones. The tutorial switch and start button stay visible as you scroll. The setup steps, avatar picker and review support English and Bahasa Melayu.
+
+### Update 4.0A - Budgeting, wellbeing and progression
+
+- Every essential must be covered for a Budget Score of 80 or higher. Missing a target caps the score at 79. Larger routine shortfalls carry a steeper penalty up to 50% of income. The game rounds monthly net to the nearest sen before scoring and keeps early debt settlements separate from routine spending.
+- A missed target or routine deficit adds at least 1 Stress before workload. Scores below 35 add at least 2 and dismissal adds at least 8. These minimums do not stack. Stress is capped at 100 and recovery choices remain available. Work and study still add 2 Stress together, and combining a full-time job with a side job adds 4.
+- A job warning pauses new promotion offers until the player recovers. Skipping essentials no longer earns controlled-spending credit in hiring history. Job seekers can still use savings to cover essentials.
+- Randomly assigned homes use the same utility rates as purchased homes. New quests use the upcoming month's prices, available cash and work or study commitments. The monthly recap explains missed targets, deficits and job warnings.
+
+**Verification for 4.0A and 4.0B** — All 240 tests passed, Dart analysis found no issues and the web release build succeeded. Tests compared estimates with quiet first months across 300 random starts and followed each household tier for 36 months. Visual checks covered 320, 390 and 1280 pixel layouts, English and Bahasa Melayu, and light and dark themes.
+
+### Update 3.1 - Avatar expressions and reactions
+
+All eight portraits react to the household's wellbeing on Home, in Settings and in the practice guide. Tap the wellbeing meters on Home to see the current mood and a short tip in English or Bahasa Melayu. Tap the portrait to change your avatar as before.
+
+| Expression | When it appears |
+| --- | --- |
+| Tired | Health is 20 or below. |
+| Worried | Stress is 80 or above. |
+| Feeling down | Joy is 20 or below. |
+| Cheerful | Joy reaches 80, or Health and Joy both reach 60 with Stress at 40 or below. |
+| Steady | The scores fall outside those ranges. |
+
+Recovery thresholds take priority. When more than one score needs attention at the same level, the portrait checks Health first, then Stress, then Joy.
+
+The monthly and practice recaps show a short reaction to the result. A dismissal takes priority over other events. Graduation gets a proud smile for each qualification, including work-study. A job warning causes concern and a new achievement gets a celebration. Accepting a promotion triggers an excited reaction. Home continues to reflect the current scores.
+
+The portrait blinks and moves briefly on entry or a mood change. Reduced motion keeps it still. Expressions use the existing avatar ID and wellbeing scores, so no save migration or scoring changes are needed.
+
+All 227 automated tests passed, Dart analysis found no issues and the web release build succeeded. Visual checks covered all 72 avatar and expression combinations.
+
 ### Update 3.0 - The Home scene
 
 - The balance card shows the current home, including homes from randomised starts and the practice month. Each of the nine housing options has its own illustration. Living with family and having no stable housing have separate scenes.
@@ -88,10 +124,6 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 **Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.
 
 A food court, fitness centre and bookstore remain possible additions after the first three new shops.
-
-### Further Home improvements
-
-Avatar expressions linked to wellbeing remain planned for a later update.
 
 ## Update - 9 December 2026
 

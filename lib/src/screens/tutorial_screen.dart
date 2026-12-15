@@ -82,7 +82,7 @@ class _PracticeRecap extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RecapHeader(result: result),
+        RecapHeader(result: result, avatarId: before.avatarId, wellbeing: wellbeing),
         Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -481,6 +481,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
               stepCount: _steps.length,
               title: title,
               avatarId: player.avatarId,
+              wellbeing: player.wellbeing,
               instruction: instruction,
               feedback: feedback,
               onExit: _exit,

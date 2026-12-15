@@ -4874,4 +4874,201 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get homeFamily => 'Rumah keluarga';
+
+  @override
+  String get moodSteady => 'Stabil';
+
+  @override
+  String get moodCheerful => 'Ceria';
+
+  @override
+  String get moodWorried => 'Risau';
+
+  @override
+  String get moodTired => 'Letih';
+
+  @override
+  String get moodLow => 'Kurang ceria';
+
+  @override
+  String get moodDisappointed => 'Kecewa';
+
+  @override
+  String get moodExcited => 'Teruja';
+
+  @override
+  String get moodProud => 'Bangga';
+
+  @override
+  String get moodCelebrating => 'Gembira meraikan kejayaan';
+
+  @override
+  String get moodSteadyTip =>
+      'Perhatikan kesan pilihan anda terhadap ketiga-tiga skor.';
+
+  @override
+  String get moodCheerfulTip =>
+      'Kegembiraan yang tinggi atau keseimbangan ketiga-tiga skor menceriakan anda.';
+
+  @override
+  String get moodWorriedTip =>
+      'Tekanan tinggi. Semak beban kerja dan perbelanjaan asas anda.';
+
+  @override
+  String get moodTiredTip =>
+      'Kesihatan rendah. Semak kemampuan anda untuk membeli barangan dapur dan mendapatkan rawatan.';
+
+  @override
+  String get moodLowTip =>
+      'Kegembiraan rendah. Cari aktiviti yang menyeronokkan dan mampu dibiayai.';
+
+  @override
+  String get moodGraduation => 'Anda telah tamat pengajian!';
+
+  @override
+  String get moodPromotion => 'Anda telah menerima kenaikan pangkat!';
+
+  @override
+  String get reviewWork => 'Kerja dan pendidikan';
+
+  @override
+  String get reviewMoney => 'Bajet bulan pertama';
+
+  @override
+  String get reviewStarting => 'Simpanan awal';
+
+  @override
+  String get reviewIncome => 'Pendapatan bulanan';
+
+  @override
+  String get reviewAvailable => 'Baki selepas keperluan asas';
+
+  @override
+  String get reviewShort => 'Kekurangan bulanan';
+
+  @override
+  String get reviewBefore =>
+      'Anggaran sebelum belanja tambahan dan peristiwa hidup.';
+
+  @override
+  String get reviewBase =>
+      'Anggaran mengikut harga asas. Kos sebenar mungkin berubah.';
+
+  @override
+  String get reviewAllowance => 'Elaun pelajar';
+
+  @override
+  String get reviewSalary => 'Gaji asas';
+
+  @override
+  String get reviewFees => 'Yuran pengajian';
+
+  @override
+  String get reviewWorkload => 'Beban kerja sebulan';
+
+  @override
+  String get reviewIncluded => 'Pendapatan bulanan termasuk gaji sambilan.';
+
+  @override
+  String get reviewStudy => 'Sedang belajar';
+
+  @override
+  String get reviewStudyProgress => 'Bulan selesai';
+
+  @override
+  String get reviewSupport => 'Biasiswa';
+
+  @override
+  String get reviewPTPTN => 'Baki PTPTN';
+
+  @override
+  String get reviewNext =>
+      'Pilih untuk bekerja atau melanjutkan pelajaran apabila bermula. Pendapatan bergantung pada pilihan anda.';
+
+  @override
+  String get reviewSchool =>
+      'Keluarga menanggung yuran sekolah, barangan dapur dan penjagaan kesihatan. Rancang perbelanjaan dan simpanan elaun anda.';
+
+  @override
+  String get reviewRange => 'Julat gaji bulanan';
+
+  @override
+  String get reviewOffer =>
+      'Gaji dan simpanan sebenar akan ditetapkan apabila anda bermula.';
+
+  @override
+  String get reviewAgeStart => 'Titik permulaan anda';
+
+  @override
+  String get reviewHousing => 'Kediaman';
+
+  @override
+  String get reviewVehicle => 'Kenderaan';
+
+  @override
+  String get reviewYear => 'Tahun';
+
+  @override
+  String get reviewEdit => 'Tukar avatar';
+
+  @override
+  String get reviewNew => 'Pilih cara untuk bermula';
+
+  @override
+  String get reviewBegin => 'Memulakan isi rumah…';
+
+  @override
+  String get balanceMissing =>
+      'Penuhi semua keperluan asas untuk mencapai 80. Kekurangan menambah sekurang-kurangnya 1 Tekanan sebelum pemulihan.';
+
+  @override
+  String get balanceShort =>
+      'Defisit belanja biasa meningkatkan Tekanan. Semak kos tetap bulan depan sebelum membeli barangan tambahan.';
+
+  @override
+  String get balanceWarning =>
+      'Tawaran kenaikan pangkat ditangguhkan sepanjang tempoh amaran kerja.';
+
+  @override
+  String get reviewNoCredential => 'Tiada rekod';
+
+  @override
+  String get reviewFailed =>
+      'Gagal memulakan isi rumah. Pilihan anda masih ada. Cuba lagi.';
+
+  @override
+  String get avatarPick => 'Pilih avatar anda';
+
+  @override
+  String get avatarRandom => 'Pilih avatar secara rawak';
+
+  @override
+  String get avatarEdit => 'Ubah penampilan profil';
+
+  @override
+  String get avatarSave => 'Simpan';
+
+  @override
+  String get avatarMalayM => 'Lelaki Melayu';
+
+  @override
+  String get avatarMalayF => 'Wanita Melayu';
+
+  @override
+  String get avatarChineseM => 'Lelaki Cina';
+
+  @override
+  String get avatarChineseF => 'Wanita Cina';
+
+  @override
+  String get avatarIndianM => 'Lelaki India';
+
+  @override
+  String get avatarIndianF => 'Wanita India';
+
+  @override
+  String get avatarIndigenousM => 'Lelaki peribumi Malaysia Timur';
+
+  @override
+  String get avatarIndigenousF => 'Wanita peribumi Malaysia Timur';
 }

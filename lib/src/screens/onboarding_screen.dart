@@ -11,6 +11,7 @@ import '../game_engine.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import '../widgets/household_neighbourhood.dart';
+import '../widgets/household_review.dart';
 import 'settings_screen.dart';
 import 'tutorial_screen.dart';
 import '../widgets/tutorial_pointer.dart';
@@ -36,6 +37,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   CareerPath? careerPath;
   CareerLevel careerLevel = CareerLevel.entry;
   bool playTutorial = false;
+  bool _editingAvatar = false;
   bool starting = false;
   bool randomise = false;
   PlayerState? _randomSetup;
@@ -79,6 +81,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     FocusScope.of(context).unfocus();
     final steps = _steps;
     setState(() {
+      if (_editingAvatar) {
+        _editingAvatar = false;
+        _step = _SetupStep.review;
+        _direction = 1;
+        animateRoll = false;
+        return;
+      }
       _direction = direction.toDouble();
       _step = steps[steps.indexOf(_step) + direction];
       animateRoll = randomise && _step == _SetupStep.review && !revealed;
@@ -89,7 +98,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   List<OwnedAsset> _startingAssets = const [];
 
   void _rollSetup() {
-    final roll = widget.controller.engine.randomStartingPlayer(ShopScreenState.catalog);
+    final roll =
+        widget.controller.engine.randomStartingPlayer(ShopScreenState.catalog);
     _randomSetup = roll;
     _startingAssets = roll.assets;
   }
@@ -127,7 +137,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final canContinue =
         !busy && !(_step == _SetupStep.schoolOrCareer && needsCareer);
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final compact = MediaQuery.sizeOf(context).width < 560;
+    final theme = Theme.of(context);
     final next = FilledButton.icon(
+      style: FilledButton.styleFrom(
+          minimumSize: const Size(92, 48),
+          padding: EdgeInsets.symmetric(
+              horizontal: compact ? 15 : 24, vertical: 12)),
       key: const ValueKey('setup-next'),
       onPressed: canContinue ? (atReview ? _start : () => _move(1)) : null,
       iconAlignment: IconAlignment.end,
@@ -136,9 +152,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ? Icons.play_arrow_rounded
               : Icons.rocket_launch_rounded)
           : Icons.arrow_forward_rounded),
-      label: Text(atReview
-          ? (playTutorial ? strings.startPracticeMonth : strings.startHousehold)
-          : strings.setupNext),
+      label: Text(starting
+          ? strings.reviewBegin
+          : _editingAvatar
+              ? strings.setupReview
+              : atReview
+                  ? (playTutorial
+                      ? strings.startPracticeMonth
+                      : strings.startHousehold)
+                  : strings.setupNext),
     );
     return PopScope(
       canPop: index == 0 && !busy,
@@ -149,10 +171,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 700),
+              constraints: BoxConstraints(
+                  maxWidth: atReview && (randomise || age > 18) ? 960 : 748),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.all(compact ? 0 : 16),
                 child: Card(
+                  margin: EdgeInsets.zero,
+                  color: theme.colorScheme.surface,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(compact ? 0 : 24),
+                      side: compact
+                          ? BorderSide.none
+                          : BorderSide(
+                              color: theme.colorScheme.outlineVariant)),
                   clipBehavior: Clip.antiAlias,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -164,15 +195,37 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: Text(
                               strings.setupStepProgress(
                                   '${index + 1}', '${steps.length}'),
-                              style: Theme.of(context).textTheme.labelLarge,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: theme.colorScheme.primary),
                             ),
                           ),
                           LanguageButton(
                               onSelected: widget.controller.setLanguage),
                         ]),
                       ),
-                      LinearProgressIndicator(
-                          value: (index + 1) / steps.length),
+                      Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: compact ? 16 : 24),
+                        child: Row(children: [
+                          for (var i = 0; i < steps.length; i++) ...[
+                            if (i > 0) const SizedBox(width: 5),
+                            Expanded(
+                                child: AnimatedContainer(
+                                    duration: reducedMotion
+                                        ? Duration.zero
+                                        : const Duration(milliseconds: 180),
+                                    height: 5,
+                                    decoration: BoxDecoration(
+                                        color: i <= index
+                                            ? theme.colorScheme.primary
+                                            : theme.colorScheme
+                                                .surfaceContainerHighest,
+                                        borderRadius:
+                                            BorderRadius.circular(10)))),
+                          ],
+                        ]),
+                      ),
                       Expanded(
                         child: ClipRect(
                           child: AnimatedSwitcher(
@@ -209,7 +262,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: SingleChildScrollView(
                               key: ValueKey(_step),
                               primary: false,
-                              padding: const EdgeInsets.all(20),
+                              padding: EdgeInsets.fromLTRB(
+                                  compact ? 16 : 26, 16, compact ? 16 : 26, 18),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: _stepContent(context),
@@ -219,8 +273,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                       const Divider(height: 1),
+                      if (atReview)
+                        SwitchListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: compact ? 16 : 24),
+                          title: Text(strings.playTutorial,
+                              style: theme.textTheme.titleSmall),
+                          subtitle:
+                              compact || MediaQuery.sizeOf(context).height < 640
+                                  ? null
+                                  : Text(strings.tutorialOffer),
+                          value: playTutorial,
+                          onChanged: busy
+                              ? null
+                              : (value) => setState(() => playTutorial = value),
+                        ),
                       Padding(
-                        padding: const EdgeInsets.all(12),
+                        padding: EdgeInsets.fromLTRB(compact ? 10 : 20,
+                            atReview ? 0 : 8, compact ? 12 : 20, 8),
                         child: Wrap(
                           alignment: WrapAlignment.spaceBetween,
                           runAlignment: WrapAlignment.center,
@@ -266,9 +337,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _SetupStep.household => [
           if (widget.controller.canUseHouseholdProfiles)
             HouseholdSwitchTile(controller: widget.controller, enabled: !busy),
-          AppText('Build a home.\nBuild resilience.',
-              style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 24),
+          Text(strings.reviewNew,
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 18),
           TextField(
             controller: nameController,
             enabled: !busy,
@@ -301,143 +375,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   List<Widget> _review(BuildContext context) {
-    final strings = appStrings(context);
-
     final name = nameController.text.trim();
-    final age = _setupAge;
+    final prices = widget.controller.cpiData;
+    final roll = _randomSetup;
+    final engine = widget.controller.engine;
+    final basis = roll ??
+        engine.startingHousehold(
+            name, _setupAge, _setupTier, _setupCareer, _setupLevel);
     return [
-      Text(strings.setupReview,
-          style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 12),
-      TweenAnimationBuilder<double>(
+      HouseholdReview(
         key: ValueKey(_rollNumber),
-        tween: Tween(
-            begin: animateRoll && !MediaQuery.disableAnimationsOf(context)
-                ? 0.0
-                : 1.0,
-            end: 1.0),
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 850),
-        builder: (context, progress, _) {
-          final rolling = progress < 0.72;
-          return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                HouseholdNeighbourhood(tier: _setupTier, footer: ListTile(
-                  leading: AvatarPortrait(id: avatarId, size: 56),
-                  title: Text(name.isEmpty ? 'Keluarga Saya' : name),
-                  subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [_reviewValue(strings.age, '$age'), Text(strings.startGroup)]),
-                  trailing: Chip(label: Text(rolling && randomise
-                    ? HouseholdTier.values[(progress * 12).floor() % 3].label : _setupTier.label)),
-                )),
-                const SizedBox(height: 8),
-                Opacity(
-                    key: const ValueKey('household-review-details'),
-                    opacity: ((progress - 0.72) / 0.28).clamp(0.0, 1.0),
-                    child: Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (_randomSetup case final profile?) ..._profileDetails(context, profile) else if (age < 18) ...[
-                            _reviewValue(
-                                strings.setupSchool,
-                                translate(
-                                    context,
-                                    _setupSchool
-                                        ? 'Private institution'
-                                        : 'Public institution')),
-                            _reviewValue(
-                                strings.monthlyAllowance, _allowancePreview()),
-                          ] else if (age == 18)
-                            AppText('Your next step at 18')
-                          else if (setupJob case final job?) ...[
-                            _reviewValue(strings.setupOccupation,
-                                translate(context, job.label)),
-                            Text(partTimeTerms(context, job)),
-                          ] else ...[
-                            _reviewValue(
-                                strings.setupOccupation,
-                                translate(
-                                    context,
-                                    _setupCareer
-                                        .occupationForLevel(_setupLevel))),
-                            _reviewValue(
-                                translate(context, 'Starting career level'),
-                                translate(context, _setupLevel.label)),
-                            CareerPayPreview(
-                                path: _setupCareer, level: _setupLevel),
-                          ],
-                        ])))),
-              ]);
-        },
+        name: name.isEmpty ? 'Keluarga Saya' : name,
+        avatarId: avatarId,
+        engine: engine,
+        rolled: roll != null,
+        profile: prices?.snapshot(basis) ?? basis,
+        hasPrices: prices != null,
+        privateSchool: _setupSchool,
+        job: setupJob,
+        animateRoll: animateRoll,
+        onReroll: busy ? null : _rerollHousehold,
+        onEditAvatar: busy
+            ? null
+            : () => setState(() {
+                  _editingAvatar = true;
+                  _direction = -1;
+                  _step = _SetupStep.avatar;
+                }),
       ),
-      if (randomise) ...[
-        ListTile(
-          leading: const Icon(Icons.home_work_outlined),
-          title: Text(strings.yourAssets),
-          subtitle: Text([..._startingAssets.map((asset) => translate(context, asset.name)), strings.fullyPaid].join(' · ')),
-        ),
-        _tierOdds(context),
-        const SizedBox(height: 8),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            onPressed: busy ? null : _rerollHousehold,
-            icon: const Icon(Icons.casino_outlined),
-            label: Text(strings.rerollHousehold),
-          ),
-        ),
-      ],
-      if (randomise) _careerChances(context, age),
-      const Divider(),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const AppText('Play tutorial'),
-        subtitle: Text(strings.tutorialOffer),
-        value: playTutorial,
-        onChanged:
-            busy ? null : (value) => setState(() => playTutorial = value),
-      ),
+      if (randomise) _careerChances(context, _setupAge),
     ];
-  }
-
-  List<Widget> _profileDetails(BuildContext context, PlayerState player) {
-    final plan = player.education;
-    final ms = appStrings(context).localeName == 'ms';
-    final title = plan.studying
-        ? '${translate(context, Education.programmeName(plan.path))} · ${ms ? "Tahun" : "Year"} ${1 + plan.monthsStudied ~/ 12}'
-        : translate(context, player.occupation);
-    return [
-      _sectionHeading(plan.studying ? Icons.school_outlined : Icons.work_outline, title),
-      if (plan.studying) _reviewValue(translate(context, 'Study months completed'), '${plan.monthsStudied} / ${plan.duration}'),
-      if (plan.workStudy) _reviewValue(appStrings(context).setupOccupation, translate(context, player.occupation)),
-      if (plan.credential case final qualification?) _reviewValue(translate(context, 'Highest qualification'), translate(context, Education.programmeName(qualification))),
-      if (player.activeShifts case final job?) _reviewValue(translate(context, job.label), ringgit(job.monthlyPay)),
-      const Divider(),
-            Wrap(spacing: 8, runSpacing: 6, children: [
-        Chip(avatar: const Icon(Icons.payments_outlined, size: 18), label: Text('${translate(context, "Monthly income")} · ${ringgit(player.monthlyIncome)}')),
-        Chip(avatar: const Icon(Icons.savings_outlined, size: 18), label: Text('${ms ? "Simpanan" : "Savings"} · ${ringgit(player.bankBalance)}')),
-      ]),
-      if (plan.scholarship) _reviewValue(translate(context, 'Scholarship'), ringgit(plan.award(player.age))),
-      if (plan.studying) _reviewValue(ms ? 'Yuran bulan ini' : 'Tuition due this month', ringgit(plan.payable(player.age))),
-      if (plan.ptptn) _reviewValue(translate(context, 'PTPTN balance'), ringgit(plan.debt)),
-      if (player.workloadStress > 0) _reviewValue(ms ? 'Beban kerja bulanan' : 'Monthly workload', '+${player.workloadStress} ${translate(context, "Stress")}'),
-    ];
-  }
-
-  Widget _reviewValue(String label, String value) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text.rich(TextSpan(children: [
-          TextSpan(
-              text: '$label: ',
-              style: const TextStyle(fontWeight: FontWeight.w700)),
-          TextSpan(text: value),
-        ])),
-      );
-
-  String _allowancePreview() {
-    final allowance = GameEngine.allowanceRange(_setupAge, _setupTier);
-    return '${ringgit(allowance.min)}–${ringgit(allowance.max)}';
   }
 
   List<Widget> _ageFields() => [
@@ -525,20 +492,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         Text(appStrings(context).workTypeLabel),
         SegmentedButton<bool>(
           segments: [
-            ButtonSegment(value:false,icon:const Icon(Icons.work_outline),label:Text(appStrings(context).fullTimeMode)),
-            ButtonSegment(value:true,icon:const Icon(Icons.schedule),label:Text(appStrings(context).partTimeMode)),
+            ButtonSegment(
+                value: false,
+                icon: const Icon(Icons.work_outline),
+                label: Text(appStrings(context).fullTimeMode)),
+            ButtonSegment(
+                value: true,
+                icon: const Icon(Icons.schedule),
+                label: Text(appStrings(context).partTimeMode)),
           ],
-          selected:{partTime != null},
-          onSelectionChanged:(choice)=>setState(()=> partTime = choice.single ? PartTimeJob.values.first : null),
+          selected: {partTime != null},
+          onSelectionChanged: (choice) => setState(
+              () => partTime = choice.single ? PartTimeJob.values.first : null),
         ),
-        const SizedBox(height:12),
+        const SizedBox(height: 12),
         if (partTime != null) ...[
-          for(final job in PartTimeJob.values)
-            Card(child: ListTile(
-              selected:partTime == job,
-              leading:Icon(partTime == job ? Icons.radio_button_checked : Icons.radio_button_off),
-              title:AppText(job.label),subtitle:Text(partTimeTerms(context,job)),
-              onTap:()=>setState(()=>partTime=job),
+          for (final job in PartTimeJob.values)
+            Card(
+                child: ListTile(
+              selected: partTime == job,
+              leading: Icon(partTime == job
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_off),
+              title: AppText(job.label),
+              subtitle: Text(partTimeTerms(context, job)),
+              onTap: () => setState(() => partTime = job),
             )),
         ] else ...[
           DropdownButtonFormField<CareerLevel>(
@@ -589,7 +567,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => TutorialScreen(
-              startingProfile: _randomSetup, partTimeJob: setupJob,
+              startingProfile: _randomSetup,
+              partTimeJob: setupJob,
               avatarId: setupAvatar,
               age: setupAge,
               tier: setupTier,
@@ -604,7 +583,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       await widget.controller.createPlayer(
         setupName,
         startingAssets: _startingAssets,
-        startingProfile: _randomSetup, partTimeJob: setupJob,
+        startingProfile: _randomSetup,
+        partTimeJob: setupJob,
         avatarId: setupAvatar,
         setupAge,
         setupTier,
@@ -613,6 +593,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         careerLevel: setupLevel,
         careerPath: setupCareer,
       );
+    } catch (error, stack) {
+      debugPrint('Household setup failed: $error\n$stack');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(appStrings(context).reviewFailed)),
+        );
+      }
     } finally {
       if (mounted) setState(() => starting = false);
     }
@@ -664,9 +651,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         collapsedShape: const Border(),
         leading: Icon(Icons.work_outline, color: colors.primary),
         title: Text(strings.startingCareerChances),
-        subtitle: Text(strings.careerChancesDescription('$age')),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text(strings.careerChancesDescription('$age')),
           for (final (level, chance) in [
             (CareerLevel.entry, odds.entry),
             (CareerLevel.experienced, odds.experienced),
@@ -693,6 +681,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ],
               ),
             ),
+          const Divider(height: 28),
+          _tierOdds(context),
         ],
       ),
     );
@@ -701,25 +691,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _tierOdds(BuildContext context) {
     final strings = appStrings(context);
     final tiers = [
-      ('B40',80,Colors.teal,strings.lowerIncomeStart),
-      ('M40',18,Colors.blue,strings.middleIncomeStart),
-      ('T20',2,Colors.deepPurple,strings.higherIncomeStart),
+      ('B40', 80, Colors.teal, strings.lowerIncomeStart),
+      ('M40', 18, Colors.blue, strings.middleIncomeStart),
+      ('T20', 2, Colors.deepPurple, strings.higherIncomeStart),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(strings.rollChance, style: Theme.of(context).textTheme.titleSmall),
       const SizedBox(height: 8),
-      ClipRRect(borderRadius: BorderRadius.circular(6),
-        child: Row(children: [for (final t in tiers) Expanded(flex:t.$2, child: Container(height:8,color:t.$3))])),
+      ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Row(children: [
+            for (final t in tiers)
+              Expanded(flex: t.$2, child: Container(height: 8, color: t.$3))
+          ])),
       const SizedBox(height: 8),
-      Wrap(spacing:16,runSpacing:6,children:[
-        for(final t in tiers) Text.rich(TextSpan(children:[
-          TextSpan(text:'● ',style:TextStyle(color:t.$3)),
-          TextSpan(text:'${t.$1} · ${t.$2}% ',style:const TextStyle(fontWeight:FontWeight.bold)),
-          TextSpan(text:t.$4),
-        ])),
+      Wrap(spacing: 16, runSpacing: 6, children: [
+        for (final t in tiers)
+          Text.rich(TextSpan(children: [
+            TextSpan(text: '● ', style: TextStyle(color: t.$3)),
+            TextSpan(
+                text: '${t.$1} · ${t.$2}% ',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            TextSpan(text: t.$4),
+          ])),
       ]),
       const SizedBox(height: 4),
-      Text(strings.rerollSameOdds,style:Theme.of(context).textTheme.bodySmall),
+      Text(strings.rerollSameOdds,
+          style: Theme.of(context).textTheme.bodySmall),
     ]);
   }
 

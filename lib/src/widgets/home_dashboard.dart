@@ -5,6 +5,8 @@ import '../localization.dart';
 import '../models.dart';
 import '../screens/glossary_screen.dart';
 import 'avatar_picker.dart';
+import '../avatar_mood.dart';
+import 'mood_portrait.dart';
 import 'common.dart';
 import 'residence_scene.dart';
 import 'tutorial_pointer.dart';
@@ -261,7 +263,11 @@ class HomeDashboard extends StatelessWidget {
             onPressed: controller.switchingHousehold
                 ? null
                 : () => editAvatar(context, controller),
-            icon: AvatarPortrait(id: p.avatarId, size: 52)),
+            icon: MoodPortrait(
+                id: p.avatarId,
+                mood: AvatarMood.fromWellbeing(p.wellbeing),
+                size: 56,
+                active: controller.selectedTab == 0)),
         Expanded(
             flex: 3,
             child:

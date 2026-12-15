@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../app.dart';
 import '../widgets/avatar_picker.dart';
+import '../avatar_mood.dart';
+import '../widgets/mood_portrait.dart';
 import '../color_theme.dart';
 import '../localization.dart';
 import '../models.dart' show AppColorTheme;
@@ -47,8 +49,8 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   if (player != null) Card(child: ListTile(
-                    leading: AvatarPortrait(id: player.avatarId, size: 48),
-                    title: const Text('Edit profile appearance'),
+                    leading: MoodPortrait(id: player.avatarId, mood: AvatarMood.fromWellbeing(player.wellbeing), size: 48),
+                    title: Text(appStrings(context).avatarEdit),
                     trailing: const Icon(Icons.edit_outlined),
                     onTap: busy ? null : () => editAvatar(context, controller),
                   )),

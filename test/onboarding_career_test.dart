@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:rumah_ku_game/src/widgets/part_time_picker.dart';
 import 'package:rumah_ku_game/src/widgets/household_neighbourhood.dart';
+import 'package:rumah_ku_game/src/widgets/household_review.dart';
+import 'package:rumah_ku_game/src/widgets/common.dart' show ringgit;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -160,6 +162,51 @@ void main() {
     for (var i = 0; i < count; i++) {
       await tapAndSettle(tester, nextSetup);
     }
+  }
+
+  for (final (width, height, locale) in [
+    (320, 640, 'ms'), (390, 844, 'en'), (1280, 820, 'en')
+  ]) {
+    testWidgets('review shows costs and edits avatar without reroll at $width',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width.toDouble(), height.toDouble());
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(app(locale: locale, dark: locale == 'ms'));
+      final s = appStrings(tester.element(find.byType(OnboardingScreen)));
+      await tester.enterText(find.byType(TextField), 'Keluarga Ceria');
+      await tapAndSettle(tester, find.text(s.setupRandomise));
+      await nextSteps(tester, 2);
+      final review = find.byType(HouseholdReview);
+      final original = tester.widget<HouseholdReview>(review);
+      final p = original.profile;
+      final left = controller.engine.afterEssentialTargets(p);
+      expect(find.text(left < 0 ? s.reviewShort : s.reviewAvailable), findsOneWidget);
+      expect(find.text(ringgit(left.abs())), findsWidgets);
+      expect(find.text(ringgit(p.bankBalance)), findsWidgets);
+      final budget = tester.getTopLeft(find.text(s.reviewMoney));
+      final work = tester.getTopLeft(find.text(s.reviewWork));
+      if (width >= 1000) {
+        expect(work.dx, greaterThan(budget.dx));
+        expect(work.dy, closeTo(budget.dy, 1));
+      } else {
+        expect(work.dy, greaterThan(budget.dy));
+      }
+      await tapAndSettle(tester, find.byTooltip(s.reviewEdit));
+      expect(find.text(s.avatarPick), findsOneWidget);
+      final other = original.avatarId == 'malay_male';
+      await tapAndSettle(tester, find.text(other ? s.avatarMalayF : s.avatarMalayM));
+      await nextSteps(tester, 1);
+      final edited = tester.widget<HouseholdReview>(review);
+      expect(edited.avatarId, isNot(original.avatarId));
+      expect(edited.profile.toJson(), p.toJson());
+      await tester.ensureVisible(find.text(s.startingCareerChances));
+      await tester.pumpAndSettle();
+      expect(nextSetup.hitTestable(), findsOneWidget);
+      expect(find.text(s.playTutorial).hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('dashboard and bill fit narrow and wide windows', (tester) async {
@@ -568,6 +615,12 @@ void main() {
               ? 'Review your household'
               : 'Semak isi rumah anda'),
           findsOneWidget);
+      final strings = appStrings(tester.element(find.byType(HouseholdReview)));
+      expect(find.text(strings.reviewRange), findsOneWidget);
+      expect(find.text(strings.reviewAvailable), findsOneWidget);
+      expect(find.text(strings.reviewStarting), findsNothing);
+      expect(find.textContaining('RM 1,735.00'), findsOneWidget);
+      expect(find.textContaining('RM 2,175.00'), findsOneWidget);
       await capture(tester, 'setup-$locale');
       expect(tester.takeException(), isNull);
     });

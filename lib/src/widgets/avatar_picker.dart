@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../avatars.dart';
+import '../localization.dart';
 import '../app.dart';
 
 class AvatarPortrait extends StatelessWidget {
@@ -12,7 +13,7 @@ class AvatarPortrait extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.contain,
-          semanticLabel: GameAvatar.resolve(id).label);
+          semanticLabel: translate(context, GameAvatar.resolve(id).label));
 }
 
 class AvatarPicker extends StatelessWidget {
@@ -24,84 +25,93 @@ class AvatarPicker extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Choose your avatar',
-              style: Theme.of(context).textTheme.titleLarge),
+          Text(appStrings(context).avatarPick,
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
-          LayoutBuilder(
-              builder: (context, constraints) {
-                final textScale = MediaQuery.textScalerOf(context).scale(13) / 13;
-                final columns = ((constraints.maxWidth + 8) / (140 * textScale + 8))
-                    .floor()
-                    .clamp(1, 4);
-                return Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final avatar in GameAvatar.all)
-                        SizedBox(
-                          width: (constraints.maxWidth - (columns - 1) * 8) / columns,
-                          child: Semantics(
-                            selected: selected == avatar.id,
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                backgroundColor: selected == avatar.id
-                                    ? Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer
-                                    : null,
-                                side: BorderSide(
-                                    color: selected == avatar.id
-                                        ? Theme.of(context).colorScheme.primary
-                                        : Theme.of(context)
-                                            .colorScheme
-                                            .outline),
-                              ),
-                              onPressed: onChanged == null
-                                  ? null
-                                  : () => onChanged!(avatar.id),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Center(child: AvatarPortrait(id: avatar.id)),
-                                  const SizedBox(height: 10),
-                                  ConstrainedBox(
-                                    constraints: BoxConstraints(minHeight: 13 * 1.4 * 3 * textScale),
-                                    child: Center(child: Text(
-                                      avatar.label,
-                                      textAlign: TextAlign.center,
-                                      softWrap: true,
-                                      style: const TextStyle(
-                                        fontFamily: 'Verdana',
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        height: 1.4,
-                                        letterSpacing: 0.1,
-                                      ),
-                                    )),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  SizedBox(height: 20, child: selected == avatar.id
-                                    ? const Icon(Icons.check_circle, size: 20)
-                                    : null),
-                                ],
-                              ),
-                            ),
+          LayoutBuilder(builder: (context, constraints) {
+            final textScale = MediaQuery.textScalerOf(context).scale(13) / 13;
+            final columns = ((constraints.maxWidth + 8) / (140 * textScale + 8))
+                .floor()
+                .clamp(1, 4);
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final avatar in GameAvatar.all)
+                  SizedBox(
+                    width: (constraints.maxWidth - (columns - 1) * 8) / columns,
+                    child: Semantics(
+                      selected: selected == avatar.id,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
                           ),
+                          backgroundColor: selected == avatar.id
+                              ? Theme.of(context).colorScheme.primaryContainer
+                              : null,
+                          side: BorderSide(
+                              width: selected == avatar.id ? 2 : 1,
+                              color: selected == avatar.id
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(context)
+                                      .colorScheme
+                                      .outlineVariant),
                         ),
-                    ],
-                  );
-              }),
+                        onPressed: onChanged == null
+                            ? null
+                            : () => onChanged!(avatar.id),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Stack(children: [
+                              Center(
+                                  child: ExcludeSemantics(
+                                      child: AvatarPortrait(
+                                          id: avatar.id, size: 68))),
+                              if (selected == avatar.id)
+                                const Positioned(
+                                    right: 2,
+                                    top: 0,
+                                    child: Icon(Icons.check_circle, size: 18)),
+                            ]),
+                            const SizedBox(height: 5),
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                  minHeight: 13 * 1.35 * 2 * textScale),
+                              child: Center(
+                                  child: Text(
+                                translate(context, avatar.label),
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.35,
+                                  letterSpacing: 0.1,
+                                ),
+                              )),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          }),
           const SizedBox(height: 12),
           OutlinedButton.icon(
               onPressed: onChanged == null
                   ? null
                   : () => onChanged!(GameAvatar.randomId()),
               icon: const Icon(Icons.shuffle),
-              label: const Text('Randomise avatar')),
+              label: Text(appStrings(context).avatarRandom)),
         ],
       );
 }
@@ -114,7 +124,7 @@ Future<void> editAvatar(BuildContext context, GameController controller) async {
       context: context,
       builder: (context) => StatefulBuilder(
           builder: (context, setState) => AlertDialog(
-                title: const Text('Edit profile appearance'),
+                title: Text(appStrings(context).avatarEdit),
                 content: SizedBox(
                     width: 600,
                     child: SingleChildScrollView(
@@ -124,10 +134,10 @@ Future<void> editAvatar(BuildContext context, GameController controller) async {
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Cancel')),
+                      child: Text(appStrings(context).cancel)),
                   FilledButton(
                       onPressed: () => Navigator.pop(context, selected),
-                      child: const Text('Save')),
+                      child: Text(appStrings(context).avatarSave)),
                 ],
               )));
   if (result != null && identical(controller.player, original)) {

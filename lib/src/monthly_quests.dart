@@ -139,13 +139,8 @@ extension _MonthlyQuestRules on GameEngine {
     final funds = player == null
         ? double.infinity
         : player.bankBalance - player.utilityTotal;
-    final margin = player == null
-        ? double.infinity
-        : projectedShoppingNet(player) -
-            essentialGapsFor(player)
-                .entries
-                .where((e) => e.key != ProductType.utilities)
-                .fold<double>(0, (s, e) => s + e.value);
+    final margin =
+        player == null ? double.infinity : afterEssentialTargets(player);
     final income = player?.monthlyIncome ?? 1;
     final needs = player == null
         ? 0.0
@@ -195,6 +190,8 @@ extension _MonthlyQuestRules on GameEngine {
       if (seeking &&
           player != null &&
           !player.education.fullTimeStudent &&
+          !player.education.needsChoice &&
+          !(studying && player.partTimeJob != null) &&
           player.employment.lastApplicationMonth != month &&
           CareerPath.values.any((path) =>
               (player.employment.reapplyMonths[
@@ -217,7 +214,10 @@ extension _MonthlyQuestRules on GameEngine {
               player.wellbeing.stress > 0 &&
               !player.lacksShelter &&
               !player.lacksTransport &&
-              player.workloadStress < 3)
+              player.workloadStress +
+                      player.dueEffect.stress +
+                      player.wellbeing.monthlyEffects.stress <
+                  3)
             'calm_month'
         ]);
       } else {
@@ -231,7 +231,7 @@ extension _MonthlyQuestRules on GameEngine {
         choose(['study_check', 'funding']);
       } else {
         choose([
-          if ((player?.utilityTotal ?? 0) > 0) 'pay_bills',
+          if ((player?.utilityTotal ?? 0) > 0 && funds >= 0) 'pay_bills',
           if (player == null ||
               funds >= essentialTargetsFor(player)[ProductType.groceries]!)
             'groceries',

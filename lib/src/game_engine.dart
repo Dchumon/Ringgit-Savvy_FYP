@@ -149,14 +149,25 @@ class GameEngine {
         : incomeForRole(careerPath, careerLevel);
     final initialBalance =
         age < 18 ? income * 2 : incomeFor(tier) * _between(1.2, 4.2);
+    return startingHousehold(name, age, tier, careerPath, careerLevel).copyWith(
+      monthlyIncome: income,
+      bankBalance: initialBalance,
+      quests: generateQuests(tier, age),
+    );
+  }
+
+  /// Base for both setup estimates and new games. Previewing costs must
+  /// never roll a salary, savings, or quests.
+  PlayerState startingHousehold(String name, int age, HouseholdTier tier,
+      CareerPath careerPath, CareerLevel careerLevel) {
     return PlayerState(
       name: name,
       age: age,
       tier: tier,
       careerPath: careerPath,
       careerLevel: careerLevel,
-      monthlyIncome: income,
-      bankBalance: initialBalance,
+      monthlyIncome: 0,
+      bankBalance: 0,
       month: 1,
       xp: 0,
       level: 1,
@@ -166,7 +177,7 @@ class GameEngine {
       lowScoreStreak: 0,
       purchaseSpending: const {},
       assets: const [],
-      quests: generateQuests(tier, age),
+      quests: const [],
     );
   }
 
@@ -394,6 +405,15 @@ class GameEngine {
       player.purchaseTotal -
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0);
+
+  /// Monthly spending room after outstanding bills and essential targets.
+  /// Utility payments are already reserved in projectedShoppingNet.
+  double afterEssentialTargets(PlayerState player) {
+    final gaps = essentialGapsFor(player)..remove(ProductType.utilities);
+    final remainder = projectedShoppingNet(player) -
+        gaps.values.fold<double>(0, (sum, gap) => sum + gap);
+    return (remainder * 100).round() / 100;
+  }
 
   ({Map<ProductType, double> gaps, double shortfall, bool needsIncome})?
       questRequirements(PlayerState player, String id, double routineNet) {
@@ -990,7 +1010,7 @@ class GameEngine {
   }
 
   ({PlayerState player, MonthResult result}) endMonth(PlayerState player,
-      {LifeEvent? resolvedEvent}) {
+      {LifeEvent? resolvedEvent, PlayerState Function(PlayerState)? nextPrices}) {
     final education = player.education;
     if (education.needsChoice) throw StateError('Choose your next step first.');
     final rolledEvent = resolvedEvent ?? rollEvent(player);
@@ -1003,10 +1023,12 @@ class GameEngine {
     // Checkout already debited purchases. Include them only in the monthly net.
     final loanPayments = player.loanPaymentDue;
     final closeoutChange = _cashFlowAtClose(player, debtPayments) - event.cost;
-    final netChange = closeoutChange - player.purchaseTotal;
+    // Round at the ledger boundary so a rounding residue cannot turn a
+    // break-even month into a shortfall.
+    final netChange = ((closeoutChange - player.purchaseTotal) * 100).round() / 100;
     // A one-off payoff belongs in the cash report. Routine budget and job
     // checks measure whether the household can cover its regular expenses.
-    final change = netChange + player.earlyDebtSettlements;
+    final change = ((netChange + player.earlyDebtSettlements) * 100).round() / 100;
     final savingsRate = player.monthlyIncome > 0
         ? change / player.monthlyIncome
         : (change < 0 ? -.30 : 0.0);
@@ -1070,30 +1092,39 @@ class GameEngine {
     // earns no extra coverage, and financial bonuses depend on meeting needs.
     var score = essentialCoverage * 60;
     if (change >= 0) score += 10;
-    score += savingsRate.clamp(-.30, .30) * 50;
+    // Keep large recurring deficits distinct from small overruns, without
+    // penalising a one-off early repayment or a job seeker twice.
+    score += savingsRate.clamp(-.50, .30) * 50;
     score += min(completed * 5, 15);
-    final budgetScore = (score * essentialCoverage).round().clamp(0, 100);
+    // The 80+ band requires every essential, even when bonus quests are done.
+    final budgetScore = (score * essentialCoverage)
+        .round().clamp(0, unmetEssentials.isEmpty ? 100 : 79);
     final employment = player.employment;
-    final working = player.partTimeJob == null && !player.isMinor &&
-        !education.fullTimeStudent &&
-        !employment.seekingWork;
+    final working = player.salaried;
     final poor = budgetScore < Employment.minimumBudgetScore;
     final poorMonths = working && poor ? employment.poorMonthStreak + 1 : 0;
     final dismissed = poorMonths >= 4;
     final stressChange = baseStress +
         (change < 0
             ? 7
-            : poor
+            : poor || unmetEssentials.isNotEmpty
                 ? 0
                 : -3) +
         (poor ? 2 : 0) +
         (dismissed ? 6 : 0);
     // The poor-month minimum applies to financial pressure. Workload
     // is an independent commitment and contributes exactly once.
+    // A shopping bonus may soften pressure but cannot turn an unmet need
+    // or an overdrawn month into a relaxing one. Preserve recovery at 100.
+    final pressure = poor
+        ? 2
+        : change < 0 || unmetEssentials.isNotEmpty
+            ? 1
+            : 0;
     final stressBeforeWork = dismissed
         ? max(8, stressChange)
-        : poor && player.wellbeing.stress < 100
-            ? max(2, stressChange)
+        : pressure > 0 && player.wellbeing.stress < 100
+            ? max(pressure, stressChange)
             : stressChange;
     final wellbeing = player.wellbeing.adjust(
       health: (player.lacksShelter
@@ -1116,11 +1147,12 @@ class GameEngine {
             ? EmploymentNotice.warning
             : null;
     // During job search, essentials may come out of savings.
-    final controlledSpending = employment.seekingWork
-        ? actual.entries.every((entry) =>
-            entry.value <= 0 || entry.key == earlyDebtSettlementsLabel ||
-            essentialTargets.keys.any((type) => type.label == entry.key))
-        : change >= 0;
+    final controlledSpending = unmetEssentials.isEmpty &&
+        (employment.seekingWork
+            ? actual.entries.every((entry) =>
+                entry.value <= 0 || entry.key == earlyDebtSettlementsLabel ||
+                essentialTargets.keys.any((type) => type.label == entry.key))
+            : change >= 0);
     final recentMonths = [
       if (working || employment.seekingWork)
         HiringMonth(budgetScore, controlledSpending: controlledSpending),
@@ -1192,7 +1224,7 @@ class GameEngine {
     final monthsInRole = working ? player.monthsInRole + 1 : 0;
     final eligibleForOffer = working && !dismissed && !nextEducation.needsChoice;
     var offer = eligibleForOffer ? player.availablePromotion : null;
-    final due = eligibleForOffer && offer == null &&
+    final due = eligibleForOffer && poorMonths < 3 && offer == null &&
         monthsInRole >= monthsForCareerPromotion && player.careerLevel != CareerLevel.values.last;
     if (due) {
       final nextLevel = CareerLevel.values[player.careerLevel.index + 1];
@@ -1255,7 +1287,7 @@ class GameEngine {
         graduated: finished,
         reserveGoalCents: reserveGoalCents(player));
     return (
-      player: startQuestMonth(rewarded,
+      player: startQuestMonth(nextPrices?.call(rewarded) ?? rewarded,
           previous: player.quests.map((q) => q.id).toSet()),
       result: MonthResult(
         newMilestones: [
@@ -1285,7 +1317,7 @@ class GameEngine {
         loanPayments: loanPayments,
         wellbeingXpAdjustment: wellbeingXpAdjustment,
         employmentNotice: employmentNotice,
-        careerPromotion: false,
+        graduated: finished,
       ),
     );
 

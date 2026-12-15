@@ -4831,4 +4831,199 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeFamily => 'Family home';
+
+  @override
+  String get moodSteady => 'Steady';
+
+  @override
+  String get moodCheerful => 'Cheerful';
+
+  @override
+  String get moodWorried => 'Worried';
+
+  @override
+  String get moodTired => 'Tired';
+
+  @override
+  String get moodLow => 'Feeling down';
+
+  @override
+  String get moodDisappointed => 'Disappointed';
+
+  @override
+  String get moodExcited => 'Excited';
+
+  @override
+  String get moodProud => 'Proud';
+
+  @override
+  String get moodCelebrating => 'Celebrating';
+
+  @override
+  String get moodSteadyTip =>
+      'Keep an eye on how your choices affect all three scores.';
+
+  @override
+  String get moodCheerfulTip =>
+      'High Joy or a good balance across all three scores is lifting your spirits.';
+
+  @override
+  String get moodWorriedTip =>
+      'Stress is high. Check your workload and essential expenses.';
+
+  @override
+  String get moodTiredTip =>
+      'Health is low. Check whether you can cover groceries and healthcare.';
+
+  @override
+  String get moodLowTip =>
+      'Joy is low. Look for an affordable activity that brings you Joy.';
+
+  @override
+  String get moodGraduation => 'You graduated!';
+
+  @override
+  String get moodPromotion => 'You accepted a promotion!';
+
+  @override
+  String get reviewWork => 'Work & education';
+
+  @override
+  String get reviewMoney => 'First month budget';
+
+  @override
+  String get reviewStarting => 'Starting savings';
+
+  @override
+  String get reviewIncome => 'Monthly income';
+
+  @override
+  String get reviewAvailable => 'Left after essentials';
+
+  @override
+  String get reviewShort => 'Monthly shortfall';
+
+  @override
+  String get reviewBefore => 'Estimate before extra spending and life events.';
+
+  @override
+  String get reviewBase => 'Estimated at base prices. Actual costs may change.';
+
+  @override
+  String get reviewAllowance => 'Student allowance';
+
+  @override
+  String get reviewSalary => 'Base salary';
+
+  @override
+  String get reviewFees => 'Tuition due';
+
+  @override
+  String get reviewWorkload => 'Workload per month';
+
+  @override
+  String get reviewIncluded => 'Shift pay is included in monthly income.';
+
+  @override
+  String get reviewStudy => 'Currently studying';
+
+  @override
+  String get reviewStudyProgress => 'Months completed';
+
+  @override
+  String get reviewSupport => 'Scholarship';
+
+  @override
+  String get reviewPTPTN => 'PTPTN balance';
+
+  @override
+  String get reviewNext =>
+      'Choose work or further study when you start. Your income depends on that choice.';
+
+  @override
+  String get reviewSchool =>
+      'Your family covers school fees, groceries and healthcare. Plan how to spend and save your allowance.';
+
+  @override
+  String get reviewRange => 'Possible monthly salary';
+
+  @override
+  String get reviewOffer =>
+      'Your exact salary and savings will be set when you start.';
+
+  @override
+  String get reviewAgeStart => 'Your starting point';
+
+  @override
+  String get reviewHousing => 'Home';
+
+  @override
+  String get reviewVehicle => 'Vehicle';
+
+  @override
+  String get reviewYear => 'Year';
+
+  @override
+  String get reviewEdit => 'Change avatar';
+
+  @override
+  String get reviewNew => 'Choose how to start';
+
+  @override
+  String get reviewBegin => 'Starting household…';
+
+  @override
+  String get balanceMissing =>
+      'Cover every essential to reach 80. Missing a target adds at least 1 Stress before recovery.';
+
+  @override
+  String get balanceShort =>
+      'A regular shortfall raises Stress. Check next month’s fixed costs before buying extras.';
+
+  @override
+  String get balanceWarning =>
+      'New promotion offers are paused during a job warning.';
+
+  @override
+  String get reviewNoCredential => 'None recorded';
+
+  @override
+  String get reviewFailed =>
+      'Couldn’t start this household. Your choices are still here. Try again.';
+
+  @override
+  String get avatarPick => 'Choose your avatar';
+
+  @override
+  String get avatarRandom => 'Randomise avatar';
+
+  @override
+  String get avatarEdit => 'Edit profile appearance';
+
+  @override
+  String get avatarSave => 'Save';
+
+  @override
+  String get avatarMalayM => 'Malay male';
+
+  @override
+  String get avatarMalayF => 'Malay female';
+
+  @override
+  String get avatarChineseM => 'Chinese male';
+
+  @override
+  String get avatarChineseF => 'Chinese female';
+
+  @override
+  String get avatarIndianM => 'Indian male';
+
+  @override
+  String get avatarIndianF => 'Indian female';
+
+  @override
+  String get avatarIndigenousM => 'Indigenous East Malaysian male';
+
+  @override
+  String get avatarIndigenousF => 'Indigenous East Malaysian female';
 }

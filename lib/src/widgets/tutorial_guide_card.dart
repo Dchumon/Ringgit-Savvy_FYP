@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../localization.dart';
-import 'avatar_picker.dart';
+import '../avatar_mood.dart';
+import '../models.dart';
+import 'mood_portrait.dart';
 
 class TutorialGuideCard extends StatelessWidget {
   const TutorialGuideCard(
@@ -13,10 +15,12 @@ class TutorialGuideCard extends StatelessWidget {
       required this.onExit,
       required this.onShow,
       required this.avatarId,
+      required this.wellbeing,
       this.onBack,
       this.onSkip,
       this.tabLabel});
   final int step, stepCount;
+  final HouseholdWellbeing wellbeing;
   final String title, instruction, feedback, avatarId;
   final VoidCallback onExit, onShow;
   final VoidCallback? onBack, onSkip;
@@ -60,8 +64,10 @@ class TutorialGuideCard extends StatelessWidget {
                             Row(children: [
                               Tooltip(
                                   message: s.coachHint,
-                                  child:
-                                      AvatarPortrait(id: avatarId, size: 36)),
+                                  child: MoodPortrait(
+                                      id: avatarId,
+                                      mood: AvatarMood.fromWellbeing(wellbeing),
+                                      size: 36)),
                               const SizedBox(width: 8),
                               Expanded(
                                   child: Column(

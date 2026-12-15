@@ -118,7 +118,9 @@ void main() {
     final finalMonth = undergraduate.copyWith(
         education: undergraduate.education.copyWith(monthsStudied: 35));
     expect(apply(finalMonth), same(finalMonth));
-    final graduate = engine.endMonth(finalMonth).player;
+    final degreeResult = engine.endMonth(finalMonth);
+    expect(degreeResult.result.graduated, isTrue);
+    final graduate = degreeResult.player;
     expect(graduate.education.credential, LifePath.degree);
     final enrolled = apply(graduate);
     expect(enrolled.education.ptptn, isFalse);
@@ -128,6 +130,9 @@ void main() {
         education: enrolled.education.copyWith(monthsStudied: 23)));
     expect(outcome.player.education.path, LifePath.working);
     expect(outcome.player.education.credential, LifePath.masters);
+    expect(outcome.result.graduated, isTrue);
+    expect(outcome.result.newMilestones, isNot(contains(Milestone.graduate)));
+    expect(engine.endMonth(outcome.player).result.graduated, isFalse);
     expect(outcome.player.careerPath, worker.careerPath);
     expect(outcome.player.careerProgress, isNotEmpty);
   });

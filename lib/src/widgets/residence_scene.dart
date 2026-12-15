@@ -22,13 +22,6 @@ enum SceneLight {
 
 enum _Lighting { automatic, day, dusk, night }
 
-/// The same catalogue IDs are used in saved, random and practice households.
-String sceneAssetId(OwnedAsset asset) {
-  if (asset.id == 'tutorial_car') return 'used_compact_car';
-  final id = asset.id.replaceFirst(RegExp(r'^starting_'), '');
-  return id.replaceFirst(RegExp(r'_(\d+|test|practice)$'), '');
-}
-
 typedef SceneView = ({String home, String? car, String? residenceId});
 
 SceneView sceneView(PlayerState p) {
@@ -37,8 +30,8 @@ SceneView sceneView(PlayerState p) {
   return (
     home: residence == null
         ? (p.lacksShelter ? 'unsettled' : 'family')
-        : sceneAssetId(residence),
-    car: car == null ? null : sceneAssetId(car),
+        : residence.catalogueId,
+    car: car?.catalogueId,
     residenceId: residence?.id,
   );
 }
@@ -59,9 +52,11 @@ class ResidenceScene extends StatefulWidget {
       {super.key,
       required this.player,
       required this.active,
+      this.showLightingControl = true,
       required this.child});
   final PlayerState player;
   final bool active;
+  final bool showLightingControl;
   final Widget child;
 
   @override
@@ -222,37 +217,38 @@ class _ResidenceSceneState extends State<ResidenceScene>
         .64
       ]))))),
       widget.child,
-      Positioned(
-          right: 4,
-          top: 3,
-          child: PopupMenuButton<_Lighting>(
-            key: const ValueKey('scene-lighting'),
-            tooltip: s.homeLight,
-            icon: CircleAvatar(
-                radius: 16,
-                backgroundColor: const Color(0xdc123c48),
-                child: Icon(
-                    switch (_light) {
-                      SceneLight.day => Icons.wb_sunny_rounded,
-                      SceneLight.dusk => Icons.wb_twilight_rounded,
-                      SceneLight.night => Icons.nightlight_round,
-                    },
-                    size: 18,
-                    color: const Color(0xffffe39a))),
-            initialValue: _selection,
-            onSelected: (selection) => setState(() {
-              _selection = selection;
-              _syncClock();
-              _play();
-            }),
-            itemBuilder: (_) => [
-              for (final option in _Lighting.values)
-                CheckedPopupMenuItem(
-                    value: option,
-                    checked: _selection == option,
-                    child: Text(choices[option.index]))
-            ],
-          )),
+      if (widget.showLightingControl)
+        Positioned(
+            right: 4,
+            top: 3,
+            child: PopupMenuButton<_Lighting>(
+              key: const ValueKey('scene-lighting'),
+              tooltip: s.homeLight,
+              icon: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: const Color(0xdc123c48),
+                  child: Icon(
+                      switch (_light) {
+                        SceneLight.day => Icons.wb_sunny_rounded,
+                        SceneLight.dusk => Icons.wb_twilight_rounded,
+                        SceneLight.night => Icons.nightlight_round,
+                      },
+                      size: 18,
+                      color: const Color(0xffffe39a))),
+              initialValue: _selection,
+              onSelected: (selection) => setState(() {
+                _selection = selection;
+                _syncClock();
+                _play();
+              }),
+              itemBuilder: (_) => [
+                for (final option in _Lighting.values)
+                  CheckedPopupMenuItem(
+                      value: option,
+                      checked: _selection == option,
+                      child: Text(choices[option.index]))
+              ],
+            )),
     ]);
   }
 }

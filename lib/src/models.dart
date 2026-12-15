@@ -211,6 +211,13 @@ class OwnedAsset {
   final int rentPaidThroughMonth;
   final String icon;
 
+  // Random starts, purchases and practice saves use different instance IDs.
+  String get catalogueId {
+    if (id == 'tutorial_car') return 'used_compact_car';
+    return id.replaceFirst(RegExp(r'^starting_'), '')
+        .replaceFirst(RegExp(r'_(\d+|test|practice)$'), '');
+  }
+
   factory OwnedAsset.fullyPaid(ShopItem item) => OwnedAsset(
     id: 'starting_${item.id}', name: item.name, type: item.type,
     purchasePrice: item.price, resaleValue: item.price * .75,
@@ -434,6 +441,7 @@ class MonthResult {
     this.wellbeingXpAdjustment = 0,
     this.employmentNotice,
     this.careerPromotion = false,
+    this.graduated = false,
   });
 
   final int score;
@@ -451,7 +459,8 @@ class MonthResult {
   final int wellbeingXpAdjustment;
   final EmploymentNotice? employmentNotice;
   final bool careerPromotion;
-  bool get positive => score >= 55 && balanceChange >= 0;
+  final bool graduated;
+  bool get positive => unmetEssentials.isEmpty && score >= 55 && balanceChange >= 0;
 }
 
 class SpendingMonth {
@@ -762,51 +771,15 @@ class PlayerState {
   Map<String, double> get utilityLines {
     final home = currentHome;
     if (isMinor || home == null) return const {};
-    final (
-      electricity,
-      water,
-      gas
-    ) = switch (home.id) {
-      final id when id.startsWith('rental_room_') => (
-          45.0,
-          10.0,
-          5.0
-        ),
-      final id when id.startsWith('studio_apartment_') => (
-          65.0,
-          15.0,
-          10.0
-        ),
-      final id when id.startsWith('affordable_apartment_') || id.startsWith('flat_home_') => (
-          80.0,
-          20.0,
-          15.0
-        ),
-      final id when id.startsWith('kampung_home_') => (
-          70.0,
-          20.0,
-          20.0
-        ),
-      final id when id.startsWith('condo_rent_') => (
-          120.0,
-          30.0,
-          20.0
-        ),
-      final id when id.startsWith('semi_detached_house_') => (
-          160.0,
-          40.0,
-          25.0
-        ),
-      final id when id.startsWith('bungalow_') => (
-          250.0,
-          60.0,
-          30.0
-        ),
-      _ => (
-          100.0,
-          30.0,
-          20.0
-        ),
+    final (electricity, water, gas) = switch (home.catalogueId) {
+      'rental_room' => (45.0, 10.0, 5.0),
+      'studio_apartment' => (65.0, 15.0, 10.0),
+      'affordable_apartment' || 'flat_home' => (80.0, 20.0, 15.0),
+      'kampung_home' => (70.0, 20.0, 20.0),
+      'condo_rent' => (120.0, 30.0, 20.0),
+      'semi_detached_house' => (160.0, 40.0, 25.0),
+      'bungalow' => (250.0, 60.0, 30.0),
+      _ => (100.0, 30.0, 20.0),
     };
     return {
       'Electricity': cpiPrice(electricity, '04'),

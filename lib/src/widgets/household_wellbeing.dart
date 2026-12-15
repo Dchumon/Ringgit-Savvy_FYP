@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../localization.dart';
+import '../avatar_mood.dart';
+import 'mood_portrait.dart';
 import '../models.dart';
 import '../glossary.dart';
 import '../screens/glossary_screen.dart';
@@ -12,9 +14,11 @@ class HouseholdWellbeingPanel extends StatelessWidget {
     super.key,
     required this.wellbeing,
     this.previous,
+    this.avatarId,
   });
 
   final HouseholdWellbeing wellbeing;
+  final String? avatarId;
   final HouseholdWellbeing? previous;
 
   @override
@@ -22,6 +26,7 @@ class HouseholdWellbeingPanel extends StatelessWidget {
     final strings = appStrings(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
+    final mood = AvatarMood.fromWellbeing(wellbeing);
     final scores = [
       (
         label: 'Health',
@@ -102,6 +107,23 @@ class HouseholdWellbeingPanel extends StatelessWidget {
                           ?.copyWith(fontWeight: FontWeight.w800))),
               const GlossaryInfoButton(GlossaryTerm.wellbeing)
             ]),
+            if (avatarId case final id?)
+              Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(children: [
+                    MoodPortrait(id: id, mood: mood, size: 78),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                          Text(mood.label(strings),
+                              style: theme.textTheme.titleSmall
+                                  ?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(mood.tip(strings),
+                              style: theme.textTheme.bodyMedium),
+                        ])),
+                  ])),
             const SizedBox(height: 4),
             const AppText('Lower stress is better.'),
             const SizedBox(height: 12),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app.dart';
 import '../models.dart';
 import '../widgets/achievement_board.dart';
+import '../widgets/career_reaction.dart';
 import '../widgets/common.dart';
 import '../widgets/month_recap.dart';
 import '../widgets/shopping_impact.dart';
@@ -373,8 +374,10 @@ class _ShellScreenState extends State<ShellScreen> {
       ),
     );
     if (!context.mounted || !identical(controller.player, player)) return false;
-    if (action == _PromotionAction.accept || action == _PromotionAction.decline) {
-      controller.respondToPromotion(offer, accept: action == _PromotionAction.accept);
+    if (action == _PromotionAction.accept) {
+      acceptPromotion(context, controller, offer);
+    } else if (action == _PromotionAction.decline) {
+      controller.respondToPromotion(offer, accept: false);
     }
     return action == _PromotionAction.continueMonth;
   }
@@ -468,7 +471,7 @@ class _ShellScreenState extends State<ShellScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              RecapHeader(result: result),
+              RecapHeader(result: result, avatarId: nextPlayer.avatarId, wellbeing: wellbeing),
               Padding(padding: const EdgeInsets.all(14), child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 RecapTotals(result: result),
@@ -481,11 +484,14 @@ class _ShellScreenState extends State<ShellScreen> {
                     label: appStrings(context).recapEssentials, child: Column(children: [
                       for (final entry in controller.engine.essentialGapsFor(player).entries)
                         if (entry.value > 0) _ResultRow(entry.key.label, ringgit(entry.value)),
+                      Text(appStrings(context).balanceMissing),
                     ])),
                 ],
                 const SizedBox(height: 10),
                 HouseholdWellbeingPanel(
                     wellbeing: wellbeing, previous: player.wellbeing),
+                if (result.balanceChange + player.earlyDebtSettlements < -0.005)
+                  Text(appStrings(context).balanceShort),
                 if (player.workloadStress > 0) WorkloadRecap(player),
                 if (player.lacksShelter) const AppText('Unstable housing reduced Health and Joy and increased Stress.'),
                 if (player.lacksTransport) const AppText('Unreliable transport increased Stress and reduced Joy.'),
@@ -565,7 +571,7 @@ class _ShellScreenState extends State<ShellScreen> {
                   const SizedBox(height: 12),
                   Text(
                     result.employmentNotice == EmploymentNotice.warning
-                        ? appStrings(context).jobWarningDetails
+                        ? '${appStrings(context).jobWarningDetails} ${appStrings(context).balanceWarning}'
                         : appStrings(context).jobDismissalDetails,
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),

@@ -3,21 +3,30 @@ import 'package:flutter/material.dart';
 import '../localization.dart';
 import '../models.dart';
 import 'common.dart';
+import '../avatar_mood.dart';
+import 'mood_portrait.dart';
 
 class WorkloadRecap extends StatelessWidget {
   const WorkloadRecap(this.player, {super.key});
   final PlayerState player;
   @override
   Widget build(BuildContext context) => Text(
-                  "${appStrings(context).localeName == 'ms' ? 'Beban kerja' : 'Workload'} · +${player.workloadStress} ${translate(context, 'Stress')}${player.activeShifts == null ? '' : ' · ${translate(context, player.activeShifts!.label)} +${ringgit(player.activeShifts!.monthlyPay)}'}");
+      "${appStrings(context).localeName == 'ms' ? 'Beban kerja' : 'Workload'} · +${player.workloadStress} ${translate(context, 'Stress')}${player.activeShifts == null ? '' : ' · ${translate(context, player.activeShifts!.label)} +${ringgit(player.activeShifts!.monthlyPay)}'}");
 }
 
 class RecapHeader extends StatelessWidget {
-  const RecapHeader({super.key, required this.result});
+  const RecapHeader(
+      {super.key,
+      required this.result,
+      required this.avatarId,
+      required this.wellbeing});
+  final String avatarId;
+  final HouseholdWellbeing wellbeing;
   final MonthResult result;
 
   @override
   Widget build(BuildContext context) {
+    final mood = AvatarMood.forRecap(result, wellbeing);
     final positive = result.positive;
     final color = positive ? const Color(0xff164d40) : const Color(0xff492840);
     return DecoratedBox(
@@ -42,36 +51,50 @@ class RecapHeader extends StatelessWidget {
           )),
           child: Padding(
               padding: const EdgeInsets.all(18),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(appStrings(context).recapHeading,
-                        style: const TextStyle(color: Colors.white)),
-                    const SizedBox(height: 4),
-                    AppText(positive ? 'Month complete!' : 'A difficult month',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineSmall
-                            ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900)),
-                    const SizedBox(height: 12),
-                    DecoratedBox(
-                        decoration: BoxDecoration(
-                            color: const Color(0xffffe5ac),
-                            borderRadius: BorderRadius.circular(14)),
-                        child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            child: Wrap(spacing: 10, children: [
-                              const AppText('Budget Score',
-                                  style: TextStyle(color: Color(0xff483126))),
-                              Text('${result.score}/100',
-                                  style: const TextStyle(
-                                      color: Color(0xff483126),
-                                      fontWeight: FontWeight.w900)),
-                            ]))),
-                  ]))),
+              child: Row(children: [
+                Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                      Text(appStrings(context).recapHeading,
+                          style: const TextStyle(color: Colors.white)),
+                      const SizedBox(height: 4),
+                      AppText(
+                          positive ? 'Month complete!' : 'A difficult month',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900)),
+                      if (result.graduated)
+                        Text(appStrings(context).moodGraduation,
+                            style: const TextStyle(
+                                color: Color(0xffffe5ac),
+                                fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 12),
+                      DecoratedBox(
+                          decoration: BoxDecoration(
+                              color: const Color(0xffffe5ac),
+                              borderRadius: BorderRadius.circular(14)),
+                          child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 6),
+                              child: Wrap(spacing: 10, children: [
+                                const AppText('Budget Score',
+                                    style: TextStyle(color: Color(0xff483126))),
+                                Text('${result.score}/100',
+                                    style: const TextStyle(
+                                        color: Color(0xff483126),
+                                        fontWeight: FontWeight.w900)),
+                              ]))),
+                    ])),
+                const SizedBox(width: 10),
+                MoodPortrait(
+                    id: avatarId,
+                    mood: mood,
+                    size: MediaQuery.sizeOf(context).width < 380 ? 62 : 84),
+              ]))),
     );
   }
 }
