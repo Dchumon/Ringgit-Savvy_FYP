@@ -18,6 +18,78 @@ void main() {
       home:
           ReleaseGate(ready: ready, child: const Scaffold(body: Text('Home'))));
 
+  for (final lang in ['en', 'ms']) {
+    testWidgets('archive groups README releases with dates in $lang',
+        (tester) async {
+      final locale = Locale(lang);
+      final s = lookupAppLocalizations(locale);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('ringgitSavvy.lastReleaseSeen', '6.3');
+      await tester.binding.setSurfaceSize(Size(lang == 'ms' ? 320 : 1024, 700));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(app(lang: lang));
+      await tester.pumpAndSettle();
+      openReleaseNotes(tester.element(find.text('Home')));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text(s.releaseRecent), 150,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.text(s.releaseRecent), findsOneWidget);
+      final archive = find.text(s.releaseArchive);
+      await tester.scrollUntilVisible(archive, 150,
+          scrollable: find.byType(Scrollable).first);
+      Future<void> toggle(Finder tile) async {
+        await tester.ensureVisible(tile);
+        await tester.pumpAndSettle();
+        await tester.tap(tile);
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text(s.releaseQuestsBody), findsNothing);
+      await toggle(archive);
+      for (final topic in [
+        s.archiveMoney,
+        s.archiveHousehold,
+        s.archiveHome,
+        s.archiveTown,
+        s.releaseQuests
+      ]) {
+        expect(find.text(topic), findsOneWidget);
+      }
+      final material = MaterialLocalizations.of(tester.element(archive));
+      for (final (series, versions, body, day) in [
+        (
+          '5.x',
+          ['5.6', '5.5', '5.4', '5.3', '5.2', '5.1'],
+          s.releasePricesBody,
+          16
+        ),
+        ('4.x', ['4.0C', '4.0B', '4.0A'], s.releaseBudgetBody, 15),
+        ('3.x', ['3.1', '3.0'], s.releaseSceneBody, 15),
+        ('2.x', ['2.1 + 2.3', '2.0'], s.releaseShopsBody, 15),
+        ('1.x', ['1.0'], s.releaseQuestsBody, 14),
+      ]) {
+        final tile = find.text('${s.releaseVersion} $series');
+        await toggle(tile);
+        for (final v in versions) {
+          expect(find.textContaining('$v · '), findsOneWidget);
+        }
+        expect(find.textContaining('2.2 · '), findsNothing);
+        expect(find.textContaining('4.0D · '), findsNothing);
+        expect(find.text(material.formatFullDate(DateTime(2026, 12, day))),
+            findsWidgets);
+        await tester.ensureVisible(find.text(body));
+        await tester.pumpAndSettle();
+        expect(find.text(body).hitTestable(), findsOneWidget);
+        await toggle(tile);
+        expect(find.text(body), findsNothing);
+      }
+      await toggle(archive);
+      expect(find.text('${s.releaseVersion} 1.x'), findsNothing);
+      expect(prefs.getString('ringgitSavvy.lastReleaseSeen'), '6.3');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('waits for Home and remembers dismissal across remounts',
       (tester) async {
     await tester.pumpWidget(app(ready: false));

@@ -140,6 +140,192 @@ abstract class AppLocalizations {
   /// **'Previous updates'**
   String get releaseOlder;
 
+  /// No description provided for @archiveMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining, payslips and insurance'**
+  String get archiveMoney;
+
+  /// No description provided for @archiveHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Household setup and budgeting'**
+  String get archiveHousehold;
+
+  /// No description provided for @archiveHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and avatars'**
+  String get archiveHome;
+
+  /// No description provided for @archiveTown.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops and life events'**
+  String get archiveTown;
+
+  /// No description provided for @releaseArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Update archive'**
+  String get releaseArchive;
+
+  /// No description provided for @releaseRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent updates'**
+  String get releaseRecent;
+
+  /// No description provided for @releaseStability.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud saves and screen layouts'**
+  String get releaseStability;
+
+  /// No description provided for @releaseStabilityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The game warns you when another session has a newer save. Home scores fit smaller screens, and spending and history are easier to read on desktop.'**
+  String get releaseStabilityBody;
+
+  /// No description provided for @releaseLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday money decisions'**
+  String get releaseLessons;
+
+  /// No description provided for @releaseLessonsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try insurance in the tutorial. New quests let you compare restaurant bills, read a payslip and work out your share of a clinic bill.'**
+  String get releaseLessonsBody;
+
+  /// No description provided for @releaseCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional insurance'**
+  String get releaseCover;
+
+  /// No description provided for @releaseCoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare your budget with and without medical or vehicle cover in Assets. Premiums apply every month, even without a claim.'**
+  String get releaseCoverBody;
+
+  /// No description provided for @releasePayslipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your income on Home to see deductions. Your budget and savings quests use take-home pay.'**
+  String get releasePayslipBody;
+
+  /// No description provided for @releaseDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants and receipts'**
+  String get releaseDining;
+
+  /// No description provided for @releaseDiningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare final prices at Warung Sudut Kita, Ayam Express and Dapur Seri. Receipts show any service charge and service tax separately.'**
+  String get releaseDiningBody;
+
+  /// No description provided for @releasePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoother browsing'**
+  String get releasePerformance;
+
+  /// No description provided for @releasePerformanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Home draws the street separately from the moving sky. The basket loads smaller product images.'**
+  String get releasePerformanceBody;
+
+  /// No description provided for @releaseSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Household review'**
+  String get releaseSetup;
+
+  /// No description provided for @releaseSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check income, essential costs, tuition and what’s left for your first month before you start. Change your avatar without rerolling your household.'**
+  String get releaseSetupBody;
+
+  /// No description provided for @releaseBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Score and Stress'**
+  String get releaseBudget;
+
+  /// No description provided for @releaseBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover all essentials to score 80 or higher. Missing essentials or running a monthly deficit raises Stress.'**
+  String get releaseBudgetBody;
+
+  /// No description provided for @releaseMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar expressions'**
+  String get releaseMood;
+
+  /// No description provided for @releaseMoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your avatar reacts to household wellbeing. Tap the meters on Home for a mood update and a tip.'**
+  String get releaseMoodBody;
+
+  /// No description provided for @releaseScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home and car'**
+  String get releaseScene;
+
+  /// No description provided for @releaseSceneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See your current home and most recently acquired car on Home. Switch between daytime, sunset and night views.'**
+  String get releaseSceneBody;
+
+  /// No description provided for @releaseShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping street and checkout'**
+  String get releaseShops;
+
+  /// No description provided for @releaseShopsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Malaysian storefronts, compare two products side by side and try cheaper swaps for rice or a school backpack before paying.'**
+  String get releaseShopsBody;
+
+  /// No description provided for @releaseChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping and life events'**
+  String get releaseChoices;
+
+  /// No description provided for @releaseChoicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit Bengkel Maju, Kedai Kitar and Ria Arena. Check how choices such as postponing a repair can affect next month’s budget.'**
+  String get releaseChoicesBody;
+
+  /// No description provided for @releaseQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests and achievements'**
+  String get releaseQuests;
+
+  /// No description provided for @releaseQuestsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take on five different quests each month and earn bonus XP for eight milestones. Replay the practice month to compare your decisions.'**
+  String get releaseQuestsBody;
+
   /// No description provided for @releaseNew.
   ///
   /// In en, this message translates to:

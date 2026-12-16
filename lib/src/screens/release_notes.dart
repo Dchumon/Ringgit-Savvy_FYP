@@ -202,12 +202,6 @@ class ReleaseNotesScreen extends StatelessWidget {
         s.releaseAirportBody
       ),
       ('6.0', Icons.school_rounded, s.releasePaths, s.releasePathsBody),
-      (
-        '5.6',
-        Icons.shopping_bag_outlined,
-        s.releasePrices,
-        s.releasePricesBody
-      ),
     ];
     final entries = <_Entry>[
       (
@@ -284,7 +278,7 @@ class ReleaseNotesScreen extends StatelessWidget {
                                     ]
                                   ]))),
                           const SizedBox(height: 22),
-                          Text(s.releaseOlder,
+                          Text(s.releaseRecent,
                               style: t.textTheme.titleLarge
                                   ?.copyWith(fontWeight: FontWeight.w800)),
                           for (final (version, icon, title, body) in history)
@@ -301,7 +295,133 @@ class ReleaseNotesScreen extends StatelessWidget {
                                         CrossAxisAlignment.stretch,
                                     childrenPadding: const EdgeInsets.fromLTRB(
                                         16, 0, 16, 18),
-                                    children: [Text(body)])),
+                                    children: [
+                                      _ReleaseSummary(
+                                          date: DateTime(2026, 12, 16),
+                                          body: body),
+                                    ])),
+                          const SizedBox(height: 16),
+                          const _Archive(),
                         ])))));
+  }
+}
+
+class _ReleaseSummary extends StatelessWidget {
+  const _ReleaseSummary({required this.date, required this.body});
+  final DateTime date;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(MaterialLocalizations.of(context).formatFullDate(date),
+          style: theme.textTheme.labelMedium
+              ?.copyWith(color: theme.colorScheme.primary)),
+      const SizedBox(height: 4),
+      Text(body),
+    ]);
+  }
+}
+
+class _Archive extends StatelessWidget {
+  const _Archive();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
+    final dec15 = DateTime(2026, 12, 15);
+    final sections = [
+      (
+        '5.x',
+        s.archiveMoney,
+        Icons.receipt_long_rounded,
+        [
+          ('5.6', DateTime(2026, 12, 16), s.releasePrices, s.releasePricesBody),
+          ('5.5', dec15, s.releaseStability, s.releaseStabilityBody),
+          ('5.4', dec15, s.releaseLessons, s.releaseLessonsBody),
+          ('5.3', dec15, s.releaseCover, s.releaseCoverBody),
+          ('5.2', dec15, s.paySlip, s.releasePayslipBody),
+          ('5.1', dec15, s.releaseDining, s.releaseDiningBody),
+        ]
+      ),
+      (
+        '4.x',
+        s.archiveHousehold,
+        Icons.groups_rounded,
+        [
+          ('4.0C', dec15, s.releasePerformance, s.releasePerformanceBody),
+          ('4.0B', dec15, s.releaseSetup, s.releaseSetupBody),
+          ('4.0A', dec15, s.releaseBudget, s.releaseBudgetBody),
+        ]
+      ),
+      (
+        '3.x',
+        s.archiveHome,
+        Icons.home_rounded,
+        [
+          ('3.1', dec15, s.releaseMood, s.releaseMoodBody),
+          ('3.0', dec15, s.releaseScene, s.releaseSceneBody),
+        ]
+      ),
+      (
+        '2.x',
+        s.archiveTown,
+        Icons.storefront_rounded,
+        [
+          ('2.1 + 2.3', dec15, s.releaseShops, s.releaseShopsBody),
+          ('2.0', dec15, s.releaseChoices, s.releaseChoicesBody),
+        ]
+      ),
+      (
+        '1.x',
+        s.releaseQuests,
+        Icons.emoji_events_rounded,
+        [
+          ('1.0', DateTime(2026, 12, 14), s.releaseQuests, s.releaseQuestsBody),
+        ]
+      ),
+    ];
+    return Card(
+        clipBehavior: Clip.antiAlias,
+        margin: EdgeInsets.zero,
+        child: ExpansionTile(
+            key: const PageStorageKey('release-archive'),
+            leading: Icon(Icons.inventory_2_outlined, color: c.primary),
+            title: Text(s.releaseArchive,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            subtitle: const Text('1.0 – 5.6'),
+            collapsedBackgroundColor: c.primaryContainer.withValues(alpha: .35),
+            backgroundColor: c.primaryContainer.withValues(alpha: .35),
+            shape: const Border(),
+            children: [
+              for (final (series, topic, icon, notes) in sections)
+                ExpansionTile(
+                  key: PageStorageKey('archive-$series'),
+                  backgroundColor: c.surface,
+                  collapsedBackgroundColor: c.surface,
+                  shape: const Border(),
+                  leading: Icon(icon, color: c.primary),
+                  title: Text('${s.releaseVersion} $series',
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.bold)),
+                  subtitle: Text(topic),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (version, date, title, body) in notes) ...[
+                      const Divider(height: 24),
+                      Text('$version · $title',
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 3),
+                      _ReleaseSummary(date: date, body: body),
+                    ],
+                  ],
+                )
+            ]));
   }
 }

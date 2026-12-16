@@ -30,6 +30,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String get releaseOlder => 'Previous updates';
 
   @override
+  String get archiveMoney => 'Dining, payslips and insurance';
+
+  @override
+  String get archiveHousehold => 'Household setup and budgeting';
+
+  @override
+  String get archiveHome => 'Home and avatars';
+
+  @override
+  String get archiveTown => 'Shops and life events';
+
+  @override
+  String get releaseArchive => 'Update archive';
+
+  @override
+  String get releaseRecent => 'Recent updates';
+
+  @override
+  String get releaseStability => 'Cloud saves and screen layouts';
+
+  @override
+  String get releaseStabilityBody =>
+      'The game warns you when another session has a newer save. Home scores fit smaller screens, and spending and history are easier to read on desktop.';
+
+  @override
+  String get releaseLessons => 'Everyday money decisions';
+
+  @override
+  String get releaseLessonsBody =>
+      'Try insurance in the tutorial. New quests let you compare restaurant bills, read a payslip and work out your share of a clinic bill.';
+
+  @override
+  String get releaseCover => 'Optional insurance';
+
+  @override
+  String get releaseCoverBody =>
+      'Compare your budget with and without medical or vehicle cover in Assets. Premiums apply every month, even without a claim.';
+
+  @override
+  String get releasePayslipBody =>
+      'Tap your income on Home to see deductions. Your budget and savings quests use take-home pay.';
+
+  @override
+  String get releaseDining => 'Restaurants and receipts';
+
+  @override
+  String get releaseDiningBody =>
+      'Compare final prices at Warung Sudut Kita, Ayam Express and Dapur Seri. Receipts show any service charge and service tax separately.';
+
+  @override
+  String get releasePerformance => 'Smoother browsing';
+
+  @override
+  String get releasePerformanceBody =>
+      'Home draws the street separately from the moving sky. The basket loads smaller product images.';
+
+  @override
+  String get releaseSetup => 'Household review';
+
+  @override
+  String get releaseSetupBody =>
+      'Check income, essential costs, tuition and what’s left for your first month before you start. Change your avatar without rerolling your household.';
+
+  @override
+  String get releaseBudget => 'Budget Score and Stress';
+
+  @override
+  String get releaseBudgetBody =>
+      'Cover all essentials to score 80 or higher. Missing essentials or running a monthly deficit raises Stress.';
+
+  @override
+  String get releaseMood => 'Avatar expressions';
+
+  @override
+  String get releaseMoodBody =>
+      'Your avatar reacts to household wellbeing. Tap the meters on Home for a mood update and a tip.';
+
+  @override
+  String get releaseScene => 'Your home and car';
+
+  @override
+  String get releaseSceneBody =>
+      'See your current home and most recently acquired car on Home. Switch between daytime, sunset and night views.';
+
+  @override
+  String get releaseShops => 'Shopping street and checkout';
+
+  @override
+  String get releaseShopsBody =>
+      'Explore Malaysian storefronts, compare two products side by side and try cheaper swaps for rice or a school backpack before paying.';
+
+  @override
+  String get releaseChoices => 'Shopping and life events';
+
+  @override
+  String get releaseChoicesBody =>
+      'Visit Bengkel Maju, Kedai Kitar and Ria Arena. Check how choices such as postponing a repair can affect next month’s budget.';
+
+  @override
+  String get releaseQuests => 'Quests and achievements';
+
+  @override
+  String get releaseQuestsBody =>
+      'Take on five different quests each month and earn bonus XP for eight milestones. Replay the practice month to compare your decisions.';
+
+  @override
   String get releaseNew => 'New feature';
 
   @override

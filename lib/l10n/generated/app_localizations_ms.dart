@@ -30,6 +30,112 @@ class AppLocalizationsMs extends AppLocalizations {
   String get releaseOlder => 'Kemas kini terdahulu';
 
   @override
+  String get archiveMoney => 'Makanan, slip gaji dan insurans';
+
+  @override
+  String get archiveHousehold => 'Tetapan isi rumah dan bajet';
+
+  @override
+  String get archiveHome => 'Paparan utama dan avatar';
+
+  @override
+  String get archiveTown => 'Kedai dan peristiwa hidup';
+
+  @override
+  String get releaseArchive => 'Arkib kemas kini';
+
+  @override
+  String get releaseRecent => 'Kemas kini terkini';
+
+  @override
+  String get releaseStability => 'Simpanan awan dan susun atur skrin';
+
+  @override
+  String get releaseStabilityBody =>
+      'Permainan memberi amaran jika sesi lain mempunyai simpanan lebih baharu. Skor di Laman Utama muat pada skrin kecil. Perbelanjaan dan sejarah lebih mudah dibaca pada komputer.';
+
+  @override
+  String get releaseLessons => 'Keputusan kewangan harian';
+
+  @override
+  String get releaseLessonsBody =>
+      'Cuba insurans dalam tutorial. Misi baharu membolehkan anda membandingkan bil restoran, membaca slip gaji dan mengira bahagian bil klinik yang perlu dibayar.';
+
+  @override
+  String get releaseCover => 'Insurans pilihan';
+
+  @override
+  String get releaseCoverBody =>
+      'Bandingkan bajet dengan dan tanpa perlindungan perubatan atau kenderaan di Aset. Premium dikenakan setiap bulan walaupun tiada tuntutan.';
+
+  @override
+  String get releasePayslipBody =>
+      'Ketik pendapatan di Laman Utama untuk melihat potongan gaji. Bajet dan misi simpanan menggunakan gaji bersih.';
+
+  @override
+  String get releaseDining => 'Restoran dan resit';
+
+  @override
+  String get releaseDiningBody =>
+      'Bandingkan harga akhir di Warung Sudut Kita, Ayam Express dan Dapur Seri. Resit menunjukkan caj perkhidmatan dan cukai perkhidmatan secara berasingan jika dikenakan.';
+
+  @override
+  String get releasePerformance => 'Paparan lebih lancar';
+
+  @override
+  String get releasePerformanceBody =>
+      'Laman Utama memaparkan jalan dan langit bergerak secara berasingan. Bakul memuatkan gambar produk yang lebih kecil.';
+
+  @override
+  String get releaseSetup => 'Semakan isi rumah';
+
+  @override
+  String get releaseSetupBody =>
+      'Semak pendapatan, kos keperluan, yuran dan baki bulan pertama sebelum bermula. Tukar avatar tanpa menjana semula isi rumah.';
+
+  @override
+  String get releaseBudget => 'Skor Bajet dan Tekanan';
+
+  @override
+  String get releaseBudgetBody =>
+      'Penuhi semua keperluan asas untuk mendapat skor 80 atau lebih. Keperluan yang tidak dipenuhi atau defisit bulanan meningkatkan Tekanan.';
+
+  @override
+  String get releaseMood => 'Ekspresi avatar';
+
+  @override
+  String get releaseMoodBody =>
+      'Avatar anda bertindak balas terhadap kesejahteraan isi rumah. Ketik meter di Laman Utama untuk melihat emosi semasa dan petua.';
+
+  @override
+  String get releaseScene => 'Rumah dan kereta anda';
+
+  @override
+  String get releaseSceneBody =>
+      'Lihat rumah semasa dan kereta terbaharu di Laman Utama. Pilih suasana siang, senja atau malam.';
+
+  @override
+  String get releaseShops => 'Deretan kedai dan pembayaran';
+
+  @override
+  String get releaseShopsBody =>
+      'Terokai kedai bercirikan Malaysia, bandingkan dua produk dan cuba pilihan beras atau beg sekolah yang lebih murah sebelum membayar.';
+
+  @override
+  String get releaseChoices => 'Membeli-belah dan peristiwa hidup';
+
+  @override
+  String get releaseChoicesBody =>
+      'Kunjungi Bengkel Maju, Kedai Kitar dan Ria Arena. Semak kesan pilihan seperti menangguhkan pembaikan terhadap bajet bulan hadapan.';
+
+  @override
+  String get releaseQuests => 'Misi dan pencapaian';
+
+  @override
+  String get releaseQuestsBody =>
+      'Selesaikan lima misi berbeza setiap bulan dan dapatkan XP bonus untuk lapan pencapaian. Ulang bulan latihan untuk membandingkan keputusan anda.';
+
+  @override
   String get releaseNew => 'Ciri baharu';
 
   @override

@@ -10,6 +10,14 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 17 December 2026
+
+### Update archive
+
+- Open **Settings → What’s new → Update archive** and expand a version group to see dated highlights in English or Bahasa Melayu. Recent updates 6.2, 6.1 and 6.0 appear above the archive.
+- The archive covers 1.0 through 5.6 using the dates in this changelog. It displays Update 1 and Update 2 as 1.0 and 2.0, keeps 2.1 and 2.3 together, and lists 4.0A, 4.0B and 4.0C individually. Planned work is excluded.
+- The current release remains 6.3. Opening the archive leaves the saved announcement preference unchanged.
+
 ## Update - 16 December 2026
 
 ### Monthly recap
@@ -23,7 +31,7 @@ The money card groups available income and expenses with colour-coded icons. Pay
 ### Update 6.3 — What’s new
 
 - The first regular Home visit for this release shows three highlights covering study after job loss, Seri Bayu Airport and loan repayments. The announcement waits until the tutorial and any required education choice are complete.
-- Choose **Got it** or close the popup to play. **View all updates** and **Settings → What’s new** open the same page with the latest changes and expandable highlights for versions 6.2, 6.1, 6.0 and 5.6.
+- Choose **Got it** or close the popup to play. **View all updates** and **Settings → What’s new** open the same page with the latest changes, recent releases and an expandable archive.
 - English and Bahasa Melayu follow the selected language and theme. The app remembers the last announcement in local preferences across households. A different browser or cleared app storage can show it again. No Supabase writes or household save changes are needed.
 - For a new release, update `releaseVersion`, highlights and history in `lib/src/screens/release_notes.dart`, then update both ARB files and regenerate translations.
 
