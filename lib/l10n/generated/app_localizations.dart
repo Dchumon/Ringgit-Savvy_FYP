@@ -98,6 +98,150 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @releaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get releaseTitle;
+
+  /// No description provided for @releaseLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get releaseLatest;
+
+  /// No description provided for @releaseVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get releaseVersion;
+
+  /// No description provided for @releaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'16 December 2026'**
+  String get releaseDate;
+
+  /// No description provided for @releaseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all updates'**
+  String get releaseAll;
+
+  /// No description provided for @releaseDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get releaseDismiss;
+
+  /// No description provided for @releaseOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous updates'**
+  String get releaseOlder;
+
+  /// No description provided for @releaseNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New feature'**
+  String get releaseNew;
+
+  /// No description provided for @releaseDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'UI improvement'**
+  String get releaseDesign;
+
+  /// No description provided for @releaseBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Gameplay balance'**
+  String get releaseBalance;
+
+  /// No description provided for @releaseFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get releaseFix;
+
+  /// No description provided for @releaseHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Update history'**
+  String get releaseHistory;
+
+  /// No description provided for @releaseHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Revisit release notes anytime in Settings.'**
+  String get releaseHistoryBody;
+
+  /// No description provided for @releaseStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study after job loss'**
+  String get releaseStudy;
+
+  /// No description provided for @releaseStudyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or resume studies while looking for work.'**
+  String get releaseStudyBody;
+
+  /// No description provided for @releaseAirport.
+  ///
+  /// In en, this message translates to:
+  /// **'Seri Bayu Airport'**
+  String get releaseAirport;
+
+  /// No description provided for @releaseAirportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare return fares across three cabin classes.'**
+  String get releaseAirportBody;
+
+  /// No description provided for @releaseLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan dashboard'**
+  String get releaseLoans;
+
+  /// No description provided for @releaseLoansBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what’s due this month and track repayment progress.'**
+  String get releaseLoansBody;
+
+  /// No description provided for @releaseStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying alone adds no extra Stress. Working while studying adds 2 Stress per month.'**
+  String get releaseStress;
+
+  /// No description provided for @releasePaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and careers'**
+  String get releasePaths;
+
+  /// No description provided for @releasePathsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare tuition by field and see which roles your qualification can unlock.'**
+  String get releasePathsBody;
+
+  /// No description provided for @releasePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Price challenges'**
+  String get releasePrices;
+
+  /// No description provided for @releasePricesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare everyday costs in rotating monthly quests.'**
+  String get releasePricesBody;
+
   /// No description provided for @airTitle.
   ///
   /// In en, this message translates to:
@@ -379,6 +523,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare fares for free. You only pay when you confirm.'**
   String get airReviewOnly;
+
+  /// No description provided for @studySeeking.
+  ///
+  /// In en, this message translates to:
+  /// **'You can study while looking for work. Budget for tuition without a salary or student allowance. You can take part-time shifts in Career.'**
+  String get studySeeking;
+
+  /// No description provided for @studyEmployerLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer support requires a full-time job at enrolment.'**
+  String get studyEmployerLocked;
+
+  /// No description provided for @studySelfPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No funding is available for this course without employer support.'**
+  String get studySelfPay;
+
+  /// No description provided for @studyShiftsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep your part-time pay. No student allowance is added.'**
+  String get studyShiftsOnly;
+
+  /// No description provided for @studySeekingStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Study alone adds no Stress. Working while studying adds 2 Stress per month.'**
+  String get studySeekingStress;
+
+  /// No description provided for @studyJobLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause your studies or leave your part-time job before applying for full-time work.'**
+  String get studyJobLimit;
 
   /// No description provided for @studyPlanTitle.
   ///
@@ -2095,6 +2275,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to basket · {total}'**
   String shopAddToBasket(String total);
+
+  /// No description provided for @recapPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases & bills'**
+  String get recapPurchases;
+
+  /// No description provided for @recapFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured items included'**
+  String get recapFeatured;
+
+  /// No description provided for @recapReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goal reached'**
+  String get recapReached;
+
+  /// No description provided for @recapRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to save'**
+  String get recapRemaining;
+
+  /// No description provided for @recapSavingsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings used'**
+  String get recapSavingsUsed;
 
   /// No description provided for @shopRecapSpent.
   ///
@@ -6569,7 +6779,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobResumeStudy.
   ///
   /// In en, this message translates to:
-  /// **'You can resume work-study after you find a job.'**
+  /// **'Open Education to resume your studies while looking for work. Check your tuition first.'**
   String get jobResumeStudy;
 
   /// No description provided for @applyAgainNextMonth.
@@ -10100,6 +10310,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vehicle cover'**
   String get coverVehicle;
+
+  /// No description provided for @coverRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews monthly, even without a claim.'**
+  String get coverRenewal;
+
+  /// No description provided for @coverDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details & examples'**
+  String get coverDetails;
+
+  /// No description provided for @coverClinicEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected clinic visit'**
+  String get coverClinicEvent;
+
+  /// No description provided for @coverCarEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Car breakdown'**
+  String get coverCarEvent;
+
+  /// No description provided for @coverMonthlyCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly cost'**
+  String get coverMonthlyCost;
 
   /// No description provided for @coverStart.
   ///

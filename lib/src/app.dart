@@ -22,6 +22,7 @@ import 'screens/auth_screen.dart';
 import 'screens/cloud_restore_screen.dart';
 import 'screens/reset_password_screen.dart';
 import 'screens/shell_screen.dart';
+import 'screens/release_notes.dart';
 import 'services/repository.dart';
 
 class RinggitSavvyApp extends StatefulWidget {
@@ -161,7 +162,11 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                             ? AuthScreen(controller: controller)
                             : controller.player == null
                                 ? OnboardingScreen(key: ValueKey(controller.householdSlot), controller: controller)
-                                : ShellScreen(key: ValueKey(controller.householdSlot), controller: controller),
+                                : ReleaseGate(
+                                    ready: controller.selectedTab == 0 &&
+                                        !controller.player!.education.needsChoice,
+                                    child: ShellScreen(key: ValueKey(controller.householdSlot), controller: controller),
+                                  ),
           );
         },
       );
@@ -698,7 +703,7 @@ class GameController extends ChangeNotifier {
   void setStudyPaused(bool paused) {
     final state = player!;
     if (!state.education.workStudy || state.education.paused == paused) return;
-    if (!paused && (state.employment.seekingWork || state.sideJob != null)) return;
+    if (!paused && state.sideJob != null) return;
     player = state.copyWith(education: state.education.copyWith(paused: paused));
     notifyListeners();
     _save();

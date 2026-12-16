@@ -9,6 +9,84 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get releaseTitle => 'What’s new';
+
+  @override
+  String get releaseLatest => 'Latest';
+
+  @override
+  String get releaseVersion => 'Version';
+
+  @override
+  String get releaseDate => '16 December 2026';
+
+  @override
+  String get releaseAll => 'View all updates';
+
+  @override
+  String get releaseDismiss => 'Got it';
+
+  @override
+  String get releaseOlder => 'Previous updates';
+
+  @override
+  String get releaseNew => 'New feature';
+
+  @override
+  String get releaseDesign => 'UI improvement';
+
+  @override
+  String get releaseBalance => 'Gameplay balance';
+
+  @override
+  String get releaseFix => 'Fix';
+
+  @override
+  String get releaseHistory => 'Update history';
+
+  @override
+  String get releaseHistoryBody => 'Revisit release notes anytime in Settings.';
+
+  @override
+  String get releaseStudy => 'Study after job loss';
+
+  @override
+  String get releaseStudyBody =>
+      'Start or resume studies while looking for work.';
+
+  @override
+  String get releaseAirport => 'Seri Bayu Airport';
+
+  @override
+  String get releaseAirportBody =>
+      'Compare return fares across three cabin classes.';
+
+  @override
+  String get releaseLoans => 'Loan dashboard';
+
+  @override
+  String get releaseLoansBody =>
+      'See what’s due this month and track repayment progress.';
+
+  @override
+  String get releaseStress =>
+      'Studying alone adds no extra Stress. Working while studying adds 2 Stress per month.';
+
+  @override
+  String get releasePaths => 'Education and careers';
+
+  @override
+  String get releasePathsBody =>
+      'Compare tuition by field and see which roles your qualification can unlock.';
+
+  @override
+  String get releasePrices => 'Price challenges';
+
+  @override
+  String get releasePricesBody =>
+      'Compare everyday costs in rotating monthly quests.';
+
+  @override
   String get airTitle => 'Lapangan Terbang Seri Bayu';
 
   @override
@@ -160,6 +238,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get airReviewOnly =>
       'Compare fares for free. You only pay when you confirm.';
+
+  @override
+  String get studySeeking =>
+      'You can study while looking for work. Budget for tuition without a salary or student allowance. You can take part-time shifts in Career.';
+
+  @override
+  String get studyEmployerLocked =>
+      'Employer support requires a full-time job at enrolment.';
+
+  @override
+  String get studySelfPay =>
+      'No funding is available for this course without employer support.';
+
+  @override
+  String get studyShiftsOnly =>
+      'You keep your part-time pay. No student allowance is added.';
+
+  @override
+  String get studySeekingStress =>
+      'Study alone adds no Stress. Working while studying adds 2 Stress per month.';
+
+  @override
+  String get studyJobLimit =>
+      'Pause your studies or leave your part-time job before applying for full-time work.';
 
   @override
   String get studyPlanTitle => 'Plan your studies';
@@ -1171,6 +1273,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopAddToBasket(String total) {
     return 'Add to basket · $total';
   }
+
+  @override
+  String get recapPurchases => 'Purchases & bills';
+
+  @override
+  String get recapFeatured => 'Featured items included';
+
+  @override
+  String get recapReached => 'Savings goal reached';
+
+  @override
+  String get recapRemaining => 'Still to save';
+
+  @override
+  String get recapSavingsUsed => 'Savings used';
 
   @override
   String shopRecapSpent(String amount) {
@@ -3779,7 +3896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobResumeStudy =>
-      'You can resume work-study after you find a job.';
+      'Open Education to resume your studies while looking for work. Check your tuition first.';
 
   @override
   String get applyAgainNextMonth => 'Apply again next month';
@@ -5779,6 +5896,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coverVehicle => 'Vehicle cover';
+
+  @override
+  String get coverRenewal => 'Renews monthly, even without a claim.';
+
+  @override
+  String get coverDetails => 'Details & examples';
+
+  @override
+  String get coverClinicEvent => 'Unexpected clinic visit';
+
+  @override
+  String get coverCarEvent => 'Car breakdown';
+
+  @override
+  String get coverMonthlyCost => 'Monthly cost';
 
   @override
   String get coverStart =>

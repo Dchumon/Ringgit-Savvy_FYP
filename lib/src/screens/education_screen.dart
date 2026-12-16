@@ -361,11 +361,17 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(strings.adultStudyAlongsideYourJobAndKeepYourSalary),
+            Text(widget.controller.player!.salaried
+                ? strings.adultStudyAlongsideYourJobAndKeepYourSalary
+                : widget.controller.player!.partTimeJob == null
+                    ? strings.studySeeking
+                    : strings.studyShiftsOnly),
             const SizedBox(height: 12),
             Text(strings.eduGameFundingDecisionsAreDrawnOnceAtEnrolment),
             const SizedBox(height: 12),
-            Text(strings.adultEmployerSupportHasA60ApprovalChanceAnd),
+            Text(widget.controller.player!.salaried
+                ? strings.adultEmployerSupportHasA60ApprovalChanceAnd
+                : strings.studyEmployerLocked),
             const SizedBox(height: 12),
             Text(strings.adult85ApprovalBeforeAge55UsesYourAvailable),
             const SizedBox(height: 12),
@@ -399,7 +405,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
       terms: EducationTerms.forRoute(course, sector,
           field: field, previous: education),
       workStudy: true,
-      employer: employer,
+      employer: player.salaried ? employer : EmployerAid.none,
       epfBalance: education.epfBalance,
       epfApproved: eligibleEpf && requestEpf,
       ptptn: eligibleLoan && loan,
@@ -470,29 +476,33 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
     final funding = <Widget>[
       Text(s.studyOptional, style: hint),
       const SizedBox(height: 8),
-      GlossaryLabel(s.adultStudyEmployer, GlossaryTerm.employer),
-      Wrap(spacing: 8, runSpacing: 4, children: [
-        for (final option in EmployerAid.values)
-          ChoiceChip(
-              label: Text(switch (option) {
-                EmployerAid.none => s.adultStudyNoAid,
-                EmployerAid.sponsorship => s.adultStudySponsorship,
-                EmployerAid.reimbursement => s.adultStudyReimbursement,
-              }),
-              selected: employer == option,
-              onSelected: (_) => setState(() => employer = option)),
-      ]),
-      const SizedBox(height: 6),
-      Text(s.adultStudyEmployerTerms, style: hint),
-      if (employer != EmployerAid.none)
-        Text(
-            employer == EmployerAid.sponsorship
-                ? s.adultStudySponsorshipTiming
-                : s.adultStudyReimbursementTiming,
-            style: title),
+      if (!player.salaried)
+        Text(s.studyEmployerLocked, style: title)
+      else ...[
+        GlossaryLabel(s.adultStudyEmployer, GlossaryTerm.employer),
+        Wrap(spacing: 8, runSpacing: 4, children: [
+          for (final option in EmployerAid.values)
+            ChoiceChip(
+                label: Text(switch (option) {
+                  EmployerAid.none => s.adultStudyNoAid,
+                  EmployerAid.sponsorship => s.adultStudySponsorship,
+                  EmployerAid.reimbursement => s.adultStudyReimbursement,
+                }),
+                selected: employer == option,
+                onSelected: (_) => setState(() => employer = option)),
+        ]),
+        const SizedBox(height: 6),
+        Text(s.adultStudyEmployerTerms, style: hint),
+        if (employer != EmployerAid.none)
+          Text(
+              employer == EmployerAid.sponsorship
+                  ? s.adultStudySponsorshipTiming
+                  : s.adultStudyReimbursementTiming,
+              style: title),
+      ],
       const SizedBox(height: 20),
       if (course.preUniversity)
-        Text(s.eduPreWorkAid, style: hint)
+        Text(player.salaried ? s.eduPreWorkAid : s.studySelfPay, style: hint)
       else ...[
         if (eligibleEpf || eligibleLoan) Text(s.studyOther, style: title),
         const SizedBox(height: 6),
@@ -539,7 +549,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
     ]);
     final summary =
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _TuitionPreview(plan: preview, age: player.age, funding: _funding),
+      _TuitionPreview(plan: preview, player: player, funding: _funding),
       if (_funding) ...[
         const SizedBox(height: 10),
         Text(s.adultStudyFundingAtEnrolment,
@@ -557,7 +567,7 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
                         field: field,
                         privateInstitution: sector,
                         requestEpf: preview.epfApproved,
-                        employer: employer,
+                        employer: preview.employer,
                         requestLoan: preview.ptptn);
                     Navigator.pop(context);
                   },
@@ -671,9 +681,10 @@ class _StudySteps extends StatelessWidget {
 
 class _TuitionPreview extends StatelessWidget {
   const _TuitionPreview(
-      {required this.plan, required this.age, required this.funding});
+      {required this.plan, required this.player, required this.funding});
   final Education plan;
-  final int age;
+  final PlayerState player;
+  int get age => player.age;
   final bool funding;
   @override
   Widget build(BuildContext context) {
@@ -748,7 +759,14 @@ class _TuitionPreview extends StatelessWidget {
           Row(children: [
             Icon(Icons.work_outline_rounded, size: 18, color: c.primary),
             const SizedBox(width: 8),
-            Expanded(child: Text(s.studyWork, style: t.textTheme.labelLarge)),
+            Expanded(
+                child: Text(
+                    player.salaried
+                        ? s.studyWork
+                        : player.partTimeJob != null
+                            ? s.studyShiftsOnly
+                            : s.studySeeking,
+                    style: t.textTheme.labelLarge)),
           ]),
           const SizedBox(height: 6),
           Row(children: [
@@ -759,7 +777,11 @@ class _TuitionPreview extends StatelessWidget {
                     : Colors.deepOrange.shade800),
             const SizedBox(width: 8),
             Expanded(
-                child: Text(s.pathStudyShift, style: t.textTheme.labelLarge)),
+                child: Text(
+                    player.salaried || player.partTimeJob != null
+                        ? s.pathStudyShift
+                        : s.studySeekingStress,
+                    style: t.textTheme.labelLarge)),
           ])
         ]));
   }

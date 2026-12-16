@@ -94,11 +94,55 @@ class _CoverOptionsState extends State<_CoverOptions> {
                                   ? colors.primary
                                   : null)))),
         ]));
+    Widget explanation(Cover policy) {
+      final health = policy == Cover.medical;
+      final bill = health ? 200.0 : 600.0;
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Divider(height: 24),
+        Text(health ? s.coverMedical : s.coverVehicle,
+            style: theme.textTheme.titleMedium),
+        Text(health ? s.coverHealthOnly : s.coverVehicleOnly),
+        const SizedBox(height: 6),
+        Text(
+            s.coverExample(ringgit(bill), ringgit(bill - policy.benefit(bill))),
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.primary)),
+      ]);
+    }
+
+    void details() {
+      showDialog<void>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+                scrollable: true,
+                title: Text(s.coverDetails),
+                content: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.coverStart),
+                      for (final policy in Cover.values) explanation(policy),
+                      const Divider(height: 24),
+                      Text(s.coverForecast, style: theme.textTheme.labelLarge),
+                      row(s.coverNoPlan, noCover),
+                      row(s.coverCompare, net, accent: true),
+                      const Divider(height: 24),
+                      Text(s.coverGame, style: theme.textTheme.bodySmall),
+                    ]),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(dialog),
+                      child: Text(
+                          MaterialLocalizations.of(dialog).closeButtonLabel))
+                ],
+              ));
+    }
+
     Widget option(Cover policy) {
       final health = policy == Cover.medical;
       final enabled = policy.available(p);
       final active = selected.contains(policy);
-      final bill = health ? 200.0 : 600.0;
+      final tint = health ? Colors.teal : Colors.blue;
+      final color =
+          theme.brightness == Brightness.dark ? tint.shade200 : tint.shade800;
       return Container(
           margin: const EdgeInsets.only(top: 12),
           decoration: BoxDecoration(
@@ -114,6 +158,15 @@ class _CoverOptionsState extends State<_CoverOptions> {
                 type: MaterialType.transparency,
                 child: SwitchListTile(
                     key: ValueKey('cover-${policy.name}'),
+                    secondary: CircleAvatar(
+                        radius: 18,
+                        backgroundColor: color.withValues(alpha: .12),
+                        child: Icon(
+                            health
+                                ? Icons.medical_services_outlined
+                                : Icons.directions_car_rounded,
+                            color: color,
+                            size: 21)),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18)),
                     title: Text(health ? s.coverMedical : s.coverVehicle,
@@ -137,17 +190,13 @@ class _CoverOptionsState extends State<_CoverOptions> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                            s.coverRate(
-                                '${policy.percent}', ringgit(policy.limit)),
-                            style: theme.textTheme.labelLarge
-                                ?.copyWith(color: colors.primary)),
-                        const SizedBox(height: 4),
-                        Text(health ? s.coverHealthOnly : s.coverVehicleOnly,
+                        Text(health ? s.coverClinicEvent : s.coverCarEvent,
                             style: theme.textTheme.bodySmall),
-                        const SizedBox(height: 8),
-                        Text(s.coverExample(ringgit(bill),
-                            ringgit(bill - policy.benefit(bill)))),
+                        Text(
+                            s.coverRate(policy.percent.toString(),
+                                ringgit(policy.limit)),
+                            style: theme.textTheme.labelLarge?.copyWith(
+                                color: color, fontWeight: FontWeight.w800)),
                       ])),
           ]));
     }
@@ -173,18 +222,17 @@ class _CoverOptionsState extends State<_CoverOptions> {
                           child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                        Text(s.coverStart),
-                        const SizedBox(height: 8),
-                        Text(s.coverGame,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.onSurfaceVariant)),
+                        Text(s.coverRenewal, style: theme.textTheme.bodyMedium),
                         for (final policy in Cover.values) option(policy),
+                        TextButton.icon(
+                            onPressed: details,
+                            icon: const Icon(Icons.help_outline_rounded,
+                                size: 18),
+                            label: Text(s.coverDetails)),
                       ]))),
                   const Divider(),
-                  row(s.coverBills, preview.premiums),
-                  Text(s.coverForecast, style: theme.textTheme.labelLarge),
-                  row(s.coverNoPlan, noCover),
-                  row(s.coverCompare, net, accent: true),
+                  row(s.coverMonthlyCost, preview.premiums),
+                  row(s.coverForecast, net, accent: true),
                   const SizedBox(height: 8),
                   FilledButton(
                       key: const ValueKey('save-cover'),

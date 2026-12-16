@@ -12,6 +12,35 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 16 December 2026
 
+### Monthly recap
+
+The money card groups available income and expenses with colour-coded icons. Payroll deductions appear under available income. Featured items and dining charges appear under purchases because those amounts are already included. A progress bar shows the monthly savings goal, with a trophy when reached or the amount still needed. Deficit months show how much came from savings.
+
+### Insurance screen
+
+**Assets → Insurance** shows each monthly price, covered event and payout limit. The monthly cost and projected net update as you select cover. Open **Details & examples** for exclusions, sample bills, a comparison with no cover and the source of the simulated figures. The premiums and payout rules are unchanged.
+
+### Update 6.3 — What’s new
+
+- The first regular Home visit for this release shows three highlights covering study after job loss, Seri Bayu Airport and loan repayments. The announcement waits until the tutorial and any required education choice are complete.
+- Choose **Got it** or close the popup to play. **View all updates** and **Settings → What’s new** open the same page with the latest changes and expandable highlights for versions 6.2, 6.1, 6.0 and 5.6.
+- English and Bahasa Melayu follow the selected language and theme. The app remembers the last announcement in local preferences across households. A different browser or cleared app storage can show it again. No Supabase writes or household save changes are needed.
+- For a new release, update `releaseVersion`, highlights and history in `lib/src/screens/release_notes.dart`, then update both ARB files and regenerate translations.
+
+### Update 6.0E - Education after job loss
+
+- Open **Home → Education → Pursue tertiary studies** while looking for work. Dismissal still pauses an existing work-study programme so tuition does not restart unexpectedly. Select **Resume studies** to continue with the same completed months, qualification, fees and eligible funding.
+- Adult enrolment keeps the current job search and income. It grants no salary or student allowance. KWSP and PTPTN remain available where eligible. Employer support requires full-time employment at enrolment. Losing a job ends future employer support and preserves any reimbursement already due.
+- Studying alone adds no workload Stress. Combining study with part-time shifts or a full-time job adds 2 Stress per month. Leaving shifts keeps the programme active. To move from shifts and study into full-time work, pause study or leave the shifts first.
+
+### Update 6.2 - Balance, saves and interface checks
+
+- A new ten-year scenario follows one household through dismissal, resuming a degree, taking and leaving shifts, rehiring, graduation and ten annual trips across all nine route and cabin combinations. It reloads the household each month, checks the bank balance against the monthly result and verifies total tuition.
+- Home-to-enrolment tests cover English at 1,100 logical pixels and Bahasa Melayu at 320 logical pixels in dark mode with 30% larger text. They check employer support restrictions, PTPTN selection, pausing and resuming.
+- Month-end budget quests reuse the household's essential spending gaps and take-home pay. Score thresholds and insurance premiums remain unchanged.
+- All 54 households in the balance simulation completed ten years each. Careful households had zero deficit months across 1,080 months. Frequent overspenders had 561 across 1,080 months. The separate renter and interrupted-study scenarios each cover another ten years.
+- All 319 automated tests passed. Dart analysis found no issues and translation coverage passed for 1,715 bundled entries. Save tests use local data and simulated services. Live Supabase and device checks remain in 4.0D.
+
 ### View Loans and household arrangements
 
 - **Assets → Household arrangements** now describes the current **Staying with family** setting. When it is on, the player has a stable place with family. When it is off, the player needs to arrange accommodation. This switch only appears when the household has no owned or rented home.
@@ -302,7 +331,6 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 
 ## Planned updates
 
-- **6.2** — Recheck long-term balance, saved households and the expanded interfaces.
 - **Update 4.0D** — Complete final user acceptance testing, collect tester feedback, document results, verify live Supabase access and prepare the production deployment.
 
 **Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.

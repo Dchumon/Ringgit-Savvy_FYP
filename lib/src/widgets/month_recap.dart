@@ -175,3 +175,202 @@ class RecapTotals extends StatelessWidget {
     ]);
   }
 }
+
+class RecapMoney extends StatelessWidget {
+  const RecapMoney(
+      {super.key,
+      required this.player,
+      required this.result,
+      required this.shoppingGoal,
+      required this.featuredSpending});
+
+  final PlayerState player;
+  final MonthResult result;
+  final double shoppingGoal, featuredSpending;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final t = Theme.of(context);
+    final c = t.colorScheme;
+    final dark = t.brightness == Brightness.dark;
+    final pay = player.payslip;
+    final purchases = money(player.purchaseTotal - player.earlyDebtSettlements);
+    final costs = result.actualExpenses;
+
+    Color accent(MaterialColor color) => dark ? color.shade200 : color.shade800;
+    Color wash(Color color) =>
+        Color.alphaBlend(color.withValues(alpha: dark ? .16 : .09), c.surface);
+
+    Widget entry(IconData icon, MaterialColor tone, String title, double amount,
+        {bool income = false, List<(String, double)> notes = const []}) {
+      final color = accent(tone);
+      return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                    color: wash(color),
+                    borderRadius: BorderRadius.circular(10)),
+                child: Icon(icon, size: 18, color: color)),
+            const SizedBox(width: 10),
+            Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                  Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 8,
+                          children: [
+                            Text(title,
+                                style: t.textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.w600)),
+                            Text(ringgit(amount),
+                                style: (income
+                                        ? t.textTheme.titleMedium
+                                        : t.textTheme.bodyMedium)
+                                    ?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        color: income ? color : c.onSurface)),
+                          ])),
+                  for (final (label, value) in notes)
+                    DefaultTextStyle(
+                        style: t.textTheme.bodySmall!
+                            .copyWith(color: c.onSurfaceVariant),
+                        child: Wrap(
+                            spacing: 6,
+                            children: [Text(label), Text(ringgit(value))]))
+                ]))
+          ]));
+    }
+
+    final expenses = [
+      if (purchases > 0)
+        entry(Icons.shopping_bag_rounded, Colors.blue, s.recapPurchases,
+            purchases,
+            notes: [
+              if (featuredSpending > 0) (s.recapFeatured, featuredSpending),
+              if (player.diningCharges > 0)
+                (s.recapDining, player.diningCharges),
+            ]),
+      if (result.assetPayments > 0)
+        entry(Icons.home_rounded, Colors.indigo, s.assetPayments,
+            result.assetPayments),
+      if (costs['Tuition'] case final amount?)
+        entry(Icons.school_rounded, Colors.purple, s.eduTuition, amount),
+      if (costs['PTPTN repayment'] case final amount?)
+        entry(Icons.menu_book_rounded, Colors.deepPurple, s.eduPTPTNRepayment,
+            amount),
+      if (costs['Insurance premiums'] case final amount?)
+        entry(Icons.shield_rounded, Colors.teal, s.coverBills, amount),
+      if (result.loanPayments > 0)
+        entry(Icons.account_balance_rounded, Colors.deepPurple,
+            s.loanRepayments, result.loanPayments),
+      if (player.earlyDebtSettlements > 0)
+        entry(Icons.task_alt_rounded, Colors.indigo, s.earlyDebtSettlements,
+            player.earlyDebtSettlements),
+      if (costs['Previous event'] case final amount?)
+        entry(Icons.history_rounded, Colors.orange, s.townPrior, amount),
+    ];
+    final net = result.balanceChange;
+    final deficit = net < -.005;
+    final reached = net + 1e-8 >= shoppingGoal;
+    final statusColor = accent(deficit
+        ? Colors.red
+        : reached
+            ? Colors.teal
+            : Colors.orange);
+    final status = deficit
+        ? s.recapSavingsUsed
+        : reached
+            ? s.recapReached
+            : s.recapRemaining;
+    final statusAmount = deficit
+        ? -net
+        : reached
+            ? shoppingGoal
+            : shoppingGoal - net;
+
+    return Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    entry(Icons.account_balance_wallet_rounded, Colors.teal,
+                        s.payIncome, pay.takeHome,
+                        income: true,
+                        notes: [
+                          if (pay.deductions > 0)
+                            (s.payDeduct, -pay.deductions),
+                        ]),
+                    if (player.education.refundDue > 0)
+                      entry(
+                          Icons.replay_rounded,
+                          Colors.teal,
+                          s.adultEmployerReimbursement,
+                          player.education.refundDue,
+                          income: true),
+                    if (expenses.isNotEmpty) const Divider(height: 10),
+                    ...expenses,
+                  ])),
+          if (deficit || shoppingGoal > 0)
+            ColoredBox(
+                color: wash(statusColor),
+                child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(children: [
+                            Icon(
+                                deficit
+                                    ? Icons.savings_outlined
+                                    : reached
+                                        ? Icons.emoji_events_rounded
+                                        : Icons.flag_rounded,
+                                color: statusColor,
+                                size: 22),
+                            const SizedBox(width: 8),
+                            Expanded(
+                                child: Wrap(
+                                    spacing: 8,
+                                    alignment: WrapAlignment.spaceBetween,
+                                    children: [
+                                  for (final value in [
+                                    status,
+                                    ringgit(statusAmount)
+                                  ])
+                                    Text(value,
+                                        style: t.textTheme.labelLarge?.copyWith(
+                                            color: statusColor,
+                                            fontWeight: FontWeight.w800))
+                                ])),
+                          ]),
+                          if (!deficit && shoppingGoal > 0) ...[
+                            const SizedBox(height: 9),
+                            LinearProgressIndicator(
+                                value: reached
+                                    ? 1
+                                    : (net / shoppingGoal).clamp(0.0, 1.0),
+                                color: statusColor,
+                                backgroundColor:
+                                    statusColor.withValues(alpha: .17),
+                                semanticsLabel:
+                                    s.shopSavingsGoal(ringgit(shoppingGoal)),
+                                minHeight: 7,
+                                borderRadius: BorderRadius.circular(8)),
+                          ]
+                        ]))),
+        ]));
+  }
+}

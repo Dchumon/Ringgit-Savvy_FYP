@@ -729,7 +729,7 @@ class PlayerState {
   PartTimeJob? get activeShifts => sideJob ?? partTimeJob;
   double get mainIncome => monthlyIncome - (sideJob?.monthlyPay ?? 0);
   bool get salaried => !isMinor && !education.needsChoice && !education.fullTimeStudent && !employment.seekingWork && partTimeJob == null;
-  int get workloadStress => sideJob != null ? 4 : education.studying && (education.workStudy || partTimeJob != null) ? 2 : 0;
+  int get workloadStress => sideJob != null ? 4 : education.studying && (salaried || partTimeJob != null) ? 2 : 0;
   final int age;
   final Education education;
   final HouseholdTier tier;

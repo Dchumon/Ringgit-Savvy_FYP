@@ -9,6 +9,85 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get releaseTitle => 'Apa yang baharu';
+
+  @override
+  String get releaseLatest => 'Terkini';
+
+  @override
+  String get releaseVersion => 'Versi';
+
+  @override
+  String get releaseDate => '16 Disember 2026';
+
+  @override
+  String get releaseAll => 'Lihat semua kemas kini';
+
+  @override
+  String get releaseDismiss => 'Faham';
+
+  @override
+  String get releaseOlder => 'Kemas kini terdahulu';
+
+  @override
+  String get releaseNew => 'Ciri baharu';
+
+  @override
+  String get releaseDesign => 'Antara muka';
+
+  @override
+  String get releaseBalance => 'Keseimbangan permainan';
+
+  @override
+  String get releaseFix => 'Pembaikan';
+
+  @override
+  String get releaseHistory => 'Sejarah kemas kini';
+
+  @override
+  String get releaseHistoryBody =>
+      'Baca semula nota kemas kini di Tetapan pada bila-bila masa.';
+
+  @override
+  String get releaseStudy => 'Belajar selepas kehilangan kerja';
+
+  @override
+  String get releaseStudyBody =>
+      'Mulakan atau sambung pengajian sambil mencari kerja.';
+
+  @override
+  String get releaseAirport => 'Lapangan Terbang Seri Bayu';
+
+  @override
+  String get releaseAirportBody =>
+      'Bandingkan tambang pergi balik untuk tiga kelas kabin.';
+
+  @override
+  String get releaseLoans => 'Paparan pinjaman';
+
+  @override
+  String get releaseLoansBody =>
+      'Semak bayaran bulan ini dan pantau kemajuan bayaran balik.';
+
+  @override
+  String get releaseStress =>
+      'Belajar sahaja tidak menambah tekanan. Bekerja sambil belajar menambah 2 mata tekanan sebulan.';
+
+  @override
+  String get releasePaths => 'Pendidikan dan kerjaya';
+
+  @override
+  String get releasePathsBody =>
+      'Bandingkan yuran mengikut bidang dan lihat jawatan yang sesuai dengan kelayakan anda.';
+
+  @override
+  String get releasePrices => 'Cabaran harga';
+
+  @override
+  String get releasePricesBody =>
+      'Bandingkan kos harian dalam misi yang berubah setiap bulan.';
+
+  @override
   String get airTitle => 'Lapangan Terbang Seri Bayu';
 
   @override
@@ -160,6 +239,30 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get airReviewOnly =>
       'Bandingkan tambang secara percuma. Bayar hanya selepas pengesahan.';
+
+  @override
+  String get studySeeking =>
+      'Anda boleh belajar sambil mencari kerja. Rancang bayaran yuran tanpa gaji atau elaun pelajar. Anda boleh memilih kerja sambilan di Kerjaya.';
+
+  @override
+  String get studyEmployerLocked =>
+      'Bantuan majikan memerlukan kerja sepenuh masa semasa pendaftaran.';
+
+  @override
+  String get studySelfPay =>
+      'Tiada pembiayaan untuk kursus ini tanpa bantuan majikan.';
+
+  @override
+  String get studyShiftsOnly =>
+      'Anda masih menerima gaji sambilan tanpa elaun pelajar.';
+
+  @override
+  String get studySeekingStress =>
+      'Belajar sahaja tidak menambah tekanan. Bekerja sambil belajar menambah 2 mata tekanan sebulan.';
+
+  @override
+  String get studyJobLimit =>
+      'Tangguhkan pengajian atau berhenti kerja sambilan sebelum memohon kerja sepenuh masa.';
 
   @override
   String get studyPlanTitle => 'Rancang pengajian';
@@ -1172,6 +1275,21 @@ class AppLocalizationsMs extends AppLocalizations {
   String shopAddToBasket(String total) {
     return 'Tambah ke bakul · $total';
   }
+
+  @override
+  String get recapPurchases => 'Belian dan bil';
+
+  @override
+  String get recapFeatured => 'Termasuk barang pilihan';
+
+  @override
+  String get recapReached => 'Sasaran simpanan tercapai';
+
+  @override
+  String get recapRemaining => 'Baki untuk mencapai sasaran';
+
+  @override
+  String get recapSavingsUsed => 'Simpanan digunakan';
 
   @override
   String shopRecapSpent(String amount) {
@@ -3808,7 +3926,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobResumeStudy =>
-      'Anda boleh sambung pengajian sambil bekerja selepas mendapat kerja.';
+      'Buka Pendidikan untuk menyambung pengajian sambil mencari kerja. Semak yuran dahulu.';
 
   @override
   String get applyAgainNextMonth => 'Mohon lagi bulan depan';
@@ -5828,6 +5946,22 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get coverVehicle => 'Perlindungan kenderaan';
+
+  @override
+  String get coverRenewal =>
+      'Diperbaharui setiap bulan walaupun tiada tuntutan.';
+
+  @override
+  String get coverDetails => 'Butiran dan contoh';
+
+  @override
+  String get coverClinicEvent => 'Lawatan klinik tidak dijangka';
+
+  @override
+  String get coverCarEvent => 'Kerosakan kereta';
+
+  @override
+  String get coverMonthlyCost => 'Kos bulanan';
 
   @override
   String get coverStart =>

@@ -10,6 +10,7 @@ import '../models.dart' show AppColorTheme;
 import '../services/repository.dart';
 import '../widgets/common.dart';
 import 'tutorial_screen.dart';
+import 'release_notes.dart';
 
 class SettingsButton extends StatelessWidget {
   const SettingsButton({super.key, required this.controller});
@@ -129,6 +130,13 @@ class SettingsScreen extends StatelessWidget {
                             : () => TutorialScreen.replay(context, player),
                       ),
                     ),
+                  Card(child: ListTile(
+                    leading: const Icon(Icons.campaign_outlined),
+                    title: Text(strings.releaseTitle),
+                    subtitle: Text('${strings.releaseVersion} $releaseVersion'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: busy ? null : () => openReleaseNotes(context),
+                  )),
                   if (controller.canUseHouseholdProfiles)
                     Card(
                       child: HouseholdSwitchTile(

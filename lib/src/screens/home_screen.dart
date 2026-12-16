@@ -28,6 +28,10 @@ class HomeScreen extends StatelessWidget {
   Future<void> _applyForJob(BuildContext context, PlayerState player) async {
     final strings = appStrings(context);
     final employment = player.employment;
+    if (player.education.studying && player.partTimeJob != null) {
+      showMessage(context, strings.studyJobLimit);
+      return;
+    }
     final unavailable = <CareerPath, String>{};
     for (final path in CareerPath.values) {
       final reapplyMonth = employment
@@ -132,7 +136,6 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _study(BuildContext context, PlayerState player) {
-    final employment = player.employment;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       EducationProfile(
           player: player,
@@ -149,7 +152,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             if (!player.isMinor &&
-                !employment.seekingWork &&
                 (player.education.path == LifePath.working ||
                     player.education.workStudy))
               Padding(
@@ -449,8 +451,7 @@ class HomeScreen extends StatelessWidget {
                                     const AppText(
                                         'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
                                     if (player.education.paused)
-                                      const AppText(
-                                          'You can resume work-study after you find a job.'),
+                                      Text(strings.jobResumeStudy),
                                     const SizedBox(height: 8),
                                     FilledButton.icon(
                                       onPressed: employment

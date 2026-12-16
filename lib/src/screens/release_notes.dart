@@ -1,0 +1,307 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../localization.dart';
+
+const releaseVersion = '6.3';
+const _seenKey = 'ringgitSavvy.lastReleaseSeen';
+
+void openReleaseNotes(BuildContext context) {
+  Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ReleaseNotesScreen()));
+}
+
+// Only the main game mounts this gate. Practice households use their own shell.
+class ReleaseGate extends StatefulWidget {
+  const ReleaseGate({super.key, required this.ready, required this.child});
+  final bool ready;
+  final Widget child;
+
+  @override
+  State<ReleaseGate> createState() => _ReleaseGateState();
+}
+
+class _ReleaseGateState extends State<ReleaseGate> {
+  bool _checking = false;
+  bool _done = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final current = ModalRoute.isCurrentOf(context) == true;
+    if (widget.ready && current && !_checking && !_done) {
+      _checking = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _announce());
+    }
+    return widget.child;
+  }
+
+  Future<void> _announce() async {
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+      _done = prefs.getString(_seenKey) == releaseVersion;
+    } catch (_) {
+      // Keep the in-session guard when browser storage is unavailable.
+    }
+    _checking = false;
+    if (!mounted ||
+        _done ||
+        !widget.ready ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    _done = true;
+    final result = showDialog<bool>(
+        context: context, builder: (_) => const _Announcement());
+    try {
+      await prefs?.setString(_seenKey, releaseVersion);
+    } catch (_) {
+      // A preference failure must never block the game.
+    }
+    if (await result == true && mounted) openReleaseNotes(context);
+  }
+}
+
+typedef _Entry = ({
+  IconData icon,
+  MaterialColor tone,
+  String category,
+  String title,
+  String body
+});
+_Entry _study(AppLocalizations s) => (
+      icon: Icons.school_rounded,
+      tone: Colors.teal,
+      category: s.releaseFix,
+      title: s.releaseStudy,
+      body: s.releaseStudyBody
+    );
+_Entry _travel(AppLocalizations s) => (
+      icon: Icons.flight_takeoff_rounded,
+      tone: Colors.blue,
+      category: s.releaseNew,
+      title: s.releaseAirport,
+      body: s.releaseAirportBody
+    );
+_Entry _loans(AppLocalizations s) => (
+      icon: Icons.account_balance_rounded,
+      tone: Colors.deepPurple,
+      category: s.releaseDesign,
+      title: s.releaseLoans,
+      body: s.releaseLoansBody
+    );
+
+class _Note extends StatelessWidget {
+  const _Note(this.entry, {this.compact = false});
+  final _Entry entry;
+  final bool compact;
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final dark = t.brightness == Brightness.dark;
+    final accent = dark ? entry.tone.shade200 : entry.tone.shade800;
+    final tint = Color.alphaBlend(
+        accent.withValues(alpha: dark ? 0.15 : 0.09), t.colorScheme.surface);
+    return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                  color: tint, borderRadius: BorderRadius.circular(14)),
+              child: Icon(entry.icon, color: accent, size: 26)),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                if (!compact) ...[
+                  Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 3),
+                      decoration: BoxDecoration(
+                          color: tint, borderRadius: BorderRadius.circular(14)),
+                      child: Text(entry.category,
+                          style: t.textTheme.labelMedium?.copyWith(
+                              color: accent, fontWeight: FontWeight.bold))),
+                  const SizedBox(height: 5)
+                ],
+                Text(entry.title,
+                    style: t.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800)),
+                Text(entry.body,
+                    style: t.textTheme.bodyMedium
+                        ?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+              ]))
+        ]));
+  }
+}
+
+class _Announcement extends StatelessWidget {
+  const _Announcement();
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final t = Theme.of(context);
+    return Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Stack(alignment: Alignment.topRight, children: [
+            Center(
+                child: Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: Transform.rotate(
+                        angle: -.18,
+                        child: Icon(Icons.campaign_rounded,
+                            size: 56, color: t.colorScheme.primary)))),
+            const CloseButton(),
+          ]),
+          Flexible(
+              child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(children: [
+                    Text(s.releaseTitle,
+                        textAlign: TextAlign.center,
+                        style: t.textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w900)),
+                    Text(
+                        '${s.releaseVersion} $releaseVersion  ·  ${s.releaseDate}',
+                        textAlign: TextAlign.center,
+                        style: t.textTheme.labelLarge
+                            ?.copyWith(color: t.colorScheme.primary)),
+                    const SizedBox(height: 6),
+                    for (final note in [_study(s), _travel(s), _loans(s)])
+                      _Note(note, compact: true),
+                    SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                            onPressed: () => Navigator.pop(context, false),
+                            child: Text(s.releaseDismiss))),
+                    TextButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: Text(s.releaseAll)),
+                    const SizedBox(height: 8),
+                  ])))
+        ]));
+  }
+}
+
+class ReleaseNotesScreen extends StatelessWidget {
+  const ReleaseNotesScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final t = Theme.of(context);
+    final c = t.colorScheme;
+    final history = [
+      ('6.2', Icons.balance_rounded, s.releaseBalance, s.releaseStress),
+      (
+        '6.1',
+        Icons.flight_takeoff_rounded,
+        s.releaseAirport,
+        s.releaseAirportBody
+      ),
+      ('6.0', Icons.school_rounded, s.releasePaths, s.releasePathsBody),
+      (
+        '5.6',
+        Icons.shopping_bag_outlined,
+        s.releasePrices,
+        s.releasePricesBody
+      ),
+    ];
+    final entries = <_Entry>[
+      (
+        icon: Icons.history_rounded,
+        tone: Colors.green,
+        category: s.releaseNew,
+        title: s.releaseHistory,
+        body: s.releaseHistoryBody
+      ),
+      _loans(s),
+      (
+        icon: Icons.school_rounded,
+        tone: Colors.orange,
+        category: s.releaseFix,
+        title: s.releaseStudy,
+        body: s.releaseStudyBody
+      ),
+    ];
+    return Scaffold(
+        appBar: AppBar(title: Text(s.releaseTitle)),
+        body: SafeArea(
+            child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 720),
+                    child: ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                        children: [
+                          Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                  color: c.primaryContainer,
+                                  borderRadius: BorderRadius.circular(22)),
+                              child: Row(children: [
+                                Expanded(
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                      Chip(
+                                          backgroundColor: c.primary,
+                                          side: BorderSide.none,
+                                          label: Text(s.releaseLatest,
+                                              style: TextStyle(
+                                                  color: c.onPrimary,
+                                                  fontWeight:
+                                                      FontWeight.bold))),
+                                      Text(
+                                          '${s.releaseVersion} $releaseVersion',
+                                          style: t.textTheme.headlineSmall
+                                              ?.copyWith(
+                                                  color: c.onPrimaryContainer,
+                                                  fontWeight: FontWeight.w900)),
+                                      Text(s.releaseDate,
+                                          style: TextStyle(
+                                              color: c.onPrimaryContainer)),
+                                    ])),
+                                Transform.rotate(
+                                    angle: .12,
+                                    child: Icon(Icons.event_available_rounded,
+                                        color: c.primary, size: 54)),
+                              ])),
+                          const SizedBox(height: 12),
+                          Card(
+                              margin: EdgeInsets.zero,
+                              child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 4),
+                                  child: Column(children: [
+                                    for (final note in entries) ...[
+                                      if (note != entries.first)
+                                        const Divider(height: 1),
+                                      _Note(note)
+                                    ]
+                                  ]))),
+                          const SizedBox(height: 22),
+                          Text(s.releaseOlder,
+                              style: t.textTheme.titleLarge
+                                  ?.copyWith(fontWeight: FontWeight.w800)),
+                          for (final (version, icon, title, body) in history)
+                            Card(
+                                margin: const EdgeInsets.only(top: 10),
+                                child: ExpansionTile(
+                                    shape: const Border(),
+                                    leading: Icon(icon, color: c.primary),
+                                    title: Text('$version  ·  $title',
+                                        style: t.textTheme.titleMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.bold)),
+                                    expandedCrossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    childrenPadding: const EdgeInsets.fromLTRB(
+                                        16, 0, 16, 18),
+                                    children: [Text(body)])),
+                        ])))));
+  }
+}

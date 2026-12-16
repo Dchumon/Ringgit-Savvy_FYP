@@ -538,36 +538,12 @@ class _ShellScreenState extends State<ShellScreen> {
                   ],
                 )),
                 const SizedBox(height: 10),
-                for (final label in ['Tuition', 'PTPTN repayment', 'Insurance premiums'])
-                  if (result.actualExpenses.containsKey(label))
-                    _ResultRow(label, ringgit(result.actualExpenses[label]!)),
-                if (result.loanPayments > 0)
-                  _ResultRow('Loan repayments', ringgit(result.loanPayments)),
-                if (player.earlyDebtSettlements > 0)
-                  _ResultRow(earlyDebtSettlementsLabel, ringgit(player.earlyDebtSettlements)),
-                if (player.payslip.deductions > 0) ...[
-                  _ResultRow(appStrings(context).payDeduct, ringgit(-player.payslip.deductions)),
-                  _ResultRow(appStrings(context).payIncome, ringgit(player.takeHome)),
-                ],
-                if (player.diningCharges > 0)
-                  _ResultRow(appStrings(context).recapDining, ringgit(player.diningCharges)),
-                if (player.purchaseTotal > 0 || player.monthlyIncome > 0) ...[
-                  const SizedBox(height: 10),
-                  Text(appStrings(context)
-                      .shopRecapSpent(ringgit(player.purchaseTotal - player.earlyDebtSettlements))),
-                  if (featuredSpending > 0)
-                    Text(appStrings(context)
-                        .shopRecapChoice(ringgit(featuredSpending))),
-                  if (result.balanceChange < -.005)
-                    Text(appStrings(context)
-                        .shopRecapUsedSavings(ringgit(-result.balanceChange)))
-                  else if (shoppingGoal > 0)
-                    Text(result.balanceChange + 1e-8 >= shoppingGoal
-                        ? appStrings(context)
-                            .shopRecapGoalMet(ringgit(shoppingGoal))
-                        : appStrings(context).shopRecapGoalMissed(
-                            ringgit(shoppingGoal - result.balanceChange))),
-                ],
+                RecapMoney(
+                  player: player,
+                  result: result,
+                  shoppingGoal: shoppingGoal,
+                  featuredSpending: featuredSpending,
+                ),
                 const SizedBox(height: 10),
                 RecapPanel(tint: const Color(0xffa24858), icon: Icons.event_note_rounded,
                   label: translate(context, result.event.title), child: Column(

@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +10,7 @@ import 'package:rumah_ku_game/src/app.dart';
 import 'package:rumah_ku_game/src/widgets/residence_scene.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/screens/cloud_restore_screen.dart';
 import 'package:rumah_ku_game/src/screens/shell_screen.dart';
@@ -205,6 +208,14 @@ void main() {
     await tester.tap(find.text('Dark mode'));
     await tester.pumpAndSettle();
     expect(controller.player!.themeDark, isTrue);
+    final updates = lookupAppLocalizations(const Locale('en')).releaseTitle;
+    await tester.ensureVisible(find.text(updates));
+    await tester.tap(find.text(updates));
+    await tester.pumpAndSettle();
+    expect(find.text('Version 6.3'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Reset progress'));
     await tester.tap(find.text('Reset progress'));
     await tester.pumpAndSettle();
     expect(find.text('Reset progress?'), findsOneWidget);
@@ -422,6 +433,152 @@ void main() {
     await Future.wait([first, second]);
     expect(controller.player!.month, 6);
   });
+
+  test('120 months of interrupted study, shifts, rehiring and annual flights survive saves', () async {
+    final engine = GameEngine(random: Random(62));
+    final repo = savedRepository();
+    final controller = GameController(repo);
+    addTearDown(controller.dispose);
+    PlayerState reload(PlayerState p) =>
+        PlayerState.fromJson(jsonDecode(jsonEncode(p.toJson())));
+    final worker = engine.createPlayer('Returning student', 28, HouseholdTier.B40)
+        .copyWith(monthlyIncome: 3600, bankBalance: 30000,
+          education: const Education(credential: LifePath.diploma,
+            credentialField: StudyField.business));
+    var p = engine.startAdultStudy(worker, LifePath.degree, privateInstitution: false,
+        requestEpf: false, employer: EmployerAid.reimbursement, requestLoan: false);
+    final total = p.education.programmeTotal;
+    var fees = 0.0;
+    var flights = 0;
+    for (var m = 0; m < 120; m++) {
+      final opening = p.bankBalance;
+      if (m == 4) {
+        expect(p.employment.seekingWork, isTrue);
+        expect(p.education.paused, isTrue);
+        expect(p.education.monthsStudied, 4);
+        expect(p.education.employer, EmployerAid.none);
+        controller.player = p;
+        controller.setStudyPaused(false);
+        p = reload(controller.player!);
+        expect(p.education.studying, isTrue);
+        expect(p.workloadStress, 0);
+        expect(p.monthlyIncome, 0);
+      }
+      if (m == 5) {
+        p = engine.setPartTime(p, PartTimeJob.retail);
+        expect(p.monthlyIncome, PartTimeJob.retail.monthlyPay);
+        expect(p.workloadStress, 2);
+      }
+      if (m == 9) {
+        p = engine.setPartTime(p, null);
+        expect(p.education.monthsStudied, 9);
+        expect(p.education.studying, isTrue);
+        expect(p.workloadStress, 0);
+        expect(p.monthlyIncome, 0);
+      }
+      if (m >= 10 && p.employment.seekingWork) {
+        p = engine.applyForJob(p, CareerPath.values[m % CareerPath.values.length],
+            correctAnswers: Employment.interviewQuestionCount).player;
+      }
+      if (m >= 4) {
+        final needs = {for (final e in engine.essentialTargetsFor(p).entries) e.key.label: e.value};
+        p = p.copyWith(purchaseSpending: needs,
+            bankBalance: money(opening - needs.values.fold<double>(0, (a, b) => a + b)));
+      }
+      if (m % 12 == 11) {
+        final trip = ReturnFlight(FlightRoute.values[flights % FlightRoute.values.length],
+            Cabin.values[(flights ~/ FlightRoute.values.length) % Cabin.values.length]);
+        controller.player = p;
+        final price = trip.price(p, 1);
+        expect(controller.buy(trip.ticket, PaymentPlan.once), isNull);
+        final booked = reload(controller.player!);
+        expect(booked.bankBalance, money(p.bankBalance - price));
+        expect(booked.bookedTrip, isNotNull);
+        p = booked;
+        flights++;
+      }
+      fees = money(fees + p.education.monthlyFee(p.age));
+      final close = engine.endMonth(p, resolvedEvent: const LifeEvent('Quiet', '', 0, 'quiet'));
+      p = reload(close.player);
+      expect(p.bankBalance, money(opening + close.result.balanceChange), reason: 'Month ${m + 1}');
+      expect(p.bookedTrip, isNull);
+      if (m == 23) {
+        expect(close.result.graduated, isTrue);
+        expect(p.education.credential, LifePath.degree);
+      }
+    }
+    expect(flights, 10);
+    expect(fees, total);
+    expect(p.salaried, isTrue);
+    await Future<void>.delayed(Duration.zero);
+  });
+
+  test('job seekers and shift workers cannot claim employer aid through direct enrolment', () {
+    final e = GameEngine(random: Random(62));
+    final seeker = e.createPlayer('Student', 26, HouseholdTier.B40).copyWith(
+      monthlyIncome: 0, employment: const Employment(seekingWork: true),
+      education: const Education(credential: LifePath.degree, epfBalance: 5400));
+    for (final p in [seeker, e.setPartTime(seeker, PartTimeJob.cafe)]) {
+      final plan = e.startAdultStudy(p, LifePath.masters, privateInstitution: false,
+          requestEpf: true, employer: EmployerAid.sponsorship, requestLoan: true);
+      expect(plan.education.applications, ['epf', 'ptptn']);
+      expect(plan.education.employer, EmployerAid.none);
+      expect(plan.education.credential, LifePath.degree);
+      expect(plan.monthlyIncome, p.monthlyIncome);
+      expect(plan.workloadStress, p.partTimeJob == null ? 0 : 2);
+    }
+  });
+
+  for (final lang in ['en', 'ms']) {
+    testWidgets('job seeker can enrol, pause and resume from Home in $lang', (tester) async {
+      final locale = Locale(lang);
+      final s = lookupAppLocalizations(locale);
+      await tester.binding.setSurfaceSize(Size(lang == 'ms' ? 320 : 1100, 880));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final repo = savedRepository();
+      final controller = GameController(repo)..player = repo.stored!.copyWith(
+          monthlyIncome: 0, employment: const Employment(seekingWork: true),
+          education: const Education(credential: LifePath.diploma,
+              credentialField: StudyField.business, epfBalance: 7632));
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(MaterialApp(
+        locale: locale, supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        theme: lang == 'ms' ? ThemeData.dark() : ThemeData.light(),
+        builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(lang == 'ms' ? 1.3 : 1)),
+            child: child!),
+        home: Scaffold(body: HomeScreen(controller: controller, onEndMonth: () async {})),
+      ));
+      await tester.pumpAndSettle();
+      Future<void> tap(String label) async {
+        final target = find.text(label).first;
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      await tap(s.education);
+      await tap(s.pursueTertiaryStudies);
+      expect(find.text(s.studySeeking), findsOneWidget);
+      expect(find.text(s.studyWork), findsNothing);
+      await tap(s.studyToFunding);
+      expect(find.text(s.studyEmployerLocked), findsOneWidget);
+      expect(find.text(s.adultStudySponsorship), findsNothing);
+      expect(find.text(s.adultKWSPEducationWithdrawal), findsWidgets);
+      await tap(s.adultStudyPtptn);
+      await tap(s.adultStudyEnrol);
+      expect(controller.player!.education.duration, 24);
+      expect(controller.player!.education.applications, ['ptptn']);
+      await tap(s.adultPauseStudies);
+      expect(controller.player!.education.paused, isTrue);
+      await tap(s.adultResumeStudies);
+      expect(controller.player!.education.studying, isTrue);
+      expect(controller.player!.employment.seekingWork, isTrue);
+      expect(controller.player!.monthlyIncome, 0);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('working adult enrols from Home and can pause and resume', (tester) async {
     tester.view.physicalSize = const Size(1000, 1400);

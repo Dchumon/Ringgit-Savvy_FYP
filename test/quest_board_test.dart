@@ -106,7 +106,14 @@ void main() {
       Finder key(String id) => find.byKey(ValueKey(id));
       await tap(key('manage-cover'));
       final strings = appStrings(tester.element(find.byType(AssetsScreen)));
-      expect(find.text(strings.coverGame).hitTestable(), findsOneWidget);
+      expect(find.text(strings.coverGame), findsNothing);
+      expect(find.text(strings.coverHealthOnly), findsNothing);
+      await tap(find.text(strings.coverDetails));
+      expect(find.text(strings.coverGame), findsOneWidget);
+      expect(find.text(strings.coverHealthOnly), findsOneWidget);
+      expect(find.text(strings.coverVehicleOnly), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(strings.coverGame, contains('Ringgit Savvy'));
       await tap(key('cover-medical'));
       expect(find.text('RM 30.00'), findsOneWidget);

@@ -135,8 +135,7 @@ class GameEngine {
             employer: EmployerAid.none,
             applications: player.education.applications
                 .where((request) => request != 'sponsorship' && request != 'reimbursement')
-                .toList(),
-            paused: player.education.paused || (job == null && player.education.workStudy));
+                .toList());
     return player.copyWith(partTimeJob: job, clearPartTime: job == null,
         education: education, clearTierPromotion: true, monthsInRole: 0,
         employment: Employment(seekingWork: job == null && !student,
@@ -244,12 +243,12 @@ class GameEngine {
     final previous = player.education;
     final terms = EducationTerms.forRoute(course, privateInstitution, field:field, previous:previous);
     if (player.isMinor ||
-        player.employment.seekingWork ||
         player.sideJob != null || previous.path != LifePath.working ||
         terms == null) {
       return player;
     }
     if (!previous.canEnrol(course, alongsideWork:true)) return player;
+    if (!player.salaried) employer = EmployerAid.none;
     final epf = !course.preUniversity && requestEpf && player.age < 55 && previous.epfBalance > 0;
     final loan = requestLoan &&
         player.age <= 45 &&
@@ -435,7 +434,13 @@ class GameEngine {
 
   ({Map<ProductType, double> gaps, double shortfall, bool needsIncome})?
       questRequirements(PlayerState player, String id, double routineNet) {
-    final rate = switch (id) {
+    final rate = _questSavingsRate(id);
+    if (rate == null) return null;
+    final gaps = essentialGapsFor(player)..removeWhere((type, gap) => gap == 0);
+    return _budgetCheck(rate, player.takeHome, routineNet, gaps);
+  }
+
+  double? _questSavingsRate(String id) => switch (id) {
       'budget_all' || 'emergency' || 'calm_month' => 0.0,
       'save10' => .10,
       'save5' => .05,
@@ -443,16 +448,14 @@ class GameEngine {
       'save25' => .25,
       _ => null,
     };
-    if (rate == null) return null;
-    final gaps = essentialGapsFor(player)..removeWhere((type, gap) => gap == 0);
-    return (
+
+  ({Map<ProductType, double> gaps, double shortfall, bool needsIncome})
+      _budgetCheck(double rate, double takeHome, double routineNet,
+          Map<ProductType, double> gaps) => (
       gaps: gaps,
-      needsIncome: rate > 0 && player.takeHome <= 0,
-      shortfall:
-          max(0, ((player.takeHome * rate - routineNet) * 100).round()) /
-              100
+      needsIncome: rate > 0 && takeHome <= 0,
+      shortfall: max(0, ((takeHome * rate - routineNet) * 100).round()) / 100,
     );
-  }
 
   double _assetPaymentDue(OwnedAsset asset, int month) =>
       asset.paymentPlan == PaymentPlan.rent
@@ -1063,11 +1066,9 @@ class GameEngine {
         ? change / slip.takeHome
         : (change < 0 ? -.30 : 0.0);
     final essentialTargets = essentialTargetsFor(player);
-    final unmetEssentials = essentialGapsFor(player)
-        .entries
-        .where((entry) => entry.value > 0)
-        .map((entry) => entry.key.label)
-        .toList();
+    // All budget quests settle against the same purchases and payslip.
+    final missing = essentialGapsFor(player)..removeWhere((_, gap) => gap == 0);
+    final unmetEssentials = missing.keys.map((type) => type.label).toList();
     final essentialCoverage = essentialTargets.entries.fold<double>(
           0,
           (sum, entry) =>
@@ -1094,8 +1095,9 @@ class GameEngine {
         shopping.stress + previous.stress + effect.stress +
         monthlyEffects.stress;
     final evaluatedQuests = currentQuests(player).map((quest) {
-      final requirements = questRequirements(
-          player, quest.id, quest.id == 'emergency' ? netChange : change);
+      final rate = _questSavingsRate(quest.id);
+      final requirements = rate == null ? null : _budgetCheck(
+          rate, slip.takeHome, quest.id == 'emergency' ? netChange : change, missing);
       final completedAtMonthEnd = requirements != null
           ? !requirements.needsIncome &&
               requirements.gaps.isEmpty &&

@@ -379,22 +379,10 @@ class _CabinOption extends StatelessWidget {
     final s = appStrings(context);
     final t = Theme.of(context);
     final c = t.colorScheme;
-    final (icon, accent, detail) = switch (cabin) {
-      Cabin.economy => (
-          Icons.airline_seat_recline_normal_rounded,
-          const Color(0xff275788),
-          s.airBag
-        ),
-      Cabin.business => (
-          Icons.airline_seat_recline_extra_rounded,
-          const Color(0xff944306),
-          s.airLeg
-        ),
-      Cabin.first => (
-          Icons.airline_seat_flat_rounded,
-          const Color(0xff6c408a),
-          s.airSuite
-        ),
+    final detail = switch (cabin) {
+      Cabin.economy => s.airBag,
+      Cabin.business => s.airLeg,
+      Cabin.first => s.airSuite,
     };
     final priceText = Text(ringgit(price),
         style: t.textTheme.titleMedium?.copyWith(
@@ -421,17 +409,16 @@ class _CabinOption extends StatelessWidget {
                     child: LayoutBuilder(builder: (context, box) {
                       final compact = box.maxWidth < 410 ||
                           MediaQuery.textScalerOf(context).scale(14) > 16;
+                      final illustrationSize = compact ? 48.0 : 64.0;
                       return Row(children: [
-                        Container(
-                            width: compact ? 44 : 60,
-                            height: compact ? 48 : 60,
-                            decoration: BoxDecoration(
-                                color: Color.alphaBlend(
-                                    accent.withValues(alpha: .16),
-                                    Colors.white),
-                                borderRadius: BorderRadius.circular(14)),
-                            child: Icon(icon,
-                                color: accent, size: compact ? 30 : 38)),
+                        ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                                'assets/images/street/cabin_${cabin.name}.png',
+                                width: illustrationSize,
+                                height: illustrationSize,
+                                fit: BoxFit.cover,
+                                excludeFromSemantics: true)),
                         const SizedBox(width: 12),
                         Expanded(
                             child: Column(
