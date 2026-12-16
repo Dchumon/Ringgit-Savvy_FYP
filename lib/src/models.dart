@@ -6,7 +6,9 @@ export 'payroll.dart';
 export 'education.dart';
 
 part 'milestones.dart';
+part 'career_rules.dart';
 part 'dining.dart';
+part 'price_challenges.dart';
 part 'insurance.dart';
 part 'shopping_effects.dart';
 
@@ -141,7 +143,8 @@ class Quest {
   final int progress;
 
   bool get complete => progress >= target;
-  bool get paidOnCompletion => id == 'compare_pantry' || id == 'compare_lunch';
+  bool get paidOnCompletion => PriceChallenge.lookup(id) != null;
+  Set<String> get priceItems => PriceChallenge.lookup(id)?.items ?? const {};
   static Set<String> comparisonItems(bool minor) => minor
       ? const {'snack_pack', 'lunch_ingredients', 'nasi_lemak'}
       : const {'rice', 'value_rice', 'premium_rice'};

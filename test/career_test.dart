@@ -92,7 +92,7 @@ void main() {
             .createPlayer('Test', 25, tier,
                 careerPath: path, careerLevel: level)
             .copyWith(
-                monthsInRole: 11,
+                monthsInRole: level.promotionMonths - 1,
                 quests: const [],
                 purchaseSpending: const {
               'Groceries': 130,

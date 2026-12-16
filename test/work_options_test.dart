@@ -30,6 +30,16 @@ void main() {
       ages.add(player.age);
       olderWorker |= player.age >= 38 && !plan.studying && plan.credential == null;
       if (!plan.studying) continue;
+      expect(plan.field != null,plan.path.hasField);
+      if (plan.path == LifePath.degree) {
+        expect(plan.canPursueDegree, isTrue);
+        expect(player.age, greaterThanOrEqualTo(19));
+        expect(plan.monthsStudied, lessThanOrEqualTo((player.age - 19) * 12));
+      }
+      if(plan.path == LifePath.aLevels) {
+        expect(plan.privateInstitution,isTrue);
+        expect(plan.ptptn,isFalse);
+      }
       secondYear |= player.age == 20 && plan.path == LifePath.degree && plan.monthsStudied ~/ 12 == 1;
       masters |= player.age == 26 && plan.path == LifePath.masters && plan.monthsStudied < 12;
       expect(plan.monthsStudied, lessThan(plan.duration));
@@ -71,7 +81,7 @@ void main() {
             .setPartTime(PlayerState.fromJson(worker.toJson()), null)
             .monthlyIncome,
         adult.monthlyIncome);
-    final combined = engine.startAdultStudy(adult, LifePath.degree,
+    final combined = engine.startAdultStudy(adult, LifePath.diploma,
         privateInstitution: false,
         requestEpf: false,
         employer: EmployerAid.none,
@@ -79,7 +89,7 @@ void main() {
     expect(combined.workloadStress, 2);
     expect(engine.setPartTime(combined, PartTimeJob.cafe), same(combined));
     expect(
-        engine.startAdultStudy(worker, LifePath.degree,
+        engine.startAdultStudy(worker, LifePath.diploma,
             privateInstitution: false,
             requestEpf: false,
             employer: EmployerAid.none,

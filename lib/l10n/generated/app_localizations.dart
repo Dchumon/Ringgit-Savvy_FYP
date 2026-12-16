@@ -98,6 +98,564 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @studyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your studies'**
+  String get studyPlanTitle;
+
+  /// No description provided for @studyChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your programme'**
+  String get studyChoose;
+
+  /// No description provided for @studyEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry requirements'**
+  String get studyEntry;
+
+  /// No description provided for @studyFundingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you pay?'**
+  String get studyFundingTitle;
+
+  /// No description provided for @studyToFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose funding'**
+  String get studyToFunding;
+
+  /// No description provided for @studyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other funding options'**
+  String get studyOther;
+
+  /// No description provided for @studyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable funding'**
+  String get studyUnavailable;
+
+  /// No description provided for @studyFullFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly tuition'**
+  String get studyFullFee;
+
+  /// No description provided for @studyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get studyDue;
+
+  /// No description provided for @studyNoSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Without funding'**
+  String get studyNoSupport;
+
+  /// No description provided for @studyRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund next month'**
+  String get studyRefund;
+
+  /// No description provided for @studyEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer pays'**
+  String get studyEmployer;
+
+  /// No description provided for @studySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'From KWSP'**
+  String get studySavings;
+
+  /// No description provided for @studyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'All requests are optional.'**
+  String get studyOptional;
+
+  /// No description provided for @studyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your salary'**
+  String get studyWork;
+
+  /// No description provided for @studyLoanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN adds to your debt.'**
+  String get studyLoanNote;
+
+  /// No description provided for @priceQuestbreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast on a budget'**
+  String get priceQuestbreakfast;
+
+  /// No description provided for @priceHintbreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare nasi lemak and roti canai.'**
+  String get priceHintbreakfast;
+
+  /// No description provided for @priceQuestfares.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest commute'**
+  String get priceQuestfares;
+
+  /// No description provided for @priceHintfares.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two fares for the bus, train or ride-hailing.'**
+  String get priceHintfares;
+
+  /// No description provided for @priceQuestdrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Better value drinks'**
+  String get priceQuestdrinks;
+
+  /// No description provided for @priceHintdrinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two drinks from teh tarik, bubble tea and lemon tea.'**
+  String get priceHintdrinks;
+
+  /// No description provided for @priceQuesthealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Affordable healthcare'**
+  String get priceQuesthealth;
+
+  /// No description provided for @priceHinthealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare a first aid kit and a thermometer.'**
+  String get priceHinthealth;
+
+  /// No description provided for @priceQuestdining.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining decisions'**
+  String get priceQuestdining;
+
+  /// No description provided for @priceHintdining.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the final prices of a chicken burger and chicken chop at two restaurants.'**
+  String get priceHintdining;
+
+  /// No description provided for @priceQuestessentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Household essentials'**
+  String get priceQuestessentials;
+
+  /// No description provided for @priceHintessentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the prices of shampoo and body wash.'**
+  String get priceHintessentials;
+
+  /// No description provided for @priceQuestsnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack smart'**
+  String get priceQuestsnacks;
+
+  /// No description provided for @priceHintsnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the prices of kuih and a fruit cup.'**
+  String get priceHintsnacks;
+
+  /// No description provided for @priceQuestdigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital subscriptions'**
+  String get priceQuestdigital;
+
+  /// No description provided for @priceHintdigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two passes for music, video or digital books.'**
+  String get priceHintdigital;
+
+  /// No description provided for @priceQuestmeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Eating in or out'**
+  String get priceQuestmeals;
+
+  /// No description provided for @priceHintmeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare a pack of ten eggs with ready-made sandwiches.'**
+  String get priceHintmeals;
+
+  /// No description provided for @pathDiploma.
+  ///
+  /// In en, this message translates to:
+  /// **'Diploma'**
+  String get pathDiploma;
+
+  /// No description provided for @pathDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree'**
+  String get pathDegree;
+
+  /// No description provided for @pathWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get pathWork;
+
+  /// No description provided for @pathEarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start earning'**
+  String get pathEarning;
+
+  /// No description provided for @pathTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total fees'**
+  String get pathTotal;
+
+  /// No description provided for @pathMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly fee'**
+  String get pathMonthly;
+
+  /// No description provided for @pathOdds.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% chance'**
+  String pathOdds(int percent);
+
+  /// No description provided for @pathSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers the remaining fees'**
+  String get pathSupport;
+
+  /// No description provided for @pathAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers half the fees'**
+  String get pathAward;
+
+  /// No description provided for @pathLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow up to the loan limit'**
+  String get pathLoan;
+
+  /// No description provided for @pathLoanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repay up to RM150 a month once you start work.'**
+  String get pathLoanNote;
+
+  /// No description provided for @pathRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding is decided when you enrol.'**
+  String get pathRules;
+
+  /// No description provided for @pathBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first month'**
+  String get pathBudget;
+
+  /// No description provided for @pathAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Living allowance'**
+  String get pathAllowance;
+
+  /// No description provided for @pathShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Part-time pay after deductions'**
+  String get pathShifts;
+
+  /// No description provided for @pathTuition.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition you pay'**
+  String get pathTuition;
+
+  /// No description provided for @pathLoanDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to PTPTN debt'**
+  String get pathLoanDraw;
+
+  /// No description provided for @pathBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Left after tuition'**
+  String get pathBalance;
+
+  /// No description provided for @pathShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuition shortfall'**
+  String get pathShort;
+
+  /// No description provided for @pathConditional.
+  ///
+  /// In en, this message translates to:
+  /// **'If all requests are approved'**
+  String get pathConditional;
+
+  /// No description provided for @pathWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Left without funding'**
+  String get pathWithout;
+
+  /// No description provided for @pathBeforeLiving.
+  ///
+  /// In en, this message translates to:
+  /// **'Before living costs'**
+  String get pathBeforeLiving;
+
+  /// No description provided for @pathEnrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol now'**
+  String get pathEnrol;
+
+  /// No description provided for @pathJobHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a full-time career or start with part-time shifts.'**
+  String get pathJobHint;
+
+  /// No description provided for @pathStudyShift.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 Stress each month'**
+  String get pathStudyShift;
+
+  /// No description provided for @pathRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove shifts'**
+  String get pathRemove;
+
+  /// No description provided for @pathDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'How funding works'**
+  String get pathDetails;
+
+  /// No description provided for @eduFoundation.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundation'**
+  String get eduFoundation;
+
+  /// No description provided for @eduALevels.
+  ///
+  /// In en, this message translates to:
+  /// **'A-Levels'**
+  String get eduALevels;
+
+  /// No description provided for @eduPreU.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-university'**
+  String get eduPreU;
+
+  /// No description provided for @eduPreUShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-U'**
+  String get eduPreUShort;
+
+  /// No description provided for @eduDiplomaCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'A degree in the same field takes 12 fewer months.'**
+  String get eduDiplomaCredit;
+
+  /// No description provided for @eduField.
+  ///
+  /// In en, this message translates to:
+  /// **'Field of study'**
+  String get eduField;
+
+  /// No description provided for @eduBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business & Finance'**
+  String get eduBusiness;
+
+  /// No description provided for @eduTech.
+  ///
+  /// In en, this message translates to:
+  /// **'Information Technology'**
+  String get eduTech;
+
+  /// No description provided for @eduScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get eduScience;
+
+  /// No description provided for @eduEngineering.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineering'**
+  String get eduEngineering;
+
+  /// No description provided for @eduArts.
+  ///
+  /// In en, this message translates to:
+  /// **'Arts & Communication'**
+  String get eduArts;
+
+  /// No description provided for @eduDegreeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock a degree with Foundation, A-Levels or a diploma.'**
+  String get eduDegreeLocked;
+
+  /// No description provided for @eduTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'12 months of credit applied. You pay for 24 months.'**
+  String get eduTransfer;
+
+  /// No description provided for @eduSwitchField.
+  ///
+  /// In en, this message translates to:
+  /// **'A different field takes the full 36 months.'**
+  String get eduSwitchField;
+
+  /// No description provided for @eduLegacyField.
+  ///
+  /// In en, this message translates to:
+  /// **'No diploma field on record. The full 36 months apply.'**
+  String get eduLegacyField;
+
+  /// No description provided for @eduALevelPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'A-Levels are private only in this game.'**
+  String get eduALevelPrivate;
+
+  /// No description provided for @eduNoPreLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'In this game, only private Foundation students can request PTPTN before a diploma or degree.'**
+  String get eduNoPreLoan;
+
+  /// No description provided for @eduPreWorkAid.
+  ///
+  /// In en, this message translates to:
+  /// **'Work-study funding for pre-university courses is limited to employer support.'**
+  String get eduPreWorkAid;
+
+  /// No description provided for @eduContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue studying or start work'**
+  String get eduContinue;
+
+  /// No description provided for @eduFieldSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification field'**
+  String get eduFieldSaved;
+
+  /// No description provided for @eduFundingLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly loan limit'**
+  String get eduFundingLimit;
+
+  /// No description provided for @careerAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After graduation'**
+  String get careerAfter;
+
+  /// No description provided for @careerMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Field match'**
+  String get careerMatch;
+
+  /// No description provided for @careerBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get careerBonus;
+
+  /// No description provided for @careerBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base hiring chance'**
+  String get careerBase;
+
+  /// No description provided for @careerMax.
+  ///
+  /// In en, this message translates to:
+  /// **'With two correct answers'**
+  String get careerMax;
+
+  /// No description provided for @careerFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated monthly salaries at your current experience. Apply for a new role to change your pay.'**
+  String get careerFuture;
+
+  /// No description provided for @careerLeadRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead applications require 36 paid months in the matching career for the master’s shortcut.'**
+  String get careerLeadRule;
+
+  /// No description provided for @careerPre.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks diploma and degree study. No field bonus yet.'**
+  String get careerPre;
+
+  /// No description provided for @careerPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiring bonus (percentage points)'**
+  String get careerPoints;
+
+  /// No description provided for @careerRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible roles'**
+  String get careerRole;
+
+  /// No description provided for @careerWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting work'**
+  String get careerWork;
+
   /// No description provided for @goalQuest.
   ///
   /// In en, this message translates to:
@@ -4733,7 +5291,7 @@ abstract class AppLocalizations {
   /// No description provided for @every500XPUpgradesYourHouseholdAvatar.
   ///
   /// In en, this message translates to:
-  /// **'Every 500 XP raises your level. Your starting household group stays the same. Eligible salaried workers receive a promotion offer after 12 months in a role.'**
+  /// **'Every 500 XP raises your level. Your starting household group stays the same. Promotion reviews take 12, 18, 24 and 36 months as you move up the career ladder.'**
   String get every500XPUpgradesYourHouseholdAvatar;
 
   /// No description provided for @avoidBankruptcy.
@@ -4877,7 +5435,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobsProgressExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Eligible salaried workers receive a promotion offer after 12 months in the role.'**
+  /// **'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Promotion reviews take 12, 18, 24 and 36 months as you move up the career ladder.'**
   String get jobsProgressExplanation;
 
   /// No description provided for @closeCareerPopup.
@@ -4907,13 +5465,13 @@ abstract class AppLocalizations {
   /// No description provided for @questYouthCheckPrices.
   ///
   /// In en, this message translates to:
-  /// **'Open 2 different shop items to check their prices.'**
+  /// **'Open 2 different items outside the +40 XP price challenge.'**
   String get questYouthCheckPrices;
 
   /// No description provided for @questAdultCheckPrices.
   ///
   /// In en, this message translates to:
-  /// **'Open 3 different shop items to check their prices.'**
+  /// **'Open 3 different items outside the +40 XP price challenge.'**
   String get questAdultCheckPrices;
 
   /// No description provided for @questAdultBudget.

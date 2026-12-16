@@ -16,14 +16,9 @@ class GameEngine {
       ? 'Starting adult savings use DOSM 2022 household income ranges when survey data is unavailable. T20 uses a RM30,000 game cap.'
       : 'Starting adult savings use a sample from DOSM ${incomeData!.surveyYear} gross monthly household income.';
 
-  static const monthsForCareerPromotion = 12;
 
-  int _qualificationRank(LifePath? path) => switch (path) {
-        LifePath.diploma => 1,
-        LifePath.degree => 2,
-        LifePath.masters => 3,
-        _ => 0,
-      };
+
+
 
   static ({int entry, int experienced, int advanced}) careerOdds(int age) {
     final years = (age - 18).clamp(0, 27);
@@ -60,17 +55,33 @@ class GameEngine {
     final level = student ? CareerLevel.entry : roll.level;
     var player = createPlayer('', age, roll.tier, careerPath: roll.career, careerLevel: level);
     var education = const Education();
+    final field = StudyField.values[_random.nextInt(StudyField.values.length)];
     if (studying) {
-      final course = age >= 22 && _random.nextInt(3) == 0
-          ? LifePath.masters : _random.nextBool() ? LifePath.degree : LifePath.diploma;
-      final private = _random.nextInt(4) == 0;
-      final terms = EducationTerms.forRoute(course, private)!;
-      final earliestStart = course == LifePath.masters ? 22 : 18;
+      final choices = [
+        LifePath.diploma,
+        if (age >= 19) LifePath.degree,
+        if (age >= 22) LifePath.masters,
+        if (age <= 21) ...[LifePath.foundation, LifePath.aLevels],
+      ];
+      final course = choices[_random.nextInt(choices.length)];
+      final private = course.privateOnly || _random.nextInt(4) == 0;
+      final terms = EducationTerms.forRoute(course, private, field: field)!;
+      final earliestStart = switch (course) {
+        LifePath.masters => 22,
+        LifePath.degree => 19,
+        _ => 18,
+      };
       final completed = _random.nextInt(min(terms.months, (age - earliestStart) * 12 + 1));
       final scholarship = student && _random.nextInt(4) == 0;
-      final loan = !(private && course == LifePath.masters) && _random.nextBool();
+      final loan = course.allowsLoan(private, workStudy: workStudy) && _random.nextBool();
       education = Education(path: course, terms: terms, privateInstitution: private,
-          credential: course == LifePath.masters ? LifePath.degree : null,
+          field: course.hasField ? field : null,
+          credential: switch (course) {
+            LifePath.masters => LifePath.degree,
+            LifePath.degree => LifePath.foundation,
+            _ => null,
+          },
+          credentialField: course == LifePath.masters ? field : null,
           workStudy: workStudy, scholarship: scholarship, ptptn: loan,
           applications: [if (scholarship) 'scholarship', if (loan) 'ptptn']);
       var debt = 0.0;
@@ -78,11 +89,13 @@ class GameEngine {
         debt += education.copyWith(monthsStudied: month).borrowing(age);
       }
       education = education.copyWith(monthsStudied: completed, debt: (debt * 100).round() / 100);
-    } else if (age >= 20 && _random.nextBool()) {
-      education = Education(credential: age >= 24 && _random.nextInt(5) == 0
-          ? LifePath.masters : age >= 21 && _random.nextBool() ? LifePath.degree : LifePath.diploma);
+    } else if (age >= 19 && _random.nextBool()) {
+      final credentials = [LifePath.foundation, if(age >= 20) ...[LifePath.aLevels, LifePath.diploma],
+        if(age >= 22) LifePath.degree, if(age >= 24) LifePath.masters];
+      final qualification = credentials[_random.nextInt(credentials.length)];
+      education = Education(credential: qualification, credentialField: qualification.hasField ? field : null);
     }
-    player = player.copyWith(education: education, monthlyIncome: student ? 900 : player.monthlyIncome,
+    player = player.copyWith(education: education, monthlyIncome: student ? Education.studentAllowance : player.monthlyIncome,
         assets: rollStartingAssets(roll.tier, catalog));
     if ((student || !studying) && _random.nextInt(4) == 0) {
       player = setPartTime(player, PartTimeJob.values[_random.nextInt(PartTimeJob.values.length)]);
@@ -183,63 +196,68 @@ class GameEngine {
 
   PlayerState choosePath(PlayerState state, LifePath path,
       {CareerPath? career,
+      StudyField field = StudyField.business,
       bool privateInstitution = false,
       bool parents = false,
       bool scholarship = false,
       bool ptptn = false}) {
     final current = state.education;
-    if (!current.needsChoice) return state;
+    if (!current.needsChoice || state.isMinor) return state;
     if (path == LifePath.working && career != null) {
       return state.copyWith(
           clearPartTime: true, sideJob: state.partTimeJob,
           careerPath: career,
+          careerLevel:state.levelFor(career),
           monthsInRole: 0,
-          monthlyIncome: incomeForRole(career, state.careerLevel) + (state.partTimeJob?.monthlyPay ?? 0),
+          monthlyIncome: incomeForRole(career, state.levelFor(career)) + (state.partTimeJob?.monthlyPay ?? 0),
           education: current.copyWith(path: path));
     }
-    if (current.path != LifePath.deciding ||
-        (path != LifePath.diploma && path != LifePath.degree)) {
-      return state;
-    }
+    if (!current.canEnrol(path, alongsideWork: false)) return state;
+    final terms = EducationTerms.forRoute(path, privateInstitution, field:field, previous:current);
+    if (terms == null) return state;
+    final loan = ptptn && path.allowsLoan(privateInstitution, workStudy:false);
     return state.copyWith(
-        monthlyIncome: 900 + (state.partTimeJob?.monthlyPay ?? 0),
+        monthlyIncome: Education.studentAllowance + (state.partTimeJob?.monthlyPay ?? 0),
         education: current.copyWith(
           path: path,
           privateInstitution: privateInstitution,
-          terms: EducationTerms.forRoute(path, privateInstitution),
+          terms: terms,
+          field: field,
           monthsStudied: 0,
           applications: [
             if (parents) 'parents',
             if (scholarship) 'scholarship',
-            if (ptptn) 'ptptn'
+            if (loan) 'ptptn'
           ],
           parentsPay: parents && _random.nextDouble() < .60,
           scholarship: scholarship && _random.nextDouble() < .40,
-          ptptn: ptptn && _random.nextDouble() < .75,
+          ptptn: loan && _random.nextDouble() < .75,
         ));
   }
 
   PlayerState startAdultStudy(PlayerState player, LifePath course,
-      {required bool privateInstitution,
+      {StudyField field = StudyField.business,
+      required bool privateInstitution,
       required bool requestEpf,
       required EmployerAid employer,
       required bool requestLoan}) {
     final previous = player.education;
-    final terms = EducationTerms.forRoute(course, privateInstitution);
+    final terms = EducationTerms.forRoute(course, privateInstitution, field:field, previous:previous);
     if (player.isMinor ||
         player.employment.seekingWork ||
         player.sideJob != null || previous.path != LifePath.working ||
         terms == null) {
       return player;
     }
-    if (course == LifePath.masters && !previous.canPursueMasters) return player;
-    final epf = requestEpf && player.age < 55 && previous.epfBalance > 0;
+    if (!previous.canEnrol(course, alongsideWork:true)) return player;
+    final epf = !course.preUniversity && requestEpf && player.age < 55 && previous.epfBalance > 0;
     final loan = requestLoan &&
         player.age <= 45 &&
-        !(course == LifePath.masters && privateInstitution);
+        course.allowsLoan(privateInstitution, workStudy:true);
     return player.copyWith(
         education: previous.copyWith(
       path: course,
+      field: field,
       terms: terms,
       workStudy: true,
       paused: false,
@@ -297,32 +315,32 @@ class GameEngine {
       PlayerState player, CareerPath career,
       {required int correctAnswers}) {
     final employment = player.employment;
-    final role = Employment.roleKey(career, player.careerLevel);
+    final role = player.roleFor(career);
     if (player.isMinor ||
         player.education.fullTimeStudent ||
         player.education.needsChoice ||
         (player.education.studying && player.partTimeJob != null) ||
         employment.lastApplicationMonth == player.month ||
         (employment.reapplyMonths[role] ?? 0) > player.month ||
-        (player.partTimeJob == null &&
-            !employment.seekingWork &&
-            player.careerPath == career)) {
+        player.isCurrentRole(career)) {
       return (player: player, hired: null);
     }
     final hired = correctAnswers == Employment.interviewQuestionCount &&
         _random.nextInt(100) <
-            employment.chanceWithCorrectAnswers(correctAnswers);
+            player.interviewChance(career,correctAnswers);
     final education = player.education;
     final changingEmployer =
         hired && !employment.seekingWork && education.workStudy;
     const employerRequests = {'sponsorship', 'reimbursement'};
     final next = player.copyWith(
       clearPartTime: hired,
+      clearTierPromotion: hired,
+      careerLevel:hired ? player.levelFor(career) : player.careerLevel,
       sideJob: hired ? player.activeShifts : null,
       careerPath: hired ? career : player.careerPath,
       monthsInRole: hired ? 0 : player.monthsInRole,
       monthlyIncome: hired
-          ? incomeForRole(career, player.careerLevel) +
+          ? incomeForRole(career, player.levelFor(career)) +
               (player.activeShifts?.monthlyPay ?? 0)
           : player.monthlyIncome,
       education: changingEmployer
@@ -594,13 +612,13 @@ class GameEngine {
       final isComparison = saved.id == 'compare' || saved.id == 'minor_compare';
       // Older saves did not keep the item IDs behind partial comparisons.
       final progress = isComparison && !saved.complete
-          ? player.viewedCatalogItems.where((id) => !id.contains(':')).length
+          ? min(saved.progress, player.viewedCatalogItems.where((id) => !id.contains(':')).length)
           : saved.progress;
       restored.add(template.copyWith(progress: min(template.target, progress)));
     }
-    final comparison = Quest.priceComparison(player.isMinor);
-    final savedComparison =
-        player.quests.where((q) => q.id == comparison.id).firstOrNull;
+    final savedComparison = player.quests.where((q) => q.paidOnCompletion).firstOrNull;
+    final comparison = PriceChallenge.lookup(savedComparison?.id ?? '')?.quest ??
+        PriceChallenge.forMonth(player.isMinor, player.month, const {}).quest;
     final lesson = ShoppingLesson.forPlayer(player).quest;
     final savedLesson =
         player.quests.where((quest) => quest.id == lesson.id).firstOrNull;
@@ -631,7 +649,7 @@ class GameEngine {
         const Quest(
             id: 'minor_compare',
             title: 'Compare before buying',
-            description: 'Open 2 different shop items to check their prices.',
+            description: 'Open 2 different items outside the +40 XP price challenge.',
             target: 2,
             rewardXp: 50),
       ];
@@ -647,7 +665,7 @@ class GameEngine {
       const Quest(
           id: 'compare',
           title: 'Smart shopper',
-          description: 'Open 3 different shop items to check their prices.',
+          description: 'Open 3 different items outside the +40 XP price challenge.',
           target: 3,
           rewardXp: 60),
       const Quest(
@@ -1195,7 +1213,8 @@ class GameEngine {
         : finished
             ? (education.workStudy ? LifePath.working : LifePath.graduated)
             : education.path;
-    final nextEducation = education.copyWith(
+    final qualified = finished ? education.withCompletedCourse(education) : education;
+    final nextEducation = qualified.copyWith(
       path: path,
       clearTerms: finished,
       monthsStudied: studied,
@@ -1209,11 +1228,7 @@ class GameEngine {
                   request != 'sponsorship' && request != 'reimbursement')
               .toList()
           : education.applications,
-      credential: finished &&
-              _qualificationRank(education.path) >
-                  _qualificationRank(education.credential)
-          ? education.path
-          : education.credential,
+
       refundDue: education.employer == EmployerAid.reimbursement
           ? education.employerShare(player.age)
           : 0,
@@ -1235,7 +1250,7 @@ class GameEngine {
     final eligibleForOffer = working && !dismissed && !nextEducation.needsChoice;
     var offer = eligibleForOffer ? player.availablePromotion : null;
     final due = eligibleForOffer && poorMonths < 3 && offer == null &&
-        monthsInRole >= monthsForCareerPromotion && player.careerLevel != CareerLevel.values.last;
+        monthsInRole >= player.careerLevel.promotionMonths && player.careerLevel != CareerLevel.values.last;
     if (due) {
       final nextLevel = CareerLevel.values[player.careerLevel.index + 1];
       final salary = max(incomeForRole(player.careerPath, nextLevel), (player.mainIncome * 110).round() / 100);

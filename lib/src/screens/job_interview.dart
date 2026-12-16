@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../localization.dart';
 import '../models.dart';
+import 'career_picker.dart';
 
 Future<int?> showJobInterview(
         BuildContext context, PlayerState player, CareerPath career) =>
@@ -51,12 +52,13 @@ class _JobInterviewState extends State<_JobInterview> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppText(widget.career.occupationForLevel(widget.player.careerLevel)),
+          AppText(widget.career.occupationForLevel(widget.player.levelFor(widget.career))),
           const SizedBox(height: 8),
           Text(strings.interviewQuestionProgress(correctAnswers + 1)),
-          Text(strings.interviewHiringChance(widget.player.employment
-              .chanceWithCorrectAnswers(correctAnswers))),
+          Text(strings.interviewHiringChance(widget.player.interviewChance(widget.career,correctAnswers))),
           const SizedBox(height: 8),
+          if(widget.player.qualificationBonus(widget.career)>0)
+            CareerBonusLine(player:widget.player,path:widget.career),
           Text(strings.interviewRules),
           const Divider(height: 24),
           Text(prompt, style: Theme.of(context).textTheme.titleMedium),

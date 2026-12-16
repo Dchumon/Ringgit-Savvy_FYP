@@ -106,7 +106,7 @@ void main() {
           ]);
           if (seed != 1) p = p.withCover(Cover.values.toSet());
           if (style == _Style.workStudy) {
-            p = engine.startAdultStudy(p, LifePath.degree,
+            p = engine.startAdultStudy(p.copyWith(education: p.education.copyWith(credential: LifePath.foundation)), LifePath.degree,
                 privateInstitution: false,
                 requestEpf: false,
                 employer: EmployerAid.reimbursement,

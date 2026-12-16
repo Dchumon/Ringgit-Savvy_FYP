@@ -176,7 +176,7 @@ void main() {
       wellbeing: const HouseholdWellbeing(joy: 90),
       purchaseSpending: const {'Groceries': 130, 'Healthcare': 84.99},
     );
-    final studying = engine.startAdultStudy(p, LifePath.degree,
+    final studying = engine.startAdultStudy(p.copyWith(education:p.education.copyWith(credential:LifePath.foundation)), LifePath.degree,
         privateInstitution: false,
         requestEpf: false,
         employer: EmployerAid.none,

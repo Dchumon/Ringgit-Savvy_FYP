@@ -638,11 +638,12 @@ class GameController extends ChangeNotifier {
   }
 
   void startAdultStudy(LifePath course,
-      {required bool privateInstitution,
+      {StudyField field = StudyField.business,
+      required bool privateInstitution,
       required bool requestEpf,
       required EmployerAid employer,
       required bool requestLoan}) {
-    final next = engine.startAdultStudy(player!, course,
+    final next = engine.startAdultStudy(player!, course, field: field,
         privateInstitution: privateInstitution,
         requestEpf: requestEpf,
         employer: employer,
@@ -664,9 +665,10 @@ class GameController extends ChangeNotifier {
     }
     player = state.copyWith(
       education: expected.withdraw(),
+      careerLevel:expected.fullTimeStudent && career!=null ? state.levelFor(career) : state.careerLevel,
       careerPath: career,
       monthlyIncome: expected.fullTimeStudent
-          ? state.partTimeJob?.monthlyPay ?? engine.incomeForRole(career!, state.careerLevel)
+          ? state.partTimeJob?.monthlyPay ?? engine.incomeForRole(career!, state.levelFor(career))
           : state.monthlyIncome,
     );
     notifyListeners();
@@ -702,12 +704,12 @@ class GameController extends ChangeNotifier {
     _save();
   }
 
-  void choosePath(LifePath path, {CareerPath? career, PartTimeJob? studyJob, bool privateInstitution = false,
+  void choosePath(LifePath path, {StudyField field = StudyField.business, CareerPath? career, PartTimeJob? studyJob, bool privateInstitution = false,
       bool parents = false, bool scholarship = false, bool ptptn = false}) {
-    final updated = engine.choosePath(player!, path, career: career, privateInstitution: privateInstitution,
+    final updated = engine.choosePath(player!, path, field: field, career: career, privateInstitution: privateInstitution,
         parents: parents, scholarship: scholarship, ptptn: ptptn);
     if (identical(updated, player)) return;
-    player = studyJob != null && updated.education.fullTimeStudent ? engine.setPartTime(updated, studyJob) : updated;
+    player = updated.education.fullTimeStudent ? engine.setPartTime(updated, studyJob) : updated;
     player = engine.startQuestMonth(player!);
     notifyListeners();
     _save();
@@ -761,11 +763,11 @@ class GameController extends ChangeNotifier {
 
   void recordCatalogView(ShopItem item) {
     final state = player!;
-    final comparison = Quest.priceComparison(state.isMinor);
+    final comparison = state.quests.where((q) => q.paidOnCompletion).firstOrNull;
     final comparisonKey = 'price:${item.id}';
     final freshView = !state.viewedCatalogItems.contains(item.id);
     final newComparison =
-        Quest.comparisonItems(state.isMinor).contains(item.id) &&
+        comparison != null && comparison.priceItems.contains(item.id) &&
             !state.viewedCatalogItems.contains(comparisonKey);
     final categoryKey = 'category:${item.type.name}';
     final freshCategory = !state.viewedCatalogItems.contains(categoryKey);
@@ -785,7 +787,8 @@ class GameController extends ChangeNotifier {
       if (freshCategory &&
           (item.type == ProductType.food || item.type == ProductType.delivery))
         'meal_cost',
-      if (freshView) ...{'compare', 'minor_compare'},
+      if (freshView && !(comparison?.priceItems.contains(item.id) ?? false))
+        ...{'compare', 'minor_compare'},
       if (newComparison) comparison.id,
     };
     if (!state.quests.any((q) => ids.contains(q.id) && !q.complete)) return;
@@ -798,12 +801,10 @@ class GameController extends ChangeNotifier {
           if (ids.contains('meal_cost')) categoryKey,
         }),
         ids);
-    final before = state.quests.where((q) => q.id == comparison.id).firstOrNull;
     if (newComparison &&
-        before != null &&
-        !before.complete &&
+        !comparison.complete &&
         updated.quests.firstWhere((q) => q.id == comparison.id).complete) {
-      final xp = updated.xp + before.rewardXp;
+      final xp = updated.xp + comparison.rewardXp;
       updated = updated.copyWith(xp: xp, level: 1 + xp ~/ 500);
     }
     player = updated;

@@ -9,6 +9,303 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get studyPlanTitle => 'Plan your studies';
+
+  @override
+  String get studyChoose => 'Choose your programme';
+
+  @override
+  String get studyEntry => 'Entry requirements';
+
+  @override
+  String get studyFundingTitle => 'How will you pay?';
+
+  @override
+  String get studyToFunding => 'Choose funding';
+
+  @override
+  String get studyOther => 'Other funding options';
+
+  @override
+  String get studyUnavailable => 'Unavailable funding';
+
+  @override
+  String get studyFullFee => 'Monthly tuition';
+
+  @override
+  String get studyDue => 'First payment';
+
+  @override
+  String get studyNoSupport => 'Without funding';
+
+  @override
+  String get studyRefund => 'Refund next month';
+
+  @override
+  String get studyEmployer => 'Employer pays';
+
+  @override
+  String get studySavings => 'From KWSP';
+
+  @override
+  String get studyOptional => 'All requests are optional.';
+
+  @override
+  String get studyWork => 'Keep your salary';
+
+  @override
+  String get studyLoanNote => 'PTPTN adds to your debt.';
+
+  @override
+  String get priceQuestbreakfast => 'Breakfast on a budget';
+
+  @override
+  String get priceHintbreakfast => 'Compare nasi lemak and roti canai.';
+
+  @override
+  String get priceQuestfares => 'Cheapest commute';
+
+  @override
+  String get priceHintfares =>
+      'Compare two fares for the bus, train or ride-hailing.';
+
+  @override
+  String get priceQuestdrinks => 'Better value drinks';
+
+  @override
+  String get priceHintdrinks =>
+      'Compare two drinks from teh tarik, bubble tea and lemon tea.';
+
+  @override
+  String get priceQuesthealth => 'Affordable healthcare';
+
+  @override
+  String get priceHinthealth => 'Compare a first aid kit and a thermometer.';
+
+  @override
+  String get priceQuestdining => 'Dining decisions';
+
+  @override
+  String get priceHintdining =>
+      'Compare the final prices of a chicken burger and chicken chop at two restaurants.';
+
+  @override
+  String get priceQuestessentials => 'Household essentials';
+
+  @override
+  String get priceHintessentials =>
+      'Check the prices of shampoo and body wash.';
+
+  @override
+  String get priceQuestsnacks => 'Snack smart';
+
+  @override
+  String get priceHintsnacks => 'Compare the prices of kuih and a fruit cup.';
+
+  @override
+  String get priceQuestdigital => 'Digital subscriptions';
+
+  @override
+  String get priceHintdigital =>
+      'Compare two passes for music, video or digital books.';
+
+  @override
+  String get priceQuestmeals => 'Eating in or out';
+
+  @override
+  String get priceHintmeals =>
+      'Compare a pack of ten eggs with ready-made sandwiches.';
+
+  @override
+  String get pathDiploma => 'Diploma';
+
+  @override
+  String get pathDegree => 'Degree';
+
+  @override
+  String get pathWork => 'Work';
+
+  @override
+  String get pathEarning => 'Start earning';
+
+  @override
+  String get pathTotal => 'Total fees';
+
+  @override
+  String get pathMonthly => 'Monthly fee';
+
+  @override
+  String pathOdds(int percent) {
+    return '$percent% chance';
+  }
+
+  @override
+  String get pathSupport => 'Covers the remaining fees';
+
+  @override
+  String get pathAward => 'Covers half the fees';
+
+  @override
+  String get pathLoan => 'Borrow up to the loan limit';
+
+  @override
+  String get pathLoanNote => 'Repay up to RM150 a month once you start work.';
+
+  @override
+  String get pathRules => 'Funding is decided when you enrol.';
+
+  @override
+  String get pathBudget => 'Your first month';
+
+  @override
+  String get pathAllowance => 'Living allowance';
+
+  @override
+  String get pathShifts => 'Part-time pay after deductions';
+
+  @override
+  String get pathTuition => 'Tuition you pay';
+
+  @override
+  String get pathLoanDraw => 'Added to PTPTN debt';
+
+  @override
+  String get pathBalance => 'Left after tuition';
+
+  @override
+  String get pathShort => 'Tuition shortfall';
+
+  @override
+  String get pathConditional => 'If all requests are approved';
+
+  @override
+  String get pathWithout => 'Left without funding';
+
+  @override
+  String get pathBeforeLiving => 'Before living costs';
+
+  @override
+  String get pathEnrol => 'Enrol now';
+
+  @override
+  String get pathJobHint =>
+      'Pick a full-time career or start with part-time shifts.';
+
+  @override
+  String get pathStudyShift => '+2 Stress each month';
+
+  @override
+  String get pathRemove => 'Remove shifts';
+
+  @override
+  String get pathDetails => 'How funding works';
+
+  @override
+  String get eduFoundation => 'Foundation';
+
+  @override
+  String get eduALevels => 'A-Levels';
+
+  @override
+  String get eduPreU => 'Pre-university';
+
+  @override
+  String get eduPreUShort => 'Pre-U';
+
+  @override
+  String get eduDiplomaCredit =>
+      'A degree in the same field takes 12 fewer months.';
+
+  @override
+  String get eduField => 'Field of study';
+
+  @override
+  String get eduBusiness => 'Business & Finance';
+
+  @override
+  String get eduTech => 'Information Technology';
+
+  @override
+  String get eduScience => 'Science';
+
+  @override
+  String get eduEngineering => 'Engineering';
+
+  @override
+  String get eduArts => 'Arts & Communication';
+
+  @override
+  String get eduDegreeLocked =>
+      'Unlock a degree with Foundation, A-Levels or a diploma.';
+
+  @override
+  String get eduTransfer =>
+      '12 months of credit applied. You pay for 24 months.';
+
+  @override
+  String get eduSwitchField => 'A different field takes the full 36 months.';
+
+  @override
+  String get eduLegacyField =>
+      'No diploma field on record. The full 36 months apply.';
+
+  @override
+  String get eduALevelPrivate => 'A-Levels are private only in this game.';
+
+  @override
+  String get eduNoPreLoan =>
+      'In this game, only private Foundation students can request PTPTN before a diploma or degree.';
+
+  @override
+  String get eduPreWorkAid =>
+      'Work-study funding for pre-university courses is limited to employer support.';
+
+  @override
+  String get eduContinue => 'Continue studying or start work';
+
+  @override
+  String get eduFieldSaved => 'Qualification field';
+
+  @override
+  String get eduFundingLimit => 'Monthly loan limit';
+
+  @override
+  String get careerAfter => 'After graduation';
+
+  @override
+  String get careerMatch => 'Field match';
+
+  @override
+  String get careerBonus => 'Qualification';
+
+  @override
+  String get careerBase => 'Base hiring chance';
+
+  @override
+  String get careerMax => 'With two correct answers';
+
+  @override
+  String get careerFuture =>
+      'Estimated monthly salaries at your current experience. Apply for a new role to change your pay.';
+
+  @override
+  String get careerLeadRule =>
+      'Lead applications require 36 paid months in the matching career for the master’s shortcut.';
+
+  @override
+  String get careerPre =>
+      'Unlocks diploma and degree study. No field bonus yet.';
+
+  @override
+  String get careerPoints => 'Hiring bonus (percentage points)';
+
+  @override
+  String get careerRole => 'Eligible roles';
+
+  @override
+  String get careerWork => 'Starting work';
+
+  @override
   String get goalQuest => 'Save for a school bag';
 
   @override
@@ -2776,7 +3073,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get every500XPUpgradesYourHouseholdAvatar =>
-      'Every 500 XP raises your level. Your starting household group stays the same. Eligible salaried workers receive a promotion offer after 12 months in a role.';
+      'Every 500 XP raises your level. Your starting household group stays the same. Promotion reviews take 12, 18, 24 and 36 months as you move up the career ladder.';
 
   @override
   String get avoidBankruptcy => 'Avoid bankruptcy';
@@ -2862,7 +3159,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Eligible salaried workers receive a promotion offer after 12 months in the role.';
+      'Each completed working month adds to career history. Earnings track income credited at month-end. Senior status unlocks after 25 working months. Promotion reviews take 12, 18, 24 and 36 months as you move up the career ladder.';
 
   @override
   String get closeCareerPopup => 'Close';
@@ -2880,11 +3177,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questYouthCheckPrices =>
-      'Open 2 different shop items to check their prices.';
+      'Open 2 different items outside the +40 XP price challenge.';
 
   @override
   String get questAdultCheckPrices =>
-      'Open 3 different shop items to check their prices.';
+      'Open 3 different items outside the +40 XP price challenge.';
 
   @override
   String get questAdultBudget =>

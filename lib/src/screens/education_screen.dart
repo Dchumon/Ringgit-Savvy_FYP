@@ -8,6 +8,8 @@ import '../models.dart';
 import '../widgets/common.dart';
 import 'career_picker.dart';
 
+part 'education_choice.dart';
+
 class EducationProfile extends StatelessWidget {
   const EducationProfile(
       {super.key,
@@ -33,7 +35,7 @@ class EducationProfile extends StatelessWidget {
     final profile = <Widget>[
       if (plan.credential case final credential?)
         _EducationDetail(
-            'Highest qualification', Education.programmeName(credential)),
+            'Highest qualification', tr(Education.programmeName(credential))),
       if (player.isMinor)
         _EducationDetail(
             'Annual tuition estimate', ringgit(plan.monthlyFee(age) * 12)),
@@ -43,8 +45,10 @@ class EducationProfile extends StatelessWidget {
       if (player.isMinor)
         _EducationDetail(
             'Annual tuition covered by family', ringgit(plan.family(age) * 12)),
-      if (plan.credential case final credential?)
-        _EducationDetail('Graduation', tr(Education.programmeName(credential))),
+      if (plan.field case final field?)
+        _EducationDetail(appStrings(context).eduField, tr(field.label)),
+      if (plan.credentialField case final field?)
+        _EducationDetail(appStrings(context).eduFieldSaved, tr(field.label)),
       if (!player.isMinor && !plan.fullTimeStudent)
         _EducationDetail('KWSP education savings', ringgit(plan.epfBalance)),
       if (plan.debt > 0) _EducationDetail('PTPTN balance', ringgit(plan.debt)),
@@ -258,142 +262,72 @@ class _EducationDetail extends StatelessWidget {
   }
 }
 
-class EducationChoiceScreen extends StatefulWidget {
-  const EducationChoiceScreen(
-      {super.key, required this.controller, this.actions = const []});
-  final GameController controller;
-  final List<Widget> actions;
-  @override
-  State<EducationChoiceScreen> createState() => _EducationChoiceScreenState();
-}
-
-class _EducationChoiceScreenState extends State<EducationChoiceScreen> {
-  PartTimeJob? studyJob;
-  LifePath path = LifePath.diploma;
-  bool privateInstitution = false,
-      parents = false,
-      scholarship = false,
-      ptptn = false;
+class _FieldSelector extends StatelessWidget {
+  const _FieldSelector(
+      {required this.plan, required this.previous, required this.onChanged});
+  final Education plan, previous;
+  final ValueChanged<StudyField> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final player = widget.controller.player!;
-    final graduate = player.education.path == LifePath.graduated;
-    final plan = Education(
-      path: path,
-      privateInstitution: privateInstitution,
-      terms: EducationTerms.forRoute(path, privateInstitution),
-      parentsPay: parents,
-      scholarship: scholarship,
-      ptptn: ptptn,
-    );
-    final working = graduate || path == LifePath.working;
-    return Scaffold(
-      appBar: AppBar(
-          title: AppText(graduate ? 'Graduation' : 'Your next step at 18'),
-          actions: widget.actions),
-      body: SafeArea(
-          child: ListView(padding: const EdgeInsets.all(20), children: [
-        if (graduate)
-          const AppText(
-              'Your programme is complete. Choose an occupation to start earning.')
-        else
-          Wrap(spacing: 8, children: [
-            for (final option in [
-              LifePath.diploma,
-              LifePath.degree,
-              LifePath.working
-            ])
-              ChoiceChip(
-                  label: AppText(switch (option) {
-                    LifePath.diploma => 'College diploma',
-                    LifePath.degree => 'University degree',
-                    _ => 'Find a job',
-                  }),
-                  selected: option == path,
-                  onSelected: (_) => setState(() => path = option)),
-          ]),
-        if (!working) ...[
-          SwitchListTile(
-              title: const AppText('Private institution'),
-              value: privateInstitution,
-              subtitle: AppText(privateInstitution
-                  ? 'Private institution'
-                  : 'Public institution'),
-              onChanged: (v) => setState(() => privateInstitution = v)),
-          _TuitionPreview(plan: plan, age: 18),
-          const AppText(
-              'Student living allowance is RM900 per month. Tuition is settled monthly.'),
-          const Divider(),
-          const AppText(
-              'Game funding decisions are drawn once at enrolment. Fees and approval odds are simulation settings.'),
-          CheckboxListTile(
-              title: const AppText('Request family support'),
-              subtitle: const AppText(
-                  '60% chance. Covers tuition left after a scholarship.'),
-              value: parents,
-              onChanged: (v) => setState(() => parents = v!)),
-          CheckboxListTile(
-              title: const GlossaryLabel(
-                  'Apply for a scholarship', GlossaryTerm.scholarship),
-              subtitle: const AppText(
-                  '40% chance. Covers half of tuition throughout the programme.'),
-              value: scholarship,
-              onChanged: (v) => setState(() => scholarship = v!)),
-          CheckboxListTile(
-              title: const GlossaryLabel(
-                  'Apply for simulated PTPTN', GlossaryTerm.ptptn),
-              subtitle: const AppText(
-                  '75% chance. Borrows only uncovered tuition up to the programme limit. Repay up to RM150 monthly once working, interest-free in this game.'),
-              value: ptptn,
-              onChanged: (v) => setState(() => ptptn = v!)),
+    final s = appStrings(context);
+    final theme = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      DropdownButtonFormField<StudyField>(
+        key: ValueKey((plan.path, plan.field)),
+        initialValue: plan.field,
+        decoration: InputDecoration(
+            labelText: s.eduField, border: const OutlineInputBorder()),
+        isExpanded: true,
+        selectedItemBuilder: (context) => [
+          for (final field in StudyField.values)
+            Align(
+                alignment: Alignment.centerLeft,
+                child: Text(translate(context, field.label),
+                    maxLines: 1, overflow: TextOverflow.ellipsis))
         ],
-        if (player.age >= 18) ...[
-          OutlinedButton.icon(
-              icon: const Icon(Icons.schedule),
-              onPressed: () async {
-                final job = await pickPartTime(context,
-                    player: working ? player : null, studying: !working);
-                if (!mounted || job == null) return;
-                if (working) {
-                  widget.controller.setPartTime(job);
-                } else {
-                  setState(() => studyJob = job);
-                }
-              },
-              label: AppText(!working && studyJob != null
-                  ? studyJob!.label
-                  : 'Choose part-time work')),
-          if (!working) Text(appStrings(context).alongsideStudy),
-          if (!working && studyJob != null)
-            TextButton(
-                onPressed: () => setState(() => studyJob = null),
-                child:
-                    Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+        itemHeight: null,
+        items: [
+          for (final field in StudyField.values)
+            DropdownMenuItem(
+                value: field,
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(translate(context, field.label)),
+                          Text(
+                              ringgit(EducationTerms.forRoute(
+                                      plan.path, plan.privateInstitution,
+                                      field: field, previous: previous)!
+                                  .total),
+                              style: theme.textTheme.bodySmall)
+                        ])))
         ],
-        FilledButton(
-            onPressed: () async {
-              if (working) {
-                final career = await showCareerPicker(context,
-                    level: player.careerLevel, selected: player.careerPath);
-                if (career != null && mounted) {
-                  widget.controller
-                      .choosePath(LifePath.working, career: career);
-                }
-              } else {
-                widget.controller.choosePath(path,
-                    privateInstitution: privateInstitution,
-                    parents: parents,
-                    scholarship: scholarship,
-                    ptptn: ptptn,
-                    studyJob: studyJob);
-              }
-            },
-            child: AppText(working
-                ? 'Choose an occupation'
-                : 'Enrol and see funding decisions')),
-      ])),
-    );
+        onChanged: (v) {
+          if (v != null) onChanged(v);
+        },
+      ),
+      if (plan.path == LifePath.diploma && !previous.canPursueMasters)
+        Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(s.eduDiplomaCredit, style: theme.textTheme.bodySmall)),
+      if (plan.path == LifePath.degree &&
+          previous.credential == LifePath.diploma)
+        Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+                plan.hasTransfer
+                    ? s.eduTransfer
+                    : previous.credentialField == null
+                        ? s.eduLegacyField
+                        : s.eduSwitchField,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.primary))),
+      const SizedBox(height: 14),
+    ]);
   }
 }
 
@@ -406,9 +340,15 @@ class AdultStudyScreen extends StatefulWidget {
 }
 
 class _AdultStudyScreenState extends State<AdultStudyScreen> {
-  LifePath course = LifePath.degree;
+  late final previous = widget.controller.player!.education;
+  late LifePath course =
+      previous.canPursueDegree ? LifePath.degree : LifePath.diploma;
+  late StudyField field = previous.credentialField ?? StudyField.business;
   EmployerAid employer = EmployerAid.none;
   bool privateInstitution = false, requestEpf = false, loan = false;
+
+  bool _funding = false;
+  void _switchStep(bool value) => setState(() => _funding = value);
 
   void _showStudyRules() {
     final strings = appStrings(context);
@@ -446,354 +386,381 @@ class _AdultStudyScreenState extends State<AdultStudyScreen> {
   Widget build(BuildContext context) {
     final player = widget.controller.player!;
     final education = player.education;
-    final canPursueMasters = education.canPursueMasters;
     final masters = course == LifePath.masters;
-    final eligibleLoan = player.age <= 45 && !(masters && privateInstitution);
-    final eligibleEpf = player.age < 55 && education.epfBalance > 0;
+    final sector = course.privateOnly || privateInstitution;
+    final eligibleLoan =
+        player.age <= 45 && course.allowsLoan(sector, workStudy: true);
+    final eligibleEpf =
+        !course.preUniversity && player.age < 55 && education.epfBalance > 0;
     final preview = Education(
       path: course,
-      privateInstitution: privateInstitution,
-      terms: EducationTerms.forRoute(course, privateInstitution),
+      privateInstitution: sector,
+      field: course.hasField ? field : null,
+      terms: EducationTerms.forRoute(course, sector,
+          field: field, previous: education),
       workStudy: true,
       employer: employer,
       epfBalance: education.epfBalance,
       epfApproved: eligibleEpf && requestEpf,
       ptptn: eligibleLoan && loan,
     );
-    final strings = appStrings(context);
+    final s = appStrings(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final supportingStyle =
+    final title =
+        theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700);
+    final hint =
         theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant);
-    final programme = _StudyPanel(
-      icon: Icons.school_outlined,
-      title: strings.adultStudyProgramme,
-      children: [
-        Text(strings.adultStudySalary, style: supportingStyle), Text("+2 ${translate(context, 'Stress')} / ${strings.workMonth}"),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            ChoiceChip(
-              label: Text(strings.eduCollegeDiploma),
-              selected: course == LifePath.diploma,
-              onSelected: (_) => setState(() => course = LifePath.diploma),
-            ),
-            ChoiceChip(
-              label: Text(strings.eduUniversityDegree),
-              selected: course == LifePath.degree,
-              onSelected: (_) => setState(() => course = LifePath.degree),
-            ),
-            ChoiceChip(
-              avatar: canPursueMasters
-                  ? null
-                  : const Icon(Icons.lock_outline, size: 16),
-              label: Text(strings.adultMastersDegree),
-              selected: masters,
-              onSelected: canPursueMasters
-                  ? (_) => setState(() => course = LifePath.masters)
-                  : null,
-            ),
-          ],
-        ),
-        if (!canPursueMasters)
-          Text(strings.adultStudyMastersLocked, style: supportingStyle),
-        const SizedBox(height: 16),
-        Text(strings.adultStudyInstitution, style: theme.textTheme.titleSmall),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            ChoiceChip(
-              label: Text(strings.adultStudyPublic),
-              selected: !privateInstitution,
-              onSelected: (_) => setState(() => privateInstitution = false),
-            ),
-            ChoiceChip(
-              label: Text(strings.adultStudyPrivate),
-              selected: privateInstitution,
-              onSelected: (_) => setState(() => privateInstitution = true),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        _TuitionPreview(plan: preview, age: player.age),
+    final routes = [
+      if (education.credential == null) ...[
+        LifePath.foundation,
+        LifePath.aLevels
       ],
-    );
-    final funding = _StudyPanel(
-      icon: Icons.account_balance_wallet_outlined,
-      title: strings.adultStudyFunding,
-      trailing: IconButton(
-        tooltip: strings.adultStudyRulesTitle,
-        onPressed: _showStudyRules,
-        icon: const Icon(Icons.info_outline),
-      ),
-      children: [
-        GlossaryLabel(strings.adultStudyEmployer, GlossaryTerm.employer),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final option in EmployerAid.values)
-              ChoiceChip(
-                label: Text(switch (option) {
-                  EmployerAid.none => strings.adultStudyNoAid,
-                  EmployerAid.sponsorship => strings.adultStudySponsorship,
-                  EmployerAid.reimbursement => strings.adultStudyReimbursement,
-                }),
-                selected: employer == option,
-                onSelected: (_) => setState(() => employer = option),
-              ),
+      LifePath.diploma,
+      LifePath.degree,
+      LifePath.masters
+    ];
+    Widget details(String label, List<Widget> children) => ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 12),
+          shape: const Border(),
+          leading: const Icon(Icons.lock_outline_rounded, size: 18),
+          title: Text(label, style: theme.textTheme.labelLarge),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        );
+    final programme = <Widget>[
+      Wrap(spacing: 8, runSpacing: 5, children: [
+        for (final option in routes)
+          if (education.canEnrol(option, alongsideWork: true))
+            ChoiceChip(
+                label:
+                    Text(translate(context, Education.programmeName(option))),
+                selected: course == option,
+                onSelected: (_) => setState(() => course = option)),
+      ]),
+      if (!education.canPursueMasters)
+        details(s.studyEntry, [
+          if (!education.canPursueDegree) Text(s.eduDegreeLocked),
+          Text('${s.adultMastersDegree} · ${s.adultStudyMastersLocked}'),
+        ]),
+      const SizedBox(height: 16),
+      if (course.hasField)
+        _FieldSelector(
+            plan: preview,
+            previous: education,
+            onChanged: (v) => setState(() => field = v)),
+      if (course.privateOnly)
+        Text(s.eduALevelPrivate)
+      else ...[
+        Text(s.adultStudyInstitution, style: title),
+        const SizedBox(height: 8),
+        SegmentedButton<bool>(
+          expandedInsets: EdgeInsets.zero,
+          segments: [
+            ButtonSegment(value: false, label: Text(s.adultStudyPublic)),
+            ButtonSegment(value: true, label: Text(s.adultStudyPrivate)),
           ],
+          selected: {privateInstitution},
+          onSelectionChanged: (v) =>
+              setState(() => privateInstitution = v.single),
         ),
-        Text(strings.adultStudyEmployerTerms, style: supportingStyle),
-        if (employer != EmployerAid.none)
-          Text(
-            employer == EmployerAid.sponsorship
-                ? strings.adultStudySponsorshipTiming
-                : strings.adultStudyReimbursementTiming,
-            style: supportingStyle,
-          ),
-        const Divider(height: 24),
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.savings_outlined),
-          title: GlossaryLabel(
-              strings.adultKWSPEducationWithdrawal, GlossaryTerm.epf),
-          subtitle: Text(
-            eligibleEpf
-                ? strings.adultStudyEpfSummary(ringgit(education.epfBalance))
-                : player.age >= 55
-                    ? strings.adultStudyEpfAgeLimit
-                    : strings.adultStudyNoEpfSavings,
-          ),
-          value: eligibleEpf && requestEpf,
-          onChanged: eligibleEpf
-              ? (value) => setState(() => requestEpf = value!)
-              : null,
-        ),
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.account_balance_outlined),
-          title: GlossaryLabel(strings.adultStudyPtptn, GlossaryTerm.ptptn),
-          subtitle: Text(
-            eligibleLoan
-                ? strings.adultStudyLoanSummary
-                : player.age > 45
-                    ? strings.adultStudyLoanAgeLimit
-                    : strings.adultStudyLoanMastersLimit,
-          ),
-          value: eligibleLoan && loan,
-          onChanged:
-              eligibleLoan ? (value) => setState(() => loan = value!) : null,
-        ),
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: masters && !canPursueMasters
-              ? null
-              : () {
-                  widget.controller.startAdultStudy(course,
-                      privateInstitution: privateInstitution,
-                      requestEpf: eligibleEpf && requestEpf,
-                      employer: employer,
-                      requestLoan: eligibleLoan && loan);
-                  Navigator.pop(context);
-                },
-          style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-          icon: const Icon(Icons.arrow_forward),
-          iconAlignment: IconAlignment.end,
-          label: Text(strings.adultStudyEnrol),
-        ),
-        const SizedBox(height: 6),
+      ],
+    ];
+    final funding = <Widget>[
+      Text(s.studyOptional, style: hint),
+      const SizedBox(height: 8),
+      GlossaryLabel(s.adultStudyEmployer, GlossaryTerm.employer),
+      Wrap(spacing: 8, runSpacing: 4, children: [
+        for (final option in EmployerAid.values)
+          ChoiceChip(
+              label: Text(switch (option) {
+                EmployerAid.none => s.adultStudyNoAid,
+                EmployerAid.sponsorship => s.adultStudySponsorship,
+                EmployerAid.reimbursement => s.adultStudyReimbursement,
+              }),
+              selected: employer == option,
+              onSelected: (_) => setState(() => employer = option)),
+      ]),
+      const SizedBox(height: 6),
+      Text(s.adultStudyEmployerTerms, style: hint),
+      if (employer != EmployerAid.none)
         Text(
-          strings.adultStudyFundingAtEnrolment,
-          style: supportingStyle,
-          textAlign: TextAlign.center,
-        ),
+            employer == EmployerAid.sponsorship
+                ? s.adultStudySponsorshipTiming
+                : s.adultStudyReimbursementTiming,
+            style: title),
+      const SizedBox(height: 20),
+      if (course.preUniversity)
+        Text(s.eduPreWorkAid, style: hint)
+      else ...[
+        if (eligibleEpf || eligibleLoan) Text(s.studyOther, style: title),
+        const SizedBox(height: 6),
+        if (eligibleEpf)
+          _AidRow(
+              label: s.adultKWSPEducationWithdrawal,
+              hint: '${s.studySavings} · ${ringgit(education.epfBalance)}',
+              percent: 85,
+              term: GlossaryTerm.epf,
+              selected: requestEpf,
+              onChanged: (value) => setState(() => requestEpf = value)),
+        if (eligibleLoan)
+          _AidRow(
+              label: s.adultStudyPtptn,
+              hint:
+                  '${s.eduFundingLimit} · ${ringgit(preview.monthlyLoanLimit)}',
+              percent: 75,
+              term: GlossaryTerm.ptptn,
+              selected: loan,
+              onChanged: (value) => setState(() => loan = value)),
+        if (!eligibleEpf || !eligibleLoan)
+          details(s.studyUnavailable, [
+            if (!eligibleEpf)
+              Text(
+                  '${s.adultKWSPEducationWithdrawal} · ${player.age >= 55 ? s.adultStudyEpfAgeLimit : s.adultStudyNoEpfSavings}'),
+            if (!eligibleLoan)
+              Text(
+                  '${s.adultStudyPtptn} · ${player.age > 45 ? s.adultStudyLoanAgeLimit : s.adultStudyLoanMastersLimit}'),
+          ])
+      ]
+    ];
+    final choices =
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        _PathArt(masters ? LifePath.degree : course, size: 52),
+        const SizedBox(width: 12),
+        Expanded(
+            child: Text(_funding ? s.studyFundingTitle : s.studyChoose,
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800))),
+      ]),
+      const SizedBox(height: 14),
+      ...(_funding ? funding : programme),
+    ]);
+    final summary =
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _TuitionPreview(plan: preview, age: player.age, funding: _funding),
+      if (_funding) ...[
+        const SizedBox(height: 10),
+        Text(s.adultStudyFundingAtEnrolment,
+            textAlign: TextAlign.center, style: hint),
       ],
-    );
-    return Scaffold(
-      appBar: AppBar(title: Text(strings.pursueTertiaryStudies)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1024),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (constraints.maxWidth < 840) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        programme,
-                        const SizedBox(height: 16),
-                        funding
-                      ],
-                    );
-                  }
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 9, child: programme),
-                      const SizedBox(width: 20),
-                      Expanded(flex: 11, child: funding),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
+      const SizedBox(height: 12),
+      FilledButton.icon(
+        style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
+        onPressed: !_funding
+            ? () => _switchStep(true)
+            : !education.canEnrol(course, alongsideWork: true)
+                ? null
+                : () {
+                    widget.controller.startAdultStudy(course,
+                        field: field,
+                        privateInstitution: sector,
+                        requestEpf: preview.epfApproved,
+                        employer: employer,
+                        requestLoan: preview.ptptn);
+                    Navigator.pop(context);
+                  },
+        icon:
+            Icon(_funding ? Icons.check_rounded : Icons.arrow_forward_rounded),
+        iconAlignment: IconAlignment.end,
+        label: Text(_funding ? s.adultStudyEnrol : s.studyToFunding),
       ),
-    );
+      if (_funding)
+        TextButton.icon(
+            onPressed: () => _switchStep(false),
+            icon: const Icon(Icons.arrow_back_rounded),
+            label: Text(s.setupBack))
+      else
+        CareerOutlook(player: player, plan: preview),
+    ]);
+    final planner = LayoutBuilder(builder: (context, box) {
+      final wide = box.maxWidth >= 800 &&
+          MediaQuery.textScalerOf(context).scale(14) <= 18;
+      return Card.outlined(
+          margin: EdgeInsets.zero,
+          child: Padding(
+              padding: EdgeInsets.all(wide ? 28 : 16),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _StudySteps(funding: _funding),
+                    const SizedBox(height: 22),
+                    if (wide)
+                      Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 6, child: choices),
+                            const SizedBox(width: 32),
+                            Expanded(flex: 5, child: summary),
+                          ])
+                    else ...[choices, const SizedBox(height: 18), summary],
+                  ])));
+    });
+    return PopScope(
+        canPop: !_funding,
+        onPopInvokedWithResult: (popped, result) {
+          if (!popped && _funding) _switchStep(false);
+        },
+        child: Scaffold(
+            appBar: AppBar(
+                leading: _funding
+                    ? BackButton(onPressed: () => _switchStep(false))
+                    : null,
+                title: Text(s.studyPlanTitle),
+                actions: [
+                  IconButton(
+                      tooltip: s.adultStudyRulesTitle,
+                      onPressed: _showStudyRules,
+                      icon: const Icon(Icons.help_outline_rounded))
+                ]),
+            body: SafeArea(
+                child: SingleChildScrollView(
+                    key: ValueKey(_funding),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 16),
+                    child: Center(
+                        child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 920),
+                            child: planner))))));
   }
 }
 
-class _StudyPanel extends StatelessWidget {
-  const _StudyPanel({
-    required this.icon,
-    required this.title,
-    required this.children,
-    this.trailing,
-  });
-
-  final IconData icon;
-  final String title;
-  final List<Widget> children;
-  final Widget? trailing;
-
+class _StudySteps extends StatelessWidget {
+  const _StudySteps({required this.funding});
+  final bool funding;
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Card.outlined(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.secondaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Icon(icon, color: colors.onSecondaryContainer),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                if (trailing case final action?) action,
-              ],
-            ),
-            const SizedBox(height: 12),
-            ...children,
-          ],
-        ),
-      ),
-    );
+    final s = appStrings(context);
+    final t = Theme.of(context);
+    final c = t.colorScheme;
+    Widget step(String label, int number,
+            {required bool active, bool done = false}) =>
+        Semantics(
+            selected: active,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              CircleAvatar(
+                  radius: 14,
+                  backgroundColor: active ? c.primary : c.secondaryContainer,
+                  foregroundColor:
+                      active ? c.onPrimary : c.onSecondaryContainer,
+                  child: done
+                      ? const Icon(Icons.check, size: 17)
+                      : Text('$number',
+                          style: const TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.bold))),
+              const SizedBox(width: 7),
+              Flexible(
+                  child: Text(label,
+                      style: t.textTheme.labelLarge?.copyWith(
+                          color: active ? c.primary : c.onSurfaceVariant,
+                          fontWeight:
+                              active ? FontWeight.w800 : FontWeight.w500))),
+            ]));
+    return Row(children: [
+      Flexible(
+          child:
+              step(s.adultStudyProgramme, 1, active: !funding, done: funding)),
+      const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8),
+          child: Icon(Icons.chevron_right_rounded, size: 18)),
+      Flexible(child: step(s.adultStudyFunding, 2, active: funding)),
+    ]);
   }
 }
 
 class _TuitionPreview extends StatelessWidget {
-  const _TuitionPreview({required this.plan, required this.age});
-
+  const _TuitionPreview(
+      {required this.plan, required this.age, required this.funding});
   final Education plan;
   final int age;
-
+  final bool funding;
   @override
   Widget build(BuildContext context) {
-    final strings = appStrings(context);
-    final theme = Theme.of(context);
-    final supportingStyle = theme.textTheme.bodySmall
-        ?.copyWith(color: theme.colorScheme.onPrimaryContainer);
+    final s = appStrings(context);
+    final t = Theme.of(context);
+    final c = t.colorScheme;
+    final detail = t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant);
+    final funded = funding &&
+        (plan.epfApproved || plan.ptptn || plan.employer != EmployerAid.none);
     final loan = plan.borrowing(age);
-    final remaining = plan.uncovered(age) - loan;
-    final upfront = plan.payable(age);
-    final aidSelected = plan.parentsPay ||
-        plan.scholarship ||
-        plan.ptptn ||
-        plan.epfApproved ||
-        plan.employer != EmployerAid.none;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Padding(
+    final fee = plan.monthlyFee(age);
+    final share = plan.employerShare(age);
+    final savings = plan.withdrawal(age);
+    Widget line(String label, String value) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Text(label)),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Text(value,
+                  textAlign: TextAlign.end,
+                  style: t.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.bold))),
+        ]));
+    return Container(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Wrap(
-              spacing: 24,
-              runSpacing: 12,
-              children: [
-                _StudyMetric(
-                  label: strings.eduProgrammeTotal,
-                  value: ringgit(plan.programmeTotal),
-                ),
-                _StudyMetric(
-                  label: strings.eduMonthlyTuitionBeforeFunding,
-                  value: ringgit(plan.monthlyFee(age)),
-                ),
-                _StudyMetric(
-                  label: strings.adultStudyDuration,
-                  value: strings.adultStudyMonths(plan.duration),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(strings.eduLivingCostsSeparate, style: supportingStyle),
-            if (aidSelected) ...[
-              const Divider(),
-              Text(strings.eduEstimatedAfterFunding(ringgit(remaining)),
-                  style: supportingStyle),
-              if (upfront - remaining > .005)
-                Text(strings.eduTuitionUpfront(ringgit(upfront)),
-                    style: supportingStyle),
-              if (loan > 0)
-                Text(strings.eduEstimatedLoanDraw(ringgit(loan)),
-                    style: supportingStyle),
-            ],
+        decoration: BoxDecoration(
+            color:
+                Color.alphaBlend(c.primary.withValues(alpha: .075), c.surface),
+            borderRadius: BorderRadius.circular(18)),
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (funding) ...[
+            AppText(Education.programmeName(plan.path),
+                style: t.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+                [
+                  if (plan.field case final f?) translate(context, f.label),
+                  plan.privateInstitution
+                      ? s.adultStudyPrivate
+                      : s.adultStudyPublic
+                ].join(' · '),
+                style: detail),
+            const Divider(height: 22),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StudyMetric extends StatelessWidget {
-  const _StudyMetric({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme.onPrimaryContainer;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: theme.textTheme.labelMedium?.copyWith(color: color)),
-        const SizedBox(height: 2),
-        Text(value,
-            style: theme.textTheme.titleLarge
-                ?.copyWith(color: color, fontWeight: FontWeight.w800)),
-      ],
-    );
+          Text(funded ? s.studyDue : s.studyFullFee,
+              style: t.textTheme.labelLarge),
+          Text(ringgit(funded ? plan.payable(age) : fee),
+              style: t.textTheme.headlineMedium
+                  ?.copyWith(color: c.primary, fontWeight: FontWeight.w900)),
+          if (funded) ...[
+            Text(s.pathConditional, style: detail),
+            const SizedBox(height: 10),
+            line(s.studyNoSupport, ringgit(fee)),
+            if (share > 0)
+              line(
+                  plan.employer == EmployerAid.reimbursement
+                      ? s.studyRefund
+                      : s.studyEmployer,
+                  ringgit(share)),
+            if (savings > 0) line(s.studySavings, ringgit(savings)),
+            if (loan > 0) line(s.pathLoanDraw, ringgit(loan)),
+            if (plan.ptptn) Text(s.studyLoanNote, style: detail),
+            const Divider(height: 22),
+          ] else
+            const SizedBox(height: 10),
+          line(s.pathTotal, ringgit(plan.programmeTotal)),
+          line(s.adultStudyDuration, s.adultStudyMonths(plan.duration)),
+          Text(s.eduLivingCostsSeparate, style: detail),
+          const Divider(height: 20),
+          Row(children: [
+            Icon(Icons.work_outline_rounded, size: 18, color: c.primary),
+            const SizedBox(width: 8),
+            Expanded(child: Text(s.studyWork, style: t.textTheme.labelLarge)),
+          ]),
+          const SizedBox(height: 6),
+          Row(children: [
+            Icon(Icons.bolt_rounded,
+                size: 18,
+                color: t.brightness == Brightness.dark
+                    ? Colors.amber.shade200
+                    : Colors.deepOrange.shade800),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(s.pathStudyShift, style: t.textTheme.labelLarge)),
+          ])
+        ]));
   }
 }

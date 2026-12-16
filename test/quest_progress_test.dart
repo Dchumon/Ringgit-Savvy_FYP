@@ -21,7 +21,7 @@ void main() {
   PlayerState reload(PlayerState p) =>
       PlayerState.fromJson(jsonDecode(jsonEncode(p.toJson())));
   test(
-      'five distinct and restorable slots, 43 reachable quests across profiles',
+      'five distinct and restorable slots, 52 reachable quests across profiles',
       () {
     final all = <String>{};
     final ms = AppLocalizationsMs();
@@ -87,7 +87,7 @@ void main() {
       }
     }
     expect(all, containsAll(['read_payslip', 'cover_quiz', 'compare_menus']));
-    expect(all, hasLength(43));
+    expect(all, hasLength(52));
     for (final b in Milestone.values) {
       expect(translateSavedText(ms, b.title), isNot(b.title));
       expect(translateSavedText(ms, b.description), isNot(b.description));

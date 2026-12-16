@@ -57,13 +57,15 @@ class ShopScreenState extends State<ShopScreen> {
   StreetShop? _shop;
   bool _browsing = false;
   Set<String>? _featuredIds;
+  bool _comparing = false;
   ProductType? filter;
 
   void _reportStage(){
     TutorialTargets.shopping(context,_basket.isNotEmpty?ShopStage.basket:_browsing?ShopStage.items:ShopStage.street);
   }
 
-  void _enter(StreetShop? shop, {Set<String>? ids}) => setState(() {
+  void _enter(StreetShop? shop, {Set<String>? ids, bool comparing = false}) => setState(() {
+    _comparing = comparing;
     _shop = shop;
     _browsing = true;
     _featuredIds = ids;
@@ -77,6 +79,7 @@ class ShopScreenState extends State<ShopScreen> {
     _browsing = false;
     _shop = null;
     _featuredIds = null;
+    _comparing = false;
     filter = null;
     _search.clear();
     page = 0;
@@ -272,6 +275,11 @@ class ShopScreenState extends State<ShopScreen> {
                 item.type == type && (_shop?.stocks(item) ?? true)))
             .toList());
     final comparison = player.quests.where((q) => q.paidOnCompletion).firstOrNull;
+    if (_comparing && _featuredIds != comparison?.priceItems) {
+      _featuredIds = comparison?.priceItems;
+      filter = null;
+      page = 0;
+    }
     final lesson =
         player.quests.where((q) => q.id == ShoppingLesson.forPlayer(player).id).firstOrNull;
     final activeFilter = categories.contains(filter) ? filter : null;
@@ -351,8 +359,7 @@ class ShopScreenState extends State<ShopScreen> {
                                   final idea = _ideaCard(context, situation, essentialGaps);
                                   if (comparison == null) return idea;
                                   final quest = _questCard(context, comparison, () => _enter(
-                                      player.isMinor ? null : StreetShop.grocer,
-                                      ids: Quest.comparisonItems(player.isMinor)));
+                                      null, ids: comparison.priceItems, comparing: true));
                                   return constraints.maxWidth >= 740
                                       ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                           Expanded(child: idea), Expanded(child: quest)])
@@ -389,7 +396,9 @@ class ShopScreenState extends State<ShopScreen> {
                                             child: Image.asset(shop.image,
                                                 width: 64, height: 60, cacheWidth: 192, fit: BoxFit.cover))),
                                   Expanded(
-                                      child: Text(_shop?.title ?? strings.shopSearchItems,
+                                      child: Text(_comparing && comparison != null
+                                          ? translate(context, comparison.title)
+                                          : _shop?.title ?? strings.shopSearchItems,
                                           style: Theme.of(context).textTheme.titleLarge)),
                                   if (_shop != null || _featuredIds != null)
                                     IconButton(
@@ -409,15 +418,15 @@ class ShopScreenState extends State<ShopScreen> {
                               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.primary)))),
                         if (comparison != null &&
-                            (_shop == StreetShop.grocer || _featuredIds != null) &&
-                            (_featuredIds == null ||
-                                _featuredIds!.contains(player.isMinor ? 'snack_pack' : 'rice')))
+                            (_featuredIds == comparison.priceItems ||
+                                (_shop != null && ageCatalog.any((item) =>
+                                    comparison.priceItems.contains(item.id) && _shop!.stocks(item)))))
                           SliverToBoxAdapter(
                               child: Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 16),
                                   child: _questCard(context, comparison, () {
                                     final candidates = ageCatalog.where((item) =>
-                                        Quest.comparisonItems(player.isMinor).contains(item.id));
+                                        comparison.priceItems.contains(item.id));
                                     final next = candidates
                                         .where((item) =>
                                             !player.viewedCatalogItems.contains('price:${item.id}'))
@@ -512,7 +521,7 @@ class ShopScreenState extends State<ShopScreen> {
                             }),
                           ),
                         ),
-                        if (categories.length > 1)
+                        if (!_comparing && categories.length > 1)
                           SliverToBoxAdapter(
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -771,7 +780,7 @@ class ShopScreenState extends State<ShopScreen> {
                 const Icon(Icons.stars_rounded, color: Color(0xffca8614)),
                 const SizedBox(width: 8),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  AppText(quest.title, style: theme.textTheme.titleSmall),
+                  AppText(_comparing ? quest.description : quest.title, style: theme.textTheme.titleSmall),
                   if (quest.complete) const AppText('XP added')
                   else Text(appStrings(context).compareProgress('${quest.progress}', '${quest.target}'),
                       style: theme.textTheme.bodySmall),

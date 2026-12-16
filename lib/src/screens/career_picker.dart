@@ -7,6 +7,7 @@ import '../widgets/common.dart';
 Future<CareerPath?> showCareerPicker(
   BuildContext context, {
   required CareerLevel level,
+  PlayerState? applicant,
   required CareerPath selected,
   Map<String, CareerProgress> progress = const {},
   bool readOnly = false,
@@ -17,6 +18,7 @@ Future<CareerPath?> showCareerPicker(
       context: context,
       builder: (_) => _CareerPicker(
           level: level,
+          applicant: applicant,
           selected: selected,
           progress: progress,
           readOnly: readOnly,
@@ -27,11 +29,13 @@ Future<CareerPath?> showCareerPicker(
 class _CareerPicker extends StatefulWidget {
   const _CareerPicker(
       {required this.level,
+      this.applicant,
       required this.selected,
       required this.progress,
       required this.readOnly,
       required this.unavailable,
       required this.confirmLabel});
+  final PlayerState? applicant;
   final Map<CareerPath, String> unavailable;
   final String? confirmLabel;
   final CareerLevel level;
@@ -80,7 +84,10 @@ class _CareerPickerState extends State<_CareerPicker> {
                       icon: const Icon(Icons.close_rounded)),
                 ]),
                 const SizedBox(height: 6),
-                AppText(widget.level.label,
+                AppText(
+                    widget.applicant == null
+                        ? widget.level.label
+                        : strings.careerRole,
                     style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.w800)),
@@ -94,30 +101,37 @@ class _CareerPickerState extends State<_CareerPicker> {
                   final cards = [
                     for (final path in CareerPath.values)
                       _JobCard(
-                            path: path,
-                            level: widget.level,
-                            selected: selected == path,
-                            progress: widget.progress[path.name] ??
-                                const CareerProgress(),
-                            readOnly: widget.readOnly,
-                            unavailable: widget.unavailable[path],
-                            onTap: widget.readOnly ||
-                                    widget.unavailable.containsKey(path)
-                                ? null
-                                : () => setState(() => selected = path),
-                          ),
+                        path: path,
+                        level: widget.applicant?.levelFor(path) ?? widget.level,
+                        applicant: widget.applicant,
+                        selected: selected == path,
+                        progress: widget.progress[path.name] ??
+                            const CareerProgress(),
+                        readOnly: widget.readOnly,
+                        unavailable: widget.unavailable[path],
+                        onTap: widget.readOnly ||
+                                widget.unavailable.containsKey(path)
+                            ? null
+                            : () => setState(() => selected = path),
+                      ),
                   ];
                   return Column(children: [
                     for (var i = 0; i < cards.length; i += columns)
-                      Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-                        child: IntrinsicHeight(child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (var j = 0; j < columns; j++) ...[
-                              if (j > 0) const SizedBox(width: 12),
-                              Expanded(child: i+j < cards.length ? cards[i+j] : const SizedBox()),
-                            ],
-                          ]))),
+                      Padding(
+                          padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+                          child: IntrinsicHeight(
+                              child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                for (var j = 0; j < columns; j++) ...[
+                                  if (j > 0) const SizedBox(width: 12),
+                                  Expanded(
+                                      child: i + j < cards.length
+                                          ? cards[i + j]
+                                          : const SizedBox()),
+                                ],
+                              ]))),
                   ]);
                 }),
                 const SizedBox(height: 18),
@@ -156,12 +170,14 @@ class _CareerPickerState extends State<_CareerPicker> {
 class _JobCard extends StatelessWidget {
   const _JobCard(
       {required this.path,
+      required this.applicant,
       required this.level,
       required this.selected,
       required this.progress,
       required this.readOnly,
       required this.onTap,
       required this.unavailable});
+  final PlayerState? applicant;
   final String? unavailable;
   final CareerPath path;
   final CareerLevel level;
@@ -245,6 +261,18 @@ class _JobCard extends StatelessWidget {
                                     TextStyle(color: theme.colorScheme.error)),
                           ),
                         CareerPayPreview(path: path, level: level),
+                        if (applicant case final p?) ...[
+                          AppText(level.label,
+                              style: theme.textTheme.labelLarge),
+                          if (p.qualificationBonus(path) > 0)
+                            CareerBonusLine(player: p, path: path),
+                          if (!p.education.needsChoice &&
+                              !p.education.fullTimeStudent &&
+                              unavailable == null)
+                            Text(
+                                '${strings.careerMax} · ${p.interviewChance(path, 2)}%',
+                                style: theme.textTheme.bodySmall),
+                        ],
                         if (level != CareerLevel.values.last)
                           Text(
                               '${strings.nextCareer} · ${translate(context, path.occupationForLevel(CareerLevel.values[level.index + 1]))}'),
@@ -307,6 +335,72 @@ class _JobCard extends StatelessWidget {
             )),
       ),
     );
+  }
+}
+
+class CareerBonusLine extends StatelessWidget {
+  const CareerBonusLine({super.key, required this.player, required this.path});
+  final PlayerState player;
+  final CareerPath path;
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    return Text(
+        [
+          '${s.careerBonus} +${player.qualificationBonus(path)}',
+          if (player.matchesField(path))
+            '${s.careerMatch} +${player.fieldBonus(path)}'
+        ].join(' · '),
+        style: Theme.of(context)
+            .textTheme
+            .labelMedium
+            ?.copyWith(color: Theme.of(context).colorScheme.primary));
+  }
+}
+
+class CareerOutlook extends StatelessWidget {
+  const CareerOutlook({super.key, required this.player, required this.plan});
+  final PlayerState player;
+  final Education plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = appStrings(context);
+    final theme = Theme.of(context);
+    final future =
+        player.copyWith(education: player.education.withCompletedCourse(plan));
+    final match = future.education.credentialField?.relatedCareer;
+    final first = match ?? player.careerPath;
+    return Card.outlined(
+        margin: const EdgeInsets.only(top: 10),
+        clipBehavior: Clip.antiAlias,
+        child: ExpansionTile(
+            leading: Icon(Icons.trending_up_rounded,
+                color: theme.colorScheme.primary),
+            title: Text(s.careerAfter,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
+            subtitle: AppText(first.occupationForLevel(future.levelFor(first))),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            children: [
+              Text(plan.path.preUniversity ? s.careerPre : s.careerFuture,
+                  style: theme.textTheme.bodySmall),
+              if (plan.path == LifePath.masters)
+                Text(s.careerLeadRule, style: theme.textTheme.bodySmall),
+              const SizedBox(height: 10),
+              Text(s.careerPoints, style: theme.textTheme.labelMedium),
+              for (final path in [
+                first,
+                ...CareerPath.values.where((p) => p != first)
+              ]) ...[
+                const Divider(height: 18),
+                AppText(path.occupationForLevel(future.levelFor(path)),
+                    style: theme.textTheme.titleSmall),
+                CareerPayPreview(path: path, level: future.levelFor(path)),
+                CareerBonusLine(player: future, path: path),
+              ]
+            ]));
   }
 }
 

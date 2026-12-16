@@ -169,10 +169,12 @@ extension _MonthlyQuestRules on GameEngine {
     final canCover = income > 0 && margin >= 0 && funds >= needs;
     final studying = player?.education.studying ?? false;
     final seeking = player?.employment.seekingWork ?? false;
+    final comparison = PriceChallenge.forMonth(minor, month, previous);
     final selected = <String>[];
     void choose(List<String> options) {
       final candidates = options
-          .where((id) => templates.containsKey(id) && !selected.contains(id))
+          .where((id) => templates.containsKey(id) && !selected.contains(id) &&
+              !comparison.conflicts.contains(id))
           .toList();
       final fresh = candidates.where((id) => !previous.contains(id)).toList();
       final pool = fresh.isEmpty ? candidates : fresh;
@@ -213,7 +215,7 @@ extension _MonthlyQuestRules on GameEngine {
           player.employment.lastApplicationMonth != month &&
           CareerPath.values.any((path) =>
               (player.employment.reapplyMonths[
-                      Employment.roleKey(path, player.careerLevel)] ??
+                      player.roleFor(path)] ??
                   0) <=
               month)) {
         selected.add('interview');
@@ -278,7 +280,7 @@ extension _MonthlyQuestRules on GameEngine {
     }
     return [
       for (final id in selected) templates[id]!,
-      Quest.priceComparison(minor),
+      comparison.quest,
       ShoppingLesson.forMonth(month, minor: minor).quest
     ];
   }

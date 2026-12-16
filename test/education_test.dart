@@ -6,6 +6,7 @@ import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/screens/education_screen.dart';
 import 'package:rumah_ku_game/src/game_engine.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'package:rumah_ku_game/src/widgets/common.dart' show ringgit;
 
 class FundingRandom implements Random {
   FundingRandom(this.decisions);
@@ -26,7 +27,7 @@ class EducationController extends Fake implements GameController {
 
   @override
   void choosePath(LifePath path,
-      {CareerPath? career,
+      {StudyField field = StudyField.business, CareerPath? career,
       PartTimeJob? studyJob,
       bool privateInstitution = false,
       bool parents = false,
@@ -34,6 +35,7 @@ class EducationController extends Fake implements GameController {
       bool ptptn = false}) {
     player = GameEngine(random: FundingRandom([0, 0, 0])).choosePath(
         player!, path,
+        field:field,
         career: career,
         privateInstitution: privateInstitution,
         parents: parents,
@@ -49,13 +51,16 @@ void main() {
       .createPlayer('Student', 17, HouseholdTier.M40)
       .copyWith(age: 18, education: const Education(path: LifePath.deciding));
 
+  PlayerState foundationGraduate() => decision().copyWith(age:19,
+      education:const Education(path:LifePath.graduated,credential:LifePath.foundation));
+
   test(
       'working student pays once, draws savings and receives reimbursement after pausing',
       () {
     final worker = engine
         .createPlayer('Worker', 30, HouseholdTier.M40)
         .copyWith(
-            monthlyIncome: 4000, education: const Education(epfBalance: 100));
+            monthlyIncome: 4000, education: const Education(epfBalance: 100,credential:LifePath.foundation));
     final enrolled = GameEngine(random: FundingRandom([0, 0, 0]))
         .startAdultStudy(worker, LifePath.degree,
             privateInstitution: true,
@@ -110,7 +115,7 @@ void main() {
             employer: EmployerAid.sponsorship,
             requestLoan: true);
     expect(apply(worker), same(worker));
-    final undergraduate = engine.startAdultStudy(worker, LifePath.degree,
+    final undergraduate = engine.startAdultStudy(worker.copyWith(education: const Education(credential: LifePath.aLevels)), LifePath.degree,
         privateInstitution: false,
         requestEpf: false,
         employer: EmployerAid.none,
@@ -139,14 +144,14 @@ void main() {
 
   testWidgets('enrolment allows scholarship and PTPTN together',
       (tester) async {
-    final controller = EducationController(decision());
+    final controller = EducationController(foundationGraduate());
     await tester.pumpWidget(
         MaterialApp(home: EducationChoiceScreen(controller: controller)));
     for (final label in [
       'University degree',
-      'Apply for a scholarship',
-      'Apply for simulated PTPTN',
-      'Enrol and see funding decisions'
+      'Scholarship',
+      'PTPTN loan',
+      'Enrol now'
     ]) {
       final target = find.text(label);
       await tester.ensureVisible(target);
@@ -157,6 +162,131 @@ void main() {
     expect(plan.path, LifePath.degree);
     expect(plan.award(18), 132.50);
     expect(plan.borrowing(18), 132.50);
+  });
+
+  for (final width in [320, 390, 1024, 1908]) {
+    testWidgets('age 18 preview, aid and career choices at $width', (tester) async {
+      tester.view.physicalSize = Size(width.toDouble(), width == 320 ? 640 : 824);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final c = EducationController(foundationGraduate());
+      final large = width == 320 || width == 1024;
+      final locale = Locale(large ? 'ms' : 'en');
+      final s = lookupAppLocalizations(locale);
+      await tester.pumpWidget(MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: large ? ThemeData.dark() : ThemeData.light(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(large ? 1.3 : 1)),
+          child: child!,
+        ),
+        home: EducationChoiceScreen(controller: c, actions: [
+          IconButton(onPressed: () {}, icon: const Icon(Icons.settings)),
+        ]),
+      ));
+      Future<void> tap(String label) async {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      String estimate() => tester.widget<Text>(
+          find.byKey(const ValueKey('study-remaining'))).data!;
+      final compact = width < 610;
+      await tap(compact ? s.pathDiploma : s.eduCollegeDiploma);
+      expect(estimate(), 'RM 866.67');
+      await tap(s.adultStudyPrivate);
+      expect(find.text(s.adultStudyMonths(24)), findsOneWidget);
+      expect(estimate(), 'RM 66.67');
+      await tap(compact ? s.pathDegree : s.eduUniversityDegree);
+      expect(find.text(s.pathShort), findsOneWidget);
+      expect(estimate(), 'RM 166.67');
+      await tap(s.eduScholarship);
+      expect(estimate(), 'RM 366.67');
+      await tap(s.adultStudyPtptn);
+      expect(estimate(), 'RM 900.00');
+      expect(find.text(s.pathLoanDraw), findsOneWidget);
+      await tap(s.familySupport);
+      expect(find.text(s.pathLoanDraw), findsNothing);
+      await tap(compact ? s.pathWork : s.eduFindAJob);
+      expect(find.text(s.eduChooseAnOccupation), findsOneWidget);
+      expect(find.text(s.pathEnrol), findsNothing);
+      await tap(compact ? s.pathDegree : s.eduUniversityDegree);
+      expect(estimate(), 'RM 900.00');
+      expect(c.player!.education.path, LifePath.graduated);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('study shifts preview matches the first enrolled month', (tester) async {
+    final c = EducationController(decision());
+    await tester.pumpWidget(MaterialApp(home: EducationChoiceScreen(controller: c)));
+    Future<void> tap(String text) async {
+      final target = find.text(text);
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tap('Choose part-time work');
+    await tap(PartTimeJob.retail.label);
+    await tap('Confirm job choice');
+    expect(find.text('+2 Stress each month'), findsOneWidget);
+    final preview = tester.widget<Text>(
+        find.byKey(const ValueKey('study-remaining'))).data;
+    await tap('Enrol now');
+    final student = c.player!;
+    expect(student.workloadStress, 2);
+    expect(student.partTimeJob, PartTimeJob.retail);
+    expect(preview, ringgit(student.takeHome - student.education.payable(18)));
+  });
+
+  testWidgets('work-study keeps funding choices and separates refunds from upfront costs',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final controller = EducationController(
+        engine.createPlayer('Worker', 30, HouseholdTier.B40));
+    final initial = controller.player;
+    final s = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.3)),
+        child: child!,
+      ),
+      home: AdultStudyScreen(controller: controller),
+    ));
+    Future<void> tap(String label) async {
+      final item = find.text(label);
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(s.studyToFunding);
+    await tap(s.adultStudyReimbursement);
+    expect(find.text(s.studyRefund), findsOneWidget);
+    expect(find.text('RM 16.67'), findsOneWidget);
+    expect(find.text('RM 33.33'), findsWidgets);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(s.studyToFunding), findsOneWidget);
+    await tap(s.studyToFunding);
+    expect(find.text(s.studyRefund), findsOneWidget);
+    await tap(s.adultStudyPtptn);
+    expect(find.text(s.pathLoanDraw), findsOneWidget);
+    await tap(s.setupBack);
+    await tap(s.eduALevels);
+    await tap(s.studyToFunding);
+    expect(find.text(s.pathLoanDraw), findsNothing);
+    expect(find.text(s.eduPreWorkAid), findsOneWidget);
+    expect(controller.player, same(initial));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('adult study options remain usable on a narrow Malay layout',
@@ -190,22 +320,22 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    CheckboxListTile loanTile() => tester.widget<CheckboxListTile>(
-          find.widgetWithText(CheckboxListTile, strings.adultStudyPtptn),
-        );
-
+    expect(find.text(strings.adultStudyPtptn), findsNothing);
     await tap(find.text(strings.adultMastersDegree));
     expect(find.text(strings.adultStudyMonths(18)), findsOneWidget);
     expect(find.text('RM 592.22'), findsOneWidget);
+    await tap(find.text(strings.studyToFunding));
     await tap(find.text(strings.adultStudyPtptn));
-    expect(loanTile().value, isTrue);
-
+    expect(find.text(strings.pathLoanDraw), findsOneWidget);
+    await tap(find.text(strings.setupBack));
+    expect(find.text(strings.adultStudyMonths(18)), findsOneWidget);
     await tap(find.text(strings.adultStudyPrivate));
     expect(find.text('RM 875.00'), findsOneWidget);
-    expect(find.text(strings.adultStudyLoanMastersLimit), findsOneWidget);
-    expect(loanTile().onChanged, isNull);
-    expect(loanTile().value, isFalse);
-
+    await tap(find.text(strings.studyToFunding));
+    expect(find.text(strings.pathLoanDraw), findsNothing);
+    expect(find.text(strings.adultStudyPtptn), findsNothing);
+    await tap(find.text(strings.studyUnavailable));
+    expect(find.textContaining(strings.adultStudyLoanMastersLimit), findsOneWidget);
     await tap(find.byTooltip(strings.adultStudyRulesTitle));
     expect(find.byType(AlertDialog), findsOneWidget);
     await tap(find.text(strings.closeCareerPopup));
@@ -278,7 +408,7 @@ void main() {
       final rng = GameEngine(
           random: FundingRandom(
               List.filled(3, approve ? 0.0 : .99, growable: true)));
-      final p = rng.choosePath(decision(), LifePath.degree,
+      final p = rng.choosePath(foundationGraduate(), LifePath.degree,
           privateInstitution: true,
           parents: true,
           scholarship: true,

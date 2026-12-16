@@ -10,6 +10,78 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 16 December 2026
+
+### Work-study planner
+
+1. **Programme** shows the courses you can enter. Select a field and institution to compare monthly tuition, total fees, duration and workload. Expand **Entry requirements** to see how to unlock other courses, or **After graduation** to compare career options.
+2. **Funding** lets you request employer support, KWSP savings or PTPTN where eligible. The preview separates your first payment, any later reimbursement and new loan debt. Funding decisions happen only when you select **Enrol**.
+
+Use **Back** to adjust the programme without losing your selections. The planner excludes ineligible requests from the estimate and enrolment. The layout stacks on phones and uses a side-by-side cost summary on wider screens.
+
+**Planner verification** - All 301 tests passed, including enlarged English and Malay phone layouts, reimbursement timing, back navigation and enrolment. Dart analysis, translation coverage (1,645 entries) and the release web build passed.
+
+### Updates 6.0C and 6.0D - Qualifications and career planning
+
+Expand the career preview in either study planner to compare job titles, salary ranges and hiring bonuses before enrolling. Only completed qualifications count. The game keeps a higher career level already earned through work.
+
+| Highest completed qualification | Minimum job level | Hiring bonus (percentage points) |
+| --- | --- | ---: |
+| Foundation or A-Levels | Entry | +5 |
+| Diploma | Entry (junior) | +10 |
+| Degree | Experienced | +15 |
+| Master's | Advanced | +20 |
+| Master's with 36 paid months in the matching career | Lead in that career | +25 |
+
+A matching field adds another 10 percentage points. Business & Finance matches business, Arts & Communication matches service, and IT, science and engineering match technical careers. These are game balance rules. Later job applications still require both interview answers to be correct. The displayed chance includes both correct answers and caps at 100%. Rejection blocks that specific role for the next three months.
+
+Choosing work after full-time study uses the new starting level. Work-study graduates keep their salary until they accept a promotion or secure another role, including a higher position in their current career. Players can reach executive through promotions without tertiary study.
+
+**Verification for 6.0C and 6.0D** - All 300 tests passed, including career previews in English and Malay, qualification bonuses, saved experience and a ten-year simulation for each of 54 households. Dart analysis, translation coverage (1,629 entries) and the local release web build passed.
+
+### Updates 6.0A and 6.0B - Education pathways and tuition
+
+At age 18 choose **Diploma**, **Pre-university** or **Work**. Pre-university offers Foundation (12 months) and A-Levels (18 months). Finishing either unlocks a degree, a diploma or work. Diploma holders can enter the workforce or continue to a degree. A degree unlocks a master's through work-study.
+
+- **Credit transfer.** With a diploma in the same field, the game shortens a 36-month degree to 24 months and charges two thirds of the full tuition, rounded to the nearest sen. For example, a private IT degree costs RM 30,000 with the transfer and RM 45,000 without it. A field change or an older diploma with no recorded field keeps the full 36 months. This is a gameplay shortcut. Actual credit transfers depend on course mapping and institutional rules. See the [MQA credit transfer FAQ](https://www.mqa.gov.my/new/faq_credittransfers.cfm).
+- **Before enrolling.** Open the field selector to compare total fees at your chosen institution. Review the monthly cost and funding limit before committing. The first-month preview includes any chosen shifts and estimates the shortfall if aid is declined.
+- **Working adults.** The same degree prerequisites apply while working. Pre-university work-study only offers employer support. The full-time game offers PTPTN for private Foundation, but excludes public Foundation and A-Levels. These are simplified game settings.
+- **Saved households.** Existing students keep their fees, duration, funding decisions and progress. The game records the active field separately from the completed qualification and its field. Random households can have no education history or start partway through a valid pathway. Hiring and promotion rules are unchanged.
+
+The education section below contains the complete fee table. Run `flutter test test/education_pathways_test.dart test/education_test.dart` to check progression, funding and the English and Bahasa Melayu layouts.
+
+**Verification for 6.0A and 6.0B** - All 295 tests passed, including ten years of simulation for each of 54 households, field-specific fee calculations, credit transfer, saved progress, English desktop and enlarged Malay mobile layouts. Dart analysis found no issues, the translation audit passed for 1,618 entries and the local release web build succeeded.
+
+### Choosing a path at 18
+
+- Players can compare three illustrated paths. The available choices change after graduation. Switching between public and private institutions updates the fees and duration.
+- The first-month preview shows how much of the RM 900 allowance and any take-home shift pay will remain after tuition, before living costs. If tuition is higher, the preview shows the shortfall.
+- Selecting funding compares the outcome if all requests succeed with the amount left without funding. The preview separates PTPTN debt from family support and scholarships. Actual approvals still happen at enrolment.
+- The page uses a single column on phones and puts the preview beside the choices on wider screens. Funding details and glossary explanations are available from the information buttons.
+
+### Update 5.6 - Monthly price challenges
+
+The Shop now rotates the **+40 XP** comparison quest through ten topics. Open the highlighted challenge to see eligible items together, even if they come from different shops. Inspect any two different products on that list to earn XP immediately. No purchase is needed. The progress button opens the next unchecked item.
+
+| Month in cycle | What to compare |
+| --- | --- |
+| 1 | Rice prices per kg for adults, lunch choices for younger players |
+| 2 | Nasi lemak and roti canai |
+| 3 | Bus, train or ride-hailing fares |
+| 4 | Teh tarik, bubble tea or lemon tea |
+| 5 | A first-aid kit and a thermometer |
+| 6 | Final restaurant prices for a chicken burger and chicken chop |
+| 7 | Shampoo and body wash |
+| 8 | Kuih and a fruit cup |
+| 9 | Monthly music, video or digital book passes |
+| 10 | A pack of eggs and ready-made sandwiches |
+
+The cycle moves forward at month-end even if the quest is unfinished. Nine other topics appear before a repeat. A saved rice or lunch quest keeps its current progress and moves to breakfast next month. The existing save format stores the active quest and checked items.
+
+Five slots remain on each board, with 52 reachable quests across player profiles. The game filters out related tasks such as a second fare comparison. General browsing quests ask for items outside the current price challenge. Reopening an item, reloading or closing the month cannot award the same 40 XP twice.
+
+**Verification for 5.6** - All 281 tests passed, including 21 months each for an adult and a younger player, partial progress after reload, a legacy rice quest and the cross-shop breakfast shortcut. Dart analysis found no issues. Translation checks passed for 1,570 entries and the local release web build succeeded.
+
 ## Update - 15 December 2026
 
 ### Update 5.5 - Long-term gameplay, cloud saves and screen checks
@@ -26,7 +98,7 @@ All 54 scripted households finished ten years. The table counts months when spen
 | M40 | 0 | 1 | 199 | 0 | 0 | 6 |
 | T20 | 0 | 0 | 200 | 0 | 0 | 7 |
 
-The simulation uses fixed random seeds, households of one to three people, a paid-off home, 3% annual price growth for selected categories and automatic acceptance of promotions. It checks balances, forecasts, spending history, EPF savings and save restoration every month. The 6,480 months included 162 promotions, 9 returns to work, 9 graduations and 1,253 events with an insurance payout. A separate 120-month renter scenario checks dismissal, unemployment, rehiring and loan payoff.
+The simulation uses fixed random seeds, households of one to three people, a paid-off home, 3% annual price growth for selected categories and automatic acceptance of promotions. It checks balances, forecasts, spending history, EPF savings and save restoration every month. Across all 54 households, the original ten-year simulation recorded 162 promotions, 9 returns to work, 9 graduations and 1,253 events with an insurance payout. A separate 120-month renter scenario checks dismissal, unemployment, rehiring and loan payoff.
 
 Careful households had no shortfalls. Frequent overspenders had shortfalls in 577 of 1,080 months. Budget Score thresholds and insurance premiums remain unchanged pending player feedback. These scenarios measure game behaviour under scripted choices and do not predict real household outcomes.
 
@@ -204,6 +276,8 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 
 ## Planned updates
 
+- **6.1A and 6.1B** — Add the airport, travel budgeting, flight choices and travel quests.
+- **6.2** — Recheck long-term balance, saved households and the expanded interfaces.
 - **Update 4.0D** — Complete final user acceptance testing, collect tester feedback, document results, verify live Supabase access and prepare the production deployment.
 
 **Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.
@@ -243,7 +317,7 @@ A food court, fitness centre and bookstore remain possible additions after the f
 
 - **Animated shopping town.** Open **Shop** and tap a cartoon destination. Seri Pagi sells groceries, Stesen Merpati offers tickets and passes, Hospital Seri Bayu lists healthcare supplies and services, and Motor Kenari sells cars to adults. The town also has a café, pharmacy, bazaar and property and services office. All destinations share a basket and a catalogue search. Shop entrances, vehicles, basket feedback and quest progress respect reduced-motion settings.
 - **Optional shopping ideas.** The rotating cards cover groceries, outings, transport, school supplies and school lunches. Each gives the player a relevant action. The outing card shows the projected balance after bills and essentials, and opening an outing shows its effect on that balance. The tutorial now directs players to Seri Pagi. Suggested essentials are available from the basket.
-- **XP quests.** The Quests tab shows the active count, and the Shop highlights the current comparison quest with a star, reward and progress bar. Adults compare two rice packs by price per kilogram and younger players compare two lunch options. Either challenge awards 40 XP once per month, without requiring a purchase. Other quest rewards are paid at month-end. New practice scenarios cover school lunch allowances, saving for a school bag, preparing for an annual bill and comparing total loan repayments.
+- **XP quests.** The Quests tab shows the active count, and the Shop highlights the current comparison quest with a star, reward and progress bar. The ten-month rotation starts with rice for adults and lunch options for younger players. Each challenge awards 40 XP once per month without requiring a purchase. Other quest rewards are paid at month-end. New practice scenarios cover school lunch allowances, saving for a school bag, preparing for an annual bill and comparing total loan repayments.
 - **Household essentials and wellbeing.** Under **Assets → Household arrangements**, adults can set household size and describe their housing and travel options. Grocery and healthcare targets reflect household size, income tier and monthly CPI, while youth essentials are covered by guardians. Both 5 kg rice packs contribute equally to grocery coverage, even though the value pack costs less. Unstable housing lowers wellbeing more than unreliable transport, and reliable alternatives such as walking, shared rides or public transport can cover travel needs.
 - **Monthly recap.** An illustrated header highlights Budget Score, and separate tiles show monthly net and XP. The essentials card lists exactly how much each category fell short. Unfinished quests expand to show details, including the remaining requirements for budget and savings goals. Wellbeing changes have colour-coded badges, with a drop in Stress shown in green. The month's life event has its own card.
 - **Verification.** The shopping town changes compiled for web and passed 30 focused shop and household tests. After the recap update, all 35 tutorial, localisation and cloud-save tests run for that update passed. A password-recovery test also failed on the original code during the broader shopping town test run.
@@ -284,7 +358,7 @@ A food court, fitness centre and bookstore remain possible additions after the f
 - **Part-time work.** Players aged 18 and above can explore part-time jobs from **Career profile** on Home or select one while enrolling in study. Café crew, shop assistant and event crew each have a coloured card, an icon and a selection checkmark, with monthly pay, shifts and hours shown together.
 - **Job switch confirmation.** Selecting a part-time job shows current pay, new pay and the monthly difference. The comparison flags any promotion progress, pending offer or employer study benefits affected by the switch. **Confirm job choice** applies the switch. Cancelling or going back keeps the current job.
 - **Household review backdrops.** The first setup page uses the shared Malaysian neighbourhood. Review shows a flat courtyard for B40, a terrace street for M40 or a garden neighbourhood for T20. Each scene scales proportionally.
-- **Starting household group.** B40, M40 and T20 affect starting resources and stay fixed during play. Older saves use their saved group. Pay follows the job and career level. Budget performance contributes to scores, XP and ranks, while eligible salaried workers receive a promotion offer after 12 months in their role.
+- **Starting household group.** B40, M40 and T20 affect starting resources and stay fixed during play. Older saves use their saved group. Pay follows the job and career level. Budget performance contributes to scores, XP and ranks, while eligible salaried workers receive a promotion offer after 12 months at entry, 18 at experienced, 24 at advanced or 36 at lead.
 - **Clearer screens.** Setup, Home and Careers use shorter copy and fewer repeated headings. The setup screen includes an illustrated Malaysian neighbourhood and a caption for the selected mode. The Groceries tutorial hand has more space so it stays visible while pointing to the category.
 - **Colour theme at sign-in.** The palette icon beside the language selector previews and applies the chosen theme for guests and signed-in players. Returning players who leave the picker alone load their saved household theme.
 
@@ -354,16 +428,24 @@ Players age one year after every 12 completed game months. Home shows the player
 | Primary school | Ages 7–12 | RM0 | RM12,000–13,500 |
 | Secondary school | Ages 13–17 | RM0 | RM18,000–20,400 |
 
-| Programme | Public fee and duration | Private fee and duration |
-| --- | ---: | ---: |
-| College diploma | RM1,200 over 36 months | RM20,000 over 24 months |
-| University degree | RM9,540 over 36 months | RM38,400 over 36 months |
-| Master’s degree | RM10,660 over 18 months | RM21,000 over 24 months |
+**Simulated tuition in RM.** Each pair shows the public fee first and the private fee second. Programme totals are game values informed by Malaysian fee examples. They are not institutional quotes.
+
+| Field | Diploma (36 / 24 months) | Degree (36 months) | Master's (18 / 24 months) |
+| --- | ---: | ---: | ---: |
+| Business & Finance | 1,200 / 20,000 | 9,540 / 38,400 | 10,660 / 21,000 |
+| Information Technology | 1,800 / 23,000 | 10,760 / 45,000 | 12,000 / 26,000 |
+| Science | 2,100 / 24,500 | 10,800 / 48,000 | 13,200 / 28,000 |
+| Engineering | 2,400 / 28,000 | 11,200 / 60,000 | 15,000 / 32,000 |
+| Arts & Communication | 1,500 / 18,500 | 8,800 / 32,000 | 9,900 / 19,500 |
+
+Foundation costs RM 2,400 public or RM 6,500 private over 12 months. A-Levels cost RM 18,900 over 18 months and are private only in the game. Additional examples used for this update include [MMU Malaysian student fees](https://www.mmu.edu.my/wp-content/uploads/2026/11/New_UG_Fee-Structure_2026_OCT2026_v3.pdf) and [BAC Cambridge A-Levels](https://www.baccollege.edu.my/bac/cambridge-a-levels/).
+
+Full-time game loan ceilings use the [PTPTN funding tables](https://www.ptptn.gov.my/pinjaman-pendidikan/) as a reference. Annual public/private caps are RM 4,750 / 6,800 for diplomas, RM 6,650 / 14,030 for IT, Science and Engineering degrees and RM 6,180 / 13,600 for other degrees. Private Foundation uses RM 6,800. The game divides each ceiling by 12, rounds down to the sen and borrows only the outstanding tuition up to that amount. Actual eligibility depends on the programme and institution.
 
 Programme fees are fixed at enrolment and exclude living costs. The final instalment absorbs any rounding difference. Existing enrolments retain their original fees and durations.
 The game uses Malaysian-student examples from [Politeknik Kota Bharu](https://pkb.mypolycc.edu.my/index.php/ms/soalan-lazim-faq/faq-umum), [UTM undergraduate admissions](https://admission.utm.my/programme-fees-ug-malaysian/), [UTM postgraduate admissions](https://admission.utm.my/fees-pg-malaysian/), [TAR UMT](https://www.tarc.edu.my/bursary/malaysian-student-fees-guide/) and [Multimedia University](https://www.mmu.edu.my/wp-content/uploads/2025/07/MMU_PostGraduate-update-07-07-2025.pdf#page=10).
 
-On turning 18, players choose an occupation or enrol in a diploma or degree. Start a new profile at age 18 to try this choice immediately. Students receive a RM900 monthly living allowance. At graduation they choose an occupation and begin earning a salary.
+At 18, choose work, a diploma or a pre-university route. A full-time student receives a monthly RM 900 allowance. Funding decisions apply to one programme. Continuing into another programme preserves outstanding debt and gives the player new funding choices.
 
 **Education funding.** At enrolment, players can request any combination of the following. The game draws each requested decision once and saves it for the programme. Tuition, approval odds and repayments are simulation settings.
 
@@ -373,19 +455,19 @@ On turning 18, players choose an occupation or enrol in a diploma or degree. Sta
 | Family support | 60% | Covers the remaining tuition after any scholarship. |
 | Simulated PTPTN | 75% | Finances the uncovered amount up to the programme limit. The player pays any shortfall. |
 
-For example, a private diploma costs RM833.33 in a typical month. With an approved scholarship and PTPTN loan and no family contribution, the scholarship pays RM416.67 and RM416.66 is added to the player's loan balance. Once working, the player repays up to RM150 each month until the balance reaches zero. The simulation charges no interest. [PTPTN programme limits](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
+For example, a private Business & Finance diploma costs RM833.33 in a typical month. With an approved scholarship and PTPTN loan and no family contribution, the scholarship pays RM416.67 and RM416.66 is added to the player's loan balance. Once working, the player repays up to RM150 each month until the balance reaches zero. The simulation charges no interest. [PTPTN programme limits](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
 
 Run `flutter test test/education_test.dart` to check birthdays, enrolment, funding combinations, graduation and repayment.
 
 ### Study while working
 
-From **Home → Pursue tertiary studies**, working adults can enrol in a public or private diploma, bachelor’s, or master’s programme. A master's requires a completed bachelor’s degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
+From **Home → Pursue tertiary studies**, working adults can enrol in pre-university study, a diploma, a bachelor's degree or a master's programme. A bachelor's degree requires Foundation, A-Levels, a diploma or an existing degree. A master's requires a completed degree. Salary and career progression continue. **Pause studies** suspends tuition and study progress. **Resume studies** restores the same course and funding decisions.
 
 | Simulated application | Approval chance | How it affects the monthly budget |
 | --- | ---: | --- |
 | Employer sponsorship or reimbursement | 60% | Choose one. Sponsorship pays half the tuition directly. With reimbursement, the player advances that half and receives it the following month, including after pausing or graduating. |
 | EPF (KWSP) Education Withdrawal | 85% | Before age 55, players with a positive education savings balance can request a withdrawal. It uses their own savings toward fees outside the employer’s share. The simulation credits a separate KWSP balance with 3% of salary each working month, starting from zero. |
-| PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM4,750 for public diplomas, RM6,800 for private diplomas, RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
+| PTPTN education loan | 75% | Apply through age 45 for the remaining eligible fees. Game annual caps are RM4,750 for public diplomas, RM5,050 for new private work-study diplomas, RM6,180 for public degrees, RM5,470 for private degrees and RM9,500 for public master’s programmes. Private master’s programmes have no simulated PTPTN funding. |
 
 The game settles any uncovered tuition from the player’s bank balance. Loan draws increase debt. Repayments of up to RM150 per month resume when study pauses or ends. Game fees, approval probabilities and the savings credit are illustrative. [KWSP Education Withdrawal](https://www.kwsp.gov.my/en/member/life-stages/education-withdrawal) · [PTPTN Education Loan](https://www.ptptn.gov.my/en/pinjaman-pendidikan/)
 

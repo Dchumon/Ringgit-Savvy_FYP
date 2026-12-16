@@ -8,10 +8,10 @@ import '../localization.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
-import '../game_engine.dart';
+
 import '../widgets/part_time_picker.dart';
 import '../widgets/home_dashboard.dart';
-import '../models.dart' show CareerLevel, CareerPath, Employment, Milestone, PlayerState;
+import '../models.dart' show CareerRules, PromotionSchedule, CareerLevel, CareerPath, Employment, Milestone, PlayerState;
 import '../widgets/common.dart';
 import '../widgets/household_wellbeing.dart';
 import 'history_screen.dart';
@@ -31,10 +31,8 @@ class HomeScreen extends StatelessWidget {
     final unavailable = <CareerPath, String>{};
     for (final path in CareerPath.values) {
       final reapplyMonth = employment
-          .reapplyMonths[Employment.roleKey(path, player.careerLevel)];
-      if (player.partTimeJob == null &&
-          !employment.seekingWork &&
-          path == player.careerPath) {
+          .reapplyMonths[player.roleFor(path)];
+      if (player.isCurrentRole(path)) {
         unavailable[path] = strings.currentCareer;
       } else if (reapplyMonth != null && reapplyMonth > player.month) {
         unavailable[path] = strings.reapplyInMonth(reapplyMonth);
@@ -45,6 +43,7 @@ class HomeScreen extends StatelessWidget {
       level: player.careerLevel,
       selected: player.careerPath,
       progress: player.careerProgress,
+      applicant: player,
       unavailable: unavailable,
       confirmLabel: strings.startJobInterview,
     );
@@ -73,7 +72,7 @@ class HomeScreen extends StatelessWidget {
         content: Text([
           if (passed)
             strings.interviewPassedButRejected(
-                employment.chanceWithCorrectAnswers(correct))
+                player.interviewChance(career,correct))
           else
             strings.incorrectAnswerRejection,
           strings.reapplyInMonth(player.month + Employment.rejectionMonths + 1),
@@ -126,7 +125,7 @@ class HomeScreen extends StatelessWidget {
     CareerPath? career;
     if (plan.fullTimeStudent && player.partTimeJob == null) {
       career = await showCareerPicker(context,
-          level: player.careerLevel, selected: player.careerPath);
+          level: player.careerLevel, applicant:player, selected: player.careerPath);
       if (career == null || !context.mounted) return;
     }
     controller.withdrawStudies(plan, career: career);
@@ -273,7 +272,7 @@ class HomeScreen extends StatelessWidget {
                   CareerLevel.values[player.careerLevel.index + 1])),
               subtitle: Text(appStrings(context).nextPromotionMonths(
                   '${player.monthsInRole}',
-                  '${GameEngine.monthsForCareerPromotion}')),
+                  '${player.careerLevel.promotionMonths}')),
             ),
           if (!player.isMinor &&
               !player.education.fullTimeStudent &&
@@ -446,7 +445,7 @@ class HomeScreen extends StatelessWidget {
                                     Text(appStrings(context).jobWarningDetails)
                                   else ...[
                                     Text(
-                                        '${translate(context, 'Hiring chance')} · ${employment.hiringChance}%'),
+                                        '${appStrings(context).careerBase} · ${employment.hiringChance}%'),
                                     const AppText(
                                         'Your last three completed months count. Cover essentials and avoid optional purchases while looking for work.'),
                                     if (player.education.paused)

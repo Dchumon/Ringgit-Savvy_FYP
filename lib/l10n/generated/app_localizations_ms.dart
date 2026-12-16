@@ -9,6 +9,308 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get studyPlanTitle => 'Rancang pengajian';
+
+  @override
+  String get studyChoose => 'Pilih program anda';
+
+  @override
+  String get studyEntry => 'Syarat kemasukan';
+
+  @override
+  String get studyFundingTitle => 'Bagaimana anda akan membayar?';
+
+  @override
+  String get studyToFunding => 'Pilih pembiayaan';
+
+  @override
+  String get studyOther => 'Pilihan pembiayaan lain';
+
+  @override
+  String get studyUnavailable => 'Pembiayaan tidak tersedia';
+
+  @override
+  String get studyFullFee => 'Yuran bulanan';
+
+  @override
+  String get studyDue => 'Bayaran pertama';
+
+  @override
+  String get studyNoSupport => 'Tanpa pembiayaan';
+
+  @override
+  String get studyRefund => 'Bayaran balik bulan depan';
+
+  @override
+  String get studyEmployer => 'Majikan bayar';
+
+  @override
+  String get studySavings => 'Daripada KWSP';
+
+  @override
+  String get studyOptional => 'Semua permohonan adalah pilihan.';
+
+  @override
+  String get studyWork => 'Gaji kekal';
+
+  @override
+  String get studyLoanNote => 'PTPTN menambah hutang anda.';
+
+  @override
+  String get priceQuestbreakfast => 'Sarapan mengikut bajet';
+
+  @override
+  String get priceHintbreakfast =>
+      'Bandingkan harga nasi lemak dengan roti canai.';
+
+  @override
+  String get priceQuestfares => 'Tambang paling murah';
+
+  @override
+  String get priceHintfares =>
+      'Bandingkan dua tambang bas, kereta api atau e-panggilan.';
+
+  @override
+  String get priceQuestdrinks => 'Minuman lebih berbaloi';
+
+  @override
+  String get priceHintdrinks =>
+      'Bandingkan harga dua minuman antara teh tarik, teh boba dan teh lemon.';
+
+  @override
+  String get priceQuesthealth => 'Penjagaan kesihatan mampu milik';
+
+  @override
+  String get priceHinthealth =>
+      'Bandingkan harga kit pertolongan cemas dengan termometer.';
+
+  @override
+  String get priceQuestdining => 'Pilihan restoran';
+
+  @override
+  String get priceHintdining =>
+      'Bandingkan harga akhir burger ayam dengan cop ayam di dua restoran.';
+
+  @override
+  String get priceQuestessentials => 'Keperluan rumah';
+
+  @override
+  String get priceHintessentials =>
+      'Semak harga syampu dan sabun mandi cecair.';
+
+  @override
+  String get priceQuestsnacks => 'Bijak memilih snek';
+
+  @override
+  String get priceHintsnacks =>
+      'Bandingkan harga kuih dengan buah potong dalam cawan.';
+
+  @override
+  String get priceQuestdigital => 'Langganan digital';
+
+  @override
+  String get priceHintdigital =>
+      'Bandingkan dua pas untuk muzik, video atau buku digital.';
+
+  @override
+  String get priceQuestmeals => 'Masak atau makan di luar';
+
+  @override
+  String get priceHintmeals =>
+      'Bandingkan harga sepuluh biji telur dengan sandwic siap dimakan.';
+
+  @override
+  String get pathDiploma => 'Diploma';
+
+  @override
+  String get pathDegree => 'Ijazah';
+
+  @override
+  String get pathWork => 'Kerja';
+
+  @override
+  String get pathEarning => 'Mula bekerja';
+
+  @override
+  String get pathTotal => 'Jumlah yuran';
+
+  @override
+  String get pathMonthly => 'Yuran bulanan';
+
+  @override
+  String pathOdds(int percent) {
+    return 'Peluang $percent%';
+  }
+
+  @override
+  String get pathSupport => 'Menampung baki yuran';
+
+  @override
+  String get pathAward => 'Menampung separuh yuran';
+
+  @override
+  String get pathLoan => 'Pinjam sehingga had pinjaman';
+
+  @override
+  String get pathLoanNote =>
+      'Bayar balik sehingga RM150 sebulan apabila mula bekerja.';
+
+  @override
+  String get pathRules => 'Keputusan pembiayaan dibuat semasa pendaftaran.';
+
+  @override
+  String get pathBudget => 'Bulan pertama anda';
+
+  @override
+  String get pathAllowance => 'Elaun sara hidup';
+
+  @override
+  String get pathShifts => 'Gaji sambilan selepas potongan';
+
+  @override
+  String get pathTuition => 'Yuran yang anda bayar';
+
+  @override
+  String get pathLoanDraw => 'Tambahan hutang PTPTN';
+
+  @override
+  String get pathBalance => 'Baki selepas yuran';
+
+  @override
+  String get pathShort => 'Kekurangan untuk yuran';
+
+  @override
+  String get pathConditional => 'Jika semua permohonan diluluskan';
+
+  @override
+  String get pathWithout => 'Baki tanpa pembiayaan';
+
+  @override
+  String get pathBeforeLiving => 'Sebelum kos sara hidup';
+
+  @override
+  String get pathEnrol => 'Daftar sekarang';
+
+  @override
+  String get pathJobHint =>
+      'Pilih kerjaya sepenuh masa atau mula dengan kerja sambilan.';
+
+  @override
+  String get pathStudyShift => '+2 Tekanan setiap bulan';
+
+  @override
+  String get pathRemove => 'Batalkan syif';
+
+  @override
+  String get pathDetails => 'Cara pembiayaan berfungsi';
+
+  @override
+  String get eduFoundation => 'Asasi';
+
+  @override
+  String get eduALevels => 'A-Level';
+
+  @override
+  String get eduPreU => 'Prauniversiti';
+
+  @override
+  String get eduPreUShort => 'Pra-U';
+
+  @override
+  String get eduDiplomaCredit =>
+      'Tempoh ijazah dalam bidang yang sama dipendekkan 12 bulan.';
+
+  @override
+  String get eduField => 'Bidang pengajian';
+
+  @override
+  String get eduBusiness => 'Perniagaan dan Kewangan';
+
+  @override
+  String get eduTech => 'Teknologi Maklumat';
+
+  @override
+  String get eduScience => 'Sains';
+
+  @override
+  String get eduEngineering => 'Kejuruteraan';
+
+  @override
+  String get eduArts => 'Seni dan Komunikasi';
+
+  @override
+  String get eduDegreeLocked =>
+      'Lengkapkan Asasi, A-Level atau diploma untuk membuka laluan ijazah.';
+
+  @override
+  String get eduTransfer =>
+      'Kredit 12 bulan diterima. Anda hanya membayar yuran untuk 24 bulan.';
+
+  @override
+  String get eduSwitchField => 'Bidang lain memerlukan 36 bulan penuh.';
+
+  @override
+  String get eduLegacyField =>
+      'Bidang diploma tidak direkodkan. Tempoh penuh 36 bulan diperlukan.';
+
+  @override
+  String get eduALevelPrivate =>
+      'Dalam permainan ini, A-Level hanya ditawarkan di institusi swasta.';
+
+  @override
+  String get eduNoPreLoan =>
+      'Dalam permainan ini, hanya pelajar Asasi swasta boleh memohon PTPTN sebelum diploma atau ijazah.';
+
+  @override
+  String get eduPreWorkAid =>
+      'Bantuan prauniversiti sambil bekerja terhad kepada sokongan majikan.';
+
+  @override
+  String get eduContinue => 'Sambung belajar atau mula bekerja';
+
+  @override
+  String get eduFieldSaved => 'Bidang kelayakan';
+
+  @override
+  String get eduFundingLimit => 'Had pinjaman bulanan';
+
+  @override
+  String get careerAfter => 'Selepas tamat pengajian';
+
+  @override
+  String get careerMatch => 'Bidang sepadan';
+
+  @override
+  String get careerBonus => 'Kelayakan';
+
+  @override
+  String get careerBase => 'Peluang asas diterima bekerja';
+
+  @override
+  String get careerMax => 'Dengan dua jawapan betul';
+
+  @override
+  String get careerFuture =>
+      'Anggaran gaji bulanan berdasarkan pengalaman semasa. Mohon jawatan baharu untuk menukar gaji.';
+
+  @override
+  String get careerLeadRule =>
+      'Laluan sarjana ke jawatan ketua memerlukan 36 bulan bergaji dalam kerjaya sepadan.';
+
+  @override
+  String get careerPre =>
+      'Membuka laluan diploma dan ijazah. Belum ada bonus bidang.';
+
+  @override
+  String get careerPoints => 'Bonus pengambilan (mata peratusan)';
+
+  @override
+  String get careerRole => 'Jawatan yang layak';
+
+  @override
+  String get careerWork => 'Mula bekerja';
+
+  @override
   String get goalQuest => 'Menabung untuk beg sekolah';
 
   @override
@@ -2795,7 +3097,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get every500XPUpgradesYourHouseholdAvatar =>
-      'Setiap 500 XP menaikkan tahap anda. Kumpulan isi rumah permulaan anda kekal sama. Pekerja bergaji yang layak menerima tawaran kenaikan pangkat selepas 12 bulan dalam jawatan.';
+      'Setiap 500 XP menaikkan tahap anda. Kumpulan isi rumah permulaan anda kekal sama. Tempoh semakan kenaikan pangkat ialah 12, 18, 24 dan 36 bulan mengikut tahap kerjaya.';
 
   @override
   String get avoidBankruptcy => 'Elakkan muflis';
@@ -2883,7 +3185,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get jobsProgressExplanation =>
-      'Setiap bulan bekerja direkodkan dalam sejarah kerjaya. Jumlah pendapatan dikira pada akhir bulan. Status Senior dicapai selepas 25 bulan bekerja. Pekerja bergaji yang layak menerima tawaran kenaikan pangkat selepas 12 bulan dalam jawatan.';
+      'Setiap bulan bekerja direkodkan dalam sejarah kerjaya. Jumlah pendapatan dikira pada akhir bulan. Status Senior dicapai selepas 25 bulan bekerja. Tempoh semakan kenaikan pangkat ialah 12, 18, 24 dan 36 bulan mengikut tahap kerjaya.';
 
   @override
   String get closeCareerPopup => 'Tutup';
@@ -2901,11 +3203,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get questYouthCheckPrices =>
-      'Buka 2 barangan berbeza di kedai untuk menyemak harga.';
+      'Buka 2 barangan berbeza di luar cabaran harga +40 XP.';
 
   @override
   String get questAdultCheckPrices =>
-      'Buka 3 barangan berbeza di kedai untuk menyemak harga.';
+      'Buka 3 barangan berbeza di luar cabaran harga +40 XP.';
 
   @override
   String get questAdultBudget =>
@@ -3076,7 +3378,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get eduUniversityDegree => 'Ijazah universiti';
 
   @override
-  String get eduYourNextStepAt18 => 'Pilihan anda pada umur 18 tahun';
+  String get eduYourNextStepAt18 => 'Pilihan pada usia 18';
 
   @override
   String get eduYourProgrammeIsCompleteChooseAnOccupationTo =>

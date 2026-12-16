@@ -306,6 +306,8 @@ class HouseholdReview extends StatelessWidget {
       if (plan.studying) ...[
         _fact(context, s.reviewStudy,
             '${translate(context, Education.programmeName(plan.path))} · ${s.reviewYear} ${1 + plan.monthsStudied ~/ 12}'),
+        if (plan.field case final field?)
+          _fact(context, s.eduField, translate(context, field.label)),
         _fact(context, s.reviewStudyProgress,
             '${plan.monthsStudied} / ${plan.duration}'),
       ],
@@ -314,6 +316,8 @@ class HouseholdReview extends StatelessWidget {
             translate(context, Education.programmeName(qualification)))
       else if (!plan.studying)
         _fact(context, s.highestQualification, s.reviewNoCredential),
+      if (plan.credentialField case final field?)
+        _fact(context,s.eduFieldSaved,translate(context,field.label)),
       if (shifts != null) ...[
         _fact(
             context,

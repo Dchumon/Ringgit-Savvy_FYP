@@ -453,14 +453,18 @@ void main() {
     }
     await tapLabel('Education');
     await tapLabel('Pursue tertiary studies');
-    final masters = tester.widget<ChoiceChip>(
-        find.widgetWithText(ChoiceChip, 'Master’s degree'));
-    expect(masters.onSelected, isNull);
+    expect(find.widgetWithText(ChoiceChip, 'University degree'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Master’s degree'), findsNothing);
+    expect(find.text('Enrol'), findsNothing);
+    await tapLabel('Entry requirements');
+    expect(find.textContaining('Unlock a degree'), findsOneWidget);
+    await tapLabel('Choose funding');
+    expect(controller.player!.education.path, LifePath.working);
     await tapLabel('Sponsorship');
     await tapLabel('PTPTN loan');
     await tapLabel('Enrol');
     final plan = controller.player!.education;
-    expect(plan.path, LifePath.degree);
+    expect(plan.path, LifePath.diploma);
     expect(plan.applications, containsAll(['sponsorship', 'ptptn']));
     await tapLabel('Pause studies');
     expect(controller.player!.education.paused, isTrue);

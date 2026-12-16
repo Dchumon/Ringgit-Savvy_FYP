@@ -78,7 +78,7 @@ class HelpScreen extends StatelessWidget {
                   icon: Icons.upgrade_rounded,
                   title: '6. Grow carefully',
                   body:
-                      'Every 500 XP raises your level. Your starting household group stays the same. Eligible salaried workers receive a promotion offer after 12 months in a role.'),
+                      'Every 500 XP raises your level. Your starting household group stays the same. Promotion reviews take 12, 18, 24 and 36 months as you move up the career ladder.'),
               _Rule(
                   icon: Icons.warning_amber_rounded,
                   title: 'Avoid bankruptcy',
