@@ -123,7 +123,7 @@ extension ProductBenefits on ShopItem {
   WellbeingDelta get benefit => productBenefit(id);
 }
 
-WellbeingDelta productBenefit(String id) => switch (id) {
+WellbeingDelta productBenefit(String id) => ReturnFlight.lookup(id)?.benefit ?? switch (id) {
       'vegetables' || 'rolled_oats' => (health: 2, stress: 0, joy: 0),
       'chicken' || 'tofu' || 'eggs' => (health: 1, stress: 0, joy: 0),
       'fresh_fruit' => (health: 1, stress: 0, joy: 1),

@@ -9,6 +9,7 @@ import '../widgets/common.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
+import 'airport_screen.dart';
 import '../widgets/shop_street.dart';
 import '../widgets/shopping_impact.dart';
 import '../widgets/shop_product.dart';
@@ -255,7 +256,7 @@ class ShopScreenState extends State<ShopScreen> {
       _catalog = ShopScreen.catalogForAge(player.age)
           .where((item) => item.type != ProductType.utilities || eligibility.$2)
           .toList();
-      _shops = StreetShop.values.where((shop) => _catalog.any(shop.stocks)).toList();
+      _shops = StreetShop.values.where((shop) => shop == StreetShop.airport || _catalog.any(shop.stocks)).toList();
     }
     final ageCatalog = _catalog;
     final prices = (controller, eligibility, player.cpiFactors,
@@ -349,7 +350,13 @@ class ShopScreenState extends State<ShopScreen> {
                           ShopStreet(
                               shops: shops,
                               guide: guideShopping && _basket.isEmpty,
-                              onEnter: _enter,
+                              onEnter: (shop) {
+                                if (shop == StreetShop.airport) {
+                                  openAirport(context, controller);
+                                } else {
+                                  _enter(shop);
+                                }
+                              },
                               onSearch: () => _enter(null)),
                           Padding(
                               padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),

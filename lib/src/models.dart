@@ -8,6 +8,7 @@ export 'education.dart';
 part 'milestones.dart';
 part 'career_rules.dart';
 part 'dining.dart';
+part 'flights.dart';
 part 'price_challenges.dart';
 part 'insurance.dart';
 part 'shopping_effects.dart';
@@ -168,7 +169,7 @@ class Quest {
     _ => null,
   };
 
-  bool get practiceChallenge => const {'basket_swap','funding','repayments','cover_quiz'}.contains(id);
+  bool get practiceChallenge => const {'basket_swap','funding','repayments','cover_quiz','travel_budget'}.contains(id);
 
   Quest copyWith({int? progress}) => Quest(
         id: id,

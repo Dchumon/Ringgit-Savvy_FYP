@@ -68,6 +68,8 @@ if (require.main === module) {
       'No complete CPI month', 'Household setup failed: {0}\n{1}',
       'Ayam Express', 'Dapur Seri', 'Bengkel Maju', 'Kedai Kitar', 'Ria Arena',
       'B40', 'M40', 'T20',
+      'Langkawi', 'Kota Kinabalu', 'Tokyo', 'Kuala Lumpur', 'KUL', 'LGK', 'BKI', 'HND',
+      'KUL – {0} · {1}', // Stored ticket name. The purchase view translates the cabin.
       // The receipt prints RM and the brand with a bitmap glyph for each letter.
       'RINGGIT SAVVY', ...'RM', ...'RINGGITSAVVY',
     ]);

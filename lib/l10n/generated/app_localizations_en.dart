@@ -9,6 +9,159 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get airTitle => 'Lapangan Terbang Seri Bayu';
+
+  @override
+  String get airService => 'Services · Flights';
+
+  @override
+  String get airHero => 'Where to next?';
+
+  @override
+  String get airFrom => 'Return flights from Kuala Lumpur';
+
+  @override
+  String get airWhere => 'Choose a destination';
+
+  @override
+  String get airSeat => 'Choose a cabin';
+
+  @override
+  String get airUnit => 'Return fare per person';
+
+  @override
+  String get airPeople => 'Travellers';
+
+  @override
+  String get airEconomy => 'Economy';
+
+  @override
+  String get airBusiness => 'Business';
+
+  @override
+  String get airFirst => 'First Class';
+
+  @override
+  String get airBag => '7 kg cabin bag';
+
+  @override
+  String get airLeg => 'Extra legroom';
+
+  @override
+  String get airSuite => 'Private suite';
+
+  @override
+  String get airTrip => 'Your trip';
+
+  @override
+  String get airReturn => 'Return';
+
+  @override
+  String get airAvailable => 'After bills and essentials';
+
+  @override
+  String get airCost => 'Flight cost';
+
+  @override
+  String get airRemaining => 'Left this month';
+
+  @override
+  String get airShort => 'Monthly shortfall';
+
+  @override
+  String get airReview => 'Review flight';
+
+  @override
+  String get airBook => 'Confirm booking';
+
+  @override
+  String get airBack => 'Change flight';
+
+  @override
+  String get airDebit => 'Bank balance after booking';
+
+  @override
+  String get airBudget =>
+      'Estimate before unexpected events. Unpaid basket items are excluded.';
+
+  @override
+  String get airTiming => 'At month-end';
+
+  @override
+  String get airWarning =>
+      'This trip leaves a shortfall after essentials. A deficit can increase Stress.';
+
+  @override
+  String get airNoCash => 'Not enough bank balance for this payment.';
+
+  @override
+  String get airSuccess => 'Trip booked';
+
+  @override
+  String get airRefund =>
+      'You can remove tickets in Spending before month-end.';
+
+  @override
+  String get airLimit =>
+      'One return trip per month. Remove the current booking in Spending to change it.';
+
+  @override
+  String get airAge => 'Flight bookings open at age 18.';
+
+  @override
+  String get airChanged =>
+      'Your monthly plan changed. Please review the fare again.';
+
+  @override
+  String get airCompareTitle => 'Compare return fares';
+
+  @override
+  String get airCompareDesc =>
+      'Review flights to two different destinations at Seri Bayu Airport. No booking needed.';
+
+  @override
+  String get airBudgetTitle => 'Leave room for the journey';
+
+  @override
+  String get airBudgetDesc =>
+      'Choose a return fare that leaves enough for food and local transport.';
+
+  @override
+  String get airQuiz =>
+      'You have RM 800 for a trip and need RM 180 for food and local transport. Which return fare fits?';
+
+  @override
+  String get airWhy =>
+      'You can spend up to RM 620 on flights. The RM 240 fare leaves RM 380 after food and transport.';
+
+  @override
+  String get airOpen => 'Open airport';
+
+  @override
+  String get airDone => 'Back to Shop';
+
+  @override
+  String get airWallet => 'Bank balance';
+
+  @override
+  String get airManage => 'View tickets';
+
+  @override
+  String get airOne => '1 traveller';
+
+  @override
+  String airCount(int count) {
+    return '$count travellers';
+  }
+
+  @override
+  String get airFlight => 'Flight';
+
+  @override
+  String get airReviewOnly =>
+      'Compare fares for free. You only pay when you confirm.';
+
+  @override
   String get studyPlanTitle => 'Plan your studies';
 
   @override
@@ -418,7 +571,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyShelterHint =>
-      'Turn off if you have no stable place to stay.';
+      'You have a stable place to stay with your family.';
+
+  @override
+  String get familyShelterOff => 'You need to arrange your own accommodation.';
+
+  @override
+  String get loanDueNow => 'Due at month-end';
+
+  @override
+  String get loanOutstanding => 'Total outstanding';
+
+  @override
+  String get loanBalance => 'Remaining balance';
+
+  @override
+  String get loanInstalment => 'Monthly instalment';
+
+  @override
+  String get loanBreakdown => 'Repayment details';
+
+  @override
+  String get loanRepaidLabel => 'Repaid';
+
+  @override
+  String get loanClosed => 'Paid off';
+
+  @override
+  String get loanMinIncome => 'Minimum monthly income';
+
+  @override
+  String get loanRange => 'Loan amount';
+
+  @override
+  String get loanTerm => 'Term';
+
+  @override
+  String loanYearsRange(int years) {
+    return '2–$years years';
+  }
+
+  @override
+  String get loanLowIncome => 'Income below minimum';
+
+  @override
+  String get loanNoDebt => 'No outstanding repayments';
+
+  @override
+  String get loanNoStudyDue => 'PTPTN repayments are paused this month.';
+
+  @override
+  String get loanDetailRate => 'Annual flat rate';
+
+  @override
+  String get loanOriginal => 'Original amount';
+
+  @override
+  String get loanTotalCost => 'Total repayment';
+
+  @override
+  String get loanHow => 'How loans work';
 
   @override
   String get walkCommute => 'Can walk or share a regular ride';

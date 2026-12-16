@@ -9,6 +9,12 @@ Future<void> showQuestChallenge(
   final expected = controller.player!;
   final s = appStrings(context);
   final (prompt, options, correct, why) = switch (quest.id) {
+    'travel_budget' => (
+        s.airQuiz,
+        ['RM 240', 'RM 680', 'RM 1,250'],
+        0,
+        s.airWhy
+      ),
     'cover_quiz' => (
         s.questCoverQ,
         ['RM 40', 'RM 70', 'RM 230'],

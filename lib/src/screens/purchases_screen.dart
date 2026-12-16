@@ -43,8 +43,8 @@ class PurchasesScreen extends StatelessWidget {
                         purchase.canRemove &&
                         purchase.type == ProductType.groceries,
                     child: ListTile(
-                      leading: Icon(purchase.type.categoryIcon),
-                      title: AppText(purchase.name),
+                      leading: Icon(ReturnFlight.lookup(purchase.itemId) == null ? purchase.type.categoryIcon : Icons.flight_takeoff_rounded),
+                      title: Text(purchaseTitle(context, purchase)),
                       subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
                         Text(purchase.canRemove
                           ? strings.purchaseLineDetails(
@@ -83,7 +83,7 @@ class PurchasesScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: AppText(purchase.name),
+          title: Text(purchaseTitle(context, purchase)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

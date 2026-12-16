@@ -40,7 +40,9 @@ class AssetsScreen extends StatelessWidget {
                     if (controller.player!.currentHome == null)
                       SwitchListTile(
                           title: const AppText('Staying with family'),
-                          subtitle: const AppText('Turn off if you have no stable place to stay.'),
+                          subtitle: Text(controller.player!.staysWithFamily
+                              ? appStrings(context).familyShelterHint
+                              : appStrings(context).familyShelterOff),
                           value: controller.player!.staysWithFamily,
                           onChanged: (v) => controller.updateHousehold(withFamily: v)),
                     if (!controller.player!.assets.any((a) => a.type == ProductType.car))

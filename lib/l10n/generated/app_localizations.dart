@@ -98,6 +98,288 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @airTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapangan Terbang Seri Bayu'**
+  String get airTitle;
+
+  /// No description provided for @airService.
+  ///
+  /// In en, this message translates to:
+  /// **'Services · Flights'**
+  String get airService;
+
+  /// No description provided for @airHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to next?'**
+  String get airHero;
+
+  /// No description provided for @airFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Return flights from Kuala Lumpur'**
+  String get airFrom;
+
+  /// No description provided for @airWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination'**
+  String get airWhere;
+
+  /// No description provided for @airSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a cabin'**
+  String get airSeat;
+
+  /// No description provided for @airUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Return fare per person'**
+  String get airUnit;
+
+  /// No description provided for @airPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Travellers'**
+  String get airPeople;
+
+  /// No description provided for @airEconomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy'**
+  String get airEconomy;
+
+  /// No description provided for @airBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get airBusiness;
+
+  /// No description provided for @airFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First Class'**
+  String get airFirst;
+
+  /// No description provided for @airBag.
+  ///
+  /// In en, this message translates to:
+  /// **'7 kg cabin bag'**
+  String get airBag;
+
+  /// No description provided for @airLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra legroom'**
+  String get airLeg;
+
+  /// No description provided for @airSuite.
+  ///
+  /// In en, this message translates to:
+  /// **'Private suite'**
+  String get airSuite;
+
+  /// No description provided for @airTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip'**
+  String get airTrip;
+
+  /// No description provided for @airReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get airReturn;
+
+  /// No description provided for @airAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'After bills and essentials'**
+  String get airAvailable;
+
+  /// No description provided for @airCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight cost'**
+  String get airCost;
+
+  /// No description provided for @airRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left this month'**
+  String get airRemaining;
+
+  /// No description provided for @airShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly shortfall'**
+  String get airShort;
+
+  /// No description provided for @airReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review flight'**
+  String get airReview;
+
+  /// No description provided for @airBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get airBook;
+
+  /// No description provided for @airBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change flight'**
+  String get airBack;
+
+  /// No description provided for @airDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank balance after booking'**
+  String get airDebit;
+
+  /// No description provided for @airBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate before unexpected events. Unpaid basket items are excluded.'**
+  String get airBudget;
+
+  /// No description provided for @airTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'At month-end'**
+  String get airTiming;
+
+  /// No description provided for @airWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip leaves a shortfall after essentials. A deficit can increase Stress.'**
+  String get airWarning;
+
+  /// No description provided for @airNoCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough bank balance for this payment.'**
+  String get airNoCash;
+
+  /// No description provided for @airSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip booked'**
+  String get airSuccess;
+
+  /// No description provided for @airRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'You can remove tickets in Spending before month-end.'**
+  String get airRefund;
+
+  /// No description provided for @airLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'One return trip per month. Remove the current booking in Spending to change it.'**
+  String get airLimit;
+
+  /// No description provided for @airAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight bookings open at age 18.'**
+  String get airAge;
+
+  /// No description provided for @airChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly plan changed. Please review the fare again.'**
+  String get airChanged;
+
+  /// No description provided for @airCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare return fares'**
+  String get airCompareTitle;
+
+  /// No description provided for @airCompareDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review flights to two different destinations at Seri Bayu Airport. No booking needed.'**
+  String get airCompareDesc;
+
+  /// No description provided for @airBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave room for the journey'**
+  String get airBudgetTitle;
+
+  /// No description provided for @airBudgetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a return fare that leaves enough for food and local transport.'**
+  String get airBudgetDesc;
+
+  /// No description provided for @airQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'You have RM 800 for a trip and need RM 180 for food and local transport. Which return fare fits?'**
+  String get airQuiz;
+
+  /// No description provided for @airWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can spend up to RM 620 on flights. The RM 240 fare leaves RM 380 after food and transport.'**
+  String get airWhy;
+
+  /// No description provided for @airOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open airport'**
+  String get airOpen;
+
+  /// No description provided for @airDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Shop'**
+  String get airDone;
+
+  /// No description provided for @airWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank balance'**
+  String get airWallet;
+
+  /// No description provided for @airManage.
+  ///
+  /// In en, this message translates to:
+  /// **'View tickets'**
+  String get airManage;
+
+  /// No description provided for @airOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 traveller'**
+  String get airOne;
+
+  /// No description provided for @airCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} travellers'**
+  String airCount(int count);
+
+  /// No description provided for @airFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight'**
+  String get airFlight;
+
+  /// No description provided for @airReviewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare fares for free. You only pay when you confirm.'**
+  String get airReviewOnly;
+
   /// No description provided for @studyPlanTitle.
   ///
   /// In en, this message translates to:
@@ -857,8 +1139,122 @@ abstract class AppLocalizations {
   /// No description provided for @familyShelterHint.
   ///
   /// In en, this message translates to:
-  /// **'Turn off if you have no stable place to stay.'**
+  /// **'You have a stable place to stay with your family.'**
   String get familyShelterHint;
+
+  /// No description provided for @familyShelterOff.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to arrange your own accommodation.'**
+  String get familyShelterOff;
+
+  /// No description provided for @loanDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due at month-end'**
+  String get loanDueNow;
+
+  /// No description provided for @loanOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Total outstanding'**
+  String get loanOutstanding;
+
+  /// No description provided for @loanBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining balance'**
+  String get loanBalance;
+
+  /// No description provided for @loanInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment'**
+  String get loanInstalment;
+
+  /// No description provided for @loanBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment details'**
+  String get loanBreakdown;
+
+  /// No description provided for @loanRepaidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaid'**
+  String get loanRepaidLabel;
+
+  /// No description provided for @loanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off'**
+  String get loanClosed;
+
+  /// No description provided for @loanMinIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum monthly income'**
+  String get loanMinIncome;
+
+  /// No description provided for @loanRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount'**
+  String get loanRange;
+
+  /// No description provided for @loanTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get loanTerm;
+
+  /// No description provided for @loanYearsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'2–{years} years'**
+  String loanYearsRange(int years);
+
+  /// No description provided for @loanLowIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income below minimum'**
+  String get loanLowIncome;
+
+  /// No description provided for @loanNoDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'No outstanding repayments'**
+  String get loanNoDebt;
+
+  /// No description provided for @loanNoStudyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'PTPTN repayments are paused this month.'**
+  String get loanNoStudyDue;
+
+  /// No description provided for @loanDetailRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual flat rate'**
+  String get loanDetailRate;
+
+  /// No description provided for @loanOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original amount'**
+  String get loanOriginal;
+
+  /// No description provided for @loanTotalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total repayment'**
+  String get loanTotalCost;
+
+  /// No description provided for @loanHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How loans work'**
+  String get loanHow;
 
   /// No description provided for @walkCommute.
   ///

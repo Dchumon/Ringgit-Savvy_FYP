@@ -9,6 +9,159 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get airTitle => 'Lapangan Terbang Seri Bayu';
+
+  @override
+  String get airService => 'Perkhidmatan · Penerbangan';
+
+  @override
+  String get airHero => 'Ke mana pula?';
+
+  @override
+  String get airFrom => 'Penerbangan pergi balik dari Kuala Lumpur';
+
+  @override
+  String get airWhere => 'Pilih destinasi';
+
+  @override
+  String get airSeat => 'Pilih kelas kabin';
+
+  @override
+  String get airUnit => 'Tambang pergi balik seorang';
+
+  @override
+  String get airPeople => 'Penumpang';
+
+  @override
+  String get airEconomy => 'Ekonomi';
+
+  @override
+  String get airBusiness => 'Perniagaan';
+
+  @override
+  String get airFirst => 'Kelas Pertama';
+
+  @override
+  String get airBag => 'Bagasi kabin 7 kg';
+
+  @override
+  String get airLeg => 'Ruang kaki tambahan';
+
+  @override
+  String get airSuite => 'Suite peribadi';
+
+  @override
+  String get airTrip => 'Perjalanan anda';
+
+  @override
+  String get airReturn => 'Pergi balik';
+
+  @override
+  String get airAvailable => 'Selepas bil dan keperluan asas';
+
+  @override
+  String get airCost => 'Kos penerbangan';
+
+  @override
+  String get airRemaining => 'Baki bulan ini';
+
+  @override
+  String get airShort => 'Kekurangan bulan ini';
+
+  @override
+  String get airReview => 'Semak penerbangan';
+
+  @override
+  String get airBook => 'Sahkan tempahan';
+
+  @override
+  String get airBack => 'Tukar penerbangan';
+
+  @override
+  String get airDebit => 'Baki bank selepas tempahan';
+
+  @override
+  String get airBudget =>
+      'Anggaran sebelum kejadian luar jangka. Barangan dalam bakul yang belum dibayar tidak termasuk.';
+
+  @override
+  String get airTiming => 'Pada akhir bulan';
+
+  @override
+  String get airWarning =>
+      'Baki selepas keperluan asas tidak mencukupi untuk perjalanan ini. Defisit boleh meningkatkan Stres.';
+
+  @override
+  String get airNoCash => 'Baki bank tidak mencukupi untuk bayaran ini.';
+
+  @override
+  String get airSuccess => 'Perjalanan ditempah';
+
+  @override
+  String get airRefund =>
+      'Anda boleh membuang tiket dalam Perbelanjaan sebelum akhir bulan.';
+
+  @override
+  String get airLimit =>
+      'Satu perjalanan pergi balik sebulan. Buang tempahan semasa dalam Perbelanjaan untuk menukarnya.';
+
+  @override
+  String get airAge => 'Tempahan penerbangan dibuka pada umur 18 tahun.';
+
+  @override
+  String get airChanged =>
+      'Pelan bulanan anda berubah. Sila semak tambang semula.';
+
+  @override
+  String get airCompareTitle => 'Bandingkan tambang pergi balik';
+
+  @override
+  String get airCompareDesc =>
+      'Semak penerbangan ke dua destinasi berbeza di Lapangan Terbang Seri Bayu. Tempahan tidak diperlukan.';
+
+  @override
+  String get airBudgetTitle => 'Sediakan baki untuk perjalanan';
+
+  @override
+  String get airBudgetDesc =>
+      'Pilih tambang pergi balik yang meninggalkan wang mencukupi untuk makanan dan pengangkutan tempatan.';
+
+  @override
+  String get airQuiz =>
+      'Anda ada RM 800 untuk perjalanan dan perlu RM 180 untuk makanan dan pengangkutan tempatan. Tambang pergi balik mana yang sesuai?';
+
+  @override
+  String get airWhy =>
+      'Anda boleh membelanjakan sehingga RM 620 untuk penerbangan. Tambang RM 240 meninggalkan RM 380 selepas makanan dan pengangkutan.';
+
+  @override
+  String get airOpen => 'Buka lapangan terbang';
+
+  @override
+  String get airDone => 'Kembali ke Kedai';
+
+  @override
+  String get airWallet => 'Baki bank';
+
+  @override
+  String get airManage => 'Lihat tiket';
+
+  @override
+  String get airOne => '1 penumpang';
+
+  @override
+  String airCount(int count) {
+    return '$count penumpang';
+  }
+
+  @override
+  String get airFlight => 'Penerbangan';
+
+  @override
+  String get airReviewOnly =>
+      'Bandingkan tambang secara percuma. Bayar hanya selepas pengesahan.';
+
+  @override
   String get studyPlanTitle => 'Rancang pengajian';
 
   @override
@@ -422,7 +575,66 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get familyShelterHint =>
-      'Matikan jika anda tiada tempat tinggal yang tetap.';
+      'Anda mempunyai tempat tinggal yang stabil bersama keluarga.';
+
+  @override
+  String get familyShelterOff => 'Anda perlu mencari tempat tinggal sendiri.';
+
+  @override
+  String get loanDueNow => 'Perlu dibayar pada akhir bulan';
+
+  @override
+  String get loanOutstanding => 'Jumlah baki hutang';
+
+  @override
+  String get loanBalance => 'Baki hutang';
+
+  @override
+  String get loanInstalment => 'Ansuran bulanan';
+
+  @override
+  String get loanBreakdown => 'Butiran bayaran balik';
+
+  @override
+  String get loanRepaidLabel => 'Sudah dibayar';
+
+  @override
+  String get loanClosed => 'Selesai dibayar';
+
+  @override
+  String get loanMinIncome => 'Pendapatan bulanan minimum';
+
+  @override
+  String get loanRange => 'Jumlah pinjaman';
+
+  @override
+  String get loanTerm => 'Tempoh';
+
+  @override
+  String loanYearsRange(int years) {
+    return '2–$years tahun';
+  }
+
+  @override
+  String get loanLowIncome => 'Pendapatan di bawah minimum';
+
+  @override
+  String get loanNoDebt => 'Tiada baki bayaran balik';
+
+  @override
+  String get loanNoStudyDue => 'Bayaran balik PTPTN ditangguhkan bulan ini.';
+
+  @override
+  String get loanDetailRate => 'Kadar rata tahunan';
+
+  @override
+  String get loanOriginal => 'Jumlah asal';
+
+  @override
+  String get loanTotalCost => 'Jumlah bayaran balik';
+
+  @override
+  String get loanHow => 'Cara pinjaman berfungsi';
 
   @override
   String get walkCommute =>

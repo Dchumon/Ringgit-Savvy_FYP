@@ -15,6 +15,19 @@ AppLocalizations appStrings(BuildContext context) =>
 String translate(BuildContext context, String source) =>
     translateSavedText(appStrings(context), source);
 
+String cabinName(AppLocalizations s, Cabin cabin) => switch (cabin) {
+  Cabin.economy => s.airEconomy,
+  Cabin.business => s.airBusiness,
+  Cabin.first => s.airFirst,
+};
+
+String purchaseTitle(BuildContext context, PurchaseLine line) {
+  final trip = ReturnFlight.lookup(line.itemId);
+  if (trip == null) return translate(context, line.name);
+  final s = appStrings(context);
+  return '${s.airReturn} · KUL ↔ ${trip.route.destination} · ${cabinName(s, trip.cabin)}';
+}
+
 String incomeSourceText(BuildContext context, int? surveyYear) {
   final strings = appStrings(context);
   return surveyYear == null

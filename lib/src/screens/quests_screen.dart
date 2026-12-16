@@ -8,6 +8,7 @@ import '../widgets/achievement_board.dart';
 import '../widgets/common.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'quest_challenge.dart';
+import 'airport_screen.dart';
 import 'shop_screen.dart';
 import 'shopping_lesson_dialog.dart';
 
@@ -148,8 +149,13 @@ class _MonthlyBoard extends StatelessWidget {
                                   ? routineNet - player.earlyDebtSettlements
                                   : routineNet,
                             ),
-                            onChallenge: () =>
-                                showQuestChallenge(context, controller, quest),
+                            onChallenge: () {
+                              if (quest.id == 'compare_flights') {
+                                openAirport(context, controller);
+                              } else {
+                                showQuestChallenge(context, controller, quest);
+                              }
+                            },
                             onLesson: () async {
                               await showShoppingLesson(context, controller,
                                   ShopScreen.catalogForAge(player.age));
@@ -207,6 +213,12 @@ class _QuestCard extends StatelessWidget {
           colors.primaryContainer,
           colors.onPrimaryContainer,
           colors.primary
+        ),
+      _ when quest.id == 'compare_flights' || quest.id == 'travel_budget' => (
+          Icons.flight_takeoff_rounded,
+          colors.tertiaryContainer,
+          colors.onTertiaryContainer,
+          colors.tertiary
         ),
       _ when const {'read_payslip', 'compare_menus', 'cover_quiz'}.contains(quest.id) => (
           switch (quest.id) {
@@ -344,6 +356,11 @@ class _QuestCard extends StatelessWidget {
                           style: theme.textTheme.labelLarge
                               ?.copyWith(color: accent))),
                 ]),
+                if (quest.id == 'compare_flights' && !quest.complete)
+                  FilledButton.tonalIcon(
+                      onPressed: onChallenge,
+                      icon: const Icon(Icons.flight_takeoff_rounded),
+                      label: Text(strings.airOpen)),
                 if (quest.practiceChallenge && !quest.complete)
                   FilledButton.tonalIcon(
                       onPressed: onChallenge,

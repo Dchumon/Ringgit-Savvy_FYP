@@ -9,6 +9,7 @@ enum StreetShop {
   transit('Stesen Merpati', 'Transport', [ProductType.transport]),
   hospital('Hospital Seri Bayu', 'Healthcare', [ProductType.healthcare]),
   dealer('Motor Kenari', 'Cars', [ProductType.car]),
+  airport('Lapangan Terbang Seri Bayu', 'Services · Flights', []),
   cafe('Warung Sudut Kita', 'Food & Snacks',
       [ProductType.food, ProductType.delivery]),
   express('Ayam Express', 'Fast food', [ProductType.food]),
@@ -65,7 +66,7 @@ enum StreetShop {
         types.contains(item.type);
   }
 
-  String get image => 'assets/images/street/$name.jpg';
+  String get image => this == airport ? 'assets/images/street/airport.png' : 'assets/images/street/$name.jpg';
 }
 
 Duration shopMotion(BuildContext context, int ms) =>
@@ -253,7 +254,8 @@ class _Storefront extends StatelessWidget {
                   AspectRatio(
                       aspectRatio: 1,
                       child: Stack(fit: StackFit.expand, children: [
-                        Image.asset(shop.image, cacheWidth: 512,
+                        Image.asset(shop.image, cacheWidth: shop == StreetShop.airport ? 960 : 512,
+                            alignment: shop == StreetShop.airport ? const Alignment(.42,0) : Alignment.center,
                             fit: BoxFit.cover, excludeFromSemantics: true),
                         if (street &&
                             const {

@@ -12,6 +12,32 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 16 December 2026
 
+### View Loans and household arrangements
+
+- **Assets → Household arrangements** now describes the current **Staying with family** setting. When it is on, the player has a stable place with family. When it is off, the player needs to arrange accommodation. This switch only appears when the household has no owned or rented home.
+- **Spending → View loans** shows the amount due at month-end and the total outstanding for personal loans, PTPTN and financed homes and vehicles. Rent is a separate expense. A new personal loan counts towards the outstanding balance immediately, with the first payment due the following game month.
+- Active personal loans show repayment progress and the number of instalments left. Expand **Repayment details** for the original amount, annual flat rate and total repayment. Paid-off loans and financing appear together.
+- Loan options appear side by side on wide screens and stack on small screens. While a personal loan is active, expand **Loan options** to compare the offers.
+
+### Updates 6.1A and 6.1B - Seri Bayu Airport
+
+Open **Shop → All shops → Lapangan Terbang Seri Bayu** to plan a return trip from Kuala Lumpur. Choose a destination, cabin and number of travellers up to your household size. Anyone can explore the planner. Booking starts at age 18.
+
+These simulated return fares are in RM per traveller before the monthly transport CPI adjustment.
+
+| Destination | Economy | Business | First Class |
+| --- | ---: | ---: | ---: |
+| Langkawi (LGK) | 240 | 680 | 1,250 |
+| Kota Kinabalu (BKI) | 420 | 1,050 | 1,880 |
+| Tokyo (HND) | 1,650 | 4,650 | 8,900 |
+
+- **Check your budget.** The boarding pass shows what remains after bills, essential targets and fares. Random events and unpaid basket items are excluded. You can have enough money in the bank to buy a ticket and still face a monthly shortfall.
+- **Review and confirm.** Reviewing a fare is free. Confirmation debits your bank balance once and records the fare under Services. Each household can keep one return trip per month. Remove tickets in Spending before month-end for a refund at the original price. Remove all tickets to change trips.
+- **Wellbeing.** The preview shows the extra Joy and Stress effects within the monthly shopping limits. They apply once per retained trip at month-end. Other household decisions and events also affect the final scores.
+- **Travel quests.** Adults can earn 45 XP for reviewing two destinations or 50 XP for solving a travel budget question. Neither requires buying a flight. Five monthly slots now draw from 54 reachable quests across player profiles.
+
+**Verification for 6.1A and 6.1B** - All nine airport tests passed, including mobile and desktop booking, partial refunds, save restoration and month-end accounting. All 310 project tests passed. Dart analysis, translation coverage (1,690 entries) and the local release web build passed.
+
 ### Work-study planner
 
 1. **Programme** shows the courses you can enter. Select a field and institution to compare monthly tuition, total fees, duration and workload. Expand **Entry requirements** to see how to unlock other courses, or **After graduation** to compare career options.
@@ -276,7 +302,6 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 
 ## Planned updates
 
-- **6.1A and 6.1B** — Add the airport, travel budgeting, flight choices and travel quests.
 - **6.2** — Recheck long-term balance, saved households and the expanded interfaces.
 - **Update 4.0D** — Complete final user acceptance testing, collect tester feedback, document results, verify live Supabase access and prepare the production deployment.
 

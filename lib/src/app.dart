@@ -761,6 +761,20 @@ class GameController extends ChangeNotifier {
     unawaited(_save());
   }
 
+  void reviewFlight(FlightRoute route) {
+    final state = player;
+    final key = 'airport:${route.code}';
+    if (state == null || state.isMinor ||
+        !state.quests.any((q) => q.id == 'compare_flights' && !q.complete) ||
+        state.viewedCatalogItems.contains(key)) {
+      return;
+    }
+    player = _incrementQuests(state.copyWith(
+        viewedCatalogItems: {...state.viewedCatalogItems, key}), {'compare_flights'});
+    notifyListeners();
+    unawaited(_save());
+  }
+
   void recordCatalogView(ShopItem item) {
     final state = player!;
     final comparison = state.quests.where((q) => q.paidOnCompletion).firstOrNull;
@@ -854,6 +868,15 @@ class GameController extends ChangeNotifier {
 
   (PlayerState, String?) _applyPurchase(
       PlayerState p, ShopItem item, PaymentPlan plan, int quantity) {
+    if (item.id.startsWith('flight_')) {
+      final flight = ReturnFlight.lookup(item.id);
+      if (flight == null || quantity < 1 || quantity > p.householdSize) {
+        return (p, 'Invalid purchase quantity.');
+      }
+      if (p.isMinor) return (p, 'Flight bookings open at age 18.');
+      if (p.bookedTrip != null) return (p, 'One return trip per month. Remove the current booking in Spending to change it.');
+      item = flight.ticket;
+    }
     item = priceItem(item, p);
     if (item.type == ProductType.utilities &&
         (p.isMinor || p.currentHome == null)) {

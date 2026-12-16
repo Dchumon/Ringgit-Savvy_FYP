@@ -4,10 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rumah_ku_game/src/app.dart';
+import 'package:rumah_ku_game/src/loans.dart';
+import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/models.dart';
+import 'package:rumah_ku_game/src/screens/assets_screen.dart';
 import 'package:rumah_ku_game/src/screens/budget_screen.dart';
 import 'package:rumah_ku_game/src/screens/loans_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
+import 'package:rumah_ku_game/src/widgets/common.dart' show ringgit;
 
 class LoanRepository extends GameRepository {
   LoanRepository() : super(supabaseEnabled: false);
@@ -45,6 +49,95 @@ void main() {
   });
 
   tearDown(() => controller.dispose());
+
+  for (final lang in ['en', 'ms']) {
+    final locale = Locale(lang);
+    final s = lookupAppLocalizations(locale);
+    final narrow = lang == 'ms';
+    Future<void> showScreen(WidgetTester tester, Widget screen) async {
+      await tester.binding.setSurfaceSize(Size(narrow ? 320 : 1150, 850));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(MaterialApp(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        theme: narrow ? ThemeData.dark() : ThemeData.light(),
+        builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(narrow ? 1.3 : 1)),
+            child: child!),
+        home: screen,
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('family housing description follows the switch in $lang', (tester) async {
+      controller.player = controller.player!.copyWith(assets: const [], staysWithFamily: true);
+      await showScreen(tester, Scaffold(body: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => AssetsScreen(controller: controller))));
+      await tester.tap(find.text(s.householdArrangements));
+      await tester.pumpAndSettle();
+      expect(find.text(s.familyShelterHint), findsOneWidget);
+      for (final staying in [false, true]) {
+        await tester.ensureVisible(find.text(s.familyShelter));
+        await tester.tap(find.text(s.familyShelter));
+        await tester.pumpAndSettle();
+        expect(controller.player!.lacksShelter, !staying);
+        expect(find.text(s.familyShelterHint), staying ? findsOneWidget : findsNothing);
+        expect(find.text(s.familyShelterOff), staying ? findsNothing : findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('loan totals include PTPTN and final car payment, exclude rent in $lang', (tester) async {
+      var loan = personalLoanOffers[1].quote(200000, 7, 1);
+      for (var i = 2; i <= 70; i++) {
+        loan = loan.afterMonth(i);
+      }
+      controller.player = controller.player!.copyWith(
+        month: 71, loans: [loan], education: const Education(debt: 500),
+        assets: const [
+          OwnedAsset(
+            id: 'car', name: 'Kereta Kompak', type: ProductType.car,
+            purchasePrice: 4000, resaleValue: 2000, remainingBalance: 90,
+            monthlyPayment: 350, paymentPlan: PaymentPlan.instalment, icon: 'sedan',
+          ),
+          OwnedAsset(
+            id: 'home', name: 'Test home', type: ProductType.home,
+            purchasePrice: 0, resaleValue: 0, remainingBalance: 0,
+            monthlyPayment: 600, paymentPlan: PaymentPlan.rent, icon: 'flat',
+          ),
+        ],
+      );
+      await showScreen(tester, LoansScreen(controller: controller));
+      expect(find.text(ringgit(loan.paymentDue(71) + 150 + 90)), findsOneWidget);
+      expect(find.text(ringgit(loan.remainingBalance + 500 + 90)), findsOneWidget);
+      expect(find.text(s.ofPaymentsRemaining('15', '84')), findsOneWidget);
+      expect(find.textContaining('82%'), findsOneWidget);
+      expect(find.text(s.loanClosed), findsNothing);
+      await tester.ensureVisible(find.text(s.loanBreakdown));
+      await tester.tap(find.text(s.loanBreakdown));
+      await tester.pumpAndSettle();
+      expect(find.text(ringgit(200000)), findsOneWidget);
+      await tester.ensureVisible(find.text(s.loanOptions));
+      await tester.tap(find.text(s.loanOptions));
+      await tester.pumpAndSettle();
+      expect(find.text(s.reviewLoan), findsNothing);
+      expect(find.text(s.loanMinIncome), findsNWidgets(personalLoanOffers.length));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('new loan shows the balance before its first payment is due', (tester) async {
+    final loan = personalLoanOffers.first.quote(5000, 2, 1);
+    controller.player = controller.player!.copyWith(month: 1, loans: [loan], assets: const []);
+    await tester.pumpWidget(MaterialApp(home: LoansScreen(controller: controller)));
+    final s = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(ringgit(0)), findsOneWidget);
+    expect(find.text(ringgit(loan.remainingBalance)), findsNWidgets(2));
+    expect(find.text(s.firstPaymentDueAtTheEndOf('2')), findsOneWidget);
+  });
 
   testWidgets('Spending opens the loan comparison and accepts a quoted loan', (tester) async {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: BudgetScreen(controller: controller))));

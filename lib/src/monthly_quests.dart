@@ -1,6 +1,12 @@
 part of 'game_engine.dart';
 
 const _extraQuests = [
+  Quest(id: 'compare_flights', title: 'Compare return fares',
+      description: 'Review flights to two different destinations at Seri Bayu Airport. No booking needed.',
+      target: 2, rewardXp: 45),
+  Quest(id: 'travel_budget', title: 'Leave room for the journey',
+      description: 'Choose a return fare that leaves enough for food and local transport.',
+      target: 1, rewardXp: 50),
   Quest(
       id: 'compare_menus',
       title: 'Compare restaurant bills',
@@ -274,6 +280,8 @@ extension _MonthlyQuestRules on GameEngine {
         'tech_prices',
         'meal_cost',
         'compare_menus',
+        'compare_flights',
+        'travel_budget',
         if (player != null && player.payslip.wages > 0) 'read_payslip',
         'compare'
       ]);

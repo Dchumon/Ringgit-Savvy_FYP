@@ -594,6 +594,8 @@ class GameEngine {
               'repayments',
               'debt_check',
               'compare_menus',
+              'compare_flights',
+              'travel_budget',
               'read_payslip',
               'cover_quiz',
               'care_prices'
