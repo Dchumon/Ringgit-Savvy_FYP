@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../localization.dart';
 
-const releaseVersion = '6.3';
+const releaseVersion = '6.5';
 const _seenKey = 'ringgitSavvy.lastReleaseSeen';
 
 void openReleaseNotes(BuildContext context) {
@@ -68,27 +68,53 @@ typedef _Entry = ({
   String title,
   String body
 });
-_Entry _study(AppLocalizations s) => (
-      icon: Icons.school_rounded,
-      tone: Colors.teal,
-      category: s.releaseFix,
-      title: s.releaseStudy,
-      body: s.releaseStudyBody
-    );
-_Entry _travel(AppLocalizations s) => (
-      icon: Icons.flight_takeoff_rounded,
-      tone: Colors.blue,
-      category: s.releaseNew,
-      title: s.releaseAirport,
-      body: s.releaseAirportBody
-    );
-_Entry _loans(AppLocalizations s) => (
-      icon: Icons.account_balance_rounded,
-      tone: Colors.deepPurple,
-      category: s.releaseDesign,
-      title: s.releaseLoans,
-      body: s.releaseLoansBody
-    );
+List<_Entry> _latest(AppLocalizations s) => [
+      (
+        icon: Icons.account_balance_rounded,
+        tone: Colors.teal,
+        category: s.releaseNew,
+        title: s.bankRelease,
+        body: s.bankNew
+      ),
+      (
+        icon: Icons.savings_rounded,
+        tone: Colors.orange,
+        category: s.releaseNew,
+        title: s.bankAtm,
+        body: s.bankRules
+      ),
+    ];
+
+List<_Entry> _previous(AppLocalizations s) => [
+      (
+        icon: Icons.lightbulb_outline_rounded,
+        tone: Colors.orange,
+        category: s.releaseNew,
+        title: s.insightsRelease,
+        body: s.insightsReleaseBody
+      ),
+      (
+        icon: Icons.receipt_long_rounded,
+        tone: Colors.deepPurple,
+        category: s.releaseDesign,
+        title: s.releaseSpending,
+        body: s.releaseSpendingBody
+      ),
+      (
+        icon: Icons.account_balance_wallet_outlined,
+        tone: Colors.teal,
+        category: s.releaseFix,
+        title: s.releaseBankruptcy,
+        body: s.releaseBankruptcyBody
+      ),
+      (
+        icon: Icons.restart_alt_rounded,
+        tone: Colors.blue,
+        category: s.releaseDesign,
+        title: s.releaseRestart,
+        body: s.releaseRestartBody
+      ),
+    ];
 
 class _Note extends StatelessWidget {
   const _Note(this.entry, {this.compact = false});
@@ -170,8 +196,7 @@ class _Announcement extends StatelessWidget {
                         style: t.textTheme.labelLarge
                             ?.copyWith(color: t.colorScheme.primary)),
                     const SizedBox(height: 6),
-                    for (final note in [_study(s), _travel(s), _loans(s)])
-                      _Note(note, compact: true),
+                    for (final note in _latest(s)) _Note(note, compact: true),
                     SizedBox(
                         width: double.infinity,
                         child: FilledButton(
@@ -194,6 +219,18 @@ class ReleaseNotesScreen extends StatelessWidget {
     final t = Theme.of(context);
     final c = t.colorScheme;
     final history = [
+      (
+        '6.4F',
+        Icons.receipt_long_rounded,
+        s.releaseSpending,
+        _previous(s).map((entry) => entry.body).join('\n\n')
+      ),
+      (
+        '6.3',
+        Icons.history_rounded,
+        s.releaseHistory,
+        [s.releaseHistoryBody, s.releaseLoansBody, s.releaseStudyBody].join(' ')
+      ),
       ('6.2', Icons.balance_rounded, s.releaseBalance, s.releaseStress),
       (
         '6.1',
@@ -203,23 +240,7 @@ class ReleaseNotesScreen extends StatelessWidget {
       ),
       ('6.0', Icons.school_rounded, s.releasePaths, s.releasePathsBody),
     ];
-    final entries = <_Entry>[
-      (
-        icon: Icons.history_rounded,
-        tone: Colors.green,
-        category: s.releaseNew,
-        title: s.releaseHistory,
-        body: s.releaseHistoryBody
-      ),
-      _loans(s),
-      (
-        icon: Icons.school_rounded,
-        tone: Colors.orange,
-        category: s.releaseFix,
-        title: s.releaseStudy,
-        body: s.releaseStudyBody
-      ),
-    ];
+    final entries = _latest(s);
     return Scaffold(
         appBar: AppBar(title: Text(s.releaseTitle)),
         body: SafeArea(
@@ -297,7 +318,8 @@ class ReleaseNotesScreen extends StatelessWidget {
                                         16, 0, 16, 18),
                                     children: [
                                       _ReleaseSummary(
-                                          date: DateTime(2026, 12, 16),
+                                          date: DateTime(2026, 12,
+                                              version == '6.4F' ? 17 : 16),
                                           body: body),
                                     ])),
                           const SizedBox(height: 16),

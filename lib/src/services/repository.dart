@@ -182,6 +182,9 @@ class GameRepository {
       for (final entry in data['pendingHistory'] as List? ?? const [])
         _PendingMonth.fromJson(entry as Map<String, dynamic>)
     ];
+    // Retain updated_at even for an empty slot. The next household must
+    // replace this exact marker, never a newer save from another browser.
+    if (data['emptySlot'] == true) return null;
     return PlayerState.fromJson(data);
   }
 
@@ -261,7 +264,26 @@ class GameRepository {
     await done;
   }
 
-  Future<void> _write(_AccountSlot key, PlayerState state) async {
+  /// Clear only the selected slot's progress. History stays append-only.
+  Future<void> clearBankruptSlot() async {
+    final slot = activeHousehold;
+    final key = _key(slot);
+    if (!cloudConnected || loadError != null || currentUser?.isAnonymous != false ||
+        !_versions.containsKey(key) || historyPending) {
+      throw StateError('Cloud save is unavailable. Retry loading your account first.');
+    }
+    final prior = _versions[key];
+    final done = _pendingSave.then((_) async {
+      if (key != _key(activeHousehold) || prior != _versions[key] || historyPending) {
+        throw SaveConflict();
+      }
+      await _write(key, null);
+    });
+    _pendingSave = done.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    await done;
+  }
+
+  Future<void> _write(_AccountSlot key, PlayerState? state) async {
     final (userId, slot) = key;
     final table = slot.saveTable;
     final client = _client!;
@@ -290,7 +312,7 @@ class GameRepository {
     final writeId = List.generate(4, (_) => _random.nextInt(1 << 30)).join('-');
     final data = {
       'state': {
-        ...state.toJson(),
+        if (state == null) 'emptySlot': true else ...state.toJson(),
         'writeId': writeId,
         if (pending.isNotEmpty)
           'pendingHistory': [for (final m in pending) m.toJson()]

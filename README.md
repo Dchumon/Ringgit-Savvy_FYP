@@ -12,11 +12,43 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 17 December 2026
 
+### Update 6.5A–6.5D - Bank Seri Makmur
+
+- **6.5A – Shopping Street.** Bank Seri Makmur joins the street and shop directory with a matching illustrated storefront, Malaysian flag, coin emblem and two ATMs.
+- **6.5B – Banking dashboard.** Review spending cash, savings and estimated monthly interest. Adults can open the existing loan comparison, repayment and early settlement screen at Bank Seri Makmur. The duplicate Loans card was removed from Spending. Under-18 players can save but cannot borrow.
+- **6.5C – ATM transfers.** Each household has one savings account. Deposits start at RM 10 and withdrawals at RM 0.01. Transfers are free and move existing cash without recording income, spending or Budget Score points. Older saves start with zero savings. The balance travels in the existing household JSON, with no schema change.
+- **6.5D – Monthly interest.** The game applies a simulated nominal rate of 2% per year divided by 12 to the savings balance at month-end, rounded to the nearest sen. RM 5,000 earns RM 8.33 in month one. The interest stays in savings and appears in monthly net and history. If cash falls below zero at close, the game automatically draws only the required amount from savings, including that month's interest. Bankruptcy occurs only if cash is still negative. Ordinary purchases require spending cash.
+- English and Bahasa Melayu release notes include the bank. The previous 6.4F notes remain accessible in recent updates.
+
+### Updates 6.4D and 6.4E - Student scoring and financial insights
+
+- **6.4D – Under 18.** Staying within the allowance after month-end costs earns 30 points. Saving 20% earns 25 points, with proportional credit below 20%. The Shop practice lesson earns 25 points. Two other completed learning quests earn 10 each. Allowance and savings quests still award XP but never count twice towards the score. An idle month without expenses earns 55/100. Students can reach 100 without a purchase. Adult scoring is unchanged.
+- Nine student lessons rotate monthly. Four additions cover saving RM150 for headphones over three months, repairing a phone, budgeting for an unexpected school trip and dividing an allowance over four weeks. These are practice decisions with no charge to the game balance. The game now has 58 reachable quests across profiles.
+- **6.4E – Monthly recap.** Up to three insights highlight shortfalls, three consecutive deficit months, recovery, uncovered essentials, savings or a missed learning opportunity. Restaurant spending at 25% of available income and personal loan plus PTPTN payments at 30% trigger reminders. These thresholds are gameplay choices. The recap skips percentages without income and checks consecutive months in the current household's history.
+- English and Bahasa Melayu are included in the same 6.4F release. No new penalties, external services or database changes are required.
+
+**Verification for 6.4D and 6.4E** — All 342 tests passed, including student scoring, lesson rotation, saved progress, deficit streaks, recovery and a narrow Malay recap. Dart analysis found no issues. Translation coverage passed for 1,831 bundled entries and the local release web build succeeded.
+
+### Updates 6.4A–6.4C - Spending, purchase details and avatars
+
+- **6.4A – Monthly spending.** The dashboard shows available income (including any education reimbursement due), spending so far, tuition while studying and the same projected monthly net as Home. Tap the projection to review the monthly plan. The bar compares recorded spending with available income. The label can exceed 100% and a month without income shows a message instead of a percentage.
+- **6.4B – This month's purchases.** Review product images, categories, quantities, paid unit prices and totals. Filter by category or sort by the newest purchase lines, highest or lowest total, or name. Expand a purchase for payment details, including restaurant charges. Refund eligible quantities at the original price. Home and vehicle payments stay under Assets. Spending without an itemised purchase, such as a utility receipt, appears separately when viewing all categories.
+- **6.4C – Change avatar.** Tap the pencil on the Home portrait or choose **Settings → Change avatar**. Save applies to the selected household only. Cancelling leaves the existing portrait in place.
+- These changes share the 6.4F release announcement and include English and Bahasa Melayu text. Existing saves, Budget Score rules and refund eligibility are unchanged.
+
+### Update 6.4F - Bankruptcy and household restarts
+
+- A negative balance at month-end ends that household's run. After the recap, players can review their final balance, income, net change, Budget Score, wellbeing and uncovered essentials. They can also open spending history, switch households or leave the session.
+- Reopening a bankrupt household shows its final results again. For older saves, the game checks the balance before current purchases so an unpaid salary and an early utility payment do not trigger a false game over. If the last month's income and net are unavailable, those rows are omitted.
+- **Start again** asks for confirmation. For accounts, the game waits for the cloud to mark just that household empty before opening setup. Leaving setup and returning still opens setup. The other household and existing spending history stay intact. Guest restarts clear the session's household and history.
+- The reset reuses the existing save tables, version checks and write IDs. No Supabase schema changes are required. Failed or conflicting writes keep gameplay locked until a retry or reload.
+- Added English and Bahasa Melayu release notes and regression tests for switching, cancelling, cloud failures, stale saves and narrow screens.
+
 ### Update archive
 
-- Open **Settings → What’s new → Update archive** and expand a version group to see dated highlights in English or Bahasa Melayu. Recent updates 6.2, 6.1 and 6.0 appear above the archive.
+- Open **Settings → What’s new → Update archive** and expand a version group to see dated highlights in English or Bahasa Melayu. Recent updates 6.3, 6.2, 6.1 and 6.0 appear above the archive.
 - The archive covers 1.0 through 5.6 using the dates in this changelog. It displays Update 1 and Update 2 as 1.0 and 2.0, keeps 2.1 and 2.3 together, and lists 4.0A, 4.0B and 4.0C individually. Planned work is excluded.
-- The current release remains 6.3. Opening the archive leaves the saved announcement preference unchanged.
+- Opening the archive leaves the saved announcement preference unchanged.
 
 ## Update - 16 December 2026
 
@@ -52,7 +84,7 @@ The money card groups available income and expenses with colour-coded icons. Pay
 ### View Loans and household arrangements
 
 - **Assets → Household arrangements** now describes the current **Staying with family** setting. When it is on, the player has a stable place with family. When it is off, the player needs to arrange accommodation. This switch only appears when the household has no owned or rented home.
-- **Spending → View loans** shows the amount due at month-end and the total outstanding for personal loans, PTPTN and financed homes and vehicles. Rent is a separate expense. A new personal loan counts towards the outstanding balance immediately, with the first payment due the following game month.
+- **Shop → Bank Seri Makmur → Personal loans** shows the amount due at month-end and the total outstanding for personal loans, PTPTN and financed homes and vehicles. Rent is a separate expense. A new personal loan counts towards the outstanding balance immediately, with the first payment due the following game month.
 - Active personal loans show repayment progress and the number of instalments left. Expand **Repayment details** for the original amount, annual flat rate and total repayment. Paid-off loans and financing appear together.
 - Loan options appear side by side on wide screens and stack on small screens. While a personal loan is active, expand **Loan options** to compare the offers.
 
@@ -603,7 +635,7 @@ Restart the app after updating the imported DOSM data so it loads the latest ava
 - **Monthly essential targets.** Adult targets are RM130 for groceries, RM85 for healthcare and the current home's utility total. Utilities apply only to a residence the player owns or rents. Under-18 grocery and healthcare targets are guardian-covered and exclude utility bills. Month-end results identify essential targets that remain unmet.
 - **Coloured spending cards.** Every category has a coloured box and an icon. Essential categories appear first, with progress bars and the amount still needed. The layout adapts to narrow and wide screens and supports light and dark mode.
 - **More essential purchases.** The shop now includes grocery top-ups, first-aid supplies and electricity/water bills. Home Internet is grouped under Utilities, and Utilities has a lightning-bolt icon in the shop.
-- **Personal loans and repayments.** Open **Spending → View loans** to compare Meibank, Cemerlang Bank and Harmoni Bank simulations and review costs before borrowing. One personal loan can be active at a time. Under-18 players cannot take personal loans or use shop instalment financing. Repayments begin next game month, reduce monthly net cash flow and appear separately in spending history. Loan balances are included in saved progress. The Personal loans section below explains the simulation assumptions and reference terms.
+- **Personal loans and repayments.** Open **Shop → Bank Seri Makmur → Personal loans** to compare Meibank, Cemerlang Bank and Harmoni Bank simulations and review costs before borrowing. One personal loan can be active at a time. Under-18 players cannot take personal loans or use shop instalment financing. Repayments begin next game month, reduce monthly net cash flow and appear separately in spending history. Loan balances are included in saved progress. The Personal loans section below explains the simulation assumptions and reference terms.
 - **Password recovery.** Select **Forgot password?** after entering a registered email to request a Supabase reset link. The link opens a screen to enter and confirm a new password. The Password recovery section below covers redirect URLs and email delivery setup.
 
 ## Update — 5 November 2026
@@ -802,7 +834,7 @@ web/manifest.json            Web app name, colors and icon configuration
 
 ### Personal loans
 
-Open **Spending → View loans** to compare simulated personal loans, choose an amount and term, and review monthly instalments and total repayment before borrowing. The game allows one active personal loan at a time from age 18. It uses household income as the eligibility proxy. Under-18 players are also blocked from shop instalment financing.
+Open **Shop → Bank Seri Makmur → Personal loans** to compare simulated personal loans, choose an amount and term, and review monthly instalments and total repayment before borrowing. The game allows one active personal loan at a time from age 18. It uses household income as the eligibility proxy. Under-18 players are also blocked from shop instalment financing.
 
 Loan proceeds increase bank balance without changing earned monthly income or spending. The first instalment is due at the end of the next game month. Later repayments reduce monthly net cash flow and savings, and appear separately as **Loan repayments** in spending history. Loans are included in the existing Supabase JSON save, and older saves default to an empty loan list. Scheduled repayments are tracked in sen, with the last instalment adjusted to clear the exact total. A failed loan save keeps the local loan and offers **Retry cloud save** without borrowing again.
 

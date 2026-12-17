@@ -5,9 +5,9 @@ import '../app.dart';
 import '../models.dart';
 import '../widgets/common.dart';
 import '../widgets/spending_pie.dart';
+import '../widgets/spending_overview.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'inflation_screen.dart';
-import 'loans_screen.dart';
 import 'purchases_screen.dart';
 
 class BudgetScreen extends StatelessWidget {
@@ -28,40 +28,25 @@ class BudgetScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 30),
       children: [
-        const SectionTitle('Monthly spending',
-            subtitle:
-                'Cover your monthly essentials to improve your Budget Score. Purchases appear here automatically.'),
-        Card(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              ListTile(
-                title: const AppText('Spent so far'),
-                trailing: AppText(ringgit(player.purchaseTotal)),
-              ),
-              ListTile(
-                title: const AppText('Monthly income less spending so far'),
-                trailing:
-                    AppText(ringgit(player.takeHome - player.purchaseTotal)),
-              ),
-              if (player.education.studying)
-                ListTile(title: const AppText('Monthly tuition you pay'),
-                    trailing: Text(ringgit(player.education.payable(player.age)))),
-              TutorialPointer(
-                active: guidePurchases,
-                child: ListTile(
-                  leading: const Icon(Icons.receipt_long_outlined),
-                  title: Text(appStrings(context).monthlyPurchasesTitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () async {
-                    await Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => PurchasesScreen(controller: controller, guideRefund: guidePurchases),
-                    ));
-                    if(context.mounted) TutorialTargets.report(context, TutorialTarget.purchases);
-                  },
-                ),
-              ),
-            ],
+        const SectionTitle('Monthly spending'),
+        SpendingOverview(
+          controller: controller,
+          purchases: TutorialPointer(
+            active: guidePurchases,
+            child: ListTile(
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(appStrings(context).monthlyPurchasesTitle),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () async {
+                await Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => PurchasesScreen(
+                        controller: controller, guideRefund: guidePurchases),
+                ));
+                if (context.mounted) {
+                  TutorialTargets.report(context, TutorialTarget.purchases);
+                }
+              },
+            ),
           ),
         ),
         SpendingPie(spending: player.purchaseSpending),
@@ -72,43 +57,6 @@ class BudgetScreen extends StatelessWidget {
                 builder: (_) => InflationScreen(data: controller.cpiData))),
             icon: const Icon(Icons.trending_up_rounded),
             label: const AppText('View inflation by category'),
-          ),
-        ),
-        Card(
-          color: Theme.of(context).colorScheme.secondaryContainer,
-          margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [
-                Icon(Icons.account_balance_rounded),
-                SizedBox(width: 10),
-                AppText('Loans', style: TextStyle(fontWeight: FontWeight.w800))
-              ]),
-              const SizedBox(height: 12),
-              AppText(appStrings(context).dueAtMonthEnd(translate(context, (ringgit(player.loanPaymentDue + player.education.repayment)).toString())),
-                  style: Theme.of(context).textTheme.titleMedium),
-              if (player.premiums > 0) ...[
-                Text('${appStrings(context).coverBills} · ${ringgit(player.premiums)}'),
-                Text('${appStrings(context).coverSpend} · ${ringgit(player.takeHome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment - player.premiums)}'),
-              ] else
-                AppText(
-                  appStrings(context).incomeAfterPurchasesAndLoanRepayments(translate(context, (ringgit(player.takeHome - player.purchaseTotal - player.loanPaymentDue - player.education.repayment)).toString()))),
-              const SizedBox(height: 8),
-              if (player.isMinor)
-                const AppText('Loans are unavailable to players under 18.')
-              else
-                OutlinedButton.icon(
-                  onPressed: () {
-                    controller.recordQuestAction('debt_check');
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => LoansScreen(controller: controller)));
-                  },
-                  icon: const Icon(Icons.account_balance_wallet_outlined),
-                  label: const AppText('View loans'),
-                ),
-            ]),
           ),
         ),
         Padding(

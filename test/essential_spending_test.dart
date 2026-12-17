@@ -178,7 +178,7 @@ void main() {
       ProductType.groceries: 0,
       ProductType.healthcare: 0
     });
-    expect(engine.endMonth(player).result.score, 85);
+    expect(engine.endMonth(player).result.score, 55);
     expect(engine.endMonth(player).result.unmetEssentials, isEmpty);
     final saving = player.copyWith(quests: const [
       Quest(id: 'minor_save', title: 'Allowance keeper', description: '', target: 1, rewardXp: 90),

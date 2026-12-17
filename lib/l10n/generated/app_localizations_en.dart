@@ -9,6 +9,174 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get youthRules =>
+      'Stay within your allowance (30). Save 20% for up to 25. Solve the Shop lesson (25). Complete two other learning quests (10 each).';
+
+  @override
+  String get youthDecision => 'Shop decision';
+
+  @override
+  String get youthLearn => 'Learning quests';
+
+  @override
+  String get youthSave => 'Savings';
+
+  @override
+  String get insightsTitle => 'Financial insights';
+
+  @override
+  String get insightsRecovered =>
+      'You returned to a surplus after last month’s shortfall.';
+
+  @override
+  String get insightsRun =>
+      'Three months in a row ended in deficit. Review recurring costs before adding another bill.';
+
+  @override
+  String get insightsNeeds =>
+      'Some essentials went uncovered. Set aside those amounts before optional purchases.';
+
+  @override
+  String get insightsLesson =>
+      'Try the Shop lesson next month. You can earn decision points without buying anything.';
+
+  @override
+  String get insightsFlat =>
+      'You broke even. Try leaving a small buffer for surprises.';
+
+  @override
+  String insightsDebt(String value) {
+    return 'Loan repayments used $value% of available income. Check the monthly plan before borrowing again.';
+  }
+
+  @override
+  String insightsDining(String value) {
+    return 'Dining used $value% of available income. Compare meal prices including charges.';
+  }
+
+  @override
+  String insightsSaved(String value) {
+    return 'You kept $value% of available income this month.';
+  }
+
+  @override
+  String insightsGap(String value) {
+    return 'This month’s shortfall was $value. Review your largest expense before next month.';
+  }
+
+  @override
+  String get insightsRelease => 'Student budgets and monthly feedback';
+
+  @override
+  String get insightsReleaseBody =>
+      'Earn Budget Score points through Shop lessons and learning quests before age 18. Review personalised tips after each month.';
+
+  @override
+  String get headphonesLessonTitle => 'Save for headphones';
+
+  @override
+  String get headphonesQuestion =>
+      'You need RM150 for headphones in three months. How much should you save each month?';
+
+  @override
+  String get headphonesAnswer => 'Three deposits of RM50 reach RM150.';
+
+  @override
+  String get repairLessonTitle => 'Repair or replace?';
+
+  @override
+  String get repairQuestion =>
+      'A RM90 repair and a RM360 replacement both keep your phone working for a year. Which costs less?';
+
+  @override
+  String get repairAnswer => 'Repairing saves RM270 for the same year of use.';
+
+  @override
+  String get tripLessonTitle => 'An unexpected school trip';
+
+  @override
+  String get tripQuestion =>
+      'You have RM80 left. A school trip costs RM35 and lunch costs RM25. How much can you still spend?';
+
+  @override
+  String get tripAnswer =>
+      'Reserve both costs first. RM80 minus RM60 leaves RM20.';
+
+  @override
+  String get weeklyLessonTitle => 'Plan four weeks';
+
+  @override
+  String get weeklyQuestion =>
+      'From RM100, save RM20 first. What weekly limit will last four weeks?';
+
+  @override
+  String get weeklyAnswer =>
+      'Divide the remaining RM80 by four to get RM20 per week.';
+
+  @override
+  String get bankService => 'Banking services';
+
+  @override
+  String get bankSave => 'Savings account';
+
+  @override
+  String get bankDeposit => 'Deposit';
+
+  @override
+  String get bankWithdraw => 'Withdraw';
+
+  @override
+  String get bankInterest => 'Savings interest';
+
+  @override
+  String bankCovered(String amount) {
+    return 'Savings covered $amount of the shortfall.';
+  }
+
+  @override
+  String get bankRules =>
+      'Simulated 2% per year. Each month, savings earn 2% ÷ 12 before any shortfall is covered automatically. Transfers are free.';
+
+  @override
+  String get bankAmount => 'Amount (RM)';
+
+  @override
+  String get bankMinimum => 'Minimum deposit RM 10';
+
+  @override
+  String get bankLimit => 'Enter a valid amount within the available balance.';
+
+  @override
+  String bankDone(String amount) {
+    return 'Transferred $amount';
+  }
+
+  @override
+  String get bankAfter => 'Savings after transfer';
+
+  @override
+  String get bankCash => 'Spending balance';
+
+  @override
+  String get bankExpected => 'Interest at month-end';
+
+  @override
+  String get bankLoans => 'Compare offers, review repayments or settle early.';
+
+  @override
+  String get bankRelease => 'Bank Seri Makmur';
+
+  @override
+  String get bankNew =>
+      'Visit the bank on Shopping Street to manage savings and loans.';
+
+  @override
+  String get bankAtm => 'Savings ATM';
+
+  @override
+  String get bankRetry => 'Balance changed. Check the amount and try again.';
+
+  @override
   String get releaseTitle => 'What’s new';
 
   @override
@@ -18,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get releaseVersion => 'Version';
 
   @override
-  String get releaseDate => '16 December 2026';
+  String get releaseDate => '17 December 2026';
 
   @override
   String get releaseAll => 'View all updates';
@@ -2566,6 +2734,57 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your monthly result is available in this session, but spending history could not sync to the cloud.';
 
   @override
+  String get releaseSpending => 'Spending and receipts';
+
+  @override
+  String get releaseSpendingBody =>
+      'Check your projected net, filter purchases and review refunds. Tap the pencil on your Home portrait to change your avatar.';
+
+  @override
+  String spendShare(String percent) {
+    return '$percent% of income spent';
+  }
+
+  @override
+  String get spendNoIncome => 'No income this month';
+
+  @override
+  String get purchaseSubtotal => 'Purchases shown';
+
+  @override
+  String get purchaseOutside => 'Other spending this month';
+
+  @override
+  String get purchaseCategories => 'All categories';
+
+  @override
+  String get purchaseNewest => 'Newest first';
+
+  @override
+  String get purchaseHighest => 'Highest total';
+
+  @override
+  String get purchaseLowest => 'Lowest total';
+
+  @override
+  String get purchaseRefund => 'Refund';
+
+  @override
+  String get purchaseUnit => 'Price paid per item';
+
+  @override
+  String get purchaseDeposit => 'Deposit paid';
+
+  @override
+  String get purchaseRent => 'Rent paid';
+
+  @override
+  String get purchaseFull => 'Paid in full';
+
+  @override
+  String get purchaseDetails => 'Payment details';
+
+  @override
   String get monthlySpending => 'Monthly spending';
 
   @override
@@ -3179,6 +3398,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get releaseBankruptcy => 'Bankruptcy ends the run';
+
+  @override
+  String get releaseBankruptcyBody =>
+      'Switching households or reloading now brings you back to your final results.';
+
+  @override
+  String get releaseRestart => 'A fresh start for one household';
+
+  @override
+  String get releaseRestartBody =>
+      'Review the final month, then confirm a restart. Your other household stays unchanged.';
+
+  @override
+  String get bankruptNoIncome =>
+      'No income came in this month. Next time, keep savings for bills while you look for work.';
+
+  @override
+  String get bankruptTip =>
+      'This month’s shortfall used up your savings. Next time, set aside money for essentials and unexpected bills first.';
+
+  @override
+  String get bankruptConfirm =>
+      'This clears progress for this household only, even if you leave setup. Your spending history and other household will stay saved.';
+
+  @override
+  String get bankruptGuest =>
+      'This clears your guest household and its spending history.';
+
+  @override
+  String get bankruptError =>
+      'Couldn’t confirm the reset. Check your connection and try again.';
+
+  @override
+  String bankruptSlot(String slot) {
+    return 'Household $slot';
+  }
+
+  @override
   String get gameOverBankrupt => 'Game over: bankrupt';
 
   @override
@@ -3480,7 +3738,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSpendingViewLoansToCompareMeibank =>
-      'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.';
+      'Open Shop → Bank Seri Makmur → Personal loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.';
 
   @override
   String get message3CompleteQuests => '3. Complete quests';
@@ -4861,7 +5119,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glossaryBudgetGame =>
-      'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing.';
+      'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing. Under 18, check Quests for the allowance scoring rules.';
 
   @override
   String get glossaryWellbeingTitle => 'Household wellbeing';
@@ -4882,9 +5140,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashHistory => 'History';
-
-  @override
-  String get dashEdit => 'Edit appearance';
 
   @override
   String get dashNet => 'Monthly net before event';
@@ -5290,7 +5545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get missionDebtHelp =>
-      'Open View loans in Spending to review your debt payments.';
+      'Open Personal loans at Bank Seri Makmur in the Shop to review your debt payments.';
 
   @override
   String get townWorkshop => 'Repair workshop';
@@ -5730,7 +5985,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get avatarRandom => 'Randomise avatar';
 
   @override
-  String get avatarEdit => 'Edit profile appearance';
+  String get avatarEdit => 'Change avatar';
 
   @override
   String get avatarSave => 'Save';

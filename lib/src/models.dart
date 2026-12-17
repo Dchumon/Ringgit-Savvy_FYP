@@ -302,7 +302,8 @@ class ShopItem {
   final String icon;
   final List<PaymentPlan> allowedPlans;
 
-  String get imageAsset => 'assets/images/shop/${id == 'value_rice' ? 'rice' : id}.png';
+  static String imageFor(String id) => 'assets/images/shop/${id == 'value_rice' ? 'rice' : id}.png';
+  String get imageAsset => imageFor(id);
 
   bool get canAddToBasket => allowedPlans.length == 1 && allowedPlans.single == PaymentPlan.once && type != ProductType.home && type != ProductType.car && type != ProductType.utilities;
 }
@@ -454,8 +455,14 @@ enum EmploymentNotice {
   dismissed
 }
 
+typedef YouthScore = ({int allowance, int savings, int decision, int learning});
+
 class MonthResult {
+  final YouthScore? youthScore;
+  final double savingsUsed;
   const MonthResult({
+    this.youthScore,
+    this.savingsUsed = 0,
     required this.score,
     required this.xpGained,
     required this.questsCompleted,
@@ -515,7 +522,7 @@ class SpendingMonth {
 
   factory SpendingMonth.fromResult(PlayerState before, MonthResult result) => SpendingMonth(
         month: before.month,
-        income: money(before.takeHome + before.education.refundDue),
+        income: before.availableIncome,
         score: result.score,
         balanceChange: result.balanceChange,
         eventTitle: result.event.title,
@@ -677,6 +684,9 @@ class TierPromotionOffer {
       );
 }
 
+/// The closing figures survive even if spending history has not synced yet.
+typedef BankruptcySummary = ({double net, double income, List<String> missing});
+
 class PlayerState {
   const PlayerState({
     required this.name,
@@ -695,6 +705,7 @@ class PlayerState {
     this.retirementSavings = 0,
     this.insurance = const {},
     required this.bankBalance,
+    this.savingsBalance = 0,
     required this.month,
     required this.xp,
     required this.level,
@@ -715,6 +726,7 @@ class PlayerState {
     this.walkableCommute = true,
     this.monthsWithoutShelter = 0,
     this.lastEvent,
+    this.bankruptcy,
     this.pendingEffect = FollowUp.none,
     this.loans = const [],
     this.cpiMonth,
@@ -772,6 +784,11 @@ class PlayerState {
   double takeHomeWithOffer(TierPromotionOffer offer) => copyWith(
       monthlyIncome: offer.salary + (sideJob?.monthlyPay ?? 0)).takeHome;
   final double bankBalance;
+  final double savingsBalance;
+
+  // Nominal 2% annually, credited on the closing savings balance in sen.
+  double get savingsInterest => ((savingsBalance * 100).round() + 300) ~/ 600 / 100;
+  double get availableIncome => money(takeHome + education.refundDue + savingsInterest);
   final int month;
   final int xp;
   final int level;
@@ -797,6 +814,12 @@ class PlayerState {
       !purchases.any((line) => const {'pass', 'bus_ticket', 'train_fare', 'ride_hailing_trip'}.contains(line.itemId));
   final Set<String> viewedCatalogItems;
   final LifeEvent? lastEvent;
+  final BankruptcySummary? bankruptcy;
+
+  // Legacy saves lack a flag. A utility payment can temporarily overdraw
+  // cash before payday, so check the balance before this month's purchases.
+  bool get isBankrupt => bankruptcy != null ||
+      (bankBalance < 0 && money(bankBalance + purchaseTotal) < 0);
   final FollowUp pendingEffect;
   final List<PersonalLoan> loans;
   final String? cpiMonth;
@@ -872,6 +895,7 @@ class PlayerState {
     double? retirementSavings,
     Set<Cover>? insurance,
     double? bankBalance,
+    double? savingsBalance,
     int? month,
     int? xp,
     int? level,
@@ -892,6 +916,7 @@ class PlayerState {
     int? monthsWithoutShelter,
     Set<String>? viewedCatalogItems,
     LifeEvent? lastEvent,
+    BankruptcySummary? bankruptcy,
     FollowUp? pendingEffect,
     List<PersonalLoan>? loans,
     String? cpiMonth,
@@ -917,6 +942,7 @@ class PlayerState {
         retirementSavings: retirementSavings ?? this.retirementSavings,
         insurance: insurance ?? this.insurance,
         bankBalance: money(bankBalance ?? this.bankBalance),
+        savingsBalance: money(savingsBalance ?? this.savingsBalance),
         month: month ?? this.month,
         xp: xp ?? this.xp,
         level: level ?? this.level,
@@ -937,6 +963,7 @@ class PlayerState {
         monthsWithoutShelter: monthsWithoutShelter ?? this.monthsWithoutShelter,
         viewedCatalogItems: viewedCatalogItems ?? this.viewedCatalogItems,
         lastEvent: lastEvent ?? this.lastEvent,
+        bankruptcy: bankruptcy ?? this.bankruptcy,
         pendingEffect: pendingEffect ?? this.pendingEffect,
         loans: loans ?? this.loans,
         cpiMonth: cpiMonth ?? this.cpiMonth,
@@ -961,6 +988,9 @@ class PlayerState {
         'retirementSavings': retirementSavings,
         'insurance': [for (final policy in activeCover) policy.name],
         'bankBalance': bankBalance,
+        'savingsBalance': savingsBalance,
+        if (bankruptcy case final end?)
+          'bankruptcy': {'net': end.net, 'income': end.income, 'missing': end.missing},
         'month': month,
         'xp': xp,
         'level': level,
@@ -1024,6 +1054,15 @@ class PlayerState {
       retirementSavings: (json['retirementSavings'] as num?)?.toDouble() ?? 0,
       monthlyIncome: formerOwner ? 0 : (json['monthlyIncome'] as num).toDouble(),
       bankBalance: money((json['bankBalance'] as num).toDouble()),
+      savingsBalance: money((json['savingsBalance'] as num?)?.toDouble() ?? 0),
+      bankruptcy: switch (json['bankruptcy']) {
+        final Map<String, dynamic> end => (
+          net: (end['net'] as num).toDouble(),
+          income: (end['income'] as num).toDouble(),
+          missing: List<String>.from(end['missing'] as List),
+        ),
+        _ => null,
+      },
       month: json['month'] as int,
       xp: json['xp'] as int,
       level: json['level'] as int,

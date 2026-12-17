@@ -179,5 +179,28 @@ void main() {
     rows[primary]!['state']['name'] = 'Newer household';
     await expectLater(offline.save(base), throwsA(isA<SaveConflict>()));
     expect(rows[primary]!['state']['name'], 'Newer household');
+
+    final slot = HouseholdSlot.secondary;
+    restored.activeHousehold = slot;
+    final bankrupt = second.copyWith(bankBalance: -305.20);
+    await restored.save(bankrupt);
+    final stale = GameRepository(supabaseEnabled: true)..activeHousehold = slot;
+    expect((await stale.initialize())!.isBankrupt, isTrue);
+    await restored.save(bankrupt);
+    await expectLater(stale.clearBankruptSlot(), throwsA(isA<SaveConflict>()));
+    expect(rows[secondary]!['state']['name'], 'Lee');
+    loseSaveResponse = true;
+    await expectLater(restored.clearBankruptSlot(), throwsA(isA<StateError>()));
+    loseSaveResponse = false;
+    await restored.clearBankruptSlot();
+    expect(rows[secondary]!['state']['emptySlot'], isTrue);
+    expect(rows[secondary]!['state']['name'], isNull);
+    expect(rows[primary]!['state']['name'], 'Newer household');
+    await expectLater(stale.save(bankrupt), throwsA(isA<SaveConflict>()));
+    final fresh = GameRepository(supabaseEnabled: true)..activeHousehold = slot;
+    expect(await fresh.initialize(), isNull);
+    await fresh.save(base);
+    expect((await fresh.loadHousehold(slot))!.name, base.name);
+    expect(rows[secondary]!['state']['emptySlot'], isNull);
   });
 }

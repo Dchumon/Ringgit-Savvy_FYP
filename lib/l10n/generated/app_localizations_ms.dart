@@ -9,6 +9,175 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get youthRules =>
+      'Ikut had elaun (30). Simpan 20% untuk sehingga 25 mata. Jawab latihan Kedai (25). Selesaikan dua misi pembelajaran lain (10 setiap satu).';
+
+  @override
+  String get youthDecision => 'Keputusan Kedai';
+
+  @override
+  String get youthLearn => 'Misi pembelajaran';
+
+  @override
+  String get youthSave => 'Simpanan';
+
+  @override
+  String get insightsTitle => 'Panduan kewangan';
+
+  @override
+  String get insightsRecovered =>
+      'Anda kembali mencatat lebihan selepas kekurangan bulan lalu.';
+
+  @override
+  String get insightsRun =>
+      'Tiga bulan berturut-turut mengalami defisit. Semak kos berulang sebelum menambah bil.';
+
+  @override
+  String get insightsNeeds =>
+      'Sebahagian keperluan asas belum dipenuhi. Asingkan wang untuknya sebelum pembelian pilihan.';
+
+  @override
+  String get insightsLesson =>
+      'Cuba latihan Kedai bulan depan. Anda boleh memperoleh mata keputusan tanpa membeli apa-apa.';
+
+  @override
+  String get insightsFlat =>
+      'Pendapatan dan perbelanjaan seimbang. Cuba sediakan sedikit wang untuk kecemasan.';
+
+  @override
+  String insightsDebt(String value) {
+    return 'Bayaran pinjaman menggunakan $value% pendapatan tersedia. Semak pelan bulanan sebelum meminjam lagi.';
+  }
+
+  @override
+  String insightsDining(String value) {
+    return 'Makan di luar menggunakan $value% pendapatan tersedia. Bandingkan harga makanan termasuk caj.';
+  }
+
+  @override
+  String insightsSaved(String value) {
+    return 'Anda menyimpan $value% pendapatan tersedia bulan ini.';
+  }
+
+  @override
+  String insightsGap(String value) {
+    return 'Kekurangan bulan ini ialah $value. Semak perbelanjaan terbesar sebelum bulan depan.';
+  }
+
+  @override
+  String get insightsRelease => 'Bajet pelajar dan maklum balas bulanan';
+
+  @override
+  String get insightsReleaseBody =>
+      'Sebelum umur 18 tahun, kumpul mata Skor Bajet melalui latihan Kedai dan misi pembelajaran. Semak petua peribadi setiap akhir bulan.';
+
+  @override
+  String get headphonesLessonTitle => 'Simpan untuk fon kepala';
+
+  @override
+  String get headphonesQuestion =>
+      'Anda perlukan RM150 untuk fon kepala dalam tiga bulan. Berapa perlu disimpan setiap bulan?';
+
+  @override
+  String get headphonesAnswer => 'Tiga simpanan RM50 menjadi RM150.';
+
+  @override
+  String get repairLessonTitle => 'Baiki atau ganti?';
+
+  @override
+  String get repairQuestion =>
+      'Baik pulih RM90 dan telefon ganti RM360 boleh digunakan selama setahun. Mana lebih murah?';
+
+  @override
+  String get repairAnswer =>
+      'Pembaikan menjimatkan RM270 bagi tempoh penggunaan yang sama.';
+
+  @override
+  String get tripLessonTitle => 'Lawatan sekolah mengejut';
+
+  @override
+  String get tripQuestion =>
+      'Baki anda RM80. Lawatan sekolah berharga RM35 dan makan tengah hari RM25. Berapa lagi boleh dibelanjakan?';
+
+  @override
+  String get tripAnswer =>
+      'Asingkan kedua-dua kos dahulu. RM80 tolak RM60 berbaki RM20.';
+
+  @override
+  String get weeklyLessonTitle => 'Rancang empat minggu';
+
+  @override
+  String get weeklyQuestion =>
+      'Daripada RM100, simpan RM20 dahulu. Apakah had mingguan untuk empat minggu?';
+
+  @override
+  String get weeklyAnswer =>
+      'Bahagikan baki RM80 dengan empat untuk mendapat RM20 seminggu.';
+
+  @override
+  String get bankService => 'Perkhidmatan bank';
+
+  @override
+  String get bankSave => 'Akaun simpanan';
+
+  @override
+  String get bankDeposit => 'Simpan';
+
+  @override
+  String get bankWithdraw => 'Keluarkan';
+
+  @override
+  String get bankInterest => 'Faedah simpanan';
+
+  @override
+  String bankCovered(String amount) {
+    return 'Simpanan menampung kekurangan sebanyak $amount.';
+  }
+
+  @override
+  String get bankRules =>
+      'Simulasi 2% setahun. Setiap bulan, simpanan mendapat 2% ÷ 12 sebelum kekurangan ditampung secara automatik. Pindahan percuma.';
+
+  @override
+  String get bankAmount => 'Amaun (RM)';
+
+  @override
+  String get bankMinimum => 'Simpanan minimum RM 10';
+
+  @override
+  String get bankLimit => 'Masukkan amaun yang sah dalam had baki tersedia.';
+
+  @override
+  String bankDone(String amount) {
+    return 'Berjaya memindahkan $amount';
+  }
+
+  @override
+  String get bankAfter => 'Simpanan selepas pindahan';
+
+  @override
+  String get bankCash => 'Baki belanja';
+
+  @override
+  String get bankExpected => 'Faedah akhir bulan';
+
+  @override
+  String get bankLoans => 'Bandingkan tawaran, semak ansuran atau bayar awal.';
+
+  @override
+  String get bankRelease => 'Bank Seri Makmur';
+
+  @override
+  String get bankNew =>
+      'Kunjungi bank di Jalan Beli-belah untuk mengurus simpanan dan pinjaman.';
+
+  @override
+  String get bankAtm => 'ATM simpanan';
+
+  @override
+  String get bankRetry => 'Baki berubah. Semak amaun dan cuba lagi.';
+
+  @override
   String get releaseTitle => 'Apa yang baharu';
 
   @override
@@ -18,7 +187,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get releaseVersion => 'Versi';
 
   @override
-  String get releaseDate => '16 Disember 2026';
+  String get releaseDate => '17 Disember 2026';
 
   @override
   String get releaseAll => 'Lihat semua kemas kini';
@@ -2585,6 +2754,57 @@ class AppLocalizationsMs extends AppLocalizations {
       'Keputusan bulanan anda tersedia dalam sesi ini, tetapi sejarah perbelanjaan tidak dapat disegerakkan ke awan.';
 
   @override
+  String get releaseSpending => 'Perbelanjaan dan resit';
+
+  @override
+  String get releaseSpendingBody =>
+      'Semak baki bersih bulanan, tapis pembelian dan lihat bayaran balik. Tekan pensel pada gambar di laman utama untuk menukar avatar.';
+
+  @override
+  String spendShare(String percent) {
+    return '$percent% pendapatan dibelanjakan';
+  }
+
+  @override
+  String get spendNoIncome => 'Tiada pendapatan bulan ini';
+
+  @override
+  String get purchaseSubtotal => 'Pembelian dipaparkan';
+
+  @override
+  String get purchaseOutside => 'Perbelanjaan lain bulan ini';
+
+  @override
+  String get purchaseCategories => 'Semua kategori';
+
+  @override
+  String get purchaseNewest => 'Terbaharu dahulu';
+
+  @override
+  String get purchaseHighest => 'Jumlah tertinggi';
+
+  @override
+  String get purchaseLowest => 'Jumlah terendah';
+
+  @override
+  String get purchaseRefund => 'Bayaran balik';
+
+  @override
+  String get purchaseUnit => 'Harga dibayar seunit';
+
+  @override
+  String get purchaseDeposit => 'Deposit dibayar';
+
+  @override
+  String get purchaseRent => 'Sewa dibayar';
+
+  @override
+  String get purchaseFull => 'Dibayar penuh';
+
+  @override
+  String get purchaseDetails => 'Butiran bayaran';
+
+  @override
   String get monthlySpending => 'Perbelanjaan bulanan';
 
   @override
@@ -3199,6 +3419,45 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get releaseBankruptcy => 'Permainan tamat apabila muflis';
+
+  @override
+  String get releaseBankruptcyBody =>
+      'Selepas bertukar isi rumah atau memuat semula, anda akan kembali ke keputusan akhir.';
+
+  @override
+  String get releaseRestart => 'Permulaan baharu untuk satu isi rumah';
+
+  @override
+  String get releaseRestartBody =>
+      'Semak bulan terakhir dan sahkan untuk mula semula. Isi rumah anda yang lain tidak berubah.';
+
+  @override
+  String get bankruptNoIncome =>
+      'Tiada pendapatan bulan ini. Lain kali, simpan wang untuk membayar bil semasa mencari kerja.';
+
+  @override
+  String get bankruptTip =>
+      'Kekurangan wang bulan ini menghabiskan simpanan anda. Lain kali, asingkan wang untuk keperluan asas dan bil luar jangka dahulu.';
+
+  @override
+  String get bankruptConfirm =>
+      'Kemajuan isi rumah ini sahaja akan dipadam walaupun anda keluar daripada persediaan. Sejarah perbelanjaan dan isi rumah yang lain akan kekal.';
+
+  @override
+  String get bankruptGuest =>
+      'Isi rumah tetamu dan sejarah perbelanjaannya akan dipadam.';
+
+  @override
+  String get bankruptError =>
+      'Tetapan semula tidak dapat disahkan. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String bankruptSlot(String slot) {
+    return 'Isi rumah $slot';
+  }
+
+  @override
   String get gameOverBankrupt => 'Permainan tamat: muflis';
 
   @override
@@ -3505,7 +3764,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get openSpendingViewLoansToCompareMeibank =>
-      'Buka Perbelanjaan → Lihat pinjaman untuk membandingkan simulasi Meibank, Cemerlang Bank dan Harmoni Bank. Pinjaman permainan bermula pada umur 18 tahun dan bergantung pada pendapatan bulanan. Hanya satu pinjaman peribadi boleh aktif pada satu masa. Amaun diterima menambah baki bank; ansuran bermula bulan permainan seterusnya dan dipaparkan dalam sejarah perbelanjaan. Pemain bawah 18 tahun tidak boleh meminjam atau membiayai pembelian kedai.';
+      'Buka Kedai → Bank Seri Makmur → Pinjaman peribadi untuk membandingkan simulasi Meibank, Cemerlang Bank dan Harmoni Bank. Pinjaman permainan bermula pada umur 18 tahun dan bergantung pada pendapatan bulanan. Hanya satu pinjaman peribadi boleh aktif pada satu masa. Amaun diterima menambah baki bank; ansuran bermula bulan permainan seterusnya dan dipaparkan dalam sejarah perbelanjaan. Pemain bawah 18 tahun tidak boleh meminjam atau membiayai pembelian kedai.';
 
   @override
   String get message3CompleteQuests => '3. Selesaikan misi';
@@ -4900,7 +5159,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get glossaryBudgetGame =>
-      'Penuhi sasaran keperluan asas dahulu. Berbelanja dalam pendapatan, menyimpan dan menyelesaikan misi boleh menambah bonus. Skor ini berasingan daripada kesejahteraan.';
+      'Penuhi sasaran keperluan asas dahulu. Berbelanja dalam pendapatan, menyimpan dan menyelesaikan misi boleh menambah bonus. Skor ini berasingan daripada kesejahteraan. Bawah 18 tahun, lihat markah elaun di Misi.';
 
   @override
   String get glossaryWellbeingTitle => 'Kesejahteraan isi rumah';
@@ -4921,9 +5180,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dashHistory => 'Sejarah';
-
-  @override
-  String get dashEdit => 'Ubah penampilan';
 
   @override
   String get dashNet => 'Baki bersih bulanan sebelum peristiwa';
@@ -5331,7 +5587,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get missionDebtHelp =>
-      'Buka Lihat pinjaman di Perbelanjaan untuk menyemak bayaran balik hutang anda.';
+      'Buka Pinjaman peribadi di Bank Seri Makmur dalam Kedai untuk menyemak bayaran balik hutang anda.';
 
   @override
   String get townWorkshop => 'Bengkel pembaikan';
@@ -5781,7 +6037,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get avatarRandom => 'Pilih avatar secara rawak';
 
   @override
-  String get avatarEdit => 'Ubah penampilan profil';
+  String get avatarEdit => 'Tukar avatar';
 
   @override
   String get avatarSave => 'Simpan';

@@ -56,7 +56,7 @@ class _MonthlyBoard extends StatelessWidget {
         : -1;
     final strings = appStrings(context);
     final done = quests.where((quest) => quest.complete).length;
-    final routineNet = controller.engine.projectedShoppingNet(player) +
+    final routineNet = controller.engine.projectedShoppingNet(player) - player.savingsInterest +
         player.earlyDebtSettlements;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -77,6 +77,9 @@ class _MonthlyBoard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (player.isMinor)
+                  Padding(padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(strings.youthRules)),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(

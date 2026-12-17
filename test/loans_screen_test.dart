@@ -9,6 +9,7 @@ import 'package:rumah_ku_game/src/localization.dart';
 import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/assets_screen.dart';
 import 'package:rumah_ku_game/src/screens/budget_screen.dart';
+import 'package:rumah_ku_game/src/screens/bank_screen.dart';
 import 'package:rumah_ku_game/src/screens/loans_screen.dart';
 import 'package:rumah_ku_game/src/services/repository.dart';
 import 'package:rumah_ku_game/src/widgets/common.dart' show ringgit;
@@ -139,11 +140,14 @@ void main() {
     expect(find.text(s.firstPaymentDueAtTheEndOf('2')), findsOneWidget);
   });
 
-  testWidgets('Spending opens the loan comparison and accepts a quoted loan', (tester) async {
+  testWidgets('Bank opens loan comparison and accepts a quoted loan without a Spending shortcut', (tester) async {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: BudgetScreen(controller: controller))));
-    await tester.scrollUntilVisible(find.text('View loans').hitTestable(), 150, scrollable: find.byType(Scrollable));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('View loans'));
+    await tester.scrollUntilVisible(find.text('Groceries'), 150, scrollable: find.byType(Scrollable));
+    expect(find.text('View loans'), findsNothing);
+    expect(find.text('Loans'), findsNothing);
+    await tester.pumpWidget(MaterialApp(home: BankScreen(controller: controller)));
+    await tester.ensureVisible(find.text('Personal loans'));
+    await tester.tap(find.text('Personal loans'));
     await tester.pumpAndSettle();
     expect(find.text('Personal loans'), findsOneWidget);
     await tester.ensureVisible(find.text('Review loan').first);

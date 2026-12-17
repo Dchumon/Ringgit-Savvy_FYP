@@ -24,7 +24,7 @@ void main() {
       final locale = Locale(lang);
       final s = lookupAppLocalizations(locale);
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('ringgitSavvy.lastReleaseSeen', '6.3');
+      await prefs.setString('ringgitSavvy.lastReleaseSeen', releaseVersion);
       await tester.binding.setSurfaceSize(Size(lang == 'ms' ? 320 : 1024, 700));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(app(lang: lang));
@@ -85,7 +85,7 @@ void main() {
       }
       await toggle(archive);
       expect(find.text('${s.releaseVersion} 1.x'), findsNothing);
-      expect(prefs.getString('ringgitSavvy.lastReleaseSeen'), '6.3');
+      expect(prefs.getString('ringgitSavvy.lastReleaseSeen'), releaseVersion);
       expect(tester.takeException(), isNull);
     });
   }
@@ -111,7 +111,7 @@ void main() {
   testWidgets('old version opens a scrollable Malay announcement and history',
       (tester) async {
     SharedPreferences.setMockInitialValues(
-        {'ringgitSavvy.lastReleaseSeen': '6.2'});
+        {'ringgitSavvy.lastReleaseSeen': '6.3'});
     await tester.binding.setSurfaceSize(const Size(320, 610));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final s = lookupAppLocalizations(const Locale('ms'));
@@ -125,6 +125,9 @@ void main() {
     final tile = find.textContaining('6.2');
     await tester.scrollUntilVisible(tile, 160,
         scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
     expect(find.text(s.releaseStress), findsOneWidget);

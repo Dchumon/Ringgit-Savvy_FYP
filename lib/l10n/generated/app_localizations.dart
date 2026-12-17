@@ -98,6 +98,288 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @youthRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay within your allowance (30). Save 20% for up to 25. Solve the Shop lesson (25). Complete two other learning quests (10 each).'**
+  String get youthRules;
+
+  /// No description provided for @youthDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop decision'**
+  String get youthDecision;
+
+  /// No description provided for @youthLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning quests'**
+  String get youthLearn;
+
+  /// No description provided for @youthSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get youthSave;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsRecovered.
+  ///
+  /// In en, this message translates to:
+  /// **'You returned to a surplus after last month’s shortfall.'**
+  String get insightsRecovered;
+
+  /// No description provided for @insightsRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Three months in a row ended in deficit. Review recurring costs before adding another bill.'**
+  String get insightsRun;
+
+  /// No description provided for @insightsNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Some essentials went uncovered. Set aside those amounts before optional purchases.'**
+  String get insightsNeeds;
+
+  /// No description provided for @insightsLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the Shop lesson next month. You can earn decision points without buying anything.'**
+  String get insightsLesson;
+
+  /// No description provided for @insightsFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'You broke even. Try leaving a small buffer for surprises.'**
+  String get insightsFlat;
+
+  /// No description provided for @insightsDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan repayments used {value}% of available income. Check the monthly plan before borrowing again.'**
+  String insightsDebt(String value);
+
+  /// No description provided for @insightsDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining used {value}% of available income. Compare meal prices including charges.'**
+  String insightsDining(String value);
+
+  /// No description provided for @insightsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept {value}% of available income this month.'**
+  String insightsSaved(String value);
+
+  /// No description provided for @insightsGap.
+  ///
+  /// In en, this message translates to:
+  /// **'This month’s shortfall was {value}. Review your largest expense before next month.'**
+  String insightsGap(String value);
+
+  /// No description provided for @insightsRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Student budgets and monthly feedback'**
+  String get insightsRelease;
+
+  /// No description provided for @insightsReleaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn Budget Score points through Shop lessons and learning quests before age 18. Review personalised tips after each month.'**
+  String get insightsReleaseBody;
+
+  /// No description provided for @headphonesLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for headphones'**
+  String get headphonesLessonTitle;
+
+  /// No description provided for @headphonesQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You need RM150 for headphones in three months. How much should you save each month?'**
+  String get headphonesQuestion;
+
+  /// No description provided for @headphonesAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Three deposits of RM50 reach RM150.'**
+  String get headphonesAnswer;
+
+  /// No description provided for @repairLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair or replace?'**
+  String get repairLessonTitle;
+
+  /// No description provided for @repairQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'A RM90 repair and a RM360 replacement both keep your phone working for a year. Which costs less?'**
+  String get repairQuestion;
+
+  /// No description provided for @repairAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairing saves RM270 for the same year of use.'**
+  String get repairAnswer;
+
+  /// No description provided for @tripLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected school trip'**
+  String get tripLessonTitle;
+
+  /// No description provided for @tripQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'You have RM80 left. A school trip costs RM35 and lunch costs RM25. How much can you still spend?'**
+  String get tripQuestion;
+
+  /// No description provided for @tripAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve both costs first. RM80 minus RM60 leaves RM20.'**
+  String get tripAnswer;
+
+  /// No description provided for @weeklyLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan four weeks'**
+  String get weeklyLessonTitle;
+
+  /// No description provided for @weeklyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'From RM100, save RM20 first. What weekly limit will last four weeks?'**
+  String get weeklyQuestion;
+
+  /// No description provided for @weeklyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide the remaining RM80 by four to get RM20 per week.'**
+  String get weeklyAnswer;
+
+  /// No description provided for @bankService.
+  ///
+  /// In en, this message translates to:
+  /// **'Banking services'**
+  String get bankService;
+
+  /// No description provided for @bankSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings account'**
+  String get bankSave;
+
+  /// No description provided for @bankDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get bankDeposit;
+
+  /// No description provided for @bankWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get bankWithdraw;
+
+  /// No description provided for @bankInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings interest'**
+  String get bankInterest;
+
+  /// No description provided for @bankCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings covered {amount} of the shortfall.'**
+  String bankCovered(String amount);
+
+  /// No description provided for @bankRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated 2% per year. Each month, savings earn 2% ÷ 12 before any shortfall is covered automatically. Transfers are free.'**
+  String get bankRules;
+
+  /// No description provided for @bankAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (RM)'**
+  String get bankAmount;
+
+  /// No description provided for @bankMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum deposit RM 10'**
+  String get bankMinimum;
+
+  /// No description provided for @bankLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount within the available balance.'**
+  String get bankLimit;
+
+  /// No description provided for @bankDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferred {amount}'**
+  String bankDone(String amount);
+
+  /// No description provided for @bankAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings after transfer'**
+  String get bankAfter;
+
+  /// No description provided for @bankCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending balance'**
+  String get bankCash;
+
+  /// No description provided for @bankExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest at month-end'**
+  String get bankExpected;
+
+  /// No description provided for @bankLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare offers, review repayments or settle early.'**
+  String get bankLoans;
+
+  /// No description provided for @bankRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Seri Makmur'**
+  String get bankRelease;
+
+  /// No description provided for @bankNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the bank on Shopping Street to manage savings and loans.'**
+  String get bankNew;
+
+  /// No description provided for @bankAtm.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings ATM'**
+  String get bankAtm;
+
+  /// No description provided for @bankRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance changed. Check the amount and try again.'**
+  String get bankRetry;
+
   /// No description provided for @releaseTitle.
   ///
   /// In en, this message translates to:
@@ -119,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @releaseDate.
   ///
   /// In en, this message translates to:
-  /// **'16 December 2026'**
+  /// **'17 December 2026'**
   String get releaseDate;
 
   /// No description provided for @releaseAll.
@@ -4556,6 +4838,102 @@ abstract class AppLocalizations {
   /// **'Your monthly result is available in this session, but spending history could not sync to the cloud.'**
   String get yourMonthlyResultIsAvailableInThis;
 
+  /// No description provided for @releaseSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending and receipts'**
+  String get releaseSpending;
+
+  /// No description provided for @releaseSpendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your projected net, filter purchases and review refunds. Tap the pencil on your Home portrait to change your avatar.'**
+  String get releaseSpendingBody;
+
+  /// No description provided for @spendShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of income spent'**
+  String spendShare(String percent);
+
+  /// No description provided for @spendNoIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'No income this month'**
+  String get spendNoIncome;
+
+  /// No description provided for @purchaseSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases shown'**
+  String get purchaseSubtotal;
+
+  /// No description provided for @purchaseOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Other spending this month'**
+  String get purchaseOutside;
+
+  /// No description provided for @purchaseCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get purchaseCategories;
+
+  /// No description provided for @purchaseNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get purchaseNewest;
+
+  /// No description provided for @purchaseHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest total'**
+  String get purchaseHighest;
+
+  /// No description provided for @purchaseLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest total'**
+  String get purchaseLowest;
+
+  /// No description provided for @purchaseRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get purchaseRefund;
+
+  /// No description provided for @purchaseUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Price paid per item'**
+  String get purchaseUnit;
+
+  /// No description provided for @purchaseDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit paid'**
+  String get purchaseDeposit;
+
+  /// No description provided for @purchaseRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent paid'**
+  String get purchaseRent;
+
+  /// No description provided for @purchaseFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in full'**
+  String get purchaseFull;
+
+  /// No description provided for @purchaseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details'**
+  String get purchaseDetails;
+
   /// No description provided for @monthlySpending.
   ///
   /// In en, this message translates to:
@@ -5552,6 +5930,66 @@ abstract class AppLocalizations {
   /// **'{arg0} Career updated: {arg1}.'**
   String careerUpdated(String arg0, String arg1);
 
+  /// No description provided for @releaseBankruptcy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bankruptcy ends the run'**
+  String get releaseBankruptcy;
+
+  /// No description provided for @releaseBankruptcyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching households or reloading now brings you back to your final results.'**
+  String get releaseBankruptcyBody;
+
+  /// No description provided for @releaseRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh start for one household'**
+  String get releaseRestart;
+
+  /// No description provided for @releaseRestartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the final month, then confirm a restart. Your other household stays unchanged.'**
+  String get releaseRestartBody;
+
+  /// No description provided for @bankruptNoIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'No income came in this month. Next time, keep savings for bills while you look for work.'**
+  String get bankruptNoIncome;
+
+  /// No description provided for @bankruptTip.
+  ///
+  /// In en, this message translates to:
+  /// **'This month’s shortfall used up your savings. Next time, set aside money for essentials and unexpected bills first.'**
+  String get bankruptTip;
+
+  /// No description provided for @bankruptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears progress for this household only, even if you leave setup. Your spending history and other household will stay saved.'**
+  String get bankruptConfirm;
+
+  /// No description provided for @bankruptGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears your guest household and its spending history.'**
+  String get bankruptGuest;
+
+  /// No description provided for @bankruptError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm the reset. Check your connection and try again.'**
+  String get bankruptError;
+
+  /// No description provided for @bankruptSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Household {slot}'**
+  String bankruptSlot(String slot);
+
   /// No description provided for @gameOverBankrupt.
   ///
   /// In en, this message translates to:
@@ -6035,7 +6473,7 @@ abstract class AppLocalizations {
   /// No description provided for @openSpendingViewLoansToCompareMeibank.
   ///
   /// In en, this message translates to:
-  /// **'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'**
+  /// **'Open Shop → Bank Seri Makmur → Personal loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'**
   String get openSpendingViewLoansToCompareMeibank;
 
   /// No description provided for @message3CompleteQuests.
@@ -8436,7 +8874,7 @@ abstract class AppLocalizations {
   /// No description provided for @glossaryBudgetGame.
   ///
   /// In en, this message translates to:
-  /// **'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing.'**
+  /// **'Cover essential targets first. Staying within income, saving and completing quests can add bonuses. This score is separate from wellbeing. Under 18, check Quests for the allowance scoring rules.'**
   String get glossaryBudgetGame;
 
   /// No description provided for @glossaryWellbeingTitle.
@@ -8474,12 +8912,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History'**
   String get dashHistory;
-
-  /// No description provided for @dashEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit appearance'**
-  String get dashEdit;
 
   /// No description provided for @dashNet.
   ///
@@ -9174,7 +9606,7 @@ abstract class AppLocalizations {
   /// No description provided for @missionDebtHelp.
   ///
   /// In en, this message translates to:
-  /// **'Open View loans in Spending to review your debt payments.'**
+  /// **'Open Personal loans at Bank Seri Makmur in the Shop to review your debt payments.'**
   String get missionDebtHelp;
 
   /// No description provided for @townWorkshop.
@@ -9984,7 +10416,7 @@ abstract class AppLocalizations {
   /// No description provided for @avatarEdit.
   ///
   /// In en, this message translates to:
-  /// **'Edit profile appearance'**
+  /// **'Change avatar'**
   String get avatarEdit;
 
   /// No description provided for @avatarSave.

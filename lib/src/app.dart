@@ -163,7 +163,7 @@ class _RinggitSavvyAppState extends State<RinggitSavvyApp> {
                             : controller.player == null
                                 ? OnboardingScreen(key: ValueKey(controller.householdSlot), controller: controller)
                                 : ReleaseGate(
-                                    ready: controller.selectedTab == 0 &&
+                                    ready: !controller.player!.isBankrupt && controller.selectedTab == 0 &&
                                         !controller.player!.education.needsChoice,
                                     child: ShellScreen(key: ValueKey(controller.householdSlot), controller: controller),
                                   ),
@@ -550,7 +550,26 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool transferSavings(PlayerState expected, int sen, {required bool deposit}) {
+    if (!identical(player, expected) || expected.isBankrupt || switchingHousehold ||
+        loanSaving || saving || saveConflict || canRetrySave || sen < (deposit ? 1000 : 1)) {
+      return false;
+    }
+    final cash = (expected.bankBalance * 100).round();
+    final saved = (expected.savingsBalance * 100).round();
+    if (sen > (deposit ? cash : saved)) return false;
+    final delta = deposit ? sen : -sen;
+    player = expected.copyWith(
+      bankBalance: (cash - delta) / 100,
+      savingsBalance: (saved + delta) / 100,
+    );
+    notifyListeners();
+    unawaited(_save());
+    return true;
+  }
+
   Future<String?> takeLoan(String offerId, double amount, int years) async {
+    if (player?.isBankrupt == true) return 'Game over: bankrupt';
     if (loanSaving) return 'Your loan is being saved.';
     final outcome = engine.takeLoan(player!, offerId, amount, years);
     if (outcome.error != null) return outcome.error;
@@ -873,6 +892,7 @@ class GameController extends ChangeNotifier {
 
   (PlayerState, String?) _applyPurchase(
       PlayerState p, ShopItem item, PaymentPlan plan, int quantity) {
+    if (p.isBankrupt) return (p, 'Game over: bankrupt');
     if (item.id.startsWith('flight_')) {
       final flight = ReturnFlight.lookup(item.id);
       if (flight == null || quantity < 1 || quantity > p.householdSize) {
@@ -1090,6 +1110,7 @@ class GameController extends ChangeNotifier {
   }
 
   Future<MonthResult> endMonth({LifeEvent? resolvedEvent}) async {
+    if (player!.isBankrupt) throw StateError('Game over: bankrupt');
     if (utilityBillOutstanding > 0) {
       throw StateError('Pay your utility receipt before ending the month.');
     }
@@ -1124,8 +1145,32 @@ class GameController extends ChangeNotifier {
   }
 
   Future<void> restart() async {
+    final previous = player;
+    if (previous?.isBankrupt == true && !guestMode) {
+      if (!canUseHouseholdProfiles || switchingHousehold || saving ||
+          loanSaving || saveConflict || canRetrySave) {
+        return;
+      }
+      final slot = householdSlot;
+      final user = repository.currentUser!.id;
+      saving = true;
+      notifyListeners();
+      try {
+        await repository.clearBankruptSlot();
+        if (_disposed || householdSlot != slot || user != repository.currentUser?.id ||
+            !identical(player, previous)) {
+          return;
+        }
+      } on SaveConflict {
+        saveError = _conflictMessage;
+        return;
+      } finally {
+        saving = false;
+        if (!_disposed) notifyListeners();
+      }
+    }
     player = null;
-    spendingHistory = [];
+    if (previous?.isBankrupt != true || guestMode) spendingHistory = [];
     selectedTab = 0;
     notifyListeners();
   }

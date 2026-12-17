@@ -418,7 +418,7 @@ class GameEngine {
             });
 
   double projectedShoppingNet(PlayerState player, {double basketTotal = 0, Iterable<String> basketIds = const []}) =>
-      money(_cashFlowAtClose(player, assetPaymentsFor(player), basketIds: basketIds) -
+      money(player.savingsInterest + _cashFlowAtClose(player, assetPaymentsFor(player), basketIds: basketIds) -
       player.purchaseTotal -
       basketTotal -
       (essentialGapsFor(player)[ProductType.utilities] ?? 0));
@@ -1057,10 +1057,16 @@ class GameEngine {
     final closeoutChange = money(_cashFlowAtClose(player, debtPayments) - event.cost);
     // Round at the ledger boundary so a rounding residue cannot turn a
     // break-even month into a shortfall.
-    final netChange = money(closeoutChange - player.purchaseTotal);
+    final cash = money(player.bankBalance + closeoutChange);
+    final savings = money(player.savingsBalance + player.savingsInterest);
+    final savingsUsed = min(savings, max(0.0, -cash));
+    final closingCash = money(cash + savingsUsed);
+    // Transfers are internal. Interest belongs in the ledger, not spending performance.
+    final routineNet = money(closeoutChange - player.purchaseTotal);
+    final netChange = money(routineNet + player.savingsInterest);
     // A one-off payoff belongs in the cash report. Routine budget and job
     // checks measure whether the household can cover its regular expenses.
-    final change = ((netChange + player.earlyDebtSettlements) * 100).round() / 100;
+    final change = ((routineNet + player.earlyDebtSettlements) * 100).round() / 100;
     final slip = player.payslip;
     final savingsRate = slip.takeHome > 0
         ? change / slip.takeHome
@@ -1091,13 +1097,13 @@ class GameEngine {
     // be checked here without making score and stress depend on each other.
     final baseStress = (player.lacksShelter ? 14 : 0) +
         (player.lacksTransport ? 5 : 0) +
-        (player.bankBalance + closeoutChange < 0 ? 5 : 0) +
+        (closingCash < 0 ? 5 : 0) +
         shopping.stress + previous.stress + effect.stress +
         monthlyEffects.stress;
     final evaluatedQuests = currentQuests(player).map((quest) {
       final rate = _questSavingsRate(quest.id);
       final requirements = rate == null ? null : _budgetCheck(
-          rate, slip.takeHome, quest.id == 'emergency' ? netChange : change, missing);
+          rate, slip.takeHome, quest.id == 'emergency' ? routineNet : change, missing);
       final completedAtMonthEnd = requirements != null
           ? !requirements.needsIncome &&
               requirements.gaps.isEmpty &&
@@ -1129,7 +1135,24 @@ class GameEngine {
     score += savingsRate.clamp(-.50, .30) * 50;
     score += min(completed * 5, 15);
     // The 80+ band requires every essential, even when bonus quests are done.
-    final budgetScore = (score * essentialCoverage)
+    // Only active learning counts here. Allowance and savings already
+    // receive their own points and the Shop decision is scored separately.
+    YouthScore? youth;
+    if (player.isMinor) {
+      final lesson = ShoppingLesson.forPlayer(player).id;
+      final passed = evaluatedQuests.where((q) => q.complete).map((q) => q.id).toSet();
+      final decision = passed.remove(lesson);
+      passed.removeAll({'minor_budget', 'minor_save'});
+      youth = (
+        allowance: change >= 0 ? 30 : 0,
+        savings: savingsRate >= .20 ? 25 : (savingsRate.clamp(0.0, .20) * 125).floor(),
+        decision: decision ? 25 : 0,
+        learning: min(2, passed.length) * 10,
+      );
+    }
+    final budgetScore = youth != null
+        ? youth.allowance + youth.savings + youth.decision + youth.learning
+        : (score * essentialCoverage)
         .round().clamp(0, unmetEssentials.isEmpty ? 100 : 79);
     final employment = player.employment;
     final working = player.salaried;
@@ -1293,7 +1316,12 @@ class GameEngine {
                   ? player.monthlyIncome
                   : player.monthlyIncome,
       retirementSavings: ((player.retirementSavings + slip.retirementCredit) * 100).round() / 100,
-      bankBalance: player.bankBalance + closeoutChange,
+      bankBalance: closingCash,
+      savingsBalance: savings - savingsUsed,
+      bankruptcy: closingCash < 0
+          ? (net: netChange, income: player.availableIncome,
+              missing: unmetEssentials)
+          : null,
       purchaseSpending: const {},
       purchases: const [],
       month: player.month + 1,
@@ -1341,6 +1369,8 @@ class GameEngine {
             'Tuition': education.payable(player.age),
           if (education.repayment > 0) 'PTPTN repayment': education.repayment,
         },
+        youthScore: youth,
+        savingsUsed: savingsUsed,
         balanceChange: netChange,
         assetPayments: debtPayments,
         tierMessage: null,

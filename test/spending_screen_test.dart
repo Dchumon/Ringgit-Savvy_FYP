@@ -7,6 +7,7 @@ import 'package:rumah_ku_game/src/models.dart';
 import 'package:rumah_ku_game/src/screens/budget_screen.dart';
 import 'package:rumah_ku_game/src/screens/inflation_screen.dart';
 import 'package:rumah_ku_game/src/widgets/spending_pie.dart';
+import 'package:rumah_ku_game/src/widgets/spending_overview.dart';
 import 'package:rumah_ku_game/src/widgets/common.dart';
 
 class SpendingController extends Fake implements GameController {
@@ -28,10 +29,16 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(body: BudgetScreen(controller: SpendingController(player))),
     ));
+    final allowanceBar = find.descendant(
+        of: find.byType(SpendingOverview),
+        matching: find.byType(LinearProgressIndicator));
+    expect(tester.widget<LinearProgressIndicator>(allowanceBar).value, 0.0);
     await tester.scrollUntilVisible(find.text('Groceries'), 200,
         scrollable: find.byType(Scrollable));
     expect(find.textContaining('Covered by parents or guardians'), findsNWidgets(2));
-    expect(find.byType(LinearProgressIndicator), findsNothing);
+    // Guardian-covered categories must never divide spending by a zero target.
+    expect(find.byType(LinearProgressIndicator).evaluate().toSet()
+        .difference(allowanceBar.evaluate().toSet()), isEmpty);
     expect(tester.takeException(), isNull);
   });
 

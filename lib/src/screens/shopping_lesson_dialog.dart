@@ -11,12 +11,12 @@ Future<void> showShoppingLesson(
   final player = controller.player!;
   final lesson = ShoppingLesson.forPlayer(player);
   final ids = switch (lesson) {
-    ShoppingLesson.annual || ShoppingLesson.goal || ShoppingLesson.borrowing || ShoppingLesson.allowance => <String>[],
     ShoppingLesson.unitPrice => [player.isMinor ? 'snack_pack' : 'rice'],
     ShoppingLesson.deal => [player.isMinor ? 'school_stationery' : 'eggs'],
     ShoppingLesson.needs => player.isMinor
         ? ['school_stationery', 'lunch_ingredients', 'snack_pack']
         : ['basket', 'clinic', 'museum_entry'],
+    _ => <String>[],
   };
   final items = [
     for (final id in ids)
@@ -67,7 +67,7 @@ class _ShoppingLessonDialogState extends State<_ShoppingLessonDialog> {
       ShoppingLesson.unitPrice => _comparison(context, unitPrice: true),
       ShoppingLesson.deal => _comparison(context, unitPrice: false),
       ShoppingLesson.needs => _practiceBasket(context),
-      ShoppingLesson.annual || ShoppingLesson.goal || ShoppingLesson.allowance || ShoppingLesson.borrowing => _moneyQuestion(context),
+      _ => _moneyQuestion(context),
     };
 
     return AlertDialog(
@@ -122,8 +122,33 @@ class _ShoppingLessonDialogState extends State<_ShoppingLessonDialog> {
     );
   }
 
-  (String, String, bool, bool, List<Widget>) _moneyQuestion(BuildContext context) {
+  (String, String, bool, bool, List<Widget>) _moneyQuestion(
+      BuildContext context) {
     final (prompt, options, correct, feedback) = switch (widget.lesson) {
+      ShoppingLesson.headphones => (
+          'You need RM150 for headphones in three months. How much should you save each month?',
+          ['RM 30', 'RM 50'],
+          1,
+          'Three deposits of RM50 reach RM150.'
+        ),
+      ShoppingLesson.repair => (
+          'A RM90 repair and a RM360 replacement both keep your phone working for a year. Which costs less?',
+          ['RM 90', 'RM 360'],
+          0,
+          'Repairing saves RM270 for the same year of use.'
+        ),
+      ShoppingLesson.trip => (
+          'You have RM80 left. A school trip costs RM35 and lunch costs RM25. How much can you still spend?',
+          ['RM 45', 'RM 20'],
+          1,
+          'Reserve both costs first. RM80 minus RM60 leaves RM20.'
+        ),
+      ShoppingLesson.weekly => (
+          'From RM100, save RM20 first. What weekly limit will last four weeks?',
+          ['RM 20', 'RM 25'],
+          0,
+          'Divide the remaining RM80 by four to get RM20 per week.'
+        ),
       ShoppingLesson.goal => (
           'A school bag costs RM60. You have RM15 and three months to save. How much each month?',
           ['RM 10', 'RM 15'],

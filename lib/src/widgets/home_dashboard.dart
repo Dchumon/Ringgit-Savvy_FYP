@@ -263,15 +263,32 @@ class HomeDashboard extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         IconButton(
-            tooltip: s.dashEdit,
+            tooltip: s.avatarEdit,
             onPressed: controller.switchingHousehold
                 ? null
                 : () => editAvatar(context, controller),
-            icon: MoodPortrait(
+            icon: Stack(children: [
+              MoodPortrait(
                 id: p.avatarId,
                 mood: AvatarMood.fromWellbeing(p.wellbeing),
                 size: 56,
-                active: controller.selectedTab == 0)),
+                active: controller.selectedTab == 0),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: colors.primary,
+                    border: Border.all(color: colors.surface, width: 1.5),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(Icons.edit_rounded, size: 13, color: colors.onPrimary),
+                  ),
+                ),
+              ),
+            ])),
         Expanded(
             flex: 3,
             child:
@@ -416,7 +433,7 @@ class _BalanceScene extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.bANKBALANCE,
+                  Text(player.savingsBalance > 0 ? s.bankCash : s.bANKBALANCE,
                       style: const TextStyle(
                           letterSpacing: 1.2,
                           fontSize: 12,
@@ -570,8 +587,10 @@ class MonthlyPlan extends StatelessWidget {
           label: Text(s.paySlip)),
       const SizedBox(height: 12),
       for (final (label, amount) in [
-        (s.bANKBALANCE, p.bankBalance),
+        (p.savingsBalance > 0 ? s.bankCash : s.bANKBALANCE, p.bankBalance),
+        if (p.savingsBalance > 0) (s.bankSave, p.savingsBalance),
         (p.isMinor ? s.allowance : s.payIncome, p.takeHome),
+        if (p.savingsBalance > 0) (s.bankInterest, p.savingsInterest),
         if (p.education.refundDue > 0)
           (
             translate(context, 'Employer reimbursement due this month'),

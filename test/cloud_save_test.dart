@@ -69,6 +69,13 @@ class ProfileRepository extends SaveRepository {
   bool otherProfileUnavailable = false;
 
   @override
+  Future<void> clearBankruptSlot() async {
+    if (failSave) throw StateError('Offline');
+    if (conflict) throw SaveConflict();
+    profiles.remove(activeHousehold);
+  }
+
+  @override
   Future<PlayerState?> initialize() async {
     cloudConnected = true;
     return loadHousehold(activeHousehold);
@@ -119,6 +126,33 @@ void main() {
   SaveRepository savedRepository() => SaveRepository()
     ..stored = GameEngine().createPlayer('Saved family', 30, HouseholdTier.B40)
         .copyWith(month: 6, bankBalance: 2345, purchaseSpending: const {'Groceries': 50});
+
+  test('ATM changes persist only in the selected household and stale taps are rejected', () async {
+    final base = GameEngine().createPlayer('Family', 25, HouseholdTier.B40)
+        .copyWith(bankBalance: 100);
+    final repo = ProfileRepository()
+      ..profiles[HouseholdSlot.primary] = base
+      ..profiles[HouseholdSlot.secondary] = base;
+    final c = GameController(repo);
+    addTearDown(c.dispose);
+    await c.initialize();
+    final before = c.player!;
+    expect(c.transferSavings(before, 999, deposit: true), isFalse);
+    expect(c.transferSavings(before, 10001, deposit: true), isFalse);
+    expect(c.transferSavings(before, 1250, deposit: true), isTrue);
+    expect(c.transferSavings(before, 1250, deposit: true), isFalse);
+    await c.retryCloudSave();
+    await c.switchHousehold();
+    expect(c.player!.savingsBalance, 0);
+    await c.switchHousehold();
+    expect(c.player!.savingsBalance, 12.50);
+    expect(c.player!.bankBalance, 87.50);
+    expect(c.transferSavings(c.player!, 1251, deposit: false), isFalse);
+    expect(c.transferSavings(c.player!, 1250, deposit: false), isTrue);
+    await c.retryCloudSave();
+    expect(c.player!.bankBalance, 100);
+    expect(c.player!.purchaseTotal, 0);
+  });
 
   test('a stale cloud save explains why retry cannot replace it', () async {
     final repository = savedRepository()..conflict = true;
@@ -212,7 +246,7 @@ void main() {
     await tester.ensureVisible(find.text(updates));
     await tester.tap(find.text(updates));
     await tester.pumpAndSettle();
-    expect(find.text('Version 6.3'), findsOneWidget);
+    expect(find.text('Version 6.5'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Reset progress'));
@@ -222,6 +256,44 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(controller.player!.name, 'Family');
+  });
+
+  testWidgets('Home avatar saves per household and Settings can cancel an edit',
+      (tester) async {
+    final first = GameEngine().createPlayer('Family', 25, HouseholdTier.B40)
+        .copyWith(avatarId: 'malay_male');
+    final repo = ProfileRepository()
+      ..cloudConnected = true
+      ..profiles[HouseholdSlot.primary] = first
+      ..profiles[HouseholdSlot.secondary] = first;
+    final controller = GameController(repo)
+      ..sessionSelected = true
+      ..player = first;
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(MaterialApp(home: ListenableBuilder(
+      listenable: controller,
+      builder: (_, __) => ShellScreen(controller: controller),
+    )));
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+    final edit = find.byTooltip('Change avatar');
+    expect(find.descendant(of: edit, matching: find.byIcon(Icons.edit_rounded)), findsOneWidget);
+    await tap(edit);
+    await tap(find.text('Malay female'));
+    await tap(find.text('Save'));
+    expect(controller.player!.avatarId, 'malay_female');
+    expect((await repo.initialize())!.avatarId, 'malay_female');
+    expect(repo.profiles[HouseholdSlot.secondary]!.avatarId, 'malay_male');
+    await tap(find.byType(SettingsButton));
+    await tap(find.text('Change avatar'));
+    await tap(find.text('Malay male'));
+    await tap(find.text('Cancel'));
+    expect(controller.player!.avatarId, 'malay_female');
+    expect(controller.player!.bankBalance, first.bankBalance);
   });
 
   testWidgets('signed-in players can return from an empty second household slot',
@@ -252,6 +324,116 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.player!.name, 'Primary family');
     expect(find.byType(ShellScreen), findsOneWidget);
+  });
+
+  testWidgets('bankruptcy survives switching, confirmed restart leaves setup empty',
+      (tester) async {
+    final first = GameEngine().createPlayer('Primary family', 25, HouseholdTier.B40);
+    final second = GameEngine().createPlayer('Second family', 30, HouseholdTier.B40)
+        .copyWith(month: 9, bankBalance: 100, monthlyIncome: 0,
+            employment: const Employment(seekingWork: true));
+    final repo = ProfileRepository()
+      ..profiles[HouseholdSlot.primary] = first
+      ..profiles[HouseholdSlot.secondary] = second;
+    final c = GameController(repo);
+    addTearDown(c.dispose);
+    SharedPreferences.setMockInitialValues({});
+    await tester.runAsync(c.initialize);
+    expect(await c.switchHousehold(), isNull);
+    final result = await c.endMonth(resolvedEvent: const LifeEvent('Bill', '', 405.20, 'bill'));
+    await tester.pumpAndSettle();
+    expect(c.player!.isBankrupt, isTrue);
+    expect(c.player!.bankruptcy!.net, result.balanceChange);
+    await expectLater(c.endMonth(), throwsStateError);
+    await tester.runAsync(c.useAccount);
+    expect(c.player!.bankruptcy!.missing, result.unmetEssentials);
+    await tester.pumpWidget(MaterialApp(home: AnimatedBuilder(
+      animation: c,
+      builder: (_, __) => c.player == null
+          ? OnboardingScreen(controller: c)
+          : ShellScreen(key: ValueKey(c.householdSlot), controller: c),
+    )));
+    Future<void> tap(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    final gameOver = find.text('Game over: bankrupt');
+    final start = find.text('Start again');
+    expect(gameOver, findsOneWidget);
+    expect(find.textContaining('Month 9'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
+    await tap(find.text('View spending history'));
+    expect(find.text('Spending history'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap(start);
+    await tap(find.text('Cancel'));
+    await tap(find.text('Open household 1'));
+    expect(c.player!.name, first.name);
+    Future<void> reopen() async {
+      await tap(find.byType(SettingsButton));
+      await tap(find.text('Open household 2'));
+    }
+
+    await reopen();
+    expect(gameOver, findsOneWidget);
+    repo.failSave = true;
+    await tap(start);
+    await tap(find.text('Reset progress'));
+    expect(gameOver, findsOneWidget);
+    expect(repo.profiles[HouseholdSlot.secondary]!.isBankrupt, isTrue);
+    repo.failSave = false;
+    await tap(start);
+    await tap(find.text('Reset progress'));
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    await tap(find.text('Open household 1'));
+    await reopen();
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+    expect(c.player, isNull);
+    expect(repo.profiles[HouseholdSlot.primary], same(first));
+    expect(c.spendingHistory.single.month, 9);
+  });
+
+  test('older saves lock at a negative closing balance, not when paying utilities', () {
+    final base = GameEngine().createPlayer('Family', 30, HouseholdTier.B40);
+    PlayerState reload(PlayerState p) => PlayerState.fromJson(p.toJson());
+    expect(reload(base.copyWith(bankBalance: 0)).isBankrupt, isFalse);
+    expect(reload(base.copyWith(bankBalance: -0.01, month: 10)).isBankrupt, isTrue);
+    final paid = base.copyWith(bankBalance: -30,
+        purchaseSpending: const {'Utilities': 40});
+    expect(reload(paid).isBankrupt, isFalse);
+  });
+
+  testWidgets('guest can restart from the Malay final screen at 320px', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final c = GameController(ProfileRepository())..playAsGuest();
+    addTearDown(c.dispose);
+    c.player = GameEngine().createPlayer('Family', 30, HouseholdTier.B40)
+        .copyWith(month: 10, bankBalance: -305.2,
+            bankruptcy: (net: -3954.67, income: 0.0, missing: ['Groceries', 'Healthcare']));
+    final s = lookupAppLocalizations(const Locale('ms'));
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('ms'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      theme: ThemeData.dark(),
+      home: ShellScreen(controller: c),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text(s.gameOverBankrupt), findsOneWidget);
+    expect(find.byType(HouseholdSwitchTile), findsNothing);
+    await tester.ensureVisible(find.text(s.startAgain));
+    await tester.tap(find.text(s.startAgain));
+    await tester.pumpAndSettle();
+    expect(find.text(s.bankruptGuest), findsOneWidget);
+    await tester.tap(find.text(s.resetProgress));
+    await tester.pumpAndSettle();
+    expect(c.player, isNull);
+    expect(tester.takeException(), isNull);
   });
 
   test('youth price checks count different items across account reloads', () async {

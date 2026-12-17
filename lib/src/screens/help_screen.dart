@@ -53,7 +53,7 @@ class HelpScreen extends StatelessWidget {
                   icon: Icons.account_balance_rounded,
                   title: 'Borrow and repay',
                   body:
-                      'Open Spending → View loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'),
+                      'Open Shop → Bank Seri Makmur → Personal loans to compare Meibank, Cemerlang Bank and Harmoni Bank simulations. Game borrowing starts at 18 and depends on monthly income. One personal loan can be active at a time. The amount received increases bank balance; instalments begin next game month and appear in spending history. Under-18 players cannot borrow or finance shop purchases.'),
               _Rule(
                   icon: Icons.flag_rounded,
                   title: '3. Complete quests',

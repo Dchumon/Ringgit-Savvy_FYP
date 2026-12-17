@@ -9,6 +9,7 @@ enum StreetShop {
   transit('Stesen Merpati', 'Transport', [ProductType.transport]),
   hospital('Hospital Seri Bayu', 'Healthcare', [ProductType.healthcare]),
   dealer('Motor Kenari', 'Cars', [ProductType.car]),
+  bank('Bank Seri Makmur', 'Banking services', []),
   airport('Lapangan Terbang Seri Bayu', 'Services · Flights', []),
   cafe('Warung Sudut Kita', 'Food & Snacks',
       [ProductType.food, ProductType.delivery]),

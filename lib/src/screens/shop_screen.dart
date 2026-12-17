@@ -10,6 +10,7 @@ import '../widgets/tutorial_pointer.dart';
 import 'shopping_lesson_dialog.dart';
 import 'shopping_plan.dart';
 import 'airport_screen.dart';
+import 'bank_screen.dart';
 import '../widgets/shop_street.dart';
 import '../widgets/shopping_impact.dart';
 import '../widgets/shop_product.dart';
@@ -256,7 +257,7 @@ class ShopScreenState extends State<ShopScreen> {
       _catalog = ShopScreen.catalogForAge(player.age)
           .where((item) => item.type != ProductType.utilities || eligibility.$2)
           .toList();
-      _shops = StreetShop.values.where((shop) => shop == StreetShop.airport || _catalog.any(shop.stocks)).toList();
+      _shops = StreetShop.values.where((shop) => shop == StreetShop.airport || shop == StreetShop.bank || _catalog.any(shop.stocks)).toList();
     }
     final ageCatalog = _catalog;
     final prices = (controller, eligibility, player.cpiFactors,
@@ -351,7 +352,10 @@ class ShopScreenState extends State<ShopScreen> {
                               shops: shops,
                               guide: guideShopping && _basket.isEmpty,
                               onEnter: (shop) {
-                                if (shop == StreetShop.airport) {
+                                if (shop == StreetShop.bank) {
+                                  Navigator.push(context, MaterialPageRoute<void>(
+                                    builder: (_) => BankScreen(controller: controller)));
+                                } else if (shop == StreetShop.airport) {
                                   openAirport(context, controller);
                                 } else {
                                   _enter(shop);

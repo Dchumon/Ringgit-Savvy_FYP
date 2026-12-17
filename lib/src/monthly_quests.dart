@@ -28,7 +28,7 @@ const _extraQuests = [
   Quest(
       id: 'debt_check',
       title: 'Check your repayments',
-      description: 'Open View loans in Spending to review your debt payments.',
+      description: 'Open Personal loans at Bank Seri Makmur in the Shop to review your debt payments.',
       target: 1,
       rewardXp: 40),
   Quest(

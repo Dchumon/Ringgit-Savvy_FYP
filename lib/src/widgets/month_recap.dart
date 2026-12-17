@@ -313,6 +313,11 @@ class RecapMoney extends StatelessWidget {
                           if (pay.deductions > 0)
                             (s.payDeduct, -pay.deductions),
                         ]),
+                    if (player.savingsBalance > 0)
+                      entry(Icons.savings_outlined, Colors.teal, s.bankInterest,
+                          player.savingsInterest, income: true),
+                    if (result.savingsUsed > 0)
+                      Text(s.bankCovered(ringgit(result.savingsUsed))),
                     if (player.education.refundDue > 0)
                       entry(
                           Icons.replay_rounded,

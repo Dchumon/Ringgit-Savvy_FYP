@@ -7,12 +7,14 @@ import '../widgets/achievement_board.dart';
 import '../widgets/career_reaction.dart';
 import '../widgets/common.dart';
 import '../widgets/month_recap.dart';
+import '../widgets/financial_insights.dart';
 import '../widgets/shopping_impact.dart';
 import '../widgets/household_wellbeing.dart';
 import '../widgets/tutorial_pointer.dart';
 import 'assets_screen.dart';
 import 'education_screen.dart';
 import 'budget_screen.dart';
+import 'bankruptcy_screen.dart';
 import 'help_screen.dart';
 import 'home_screen.dart';
 import 'history_screen.dart';
@@ -77,6 +79,9 @@ class _ShellScreenState extends State<ShellScreen> {
     if (_basketMonth != player.month) {
       _basketMonth = player.month;
       _shopKey = GlobalKey<ShopScreenState>();
+    }
+    if (player.isBankrupt && widget.onPracticeMonthEnded == null) {
+      return BankruptcyScreen(controller: controller, player: player);
     }
     if (player.education.needsChoice) {
       return EducationChoiceScreen(
@@ -532,11 +537,14 @@ class _ShellScreenState extends State<ShellScreen> {
                   children: [for (final title in result.unfinishedQuests)
                     ListTile(dense: true, leading: const Icon(Icons.radio_button_unchecked, size: 16),
                       title: AppText(title), subtitle: switch (player.quests.where((q) => q.title == title).firstOrNull) {
-                        final quest? => QuestBudgetHint(controller: controller, player: player, quest: quest, routineNet: result.balanceChange + player.earlyDebtSettlements),
+                        final quest? => QuestBudgetHint(controller: controller, player: player, quest: quest, routineNet: result.balanceChange - player.savingsInterest + player.earlyDebtSettlements),
                         null => null,
                       }),
                   ],
                 )),
+                const SizedBox(height: 10),
+                FinancialInsights(player: player, result: result,
+                    previous: controller.spendingHistory.skip(1)),
                 const SizedBox(height: 10),
                 RecapMoney(
                   player: player,
@@ -607,30 +615,9 @@ class _ShellScreenState extends State<ShellScreen> {
       },
     );
     if (!context.mounted || !identical(controller.player, nextPlayer)) return;
-    if (nextPlayer.bankBalance >= 0) {
-      if (newOffer != null) {
-        await _showPromotionOffer(context, nextPlayer, newOffer, beforeMonthEnd: false);
-      }
-      return;
+    if (!nextPlayer.isBankrupt && newOffer != null) {
+      await _showPromotionOffer(context, nextPlayer, newOffer, beforeMonthEnd: false);
     }
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.warning_amber_rounded, size: 48),
-        title: const AppText('Game over: bankrupt'),
-        content: const AppText(
-            'Your bank balance fell below RM 0. On your next run, prioritize essentials, track spending against income, and leave room for instalments and emergencies.'),
-        actions: [
-          FilledButton(
-              onPressed: () {
-                Navigator.pop(context);
-                controller.restart();
-              },
-              child: const AppText('Start again'))
-        ],
-      ),
-    );
   }
 }
 
