@@ -380,6 +380,282 @@ abstract class AppLocalizations {
   /// **'Balance changed. Check the amount and try again.'**
   String get bankRetry;
 
+  /// No description provided for @centreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Centre'**
+  String get centreTitle;
+
+  /// No description provided for @centreWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first month'**
+  String get centreWelcome;
+
+  /// No description provided for @centreIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise a month or look up a financial term.'**
+  String get centreIntro;
+
+  /// No description provided for @centreStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick start'**
+  String get centreStart;
+
+  /// No description provided for @centreExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore game features'**
+  String get centreExplore;
+
+  /// No description provided for @centreFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get centreFaq;
+
+  /// No description provided for @centrePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your month'**
+  String get centrePlan;
+
+  /// No description provided for @centrePlanTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your balance on Home to see what will be left after bills.'**
+  String get centrePlanTip;
+
+  /// No description provided for @centreBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Make purchases'**
+  String get centreBuy;
+
+  /// No description provided for @centreBuyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Check essential targets in Spending before you shop for extras.'**
+  String get centreBuyTip;
+
+  /// No description provided for @centreQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete quests'**
+  String get centreQuest;
+
+  /// No description provided for @centreQuestTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Quests to see your goals. Try a price comparison for XP.'**
+  String get centreQuestTip;
+
+  /// No description provided for @centreEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End the month'**
+  String get centreEnd;
+
+  /// No description provided for @centreEndTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay any utility bill, then end the month on Home. Compare the costs of event choices.'**
+  String get centreEndTip;
+
+  /// No description provided for @centreScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your score'**
+  String get centreScore;
+
+  /// No description provided for @centreScoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the recap for missed goals and tips for next month.'**
+  String get centreScoreTip;
+
+  /// No description provided for @centreGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get centreGrow;
+
+  /// No description provided for @centreGrowTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 500 XP earns a level. Tap your level on Home to track progress.'**
+  String get centreGrowTip;
+
+  /// No description provided for @centreBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Banking and loans'**
+  String get centreBank;
+
+  /// No description provided for @centreBankTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Bank Seri Makmur in Shop to deposit or withdraw savings. From age 18, compare personal loans there. You can have one at a time. Repayments start next month.'**
+  String get centreBankTip;
+
+  /// No description provided for @centreStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and PTPTN'**
+  String get centreStudy;
+
+  /// No description provided for @centreStudyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Education on Home to compare courses, fees and funding. A degree requires Foundation, A-Levels or a diploma. PTPTN is a loan you must repay even if you withdraw.'**
+  String get centreStudyTip;
+
+  /// No description provided for @centreWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Careers and promotions'**
+  String get centreWork;
+
+  /// No description provided for @centreWorkTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Career on Home to compare jobs. A salary stays fixed until you change jobs or accept a promotion. Review the new pay before accepting.'**
+  String get centreWorkTip;
+
+  /// No description provided for @centreHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Household wellbeing'**
+  String get centreHealth;
+
+  /// No description provided for @centreHealthTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the wellbeing meters on Home. Lower Stress is better. A shortfall can raise Stress, and sustained high Stress can reduce Health and Joy.'**
+  String get centreHealthTip;
+
+  /// No description provided for @centreHomes.
+  ///
+  /// In en, this message translates to:
+  /// **'Housing and vehicles'**
+  String get centreHomes;
+
+  /// No description provided for @centreHomesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'From age 18, compare rent, full payment and instalments in Shop. Check monthly payments in Assets. Renting or owning a home adds utility bills.'**
+  String get centreHomesTip;
+
+  /// No description provided for @centreCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get centreCover;
+
+  /// No description provided for @centreCoverTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose cover in Assets before ending the month. Medical cover helps with unexpected clinic visits and vehicle cover helps with breakdowns. Premiums apply even without a claim.'**
+  String get centreCoverTip;
+
+  /// No description provided for @centreTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel and airport'**
+  String get centreTravel;
+
+  /// No description provided for @centreTravelTip.
+  ///
+  /// In en, this message translates to:
+  /// **'From age 18, visit Lapangan Terbang Seri Bayu in Shop. Compare destinations and cabin fares. To change your one return trip for the month, remove the booking in Spending first.'**
+  String get centreTravelTip;
+
+  /// No description provided for @centreReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Bankruptcy and restarting'**
+  String get centreReset;
+
+  /// No description provided for @centreResetTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your final results and spending history. Start again asks you to confirm before clearing this household. Your other household stays saved.'**
+  String get centreResetTip;
+
+  /// No description provided for @centreWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did my Budget Score drop?'**
+  String get centreWhy;
+
+  /// No description provided for @centreWhyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Spending for gaps in groceries, healthcare and utilities. Missing any required target keeps your score below 80. A deficit can also reduce your score.'**
+  String get centreWhyTip;
+
+  /// No description provided for @centreFired.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did I lose my job?'**
+  String get centreFired;
+
+  /// No description provided for @centreFiredTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Three consecutive Budget Scores below 35 trigger a warning. A fourth ends the job. Apply again from Home.'**
+  String get centreFiredTip;
+
+  /// No description provided for @centreCombine.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I study while working?'**
+  String get centreCombine;
+
+  /// No description provided for @centreCombineTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Studying while working adds 2 Stress per month. A full-time job plus a second job adds 4. You can combine up to two commitments.'**
+  String get centreCombineTip;
+
+  /// No description provided for @centreEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I run out of money?'**
+  String get centreEmpty;
+
+  /// No description provided for @centreEmptyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'At month-end, savings automatically cover a negative spending balance where possible. A balance of RM 0 is safe. If it stays below zero after savings, the run ends.'**
+  String get centreEmptyTip;
+
+  /// No description provided for @centreInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'How does savings interest work?'**
+  String get centreInterest;
+
+  /// No description provided for @centreInterestTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The game credits 2% per year divided by 12 each month. RM 600 earns RM 1 in the first month. Leave it in savings and the next calculation uses RM 601.'**
+  String get centreInterestTip;
+
+  /// No description provided for @centreData.
+  ///
+  /// In en, this message translates to:
+  /// **'Household tiers and data sources'**
+  String get centreData;
+
+  /// No description provided for @centreRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay the tutorial, browse six steps and find answers by topic.'**
+  String get centreRelease;
+
   /// No description provided for @releaseTitle.
   ///
   /// In en, this message translates to:
@@ -8973,11 +9249,65 @@ abstract class AppLocalizations {
   /// **'Cover essentials, stay within income and finish quests to improve your score at month-end.'**
   String get dashScoreHelp;
 
-  /// No description provided for @dashPromotion.
+  /// No description provided for @levelTier.
   ///
   /// In en, this message translates to:
-  /// **'Three scores of 80 or more in a row can raise your tier. Three below 35 can lower it.'**
-  String get dashPromotion;
+  /// **'Household tier'**
+  String get levelTier;
+
+  /// No description provided for @levelNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String levelNext(String xp, String level);
+
+  /// No description provided for @levelStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Consecutive months scoring 80 or more'**
+  String get levelStrong;
+
+  /// No description provided for @levelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Consecutive months scoring below 35'**
+  String get levelLow;
+
+  /// No description provided for @shortfallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly shortfall'**
+  String get shortfallTitle;
+
+  /// No description provided for @shortfallMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount by which your expenses exceed your income in one month.'**
+  String get shortfallMeaning;
+
+  /// No description provided for @shortfallGame.
+  ///
+  /// In en, this message translates to:
+  /// **'With RM 2,000 in income and RM 2,150 in expenses, your shortfall is RM 150. That is how much you need from your balance or savings.'**
+  String get shortfallGame;
+
+  /// No description provided for @deficitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deficit'**
+  String get deficitTitle;
+
+  /// No description provided for @deficitMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'A month is in deficit when you spend more than you earn. The shortfall tells you how much more you spent.'**
+  String get deficitMeaning;
+
+  /// No description provided for @deficitGame.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly net of −RM 150 means a deficit. If you started with RM 500, you still have RM 350. A deficit does not automatically mean bankruptcy.'**
+  String get deficitGame;
 
   /// No description provided for @dashWorkHelp.
   ///

@@ -177,6 +177,164 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankRetry => 'Balance changed. Check the amount and try again.';
 
   @override
+  String get centreTitle => 'Help Centre';
+
+  @override
+  String get centreWelcome => 'Your first month';
+
+  @override
+  String get centreIntro => 'Practise a month or look up a financial term.';
+
+  @override
+  String get centreStart => 'Quick start';
+
+  @override
+  String get centreExplore => 'Explore game features';
+
+  @override
+  String get centreFaq => 'Frequently asked questions';
+
+  @override
+  String get centrePlan => 'Plan your month';
+
+  @override
+  String get centrePlanTip =>
+      'Tap your balance on Home to see what will be left after bills.';
+
+  @override
+  String get centreBuy => 'Make purchases';
+
+  @override
+  String get centreBuyTip =>
+      'Check essential targets in Spending before you shop for extras.';
+
+  @override
+  String get centreQuest => 'Complete quests';
+
+  @override
+  String get centreQuestTip =>
+      'Open Quests to see your goals. Try a price comparison for XP.';
+
+  @override
+  String get centreEnd => 'End the month';
+
+  @override
+  String get centreEndTip =>
+      'Pay any utility bill, then end the month on Home. Compare the costs of event choices.';
+
+  @override
+  String get centreScore => 'Read your score';
+
+  @override
+  String get centreScoreTip =>
+      'Check the recap for missed goals and tips for next month.';
+
+  @override
+  String get centreGrow => 'Level up';
+
+  @override
+  String get centreGrowTip =>
+      'Every 500 XP earns a level. Tap your level on Home to track progress.';
+
+  @override
+  String get centreBank => 'Banking and loans';
+
+  @override
+  String get centreBankTip =>
+      'Open Bank Seri Makmur in Shop to deposit or withdraw savings. From age 18, compare personal loans there. You can have one at a time. Repayments start next month.';
+
+  @override
+  String get centreStudy => 'Education and PTPTN';
+
+  @override
+  String get centreStudyTip =>
+      'Open Education on Home to compare courses, fees and funding. A degree requires Foundation, A-Levels or a diploma. PTPTN is a loan you must repay even if you withdraw.';
+
+  @override
+  String get centreWork => 'Careers and promotions';
+
+  @override
+  String get centreWorkTip =>
+      'Open Career on Home to compare jobs. A salary stays fixed until you change jobs or accept a promotion. Review the new pay before accepting.';
+
+  @override
+  String get centreHealth => 'Household wellbeing';
+
+  @override
+  String get centreHealthTip =>
+      'Tap the wellbeing meters on Home. Lower Stress is better. A shortfall can raise Stress, and sustained high Stress can reduce Health and Joy.';
+
+  @override
+  String get centreHomes => 'Housing and vehicles';
+
+  @override
+  String get centreHomesTip =>
+      'From age 18, compare rent, full payment and instalments in Shop. Check monthly payments in Assets. Renting or owning a home adds utility bills.';
+
+  @override
+  String get centreCover => 'Insurance';
+
+  @override
+  String get centreCoverTip =>
+      'Choose cover in Assets before ending the month. Medical cover helps with unexpected clinic visits and vehicle cover helps with breakdowns. Premiums apply even without a claim.';
+
+  @override
+  String get centreTravel => 'Travel and airport';
+
+  @override
+  String get centreTravelTip =>
+      'From age 18, visit Lapangan Terbang Seri Bayu in Shop. Compare destinations and cabin fares. To change your one return trip for the month, remove the booking in Spending first.';
+
+  @override
+  String get centreReset => 'Bankruptcy and restarting';
+
+  @override
+  String get centreResetTip =>
+      'Review your final results and spending history. Start again asks you to confirm before clearing this household. Your other household stays saved.';
+
+  @override
+  String get centreWhy => 'Why did my Budget Score drop?';
+
+  @override
+  String get centreWhyTip =>
+      'Check Spending for gaps in groceries, healthcare and utilities. Missing any required target keeps your score below 80. A deficit can also reduce your score.';
+
+  @override
+  String get centreFired => 'Why did I lose my job?';
+
+  @override
+  String get centreFiredTip =>
+      'Three consecutive Budget Scores below 35 trigger a warning. A fourth ends the job. Apply again from Home.';
+
+  @override
+  String get centreCombine => 'Can I study while working?';
+
+  @override
+  String get centreCombineTip =>
+      'Yes. Studying while working adds 2 Stress per month. A full-time job plus a second job adds 4. You can combine up to two commitments.';
+
+  @override
+  String get centreEmpty => 'What happens if I run out of money?';
+
+  @override
+  String get centreEmptyTip =>
+      'At month-end, savings automatically cover a negative spending balance where possible. A balance of RM 0 is safe. If it stays below zero after savings, the run ends.';
+
+  @override
+  String get centreInterest => 'How does savings interest work?';
+
+  @override
+  String get centreInterestTip =>
+      'The game credits 2% per year divided by 12 each month. RM 600 earns RM 1 in the first month. Leave it in savings and the next calculation uses RM 601.';
+
+  @override
+  String get centreData => 'Household tiers and data sources';
+
+  @override
+  String get centreRelease =>
+      'Replay the tutorial, browse six steps and find answers by topic.';
+
+  @override
   String get releaseTitle => 'What’s new';
 
   @override
@@ -5174,8 +5332,40 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cover essentials, stay within income and finish quests to improve your score at month-end.';
 
   @override
-  String get dashPromotion =>
-      'Three scores of 80 or more in a row can raise your tier. Three below 35 can lower it.';
+  String get levelTier => 'Household tier';
+
+  @override
+  String levelNext(String xp, String level) {
+    return '$xp XP to level $level';
+  }
+
+  @override
+  String get levelStrong => 'Consecutive months scoring 80 or more';
+
+  @override
+  String get levelLow => 'Consecutive months scoring below 35';
+
+  @override
+  String get shortfallTitle => 'Monthly shortfall';
+
+  @override
+  String get shortfallMeaning =>
+      'The amount by which your expenses exceed your income in one month.';
+
+  @override
+  String get shortfallGame =>
+      'With RM 2,000 in income and RM 2,150 in expenses, your shortfall is RM 150. That is how much you need from your balance or savings.';
+
+  @override
+  String get deficitTitle => 'Deficit';
+
+  @override
+  String get deficitMeaning =>
+      'A month is in deficit when you spend more than you earn. The shortfall tells you how much more you spent.';
+
+  @override
+  String get deficitGame =>
+      'A monthly net of −RM 150 means a deficit. If you started with RM 500, you still have RM 350. A deficit does not automatically mean bankruptcy.';
 
   @override
   String get dashWorkHelp =>

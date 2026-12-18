@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../localization.dart';
 import '../models.dart';
+import '../glossary.dart';
+import '../screens/glossary_screen.dart';
 import 'common.dart';
 import 'month_recap.dart';
 
@@ -83,6 +85,18 @@ class FinancialInsights extends StatelessWidget {
                       const Text('•  '),
                       Expanded(child: Text(tip)),
                     ])),
+          if (result.balanceChange < 0)
+            Wrap(spacing: 4, children: [
+              for (final (term, title) in [
+                (GlossaryTerm.shortfall, s.shortfallTitle),
+                (GlossaryTerm.deficit, s.deficitTitle),
+              ])
+                TextButton.icon(
+                  onPressed: () => showGlossaryTerm(context, term),
+                  icon: const Icon(Icons.info_outline, size: 17),
+                  label: Text(title),
+                ),
+            ]),
         ]));
   }
 }

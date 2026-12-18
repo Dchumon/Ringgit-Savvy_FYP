@@ -10,6 +10,19 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 18 December 2026
+
+### Update 6.5E - Help Centre
+
+- Open Help to replay the tutorial, search the Financial Glossary or follow six monthly steps. The layout adapts from a single column on phones to a three-column guide on desktop.
+- Expand a feature or question for details. Student and adult Budget Score guidance follows the active household. The guide also covers Bank Seri Makmur, education, careers, wellbeing, housing, insurance, flights, bankruptcy and household income data.
+- Available in English and Bahasa Melayu with light and dark themes. Gameplay and saved data are unchanged.
+
+### Level and glossary improvements
+
+- The Home level dialog shows rank, progress towards the next 500 XP level, age, birthday countdown and household tier. It displays active Budget Score streaks without promising an automatic tier change.
+- The English and Bahasa Melayu glossary explains monthly shortfall and deficit with a shared RM 150 example. Both definitions open directly from Financial Insights after a negative month.
+
 ## Update - 17 December 2026
 
 ### Update 6.5A–6.5D - Bank Seri Makmur

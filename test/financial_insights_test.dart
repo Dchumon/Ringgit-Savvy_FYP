@@ -86,6 +86,23 @@ void main() {
     expect(
         monthlyInsights(s, zero, close(zero), []).join(), isNot(contains('%')));
   });
+  testWidgets('a deficit recap links to both glossary explanations', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: FinancialInsights(
+        player: loss, result: close(loss), previous: const [])),
+    ));
+    for (final (title, meaning) in [
+      (s.shortfallTitle, s.shortfallMeaning),
+      (s.deficitTitle, s.deficitMeaning),
+    ]) {
+      await tester.tap(find.text(title));
+      await tester.pumpAndSettle();
+      expect(find.text(meaning), findsOneWidget);
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('Malay recap fits a narrow screen', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 680));
     addTearDown(() => tester.binding.setSurfaceSize(null));

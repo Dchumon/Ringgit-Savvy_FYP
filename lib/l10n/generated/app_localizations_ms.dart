@@ -178,6 +178,165 @@ class AppLocalizationsMs extends AppLocalizations {
   String get bankRetry => 'Baki berubah. Semak amaun dan cuba lagi.';
 
   @override
+  String get centreTitle => 'Pusat Bantuan';
+
+  @override
+  String get centreWelcome => 'Bulan pertama anda';
+
+  @override
+  String get centreIntro =>
+      'Cuba satu bulan latihan atau cari istilah kewangan.';
+
+  @override
+  String get centreStart => 'Panduan ringkas';
+
+  @override
+  String get centreExplore => 'Terokai ciri permainan';
+
+  @override
+  String get centreFaq => 'Soalan lazim';
+
+  @override
+  String get centrePlan => 'Rancang bulan anda';
+
+  @override
+  String get centrePlanTip =>
+      'Tekan baki di laman utama untuk melihat baki selepas bil.';
+
+  @override
+  String get centreBuy => 'Buat pembelian';
+
+  @override
+  String get centreBuyTip =>
+      'Semak sasaran keperluan asas di Perbelanjaan sebelum membeli barangan tambahan.';
+
+  @override
+  String get centreQuest => 'Selesaikan misi';
+
+  @override
+  String get centreQuestTip =>
+      'Buka Misi untuk melihat sasaran. Cuba bandingkan harga untuk mendapat XP.';
+
+  @override
+  String get centreEnd => 'Tamatkan bulan';
+
+  @override
+  String get centreEndTip =>
+      'Bayar bil utiliti jika ada, kemudian tamatkan bulan di laman utama. Bandingkan kos pilihan peristiwa.';
+
+  @override
+  String get centreScore => 'Semak skor anda';
+
+  @override
+  String get centreScoreTip =>
+      'Semak ringkasan untuk sasaran yang terlepas dan petua bulan depan.';
+
+  @override
+  String get centreGrow => 'Naik tahap';
+
+  @override
+  String get centreGrowTip =>
+      'Setiap 500 XP menaikkan satu tahap. Tekan tahap di laman utama untuk melihat kemajuan.';
+
+  @override
+  String get centreBank => 'Perbankan dan pinjaman';
+
+  @override
+  String get centreBankTip =>
+      'Buka Bank Seri Makmur di Kedai untuk menyimpan atau mengeluarkan wang. Mulai umur 18 tahun, bandingkan pinjaman peribadi di situ. Hanya satu pinjaman boleh aktif. Bayaran bermula bulan depan.';
+
+  @override
+  String get centreStudy => 'Pendidikan dan PTPTN';
+
+  @override
+  String get centreStudyTip =>
+      'Buka Pendidikan di laman utama untuk membandingkan kursus, yuran dan pembiayaan. Ijazah memerlukan Asasi, A-Levels atau diploma. PTPTN mesti dibayar balik walaupun anda berhenti belajar.';
+
+  @override
+  String get centreWork => 'Kerjaya dan kenaikan pangkat';
+
+  @override
+  String get centreWorkTip =>
+      'Buka Kerjaya di laman utama untuk membandingkan pekerjaan. Gaji kekal sehingga anda bertukar kerja atau menerima kenaikan pangkat. Semak gaji baharu dahulu.';
+
+  @override
+  String get centreHealth => 'Kesejahteraan isi rumah';
+
+  @override
+  String get centreHealthTip =>
+      'Tekan meter kesejahteraan di laman utama. Tekanan yang lebih rendah lebih baik. Kekurangan wang boleh meningkatkan Tekanan. Tekanan tinggi yang berterusan boleh mengurangkan Kesihatan dan Kegembiraan.';
+
+  @override
+  String get centreHomes => 'Perumahan dan kenderaan';
+
+  @override
+  String get centreHomesTip =>
+      'Mulai umur 18 tahun, bandingkan sewa, bayaran penuh dan ansuran di Kedai. Semak bayaran bulanan di Aset. Rumah sewa atau milik sendiri melibatkan bil utiliti.';
+
+  @override
+  String get centreCover => 'Insurans';
+
+  @override
+  String get centreCoverTip =>
+      'Pilih perlindungan di Aset sebelum menamatkan bulan. Perlindungan perubatan membantu menampung lawatan klinik tidak dijangka dan perlindungan kenderaan membantu apabila kereta rosak. Premium dikenakan walaupun tiada tuntutan.';
+
+  @override
+  String get centreTravel => 'Perjalanan dan lapangan terbang';
+
+  @override
+  String get centreTravelTip =>
+      'Mulai umur 18 tahun, kunjungi Lapangan Terbang Seri Bayu di Kedai. Bandingkan destinasi dan tambang kabin. Untuk menukar satu-satunya perjalanan pergi balik bulan ini, batalkan tempahan di Perbelanjaan dahulu.';
+
+  @override
+  String get centreReset => 'Muflis dan mula semula';
+
+  @override
+  String get centreResetTip =>
+      'Semak keputusan akhir dan sejarah perbelanjaan. Mula semula meminta pengesahan sebelum memadam kemajuan isi rumah ini. Isi rumah lain kekal disimpan.';
+
+  @override
+  String get centreWhy => 'Mengapa Skor Bajet saya menurun?';
+
+  @override
+  String get centreWhyTip =>
+      'Semak kekurangan barangan dapur, penjagaan kesihatan dan utiliti di Perbelanjaan. Jika satu sasaran wajib tidak tercapai, skor kekal di bawah 80. Defisit juga boleh menurunkan skor.';
+
+  @override
+  String get centreFired => 'Mengapa saya kehilangan kerja?';
+
+  @override
+  String get centreFiredTip =>
+      'Tiga Skor Bajet berturut-turut di bawah 35 mencetuskan amaran. Kali keempat menyebabkan kehilangan kerja. Mohon semula di laman utama.';
+
+  @override
+  String get centreCombine => 'Bolehkah saya belajar sambil bekerja?';
+
+  @override
+  String get centreCombineTip =>
+      'Ya. Belajar sambil bekerja menambah 2 mata Tekanan sebulan. Kerja sepenuh masa bersama kerja kedua menambah 4 mata. Anda boleh menggabungkan sehingga dua komitmen.';
+
+  @override
+  String get centreEmpty => 'Apa berlaku jika wang saya habis?';
+
+  @override
+  String get centreEmptyTip =>
+      'Pada akhir bulan, simpanan digunakan secara automatik untuk menampung baki belanja negatif. Baki RM 0 masih selamat. Jika baki masih negatif selepas simpanan digunakan, permainan tamat.';
+
+  @override
+  String get centreInterest => 'Bagaimanakah faedah simpanan dikira?';
+
+  @override
+  String get centreInterestTip =>
+      'Permainan mengkreditkan faedah 2% setahun dibahagi 12 setiap bulan. RM 600 menghasilkan RM 1 pada bulan pertama. Jika dibiarkan dalam simpanan, pengiraan seterusnya menggunakan RM 601.';
+
+  @override
+  String get centreData => 'Kumpulan isi rumah dan sumber data';
+
+  @override
+  String get centreRelease =>
+      'Ulang tutorial, ikuti enam langkah dan cari jawapan mengikut topik.';
+
+  @override
   String get releaseTitle => 'Apa yang baharu';
 
   @override
@@ -5214,8 +5373,40 @@ class AppLocalizationsMs extends AppLocalizations {
       'Penuhi keperluan asas, berbelanja mengikut pendapatan dan selesaikan misi untuk meningkatkan skor pada akhir bulan.';
 
   @override
-  String get dashPromotion =>
-      'Tiga skor berturut-turut sebanyak 80 atau lebih boleh menaikkan kumpulan anda. Tiga skor di bawah 35 boleh menurunkannya.';
+  String get levelTier => 'Kumpulan isi rumah';
+
+  @override
+  String levelNext(String xp, String level) {
+    return '$xp XP lagi ke tahap $level';
+  }
+
+  @override
+  String get levelStrong => 'Bulan berturut-turut dengan skor 80 ke atas';
+
+  @override
+  String get levelLow => 'Bulan berturut-turut dengan skor bawah 35';
+
+  @override
+  String get shortfallTitle => 'Kekurangan wang bulanan';
+
+  @override
+  String get shortfallMeaning =>
+      'Jumlah perbelanjaan yang melebihi pendapatan anda dalam sebulan.';
+
+  @override
+  String get shortfallGame =>
+      'Jika pendapatan RM 2,000 dan perbelanjaan RM 2,150, anda kekurangan RM 150. Anda perlu menggunakan RM 150 daripada baki atau simpanan.';
+
+  @override
+  String get deficitTitle => 'Defisit';
+
+  @override
+  String get deficitMeaning =>
+      'Defisit berlaku apabila perbelanjaan melebihi pendapatan. Kekurangan wang ialah jumlah perbezaannya.';
+
+  @override
+  String get deficitGame =>
+      'Baki bersih bulanan −RM 150 bermaksud defisit. Jika baki awal RM 500, anda masih ada RM 350. Defisit tidak semestinya menyebabkan muflis.';
 
   @override
   String get dashWorkHelp =>

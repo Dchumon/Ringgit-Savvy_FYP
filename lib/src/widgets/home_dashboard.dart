@@ -269,10 +269,10 @@ class HomeDashboard extends StatelessWidget {
                 : () => editAvatar(context, controller),
             icon: Stack(children: [
               MoodPortrait(
-                id: p.avatarId,
-                mood: AvatarMood.fromWellbeing(p.wellbeing),
-                size: 56,
-                active: controller.selectedTab == 0),
+                  id: p.avatarId,
+                  mood: AvatarMood.fromWellbeing(p.wellbeing),
+                  size: 56,
+                  active: controller.selectedTab == 0),
               Positioned(
                 right: 0,
                 top: 0,
@@ -284,7 +284,8 @@ class HomeDashboard extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(4),
-                    child: Icon(Icons.edit_rounded, size: 13, color: colors.onPrimary),
+                    child: Icon(Icons.edit_rounded,
+                        size: 13, color: colors.onPrimary),
                   ),
                 ),
               ),
@@ -339,35 +340,132 @@ class HomeDashboard extends StatelessWidget {
   }
 
   void _showLevel(BuildContext context, PlayerState p) {
-    final s = appStrings(context);
-    final months = 12 - p.education.birthdayMonths;
     showDialog<void>(
-        context: context,
-        builder: (dialog) => AlertDialog(
-                scrollable: true,
-                title: Text(s.level(
-                    '${p.level}',
-                    switch (p.playerRank) {
-                      3 => s.ringgitStrategist,
-                      2 => s.budgetBuilder,
-                      _ => s.ringgitRookie
-                    })),
-                content: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          '$months ${translate(context, months == 1 ? 'month until birthday' : 'months until birthday')}'),
-                      Row(children: [
-                        Expanded(child: Text(p.tier.name)),
-                        const GlossaryInfoButton(GlossaryTerm.tier)
-                      ]),
-                      Text(s.dashPromotion),
-                    ]),
-                actions: [
-                  TextButton(
-                      onPressed: () => Navigator.pop(dialog),
-                      child: Text(s.closeCareerPopup))
-                ]));
+      context: context,
+      builder: (_) => LevelDialog(player: p),
+    );
+  }
+}
+
+class LevelDialog extends StatelessWidget {
+  const LevelDialog({super.key, required this.player});
+  final PlayerState player;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = player;
+    final s = appStrings(context);
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
+    final months = 12 - p.education.birthdayMonths;
+    final progress = p.xp % 500;
+    final rank = switch (p.playerRank) {
+      3 => s.ringgitStrategist,
+      2 => s.budgetBuilder,
+      _ => s.ringgitRookie
+    };
+    final high = p.highScoreStreak > 0;
+    final count = high ? p.highScoreStreak : p.lowScoreStreak;
+
+    Widget row(IconData icon, String title, String caption,
+        {Widget? trailing, Color? accent}) {
+      final color = accent ?? c.primary;
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(children: [
+          CircleAvatar(
+              radius: 20,
+              backgroundColor: color.withValues(alpha: .12),
+              child: Icon(icon, size: 21, color: color)),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                Text(title,
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold)),
+                Text(caption,
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(color: c.onSurfaceVariant)),
+              ])),
+          if (trailing != null) trailing,
+        ]),
+      );
+    }
+
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      constraints: const BoxConstraints(maxWidth: 440),
+      clipBehavior: Clip.antiAlias,
+      child: SingleChildScrollView(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Container(
+            padding: const EdgeInsets.fromLTRB(20, 16, 12, 20),
+            decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [Color(0xff382962), Color(0xff65429c)],
+                    end: Alignment.bottomRight)),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                const Icon(Icons.workspace_premium_rounded,
+                    color: Color(0xffffd880), size: 34),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: Text(s.level('${p.level}', rank),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800, color: Colors.white))),
+                const CloseButton(color: Colors.white),
+              ]),
+              const SizedBox(height: 16),
+              Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: LinearProgressIndicator(
+                      value: progress / 500,
+                      color: const Color(0xffffd880),
+                      backgroundColor: Colors.white24,
+                      borderRadius: BorderRadius.circular(8),
+                      minHeight: 9)),
+              const SizedBox(height: 8),
+              SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        Text('$progress/500 XP',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold)),
+                        Text(s.levelNext('${500 - progress}', '${p.level + 1}'),
+                            style: const TextStyle(color: Colors.white)),
+                      ])),
+            ])),
+        Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+            child: Column(children: [
+              row(Icons.cake_outlined, '${s.age} ${p.age}',
+                  '$months ${translate(context, months == 1 ? 'month until birthday' : 'months until birthday')}',
+                  accent: c.tertiary),
+              const Divider(height: 1),
+              row(Icons.home_work_outlined, '${s.levelTier} · ${p.tier.name}',
+                  s.glossaryTierGame,
+                  trailing: const GlossaryInfoButton(GlossaryTerm.tier)),
+              if (count > 0) ...[
+                const Divider(height: 1),
+                row(
+                    high ? Icons.trending_up : Icons.trending_down,
+                    '${s.budgetScore} · ${p.healthScore}/100',
+                    high ? s.levelStrong : s.levelLow,
+                    accent: high ? c.primary : c.error,
+                    trailing: Chip(label: Text('$count×'))),
+              ],
+            ])),
+      ])),
+    );
   }
 }
 

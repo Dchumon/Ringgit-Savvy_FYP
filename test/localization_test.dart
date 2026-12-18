@@ -289,6 +289,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final (language, width) in [('ms',320.0),('en',1280.0)]) {
+    testWidgets('Help Centre links and expandable guidance in $language', (tester) async {
+      await tester.binding.setSurfaceSize(Size(width, 760));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final minor = language == 'ms';
+      final s = lookupAppLocalizations(Locale(language));
+      controller.player = controller.engine.createPlayer('Test', minor ? 16 : 25, HouseholdTier.B40)
+          .copyWith(themeDark: minor);
+      await controller.setLanguage(language);
+      await tester.pumpWidget(app(Theme(
+        data: minor ? ThemeData.dark() : ThemeData.light(),
+        child: HelpScreen(controller: controller),
+      )));
+      await tester.pumpAndSettle();
+      Future<void> open(String title) async {
+        final target = find.text(title);
+        await Scrollable.ensureVisible(tester.element(target), alignment: .5);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text(s.replayTutorial), findsOneWidget);
+      await open(s.glossaryTitle);
+      expect(find.text('PTPTN'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text(s.centreBankTip),findsNothing);
+      await open(s.centreBank);
+      expect(find.text(s.centreBankTip),findsOneWidget);
+      await open(s.centreWhy);
+      expect(find.text(minor ? s.youthRules : s.centreWhyTip), findsOneWidget);
+      await open(s.centreInterest);
+      expect(find.text(s.centreInterestTip),findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('Malay secondary screens and password fields render',
       (tester) async {
     controller.player =
