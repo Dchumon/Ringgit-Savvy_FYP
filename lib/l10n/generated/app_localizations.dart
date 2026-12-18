@@ -98,6 +98,54 @@ abstract class AppLocalizations {
     Locale('ms')
   ];
 
+  /// No description provided for @setupCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your character'**
+  String get setupCharacter;
+
+  /// No description provided for @setupBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get setupBadge;
+
+  /// No description provided for @setupLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower income'**
+  String get setupLower;
+
+  /// No description provided for @setupMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle income'**
+  String get setupMiddle;
+
+  /// No description provided for @setupHigher.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher income'**
+  String get setupHigher;
+
+  /// No description provided for @setupPayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your job determines your salary.'**
+  String get setupPayNote;
+
+  /// No description provided for @setupPolish.
+  ///
+  /// In en, this message translates to:
+  /// **'Household setup'**
+  String get setupPolish;
+
+  /// No description provided for @setupRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a starting mode, set your avatar and age together in custom setup, and edit your choices from the review.'**
+  String get setupRelease;
+
   /// No description provided for @youthRules.
   ///
   /// In en, this message translates to:

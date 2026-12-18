@@ -9,6 +9,31 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get setupCharacter => 'Create your character';
+
+  @override
+  String get setupBadge => 'Recommended';
+
+  @override
+  String get setupLower => 'Lower income';
+
+  @override
+  String get setupMiddle => 'Middle income';
+
+  @override
+  String get setupHigher => 'Higher income';
+
+  @override
+  String get setupPayNote => 'Your job determines your salary.';
+
+  @override
+  String get setupPolish => 'Household setup';
+
+  @override
+  String get setupRelease =>
+      'Choose a starting mode, set your avatar and age together in custom setup, and edit your choices from the review.';
+
+  @override
   String get youthRules =>
       'Stay within your allowance (30). Save 20% for up to 25. Solve the Shop lesson (25). Complete two other learning quests (10 each).';
 

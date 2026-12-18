@@ -1,5 +1,13 @@
 {
   "@@locale": "ms",
+  "setupCharacter": "Cipta watak anda",
+  "setupBadge": "Disyorkan",
+  "setupLower": "Pendapatan rendah",
+  "setupMiddle": "Pendapatan sederhana",
+  "setupHigher": "Pendapatan tinggi",
+  "setupPayNote": "Gaji anda bergantung pada pekerjaan anda.",
+  "setupPolish": "Persediaan isi rumah",
+  "setupRelease": "Pilih cara bermula, tetapkan avatar dan umur bersama dalam mod tersuai dan ubah pilihan semasa semakan.",
   "youthRules": "Ikut had elaun (30). Simpan 20% untuk sehingga 25 mata. Jawab latihan Kedai (25). Selesaikan dua misi pembelajaran lain (10 setiap satu).",
   "youthDecision": "Keputusan Kedai",
   "youthLearn": "Misi pembelajaran",

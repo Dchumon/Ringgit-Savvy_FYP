@@ -70,6 +70,13 @@ typedef _Entry = ({
 });
 List<_Entry> _latest(AppLocalizations s) => [
       (
+        icon: Icons.groups_rounded,
+        tone: Colors.teal,
+        category: s.releaseDesign,
+        title: s.setupPolish,
+        body: s.setupRelease
+      ),
+      (
         icon: Icons.help_rounded,
         tone: Colors.indigo,
         category: s.releaseDesign,

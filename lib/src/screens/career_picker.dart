@@ -405,7 +405,8 @@ class CareerOutlook extends StatelessWidget {
 }
 
 class CareerPayPreview extends StatelessWidget {
-  const CareerPayPreview({super.key, required this.path, required this.level});
+  const CareerPayPreview({super.key, required this.path, required this.level, this.compact = false});
+  final bool compact;
   final CareerPath path;
   final CareerLevel level;
 
@@ -415,6 +416,11 @@ class CareerPayPreview extends StatelessWidget {
     const spread = CareerPath.salaryOfferSpread;
     final range =
         '${ringgit(benchmark * (1 - spread))} - ${ringgit(benchmark * (1 + spread))}';
+    if (compact) {
+      return Text(range, style: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: Theme.of(context).brightness == Brightness.dark ? Colors.greenAccent.shade100 : Colors.green.shade900,
+        fontWeight: FontWeight.w800));
+    }
     const label = 'Fixed monthly salary offer';
     return Text('${translate(context, label)} · $range',
         style: Theme.of(context).textTheme.bodySmall);

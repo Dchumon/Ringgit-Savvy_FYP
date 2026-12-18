@@ -3,6 +3,14 @@
 import 'app_localizations.dart';
 
 String translateSavedText(AppLocalizations strings, String source) => switch (source) {
+    "Create your character" => strings.setupCharacter,
+    "Recommended" => strings.setupBadge,
+    "Lower income" => strings.setupLower,
+    "Middle income" => strings.setupMiddle,
+    "Higher income" => strings.setupHigher,
+    "Your job determines your salary." => strings.setupPayNote,
+    "Household setup" => strings.setupPolish,
+    "Choose a starting mode, set your avatar and age together in custom setup, and edit your choices from the review." => strings.setupRelease,
     "Stay within your allowance (30). Save 20% for up to 25. Solve the Shop lesson (25). Complete two other learning quests (10 each)." => strings.youthRules,
     "Shop decision" => strings.youthDecision,
     "Learning quests" => strings.youthLearn,
@@ -1210,7 +1218,6 @@ String translateSavedText(AppLocalizations strings, String source) => switch (so
     "Stress" => strings.wellbeingStress,
     "Joy" => strings.wellbeingJoy,
     "Lower stress is better." => strings.wellbeingStressHint,
-    "Household setup" => strings.householdSetup,
     "Randomise household" => strings.setupRandomise,
     "Customise your life" => strings.setupCustomise,
     "Randomise for the recommended gameplay" => strings.setupRecommended,

@@ -18,14 +18,15 @@ class AvatarPortrait extends StatelessWidget {
 
 class AvatarPicker extends StatelessWidget {
   const AvatarPicker(
-      {super.key, required this.selected, required this.onChanged});
+      {super.key, required this.selected, required this.onChanged, this.title});
+  final String? title;
   final String selected;
   final ValueChanged<String>? onChanged;
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(appStrings(context).avatarPick,
+          Text(title ?? appStrings(context).avatarPick,
               style: Theme.of(context)
                   .textTheme
                   .headlineSmall
@@ -73,7 +74,10 @@ class AvatarPicker extends StatelessWidget {
                               Center(
                                   child: ExcludeSemantics(
                                       child: AvatarPortrait(
-                                          id: avatar.id, size: 68))),
+                                          id: avatar.id,
+                                          size: title != null && columns == 4
+                                              ? 80
+                                              : 68))),
                               if (selected == avatar.id)
                                 const Positioned(
                                     right: 2,

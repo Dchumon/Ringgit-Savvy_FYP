@@ -24,7 +24,7 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-enum _SetupStep { household, avatar, age, tier, schoolOrCareer, review }
+enum _SetupStep { household, avatar, tier, schoolOrCareer, review }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final nameController = TextEditingController();
@@ -37,7 +37,64 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   CareerPath? careerPath;
   CareerLevel careerLevel = CareerLevel.entry;
   bool playTutorial = false;
-  bool _editingAvatar = false;
+  int _previousAge = 25;
+  bool get _reviewNeedsChoice =>
+      _step == _SetupStep.avatar &&
+      !randomise &&
+      (needsCareer || (_previousAge < 18) != (age < 18) && age != 18);
+  VoidCallback? _undoEdit;
+  bool get _editingReview => _undoEdit != null;
+
+  void _edit(_SetupStep step) {
+    final snapshot = (
+      avatarId: avatarId,
+      age: age,
+      tier: tier,
+      privateSchool: privateSchool,
+      careerLevel: careerLevel,
+      careerPath: careerPath,
+      partTime: partTime
+    );
+    _previousAge = age;
+    setState(() {
+      _undoEdit = () {
+        avatarId = snapshot.avatarId;
+        age = snapshot.age;
+        tier = snapshot.tier;
+        privateSchool = snapshot.privateSchool;
+        careerLevel = snapshot.careerLevel;
+        careerPath = snapshot.careerPath;
+        partTime = snapshot.partTime;
+      };
+      _direction = -1;
+      _step = step;
+    });
+  }
+
+  Future<void> _editName() async {
+    final s = appStrings(context);
+    var draft = nameController.text;
+    final result = await showDialog<String>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+              title: Text(s.householdName),
+              content: TextFormField(
+                  initialValue: draft,
+                  autofocus: true,
+                  onChanged: (value) => draft = value,
+                  onFieldSubmitted: (value) => Navigator.pop(dialog, value)),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(dialog),
+                    child: Text(s.cancel)),
+                FilledButton(
+                    onPressed: () => Navigator.pop(dialog, draft),
+                    child: Text(s.avatarSave)),
+              ],
+            ));
+    if (mounted && result != null) setState(() => nameController.text = result);
+  }
+
   bool starting = false;
   bool randomise = false;
   PlayerState? _randomSetup;
@@ -55,7 +112,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _SetupStep.household,
         _SetupStep.avatar,
         if (!randomise) ...[
-          _SetupStep.age,
           _SetupStep.tier,
           if (age != 18) _SetupStep.schoolOrCareer,
         ],
@@ -81,8 +137,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     FocusScope.of(context).unfocus();
     final steps = _steps;
     setState(() {
-      if (_editingAvatar) {
-        _editingAvatar = false;
+      if (_editingReview) {
+        if (direction < 0) {
+          _undoEdit!();
+        } else if (_reviewNeedsChoice) {
+          _step = _SetupStep.schoolOrCareer;
+          _direction = 1;
+          return;
+        }
+        _undoEdit = null;
         _step = _SetupStep.review;
         _direction = 1;
         animateRoll = false;
@@ -154,7 +217,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           : Icons.arrow_forward_rounded),
       label: Text(starting
           ? strings.reviewBegin
-          : _editingAvatar
+          : _editingReview && !_reviewNeedsChoice
               ? strings.setupReview
               : atReview
                   ? (playTutorial
@@ -362,11 +425,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       _SetupStep.avatar => [
           AvatarPicker(
+            title: randomise ? strings.avatarPick : strings.setupCharacter,
             selected: avatarId,
             onChanged: busy ? null : (id) => setState(() => avatarId = id),
           ),
+          if (!randomise) ...[const SizedBox(height: 18), ..._ageFields()],
         ],
-      _SetupStep.age => _ageFields(),
       _SetupStep.tier => _tierFields(context),
       _SetupStep.schoolOrCareer =>
         age < 18 ? _schoolFields(context) : _careerFields(context),
@@ -395,13 +459,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         job: setupJob,
         animateRoll: animateRoll,
         onReroll: busy ? null : _rerollHousehold,
-        onEditAvatar: busy
+        onEditAvatar: busy ? null : () => _edit(_SetupStep.avatar),
+        onEditName: busy ? null : _editName,
+        onEditTier: busy || randomise ? null : () => _edit(_SetupStep.tier),
+        onEditWork: busy || randomise || age == 18
             ? null
-            : () => setState(() {
-                  _editingAvatar = true;
-                  _direction = -1;
-                  _step = _SetupStep.avatar;
-                }),
+            : () => _edit(_SetupStep.schoolOrCareer),
       ),
       if (randomise) _careerChances(context, _setupAge),
     ];
@@ -454,7 +517,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 14),
-        Row(children: [
+        IntrinsicHeight(
+            child:
+                Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final option in HouseholdTier.values) ...[
             if (option.index > 0) const SizedBox(width: 10),
             Expanded(
@@ -466,7 +531,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               }),
             )),
           ],
-        ]),
+        ])),
         const SizedBox(height: 16),
         if (age != 18) _incomeHighlight(),
         if (age == 18)
@@ -537,6 +602,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             }),
           ),
           const SizedBox(height: 12),
+          const AppText('Fixed monthly salary offer'),
+          const SizedBox(height: 6),
           for (final path in CareerPath.values)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -607,29 +674,83 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _setupMode(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText('Household setup', style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            ChoiceChip(
-              avatar: const Icon(Icons.casino_rounded, size: 18),
-              label: const AppText('Randomise household'),
-              selected: randomise,
-              onSelected: busy ? null : (_) => _selectMode(true),
-            ),
-            ChoiceChip(
-              avatar: const Icon(Icons.tune_rounded, size: 18),
-              label: const AppText('Customise your life'),
-              selected: !randomise,
-              onSelected: busy ? null : (_) => _selectMode(false),
-            ),
-          ],
+    final strings = appStrings(context);
+    final accent = theme.colorScheme.primary;
+    Widget mode(bool random) {
+      final active = random == randomise;
+      return Semantics(
+        selected: active,
+        child: OutlinedButton(
+          key: ValueKey(random ? 'setup-random' : 'setup-custom'),
+          style: OutlinedButton.styleFrom(
+            backgroundColor: active
+                ? accent.withValues(alpha: .12)
+                : theme.colorScheme.surface,
+            foregroundColor: active ? accent : theme.colorScheme.onSurface,
+            side: BorderSide(
+                width: active ? 2 : 1,
+                color: active ? accent : theme.colorScheme.outlineVariant),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          ),
+          onPressed: busy ? null : () => _selectMode(random),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Stack(alignment: Alignment.center, children: [
+              Center(
+                  child: Icon(
+                      random ? Icons.casino_rounded : Icons.tune_rounded,
+                      size: 30,
+                      color: accent)),
+              if (active)
+                const Positioned(
+                    right: 4,
+                    child: Icon(Icons.check_circle_rounded, size: 19)),
+            ]),
+            const SizedBox(height: 6),
+            Text(random ? strings.setupRandomise : strings.setupCustomise,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            if (random) ...[
+              const SizedBox(height: 6),
+              DecoratedBox(
+                  decoration: BoxDecoration(
+                      color: accent, borderRadius: BorderRadius.circular(16)),
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 3),
+                      child: Text(strings.setupBadge,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelMedium
+                              ?.copyWith(color: theme.colorScheme.onPrimary)))),
+            ]
+          ]),
         ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LayoutBuilder(
+            builder: (context, box) => box.maxWidth <
+                    MediaQuery.textScalerOf(context).scale(250)
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                        mode(true),
+                        const SizedBox(height: 10),
+                        mode(false)
+                      ])
+                : IntrinsicHeight(
+                    child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                        Expanded(child: mode(true)),
+                        const SizedBox(width: 12),
+                        Expanded(child: mode(false)),
+                      ]))),
         if (randomise)
           Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -796,7 +917,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             age < 18
                 ? appStrings(context)
                     .yourMonthlyAllowanceIsRandomizedBetweenRM150
-                : incomeSourceText(context, data?.surveyYear),
+                : '${incomeSourceText(context, data?.surveyYear)} ${appStrings(context).setupPayNote}',
             style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant, height: 1.5)),
       ]),
@@ -837,7 +958,7 @@ class _TierOption extends StatelessWidget {
       solid: true,
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(
               switch (tier) {
@@ -864,6 +985,17 @@ class _TierOption extends StatelessWidget {
                   color: Colors.white, size: 17),
             ],
           ]),
+          const SizedBox(height: 5),
+          Text(
+              switch (tier) {
+                HouseholdTier.B40 => appStrings(context).setupLower,
+                HouseholdTier.M40 => appStrings(context).setupMiddle,
+                HouseholdTier.T20 => appStrings(context).setupHigher,
+              },
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: foreground)),
         ]),
       ),
     );
@@ -925,15 +1057,15 @@ class _CareerOption extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                         color: theme.colorScheme.onSurface,
                         height: 1.35)),
-                const SizedBox(height: 8),
-                CareerPayPreview(path: path, level: level),
+                const SizedBox(height: 3),
+                CareerPayPreview(path: path, level: level, compact: true),
                 if (nextLevel != null) ...[
-                  Text(appStrings(context).nextCareer,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(Icons.trending_up_rounded, color: accent, size: 16),
+                    Icon(Icons.trending_up_rounded,
+                        semanticLabel: appStrings(context).nextCareer,
+                        color: accent,
+                        size: 16),
                     const SizedBox(width: 5),
                     Expanded(
                         child: AppText(path.occupationForLevel(nextLevel),

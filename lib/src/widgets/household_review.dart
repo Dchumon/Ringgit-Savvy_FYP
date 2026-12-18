@@ -23,6 +23,9 @@ class HouseholdReview extends StatelessWidget {
       required this.job,
       required this.animateRoll,
       required this.onEditAvatar,
+      required this.onEditName,
+      required this.onEditTier,
+      required this.onEditWork,
       required this.onReroll,
       required this.hasPrices});
 
@@ -36,7 +39,11 @@ class HouseholdReview extends StatelessWidget {
   CareerLevel get level => profile.careerLevel;
   final GameEngine engine;
   final bool privateSchool, animateRoll, hasPrices;
-  final VoidCallback? onEditAvatar, onReroll;
+  final VoidCallback? onEditAvatar,
+      onReroll,
+      onEditName,
+      onEditTier,
+      onEditWork;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +98,28 @@ class HouseholdReview extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _banner(context, group, wide),
+                    const SizedBox(height: 8),
+                    Wrap(spacing: 8, runSpacing: 4, children: [
+                      for (final (key, label, action) in [
+                        ('name', s.householdName, onEditName),
+                        if (!rolled) ...[
+                          ('age', s.age, onEditAvatar),
+                          ('tier', s.householdClass, onEditTier),
+                          if (age != 18)
+                            (
+                              'work',
+                              age < 18 ? s.setupSchool : s.setupOccupation,
+                              onEditWork
+                            ),
+                        ]
+                      ])
+                        ActionChip(
+                          key: ValueKey('review-edit-$key'),
+                          avatar: const Icon(Icons.edit_outlined, size: 16),
+                          label: Text(label),
+                          onPressed: action,
+                        )
+                    ]),
                     if (!wide && roll != null)
                       Padding(
                           padding: const EdgeInsets.only(top: 8),
@@ -317,7 +346,7 @@ class HouseholdReview extends StatelessWidget {
       else if (!plan.studying)
         _fact(context, s.highestQualification, s.reviewNoCredential),
       if (plan.credentialField case final field?)
-        _fact(context,s.eduFieldSaved,translate(context,field.label)),
+        _fact(context, s.eduFieldSaved, translate(context, field.label)),
       if (shifts != null) ...[
         _fact(
             context,

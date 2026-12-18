@@ -1,5 +1,13 @@
 {
   "@@locale": "en",
+  "setupCharacter": "Create your character",
+  "setupBadge": "Recommended",
+  "setupLower": "Lower income",
+  "setupMiddle": "Middle income",
+  "setupHigher": "Higher income",
+  "setupPayNote": "Your job determines your salary.",
+  "setupPolish": "Household setup",
+  "setupRelease": "Choose a starting mode, set your avatar and age together in custom setup, and edit your choices from the review.",
   "youthRules": "Stay within your allowance (30). Save 20% for up to 25. Solve the Shop lesson (25). Complete two other learning quests (10 each).",
   "youthDecision": "Shop decision",
   "youthLearn": "Learning quests",

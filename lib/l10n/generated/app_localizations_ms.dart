@@ -9,6 +9,31 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
+  String get setupCharacter => 'Cipta watak anda';
+
+  @override
+  String get setupBadge => 'Disyorkan';
+
+  @override
+  String get setupLower => 'Pendapatan rendah';
+
+  @override
+  String get setupMiddle => 'Pendapatan sederhana';
+
+  @override
+  String get setupHigher => 'Pendapatan tinggi';
+
+  @override
+  String get setupPayNote => 'Gaji anda bergantung pada pekerjaan anda.';
+
+  @override
+  String get setupPolish => 'Persediaan isi rumah';
+
+  @override
+  String get setupRelease =>
+      'Pilih cara bermula, tetapkan avatar dan umur bersama dalam mod tersuai dan ubah pilihan semasa semakan.';
+
+  @override
   String get youthRules =>
       'Ikut had elaun (30). Simpan 20% untuk sehingga 25 mata. Jawab latihan Kedai (25). Selesaikan dua misi pembelajaran lain (10 setiap satu).';
 

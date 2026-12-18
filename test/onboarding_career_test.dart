@@ -181,6 +181,8 @@ void main() {
       final review = find.byType(HouseholdReview);
       final original = tester.widget<HouseholdReview>(review);
       final p = original.profile;
+      expect(find.byKey(const ValueKey('review-edit-tier')), findsNothing);
+      expect(find.byKey(const ValueKey('review-edit-work')), findsNothing);
       final left = controller.engine.afterEssentialTargets(p);
       expect(find.text(left < 0 ? s.reviewShort : s.reviewAvailable), findsOneWidget);
       expect(find.text(ringgit(left.abs())), findsWidgets);
@@ -195,6 +197,7 @@ void main() {
       }
       await tapAndSettle(tester, find.byTooltip(s.reviewEdit));
       expect(find.text(s.avatarPick), findsOneWidget);
+      expect(find.byType(Slider), findsNothing);
       final other = original.avatarId == 'malay_male';
       await tapAndSettle(tester, find.text(other ? s.avatarMalayF : s.avatarMalayM));
       await nextSteps(tester, 1);
@@ -208,6 +211,55 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('custom review edits, cancels and routes age changes safely', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 680));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(app(dark: true));
+    final review = find.byType(HouseholdReview);
+    Future<void> edit(String field) =>
+        tapAndSettle(tester, find.byKey(ValueKey('review-edit-$field')));
+    Future<void> age(double value) async {
+      tester.widget<Slider>(find.byType(Slider)).onChanged!(value);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Recommended'), findsOneWidget);
+    await nextSteps(tester, 1);
+    expect(find.text('Create your character'), findsOneWidget);
+    await age(18);
+    await nextSteps(tester, 2);
+    expect(find.byKey(const ValueKey('review-edit-work')), findsNothing);
+    await edit('name');
+    await tester.enterText(find.byType(TextFormField), 'Sunrise');
+    await tapAndSettle(tester, find.text('Save'));
+    expect(tester.widget<HouseholdReview>(review).name, 'Sunrise');
+    await edit('tier');
+    await tapAndSettle(tester, find.byKey(const ValueKey('tier-T20')));
+    await tapAndSettle(tester, backSetup);
+    expect(tester.widget<HouseholdReview>(review).tier, HouseholdTier.B40);
+    await edit('tier');
+    await tapAndSettle(tester, find.byKey(const ValueKey('tier-M40')));
+    await nextSteps(tester, 1);
+    expect(tester.widget<HouseholdReview>(review).tier, HouseholdTier.M40);
+    await edit('age');
+    await age(25);
+    await nextSteps(tester, 1);
+    expect(tester.widget<FilledButton>(nextSetup).onPressed, isNull);
+    await tapAndSettle(tester, backSetup);
+    expect(tester.widget<HouseholdReview>(review).age, 18);
+    await edit('age');
+    await age(15);
+    await nextSteps(tester, 1);
+    await tapAndSettle(tester, find.text('Private school'));
+    await nextSteps(tester, 1);
+    expect(tester.widget<HouseholdReview>(review).privateSchool, isTrue);
+    await edit('work');
+    await tapAndSettle(tester, find.text('Private school'));
+    await nextSteps(tester, 1);
+    expect(tester.widget<HouseholdReview>(review).privateSchool, isFalse);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('dashboard and bill fit narrow and wide windows', (tester) async {
     tester.view.devicePixelRatio = 1;
@@ -255,7 +307,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 150));
     expect(tester.getTopLeft(name).dx, lessThan(startingLeft));
     await tester.pumpAndSettle();
-    await nextSteps(tester, 1);
+    expect(find.text('Create your character'), findsOneWidget);
     expect(tester.widget<Slider>(find.byType(Slider)).min, 12);
     await nextSteps(tester, 2);
     final career = find.byKey(const ValueKey('occupation-service'));
@@ -294,7 +346,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
     }
     await tester.pumpWidget(app());
-    final randomMode = find.widgetWithText(ChoiceChip, 'Randomise household');
+    final randomMode = find.byKey(const ValueKey('setup-random'));
     expect(find.textContaining('Your chance on each roll'), findsNothing);
     await tester.enterText(find.byType(TextField), 'Keluarga Ceria');
     await tester.ensureVisible(randomMode);
@@ -359,7 +411,7 @@ void main() {
   testWidgets('age 18 skips career and younger players can review school',
       (tester) async {
     await tester.pumpWidget(app());
-    await nextSteps(tester, 2);
+    await nextSteps(tester, 1);
 
     void selectAge(double age) =>
         tester.widget<Slider>(find.byType(Slider)).onChanged!(age);
@@ -605,7 +657,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(app(locale: locale));
       await tester.pumpAndSettle();
-      await nextSteps(tester, 4);
+      await nextSteps(tester, 3);
       expect(tester.widget<FilledButton>(nextSetup).onPressed, isNull);
       await tester
           .ensureVisible(find.byKey(const ValueKey('occupation-service')));

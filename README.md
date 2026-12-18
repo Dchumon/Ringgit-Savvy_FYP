@@ -12,6 +12,14 @@ Run `flutter test test/localization_test.dart` to verify ARB coverage, placehold
 
 ## Update - 18 December 2026
 
+### Update 6.5F - Final household setup refinements
+
+- Choose between two setup cards with a refreshed Malaysian neighbourhood illustration. The recommended random mode keeps its three steps and the same odds on every roll (80% B40, 18% M40, 2% T20).
+- Custom setup combines avatar and age into one character screen. It takes five steps, or four at age 18 when the game handles the next decision separately.
+- Income labels explain B40, M40 and T20. The savings benchmark is separate from the salary range shown for each occupation.
+- Edit the name or avatar from review without rerolling. Custom households can also revisit age, tier and school or work choices. Back cancels an edit. The review retains the starting budget and education details.
+- Includes English and Bahasa Melayu, light and dark themes, and the existing 6.5 in-game release notes. No changes to saved data or financial calculations.
+
 ### Update 6.5E - Help Centre
 
 - Open Help to replay the tutorial, search the Financial Glossary or follow six monthly steps. The layout adapts from a single column on phones to a three-column guide on desktop.

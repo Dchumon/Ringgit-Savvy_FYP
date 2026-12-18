@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import '../models.dart';
 import 'package:flutter/material.dart';
 
 class HouseholdNeighbourhood extends StatelessWidget {
-  const HouseholdNeighbourhood({super.key, this.description, this.footer, this.tier});
+  const HouseholdNeighbourhood(
+      {super.key, this.description, this.footer, this.tier});
   final HouseholdTier? tier;
 
   final String? description;
@@ -21,18 +24,20 @@ class HouseholdNeighbourhood extends StatelessWidget {
           AspectRatio(
             aspectRatio: 3,
             child: CustomPaint(
-              painter: NeighbourhoodScene(theme.brightness == Brightness.dark, tier),
+              painter:
+                  NeighbourhoodScene(theme.brightness == Brightness.dark, tier),
             ),
           ),
           if (footer != null) footer!,
-          if (description != null) Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Text(
-              description!,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+          if (description != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Text(
+                description!,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -126,29 +131,35 @@ class NeighbourhoodScene extends CustomPainter {
       for (var block = 0; block < 3; block++) {
         final x = 106.0 + block * 128;
         final y = 62.0 + (block % 2) * 12;
-        rectangle(x,y,108,174-y,wallColors[block],3);
-        rectangle(x-3,y-3,114,6,roofs[block],2);
-        for (var floor=0;floor<3;floor++) {
-          for(var col=0;col<4;col++) {
-            rectangle(x+9+col*24,y+10+floor*24,14,13,window,2);
+        rectangle(x, y, 108, 174 - y, wallColors[block], 3);
+        rectangle(x - 3, y - 3, 114, 6, roofs[block], 2);
+        for (var floor = 0; floor < 3; floor++) {
+          for (var col = 0; col < 4; col++) {
+            rectangle(x + 9 + col * 24, y + 10 + floor * 24, 14, 13, window, 2);
           }
-          rectangle(x+4,y+25+floor*24,100,3,trim);
+          rectangle(x + 4, y + 25 + floor * 24, 100, 3, trim);
         }
-        rectangle(x+48,151,16,22,roofs[block]);
+        rectangle(x + 48, 151, 16, 22, roofs[block]);
       }
     } else if (tier == HouseholdTier.M40 || tier == HouseholdTier.T20) {
       final garden = tier == HouseholdTier.T20;
-      for(var i=0;i<(garden?2:5);i++) {
-        final x = garden ? 120.0 + i*208 : 104.0+i*79;
+      for (var i = 0; i < (garden ? 2 : 5); i++) {
+        final x = garden ? 120.0 + i * 208 : 104.0 + i * 79;
         final width = garden ? 138.0 : 77.0;
-        rectangle(x,112,width,61,wallColors[i%3],2);
-        shape(Path()..moveTo(x-5,115)..lineTo(x+width*.5, garden?68:81)..lineTo(x+width+5,115)..close(),roofs[i%3]);
-        rectangle(x+10,124,width*.38,21,window,2);
-        rectangle(x+width*.68,130,16,43,roofs[i%3]);
-        rectangle(x+4,162,width*.52,10,const Color(0xff53835a),4);
-        if(garden) {
-          rectangle(x-18,135,5,38,const Color(0xff74604b));
-          circle(x-16,128,17,const Color(0xff38866e));
+        rectangle(x, 112, width, 61, wallColors[i % 3], 2);
+        shape(
+            Path()
+              ..moveTo(x - 5, 115)
+              ..lineTo(x + width * .5, garden ? 68 : 81)
+              ..lineTo(x + width + 5, 115)
+              ..close(),
+            roofs[i % 3]);
+        rectangle(x + 10, 124, width * .38, 21, window, 2);
+        rectangle(x + width * .68, 130, 16, 43, roofs[i % 3]);
+        rectangle(x + 4, 162, width * .52, 10, const Color(0xff53835a), 4);
+        if (garden) {
+          rectangle(x - 18, 135, 5, 38, const Color(0xff74604b));
+          circle(x - 16, 128, 17, const Color(0xff38866e));
         }
       }
     } else {
@@ -171,13 +182,20 @@ class NeighbourhoodScene extends CustomPainter {
           rectangle(x + dx + 3, roofline + 21, 22, 14, window, 1);
           rectangle(x + dx + 13, roofline + 21, 2, 14, trim);
         }
-        rectangle(x + 13, 147, 59, 20, window, 2);
+        if (i == 1) {
+          rectangle(x + 6, 123, 94, 5, trim, 1);
+          for (var pane = 0; pane < 9; pane++) {
+            rectangle(x + 8 + pane * 11, 114, 2, 10, roofs[i]);
+          }
+          rectangle(x + 7, 113, 92, 2, roofs[i]);
+        }
+        rectangle(x + 13, 147, 59, 20, dark ? trim : window, 2);
         rectangle(x + 38, 150, 3, 17, trim);
         rectangle(x + 78, 144, 19, 28, roofs[i], 2);
         circle(x + 92, 159, 1.5, trim);
         for (var stripe = 0; stripe < 8; stripe++) {
-          rectangle(
-              x + 10 + stripe * 8, 139, 8, 8, stripe.isEven ? roofs[i] : trim, 1);
+          rectangle(x + 10 + stripe * 8, 139, 8, 8,
+              stripe.isEven ? roofs[i] : trim, 1);
         }
       }
     }
@@ -203,6 +221,40 @@ class NeighbourhoodScene extends CustomPainter {
       }
     }
 
+    if (tier == null) {
+      // Jalur Gemilang on the pavement, with fourteen stripes and a 14-point star.
+      const blue = Color(0xff123775);
+      const gold = Color(0xffffd54f);
+      rectangle(24, 99, 3, 74, trim, 1);
+      circle(25.5, 98, 2.6, gold);
+      for (var i = 0; i < 14; i++) {
+        rectangle(27, 101 + 2.0 * i, 56, 2,
+            i.isEven ? const Color(0xffd64343) : Colors.white);
+      }
+      rectangle(27, 101, 28, 16, blue);
+      circle(36, 109, 6, gold);
+      circle(38, 109, 5.4, blue);
+      final star = Path();
+      for (var i = 0; i < 28; i++) {
+        final angle = i * math.pi / 14;
+        final radius = i.isEven ? 5.3 : 2.4;
+        final x = 46 + radius * math.sin(angle);
+        final y = 109 - radius * math.cos(angle);
+        if (i == 0) {
+          star.moveTo(x, y);
+        } else {
+          star.lineTo(x, y);
+        }
+      }
+      shape(star..close(), gold);
+      for (final x in [105.0, 491.0]) {
+        rectangle(x - 11, 162, 22, 10, roofs.first, 2);
+        circle(x, 154, 12, const Color(0xff257358));
+        circle(x + 8, 157, 7, const Color(0xff4f9764));
+        circle(x - 4, 151, 2.5, gold);
+        circle(x + 5, 155, 2.5, trim);
+      }
+    }
     rectangle(0, 171, 600, 8, dark ? const Color(0xffa18e78) : trim);
     rectangle(0, 179, 600, 21,
         dark ? const Color(0xff354455) : const Color(0xff758693));
