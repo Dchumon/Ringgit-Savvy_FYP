@@ -8,7 +8,7 @@ For a local demonstration, use [guest mode](INSTALLATION.md#guest-only). Set up 
 
 1. In a new Supabase project, run [schema.sql](../supabase/schema.sql) in the SQL Editor to create the primary household tables and their access policies.
 2. Run [household_profiles.sql](../supabase/household_profiles.sql) to add a second household. An existing project with the primary schema only needs this second script.
-3. Under **Authentication → Providers**, enable email and choose whether to require email confirmation. Under **URL Configuration**, set the site URL and allow the app's redirect URLs. For the documented local commands the app runs at `http://localhost:3000/`.
+3. Under **Authentication → Providers**, enable email and choose whether to require email confirmation. Under **URL Configuration**, set the site URL and allow the app's redirect URLs. For the documented local commands the app runs at `http://localhost:53332/`.
 4. For Google sign-in, enable Google in Supabase and enter the provider's client ID and secret there. Register `https://YOUR_PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI in the Google OAuth client, replacing `YOUR_PROJECT` with the project reference.
 5. Launch with [your project's URL and public key](INSTALLATION.md#your-own-supabase-project). Check account creation, sign-in and both household slots using the [manual checks](TESTING.md#cloud-saves).
 
@@ -27,7 +27,7 @@ The [repository](../lib/src/services/repository.dart) checks the version it load
 
 Enter your registered email on the login screen and select **Forgot password?**. Supabase sends a reset link to that address. Open the link in the same browser used to request it, enter and confirm a new password, then select **Continue to RinggitSavvy** to load your account's progress.
 
-Add `http://localhost:3000/?reset_password=true` to **Authentication → URL Configuration → Redirect URLs**. For deployment, add the equivalent HTTPS URL with the app's path and the same query string. Keep `{{ .ConfirmationURL }}` in the password reset template. For delivery to addresses outside the project team, see the [Supabase SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp).
+Add `http://localhost:53332/?reset_password=true` to **Authentication → URL Configuration → Redirect URLs**. For deployment, add the equivalent HTTPS URL with the app's path and the same query string. Keep `{{ .ConfirmationURL }}` in the password reset template. For delivery to addresses outside the project team, see the [Supabase SMTP guide](https://supabase.com/docs/guides/auth/auth-smtp).
 
 ## Optional economic data
 

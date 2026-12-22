@@ -16,7 +16,7 @@ Use Chrome and a Flutter installation with web support. The [locked dependencies
 
 ```sh
 flutter pub get
-flutter run -d chrome --web-port=3000 --dart-define=SUPABASE_URL=
+flutter run -d chrome --web-port=53332 --dart-define=SUPABASE_URL=
 ```
 
 Select **Play as guest**. The empty URL disables Supabase, so you can try the game without setting up an account or database. Guest progress ends when you reload or leave the session. For sign-in and cloud saves, follow the [installation guide](docs/INSTALLATION.md).

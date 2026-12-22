@@ -21,7 +21,7 @@ If you already have the source, open the folder containing [pubspec.yaml](../pub
 ### Guest only
 
 ```sh
-flutter run -d chrome --web-port=3000 --dart-define=SUPABASE_URL=
+flutter run -d chrome --web-port=53332 --dart-define=SUPABASE_URL=
 ```
 
 Leave the value after the final equals sign empty. [The entry point](../lib/main.dart) initialises Supabase only when both the URL and the public key have values. Select **Play as guest** to use the built-in household ranges and bundled price data. Reloading the page clears the guest household.
@@ -29,7 +29,7 @@ Leave the value after the final equals sign empty. [The entry point](../lib/main
 ### Project defaults
 
 ```sh
-flutter run -d chrome --web-port=3000
+flutter run -d chrome --web-port=53332
 ```
 
 This uses the public settings in `lib/main.dart`. Email sign-in, Google sign-in and cloud saves depend on the configured project's availability and authentication settings. Guest play is also available.
@@ -39,7 +39,7 @@ This uses the public settings in `lib/main.dart`. Email sign-in, Google sign-in 
 Complete the [database setup](DATABASE.md) first. Replace both example values with your project URL and publishable or anon key. Keep server secrets out of the Flutter client.
 
 ```sh
-flutter run -d chrome --web-port=3000 --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
+flutter run -d chrome --web-port=53332 --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
 If you change the port, update the allowed sign-in and password recovery redirects to match. Stop and restart Flutter after changing build-time settings.
