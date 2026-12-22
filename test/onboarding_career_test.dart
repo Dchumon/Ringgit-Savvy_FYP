@@ -266,7 +266,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     controller.guestMode = true;
-    controller.player = controller.engine.createPlayer('Amira', 25, HouseholdTier.B40).copyWith(assets: [
+    controller.player = controller.engine.createPlayer('Amira', 25, HouseholdTier.B40).copyWith(avatarId: 'malay_female', assets: [
       const OwnedAsset(id:'terrace_home_1',name:'Rumah Teres',type:ProductType.home,purchasePrice:0,resaleValue:0,remainingBalance:0,monthlyPayment:450,paymentPlan:PaymentPlan.rent,icon:'condo')
     ]);
     for(final (width,height,locale) in [(1280,800,'en'),(390,844,'en'),(320,640,'ms')]){
