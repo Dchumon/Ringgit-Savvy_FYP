@@ -10,6 +10,14 @@ After editing translations, run `./tools/update_localizations.ps1`. This runs Fl
 
 Run `flutter test test/localization_test.dart` to verify ARB coverage, placeholders, saved-text compatibility, preference persistence, and Malay screens. No automatic translation API is configured; new Malay wording is still supplied or reviewed during development.
 
+## Update - 22 December 2026
+
+### Update 4.0D - User acceptance testing completed
+
+User acceptance testing is complete. Feedback collection through Google Forms has closed. The final capstone report will use the responses already collected.
+
+Live Supabase access, cross-device saves and production deployment are tracked separately from participant testing.
+
 ## Update - 18 December 2026
 
 ### Update 6.5F - Final household setup refinements
@@ -100,7 +108,7 @@ The money card groups available income and expenses with colour-coded icons. Pay
 - Home-to-enrolment tests cover English at 1,100 logical pixels and Bahasa Melayu at 320 logical pixels in dark mode with 30% larger text. They check employer support restrictions, PTPTN selection, pausing and resuming.
 - Month-end budget quests reuse the household's essential spending gaps and take-home pay. Score thresholds and insurance premiums remain unchanged.
 - All 54 households in the balance simulation completed ten years each. Careful households had zero deficit months across 1,080 months. Frequent overspenders had 561 across 1,080 months. The separate renter and interrupted-study scenarios each cover another ten years.
-- All 319 automated tests passed. Dart analysis found no issues and translation coverage passed for 1,715 bundled entries. Save tests use local data and simulated services. Live Supabase and device checks remain in 4.0D.
+- All 319 automated tests passed. Dart analysis found no issues and translation coverage passed for 1,715 bundled entries. Save tests use local data and simulated services. This test run did not cover live Supabase access or physical devices.
 
 ### View Loans and household arrangements
 
@@ -222,7 +230,7 @@ Careful households had no shortfalls. Frequent overspenders had shortfalls in 57
 
 - Each household slot checks the cloud version before writing. A stale session warns the player before reloading would discard local changes. Rapid saves for the same slot share the latest waiting snapshot.
 - Monthly results travel with the household save until spending history catches up. If the history request fails or its response is lost, the game checks for the original record before retrying. Older saves can load without these extra fields.
-- Save and history writes remain separate. Reloading before the household save succeeds can still lose unsynced progress. Tests use a simulated Supabase service for both household slots. Live permissions and simultaneous device testing remain in 4.0D.
+- Save and history writes remain separate. Reloading before the household save succeeds can still lose unsynced progress. Tests use a simulated Supabase service for both household slots. These tests did not verify live permissions or simultaneous use across devices.
 - The town screen waits for a shop to open before pricing its products. Across 40 town rebuilds, product price requests fell from 5,320 to zero. Opening a shop and changing CPI still refresh prices. Inactive tabs pause animations.
 
 **Batch C · Layout and language**
@@ -255,7 +263,7 @@ For a RM 200 clinic visit, medical cover pays RM 160. Spending history records t
 
 **Source of insurance figures** — Ringgit Savvy uses fictional premiums, coverage percentages and payout limits chosen for playtesting. The values are defined in the `Cover` enum in `lib/src/insurance.dart`. They do not come from insurer quotes, official rate tables or the monthly CPI data. Players can see this explanation in **Assets → Insurance** and the glossary.
 
-**Verification for 5.3 and 5.4** - All 263 tests passed and Dart analysis found no issues. The translation audit passed for 1,549 bundled entries. Checks covered monthly charges, cancellation, payout caps, older saves, selling the last vehicle, repair previews and spending history, tutorial retries, 43 reachable quests, and the insurance screen at 320, 390 and 1040 pixels. The local release web build passed. Live account checks and production deployment remain in 4.0D.
+**Verification for 5.3 and 5.4** - All 263 tests passed and Dart analysis found no issues. The translation audit passed for 1,549 bundled entries. Checks covered monthly charges, cancellation, payout caps, older saves, selling the last vehicle, repair previews and spending history, tutorial retries, 43 reachable quests, and the insurance screen at 320, 390 and 1040 pixels. The local release web build passed. This verification excluded live account checks and production deployment.
 
 ### Update 5.2 - Monthly payslip and take-home pay
 
@@ -391,8 +399,6 @@ Savings progress grows by the monthly surplus only when all essentials are cover
 **Test coverage.** Quest tests simulate 900 household-months across B40, M40 and T20 profiles, check that all 40 objectives can appear and verify that reloading preserves the five assigned quests. Widget tests cover English and Bahasa Melayu on phone and desktop layouts.
 
 ## Planned updates
-
-- **Update 4.0D** — Complete final user acceptance testing, collect tester feedback, document results, verify live Supabase access and prepare the production deployment.
 
 **Update 2.2** will refresh product illustrations in batches. The storefront and interface changes can be used independently.
 
